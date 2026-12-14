@@ -1,0 +1,102 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>SkulGym V5.3 · 弹体与接战复核</title>
+<style>
+body{margin:0;background:#091421;color:#e2ecf6;font:14px/1.6 "Microsoft YaHei",system-ui}main{max-width:1300px;margin:auto;padding:18px}
+header,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between}h1{font-size:24px;margin:4px 0 10px}
+b{color:#68e5c3}small,p{color:#98b3c9;font-size:14px}button,select{border-radius:6px;background:#12273e;border:1px solid #31506d;color:#e0f1ff;padding:7px 10px;max-width:100%;font:inherit}
+button:hover,select:hover{border-color:#6adacb;cursor:pointer}#play{background:#68e5c3;color:#0c202a;font-weight:bold;min-width:76px}
+#case{flex:1;min-width:210px}section{margin:10px 0;background:#102136;border:1px solid #28415a;padding:11px 14px;border-radius:10px}
+canvas{width:100%;background:#102136;border-radius:12px;display:block}#events{max-height:100px;overflow:auto;display:flex;flex-wrap:wrap;gap:6px}#events button{font-size:12px}
+input{accent-color:#60dec2;flex:1;min-width:120px}a{color:#7edddd}
+</style></head><body><main><header><div><b>SKULGYM　/　5.3　　 THREAT LAB</b><h1>远程预警与近战时序</h1></div><small id="count"></small></header>
+<div class="row">
+<select id="phase"><option value="">全部组别</option><option value="exam">主盲测</option><option value="timing">时机诊断</option><option value="follow">三杀后观察</option><option value="supplement">补充组</option></select>
+<select id="arm"><option value="">全部策略</option><option>urgent</option><option>all</option><option>rule</option><option>neural</option><option>masked</option></select>
+<select id="tag"><option value="">全部事件</option><option value="warning">投射物预警</option><option value="change">修改动作</option><option value="keeper">远程受伤</option><option value="dodge">接触回避</option><option value="mixed">远近交错</option><option value="switch">接战时仍有弹体</option><option value="cooldown">冷却期威胁</option><option value="loss">实际受伤</option><option value="strict">三方覆盖</option></select><select id="case"></select></div>
+<section id="meta"></section>
+<canvas id="field" width="1280" height="605"></canvas>
+<section class="row"><button id="play">播放</button><button id="prev">−1 帧</button><button id="next">+1 帧</button>
+<select id="speed"><option value=".25">¼ ×</option><option value=".5">½ ×</option><option selected value="1">1 ×</option><option value="3">3 ×</option></select>
+<input type="range" id="range" min="0" value="0" aria-label="物理帧"><b id="clock"></b></section>
+<div id="events"></div>
+<p>A～C 是三只指定树精，D 起为额外树精。金色标记指向锁定目标。橙色是投射物，虚线是按当前速度外推的 12 帧路径。玩家矩形外框仅为预警放宽量，非实测碰撞框。下栏从出生巡逻模式独立推进，弹体按每 4 帧保存的位置绘制。计分止于三杀或其他终止条件。单独的续战观测见 after.csv。</p></main>
+<script>
+const packed=[/*PACKETS*/];
+const catalog=/*CATALOG*/;
+const $=id=>document.getElementById(id),g=$('field').getContext('2d'),green='#6ce4c2',orange='#ffc16b',red='#ff8478',blue='#93bcff',white='#d6e6f4';
+const actions=['停','左','右','跳','左跳','右跳','冲刺','左冲','右冲','普攻','左攻','右攻'];
+const status={clean:'无伤三杀',damaged:'带伤三杀',invalid:'准备失败',technical:'技术失败',dead:'玩家死亡',timeout:'超时',binding:'绑定异常'};
+let item,tape,at=0,running=false,epoch=0,anchor=0;
+function text(v,x,y,c=white,n=15){g.fillStyle=c;g.font=n+'px "Microsoft YaHei",sans-serif';g.fillText(String(v),x,y)}
+function rect(x,y,w,h,c){g.fillStyle=c;g.fillRect(x,y,w,h)}
+function ring(x,y,r,c,solid=false){g.beginPath();g.arc(x,y,r,0,Math.PI*2);if(solid){g.fillStyle=c;g.fill()}else{g.strokeStyle=c;g.stroke()}}
+function line(x,y,u,v,c,dash=false){g.strokeStyle=c;g.setLineDash(dash?[5,4]:[]);g.beginPath();g.moveTo(x,y);g.lineTo(u,v);g.stroke();g.setLineDash([])}
+function unpack(j){
+ const s=tape.sim;if(!s||!s.frames[j])return null;
+ const f=s.frames[j],x=a=>(a-s.origin)*.001,e=j?s.events[j-1]:null;
+ let objects=[],died=[];
+ for(let k=0;k<item.count;k++){let i=17+12*k;objects.push(f[i+1]?[x(f[i]),f[i+1],f[i+3],f[i+2],f[i+4]>0]:null);if(f[i+11])died.push(k)}
+ let q=(s.shots[Math.floor(j/4)]||[]).map(a=>[a[1],a[0],a[2]/1e5-s.origin/1000,a[3]/1e5,a[4]/1e5,a[5]/1e5]);
+ return [x(f[2]),f[4],f[5],f[14],f[8],f[1],f[11],-1,e?e[5]:0,died,objects,q,item.seed===17?[[1,-10,3],[2,9.75,3]]:[],x(f[2])-.067,'',[],f[7]]
+}
+function panel(f,y,label,decision){
+ rect(0,y,1280,278,'#112236');text(label,17,y+26,green,17);
+ if(!f){text('此侧无后续记录',198,y+26);return}
+ const r=item.seed===17,U=r?36:27,X=x=>r?464+x*U:72+x*U,Y=v=>y+232-v*U;
+ text('HP '+f[1]+'     x '+f[0].toFixed(2)+'     冷却 '+f[3]+' 帧     '+actions[f[5]]+'     '+(f[14]||''),174,y+26);
+ text('存活槽位与前摇',953,y+26,'#adc4d9');
+ g.save();g.beginPath();g.rect(10,y+37,907,239);g.clip();
+ rect(11,Y(0),903,2,'#56708d');
+ for(let i=r?-12:0;i<=(r?12:30);i+=2){line(X(i),y+44,X(i),Y(0),'#1c344a');text(i,X(i)-7,Y(0)+20,'#7695ae',12)}
+ for(let k of f[12]){let x=X(k[1]),h=Y(k[2]);rect(x-15,h-27,30,27,'#b58de0');text(k[4]?'预备':'FK',x-14,h-35,'#ddc5fc',13)}
+ for(let a of f[11]){
+ let x=X(a[2]),v=Y(a[3]),alert=decision?.watch.find(w=>w[0]==a[0]&&w[1]==a[1]&&(w[3]||w[4])),c=alert?red:orange;
+ line(x,v,X(a[2]+12*a[4]),Y(a[3]+12*a[5]),c,true);ring(x,v,5,c,true);
+ if(alert)ring(x,v,10,c)
+ }
+ for(let i=0;i<f[10].length;i++){
+ let b=f[10][i];if(!b)continue;
+ let [x,hp,face,age,hit]=b,col=hit?white:age>0&&age<=45?orange:i<3?blue:'#7791aa';
+ if(age>0&&age<=45)rect(X(x+.067+(face>0?-.6:-1.7)),Y(0)-6-i*4,2.3*U,3,'#c48248');
+ rect(X(x)-6,Y(0)-25-i*3,12,24+i*3,col);text(String.fromCharCode(65+i),X(x)-5,Y(0)-36-14*i,i===f[6]?orange:col,14)
+ }
+ let x=X(f[13]),h=Y(.854);rect(x-.268*U,h,.536*U,.854*U,green);
+ g.strokeStyle=f[8]?red:green;g.strokeRect(x-.568*U,Y(1.154),1.136*U,1.454*U);
+ if(f[4])ring(x,Y(.42),.85*U,green);
+ if(f[8])text('−'+f[8]+' HP',x+18,h-8,red,18);
+ g.restore();
+ f[10].forEach((a,i)=>{let v=y+53+i*27;
+ text((i===f[6]?'◆ ':i===f[7]?'● ':'   ')+String.fromCharCode(65+i),937,v,i===f[6]?orange:blue);
+ if(!a){text('—',1000,v);return}
+ rect(984,v-9,56,7,'#2b425b');rect(984,v-9,56*a[1]/41,7,blue);
+ text(a[1],1048,v);text((a[2]>0?'→ ':'← ')+a[0].toFixed(2),1088,v);
+ text(a[3]>0?(a[3]<=45?'前摇 ':'恢复 ')+a[3]:a[4]?'受击':'',1174,v,a[3]>0&&a[3]<=45?orange:white,14)
+ });
+}
+function seek(n){
+ at=Math.max(0,Math.min(n,+$('range').max));$('range').value=at;$('clock').textContent=at+' / '+$('range').max;
+ g.clearRect(0,0,1280,605);if(!item)return;
+ let c=tape.decisions[Math.floor(at/4)];
+ panel(tape.live[at],0,'真机',c);panel(unpack(at),327,'独立模拟',null);
+ rect(0,278,1280,49,'#192f47');
+ if(c){text('当前决策窗  '+c.t+'–'+(c.t+3)+'    基础键  '+actions[c.original]+'     实际键  '+actions[c.code],19,309,c.changed?orange:white);
+ text(c.eta?'预计 '+c.eta+' 帧进入风险区':'静止及运动预测无近期警报',546,309,c.eta?red:green);
+ text('恒速走位预测    左 '+(c.safe_left?'安全':'有碰撞')+'    右 '+(c.safe_right?'安全':'有碰撞'),913,309)}
+}
+function stop(){running=false;$('play').textContent='播放'}
+function load(){stop();item=catalog[+$('case').value];tape=JSON.parse(packed[item.index]);$('events').replaceChildren();
+ $('meta').textContent=(item.seed===17?'06 房':'24 房')+'　'+item.name+'　重复 '+item.rep+'　提前 '+item.lead+' 帧　'+status[item.status]+'　总损失 '+item.loss+' HP　ForestKeeper '+(item.keeper||0)+' HP';
+ $('range').max=Math.max(tape.live.length,tape.sim?.frames.length||0)-1;
+ for(const [i,t]of tape.events){let b=document.createElement('button');b.textContent=i+' · '+t;b.onclick=()=>{stop();seek(i)};$('events').append(b)}
+ seek(item.first);
+}
+function filter(){
+ let a=catalog.filter(v=>(!$('phase').value||$('phase').value===v.phase)&&(!$('arm').value||$('arm').value===v.arm)&&(!$('tag').value||v.tags.includes($('tag').value)));
+ $('count').textContent=a.length+' / '+catalog.length+' 局';$('case').replaceChildren(...a.map(t=>new Option(t.phase+' #'+t.id+' · '+t.name+' · '+t.arm+' · '+status[t.status],t.index)));
+ if(a.length){$('case').value=a[0].index;load()}else{stop();item=null;$('events').replaceChildren();$('meta').textContent='没有匹配记录';seek(0)}
+}
+function loop(t){if(!running)return;seek(anchor+Math.floor((t-epoch)*.06*+$('speed').value));if(at>=+$('range').max)stop();else requestAnimationFrame(loop)}
+$('play').onclick=()=>{if(running)return stop();if(!item)return;running=true;epoch=performance.now();anchor=at>=+$('range').max?0:at;$('play').textContent='暂停';requestAnimationFrame(loop)};
+for(let id of ['phase','arm','tag'])$(id).onchange=filter;
+$('case').onchange=load;$('speed').onchange=()=>{anchor=at;epoch=performance.now()};$('range').oninput=()=>{stop();seek(+$('range').value)};
+$('prev').onclick=()=>{stop();seek(at-1)};$('next').onclick=()=>{stop();seek(at+1)};filter();
+</script></body></html>

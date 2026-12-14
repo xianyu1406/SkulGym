@@ -1,0 +1,6 @@
+[package]
+name = "skul_passage"
+version = "0.5.5"
+edition = "2024"
+[lib]
+crate-type = ["cdylib"]

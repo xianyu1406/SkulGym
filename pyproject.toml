@@ -1,0 +1,63 @@
+[project]
+name = "skulgym"
+version = "0.4.0"
+description = "Deterministic vectorized 2D combat laboratory for PyTorch"
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "numpy>=2.4.6",
+    "nvidia-ml-py>=13.620.70",
+    "psutil>=7.2.2",
+    "pygame-ce>=2.5.8",
+    "torch>=2.9",
+    "warp-lang>=1.10",
+]
+
+[project.scripts]
+skulgym = "skulgym.viewer:main"
+skulgym-bench = "skulgym.bench:main"
+
+[build-system]
+requires = ["uv_build>=0.13.0,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.uv]
+environments = ["sys_platform == 'win32' and platform_machine == 'AMD64'"]
+
+[tool.uv.sources]
+torch = { index = "pytorch" }
+
+[[tool.uv.index]]
+name = "pytorch"
+url = "https://download.pytorch.org/whl/cu130"
+explicit = true
+
+[tool.ruff]
+extend-exclude = ["calibration/live","calibration/v4live"]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "B", "I", "UP", "RUF", "SIM"]
+ignore = ["RUF001", "RUF002", "RUF003"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/skulgym/kernels.py" = ["UP018", "RUF046"]
+"src/skulgym/battle.py" = ["UP018","RUF046"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.17.7",
+    "ty>=1.4.0",
+]
+
+
+
+# Warp compiles a kernel DSL with its own annotation system and type checker.
+[tool.ty.src]
+exclude = ["src/skulgym/kernels.py", "src/skulgym/battle.py","src/skulgym/duel/model.py","calibration/live","calibration/v4live"]

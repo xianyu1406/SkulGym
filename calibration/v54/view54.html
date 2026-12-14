@@ -1,0 +1,114 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>SkulGym V5.4 · 战术复核</title>
+<style>
+:root{color-scheme:dark}body{background:#091725;color:#e0ecfc;margin:0;font:14px/1.65 "Microsoft YaHei",system-ui}main{max-width:1340px;margin:22px auto;padding:0 20px}b{color:#5fe2bd}h1{font-size:25px;line-height:1.4;margin:.3em 0}header,.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}header{justify-content:space-between}button,select{font:inherit;background:#172e48;border:1px solid #476482;color:#ebf4fd;border-radius:6px;padding:6px 12px;max-width:100%}select:hover,button:hover{cursor:pointer;border-color:#5fe2bd}#trial{flex:1;min-width:190px}#go{background:#5fe2bd;color:#0b2233;font-weight:bold}input{flex:1;min-width:130px;accent-color:#50d3b6}section,.panel{margin:10px 0;background:#12253b;border:1px solid #1e3a56;padding:11px;border-radius:10px}canvas{width:100%;background:#102238;border-radius:10px}#events{max-height:94px;overflow:auto;display:flex;flex-wrap:wrap;gap:6px}#events button{font-size:12px}#chief{color:#a4c9ed;font-size:15px}.panel{overflow:auto}table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}td,th{text-align:right;padding:6px 8px;border-bottom:1px solid #203c57;white-space:nowrap}th{color:#a4c3de}th:first-child,td:first-child{text-align:left}tr.picked{background:#25435e;color:#fdd27f}.off{opacity:.58}p,small{color:#9cb7d1}#quick{margin:12px 0}#quick button{color:#65e7c4}
+</style><main><header><div><b>SKULGYM　/　5.4　　 TACTICS</b><h1>选敌与路径逐帧复核</h1></div><span id="count"></span></header>
+<div class="row" id="quick"></div>
+<div class="row"><select id="phase"><option value="">全部实验</option></select><select id="mode"><option value="">全部策略</option></select><select id="type"><option value="">全部记录</option><option value="archer">选中并命中弓箭手</option><option value="defer">暂缓远程追击</option><option value="budget">限制任务外追击</option><option value="hold">冲刺暂缓</option><option value="evade">真实接触回避</option><option value="nav">平台动作</option><option value="hurt">受到伤害</option><option value="zero">波次暂空</option><option value="clear">出口确认</option><option value="failure">失败案例</option></select><select id="trial"></select></div>
+<section id="chief">加载轨迹</section><canvas width="1320" height="475" id="field"></canvas>
+<section class="row"><button id="go">播放</button><button id="prev">−1</button><button id="next">+1</button><select id="speed"><option value=".25">¼ 倍</option><option value="1" selected>1 倍</option><option value="3">3 倍</option><option value="8">8 倍</option></select><input type="range" id="time" aria-label="物理帧" min="1"><b id="tick"></b></section>
+<div id="events"></div><section id="decision"></section><div class="panel"><table><thead><tr><th>候选与资格</th><th>总分</th><th>预计帧</th><th>路线</th><th>类型</th><th>近期威胁</th><th>打断</th><th>收割</th><th>多目标</th><th>到达</th><th>击杀</th><th>风险</th><th>切换</th></tr></thead><tbody id="scores"></tbody></table></div>
+<p>金色为当前目标，蓝色为次要威胁。★ 表示固定任务对象。虚线表示候选路线和弹道预测，浅色地面及射线只表示已观测几何。评分表显示有符号权重贡献，灰色为当前不可选。固定优先级分支也显示评分供观察，A 组仍用 V5.3 双槽或全实体网络。横纵轴为世界坐标，角色仅用几何符号表示。</p></main><script>
+const traces=[/*TRACES*/],catalog=/*INDEX*/;
+const $=id=>document.getElementById(id),g=$('field').getContext('2d');
+const mint='#61e5be',amber='#ffd480',red='#ff807e',blue='#8fbcff',muted='#91b1cc';
+const cmds=['停','左','右','跳','左跳','右跳','冲刺','左冲','右冲','普攻','左攻','右攻'];
+const label=k=>cmds[k]||({96:'下穿',97:'下',98:'交互'})[k]||'—';
+const status={clean:'无伤达成',damaged:'带伤达成',timeout:'超时',dead:'死亡',continued:'完成续观',exited:'确认换房',binding:'绑定异常',invalid:'接管失败',technical:'技术异常'};
+let episode=null,entry=null,tick=1,playing=false,serial=0,t0=0,f0=0,selected=-2;
+function text(v,x,y,c='#dae9fb',n=15){g.fillStyle=c;g.font=n+'px Microsoft YaHei,sans-serif';g.fillText(String(v),x,y)}
+function rect(x,y,w,h,c){g.fillStyle=c;g.fillRect(x,y,w,h)}
+function line(x,y,u,v,c,dash=false){g.setLineDash(dash?[5,5]:[]);g.beginPath();g.moveTo(x,y);g.lineTo(u,v);g.strokeStyle=c;g.stroke();g.setLineDash([])}
+function circle(x,y,r,c,fill){g.beginPath();g.arc(x,y,r,0,Math.PI*2);if(fill){g.fillStyle=c;g.fill()}else{g.strokeStyle=c;g.stroke()}}
+function score(d){
+ $('decision').textContent='决策窗 '+d.t+'　导航 '+d.nav+'　选敌 '+(d.reason||'—')+'　低层 '+label(d.brain)+'　候选 '+label(d.original)+'　发出 '+label(d.code)+'　预警 '+(d.alert||'—')+'　防御 '+(d.correction||'—')+(d.blocked?'　任务预算生效':'');
+ $('scores').replaceChildren();
+ for(let v of d.candidates){
+ const tr=document.createElement('tr');tr.className=!v.valid?'off':v.uid===d.slot?'picked':'';
+ const fields=[(v.goal?'★ ':'')+v.kind+' '+v.uid,v.valid?v.score.toFixed(3):'不可选',Math.round(v.eta),v.path.move,...v.parts.map(z=>z.toFixed(3))];
+ for(const field of fields){const td=document.createElement('td');td.textContent=field;tr.append(td)}
+ $('scores').append(tr)
+ }
+}
+function seek(i){
+ if(!episode)return;
+ tick=Math.max(1,Math.min(entry.n,i));$('time').value=tick;$('tick').textContent=tick+' / '+entry.n+' 帧';
+ const f=episode.frames[tick-1];if(!f)return;
+ const j=Math.floor((tick-1)/4),d=episode.choices[j]||{t:j*4,nav:'结束',candidates:[]};
+ if(j!==selected){score(d);selected=j}
+ g.clearRect(0,0,1320,475);
+ const cx=Math.round(f[0]/4)*4,cy=Math.floor(f[1]/4)*4,U=36,X=x=>520+U*(x-cx),Y=y=>347-U*(y-cy);
+ text(f[17]+'　HP '+f[2]+'　累计损失 '+f[9]+'　冲刺冷却 '+f[6]+' 帧　'+label(f[8])+'　'+f[5],18,29,mint,17);
+ g.save();g.beginPath();g.rect(10,44,1018,413);g.clip();
+ for(let n=-14;n<=14;n+=2){line(X(cx+n),46,X(cx+n),423,'#1a334b');text(cx+n,X(cx+n)-6,441,muted,12)}
+ for(let n=-2;n<9;n+=2){line(14,Y(cy+n),1024,Y(cy+n),'#1a334b');text(cy+n,18,Y(cy+n)-5,muted,12)}
+ let x=X(f[0]),y=Y(f[1]);
+ for(let k=0;k<16;k++){
+ let r=f[18][k]*U,ang=k*Math.PI/8,xx=x+r*Math.cos(ang),yy=y-15-r*Math.sin(ang);
+ if(r<16*U-.01){line(x,y-15,xx,yy,'#335671');circle(xx,yy,2,'#7194ae',true)}
+ }
+ for(let k=Math.max(tick-200,1);k<=tick;k+=2){const a=episode.frames[k-1];if(a[4])rect(X(a[0])-4,Y(a[1]),9,3,'#7897ae')}
+ for(const v of f[16]){rect(X(v[0])-6,Y(v[1])-44,12,44,v[3]?mint:'#70748d');text('出口',X(v[0])-14,Y(v[1])-50)}
+ for(let q of d.candidates){
+ if(q.uid!==d.slot)continue;
+ let u=x,v=y-17;
+ for(const p of q.path.points){line(u,v,X(p[0]),Y(p[1])-12,amber,true);u=X(p[0]);v=Y(p[1])-12;circle(u,v,5,amber,false)}
+ }
+ for(let v of f[13]){line(X(v[0]),Y(v[1]),X(v[0]+12*v[2]),Y(v[1]+12*v[3]),amber,true);circle(X(v[0]),Y(v[1]),5,red,true)}
+ for(let [k,v]of f[12].entries()){
+ const [id,xx,yy,hp,face,anim,age,w,h]=v;
+ let c=id===d.slot?amber:id===d.other?blue:'#9aadc1';
+ const a=X(xx),b=Y(yy);
+ rect(a-w*U/2,b-h*U,w*U,h*U,f[11].includes(id)?'#ffffff':c+'88');
+ line(a,b-h*U*.7,a+16*face,b-h*U*.7,c);
+ text((episode.targets.includes(id)?'★':'')+episode.names[id]+' '+hp,a-29,b-h*U-6-(k%3)*14,c,12);
+ if(anim.startsWith('Attack')){rect(a-20,b+5,40,4,'#556876');rect(a-20,b+5,40*Math.min(age,1),4,red)}
+ }
+ rect(x-10,y-31,20,31,mint);if(f[7])circle(x,y-15,25,mint,false);
+ text('P '+(f[3]>0?'→':'←'),x-11,y-39,mint,15);if(f[10].length)text(f[10].join(' / '),x-40,y-68,red);
+ g.restore();
+ rect(1040,44,269,410,'#0b1c2d');
+ const right=(s,y,c)=>text(s,1057,y,c||muted,15);
+ right('任务 '+entry.phase+'   '+entry.name+'   R'+entry.rep,75,mint);
+ right('当前 '+(episode.names[d.slot]||'—'),113,amber);
+ right('副目标 '+(episode.names[d.other]||'—'),144,blue);
+ right('坐标 '+f[0].toFixed(2)+' / '+f[1].toFixed(2),185);
+ right('状态 '+(f[4]?'着地':'空中')+'   '+(f[7]?'回避中':'未回避'),216);
+ right('在途弹体 '+f[13].length,247);
+ right('剩余对象 '+f[14],289);
+ right('波次 '+(f[15]?'暂空':'活动'),320);
+ right('出口可交互 '+(f[16].some(v=>v[3])?'是':'否'),351);
+ right('出口激活 '+(f[16].some(v=>v[2])?'是':'否'),382);
+ right('交互提示 '+(f[16].some(v=>v[4])?'是':'否'),413);
+}
+function stop(){playing=false;$('go').textContent='播放'}
+async function load(){
+ stop();let id=++serial,z=+$('trial').value;entry=catalog[z];episode=null;
+ $('chief').textContent='读取此局…';
+ const buf=Uint8Array.from(atob(traces[z]),c=>c.charCodeAt(0));
+ const bytes=new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'));
+ const obj=await new Response(bytes).json();if(id!==serial)return;
+ episode=obj;selected=-2;
+ $('chief').textContent=entry.phase+' #'+entry.id+'　'+entry.name+'　'+entry.arm+'　重复 '+entry.rep+'　'+(status[entry.status]||entry.status);
+ $('events').replaceChildren();
+ for(const [k,msg]of obj.events){const b=document.createElement('button');b.textContent=k+' · '+msg;b.onclick=()=>{stop();seek(k)};$('events').append(b)}
+ $('time').max=entry.n;seek(entry.focus)
+}
+function filter(){
+ stop();const items=[];
+ catalog.forEach((r,i)=>{if($('phase').value&&r.phase!==$('phase').value||$('mode').value&&r.arm!==$('mode').value||$('type').value&&!r.tags.includes($('type').value))return;
+ items.push(new Option(r.phase+' #'+r.id+' · '+r.name+' · '+r.arm+' · '+(status[r.status]||r.status),i))});
+ $('count').textContent=items.length+' / '+catalog.length+' 局';
+ $('trial').replaceChildren(...items);
+ if(items.length){$('trial').value=items[0].value;return load()}
+ serial++;episode=null;$('chief').textContent='没有匹配记录';$('events').replaceChildren();$('scores').replaceChildren();$('decision').textContent='';g.clearRect(0,0,1320,475);
+}
+function loop(t){if(!playing)return;seek(f0+Math.floor((t-t0)*.06*+$('speed').value));if(tick<entry.n)requestAnimationFrame(loop);else stop()}
+$('go').onclick=()=>{if(playing)return stop();if(!episode)return;playing=true;f0=tick===entry.n?1:tick;t0=performance.now();$('go').textContent='暂停';requestAnimationFrame(loop)};
+$('speed').onchange=()=>{t0=performance.now();f0=tick};$('time').oninput=()=>{stop();seek(+$('time').value)};
+$('prev').onclick=()=>{stop();seek(tick-1)};$('next').onclick=()=>{stop();seek(tick+1)};
+for(let [k,z]of [['phase','phase'],['mode','arm']])for(let v of new Set(catalog.map(t=>t[z])))$(k).append(new Option(v,v));
+$('trial').onchange=load;for(let k of ['phase','type','mode'])$(k).onchange=filter;
+for(let [k,v]of [['archer','弓箭手命中'],['defer','暂缓追击'],['high','越障命中'],['failure','失败案例'],['hold','保护冲刺'],['clear','出口确认']]){
+ if(catalog.some(q=>q.tags.includes(k))){const b=document.createElement('button');b.textContent=v;b.onclick=()=>{$('mode').value=$('phase').value='';$('type').value=k;return filter()};$('quick').append(b)}}
+filter();
+</script></html>

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SkulGym · 实机录像</title>
+<style>
+:root{color-scheme:dark;--bg:#0d1520;--line:#304050;--t:#e8eef5;--sub:#9db3c7;--green:#78e2be;--warm:#ffd58b}*{box-sizing:border-box}
+body{margin:0;font:15px/1.6 "Segoe UI","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--t)}
+main{max-width:1530px;margin:auto;padding:28px 3.5vw}header,nav,.bar,.sidehead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}header{margin:0 0 18px}
+h1{margin:.12em 0 0;font-size:clamp(23px,3vw,34px);letter-spacing:-.5px}h2{font-size:16px;margin:0}
+small,footer,#clock,#receipt,#legend{color:var(--sub)}.tag{font:bold 12px system-ui;letter-spacing:.18em;color:var(--green)}
+main>section{display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,310px);gap:25px}
+article{min-width:0}video{background:#010308;display:block;width:100%;aspect-ratio:16/9;border-radius:6px}
+a{color:var(--green);text-underline-offset:4px}a.file{padding:8px 16px;border:1px solid #508c7c;border-radius:6px;text-decoration:none}
+button,select{font:inherit;border:1px solid var(--line);cursor:pointer;background:#172334;color:inherit;border-radius:6px;padding:6px 11px}
+button:hover,button:focus,a.file:hover,select:hover{background:#22354a;border-color:var(--green)}button.active{background:var(--green);border-color:transparent;color:#102028}
+nav{justify-content:flex-start;margin:13px 0}#jump{flex:1;min-width:175px;max-width:100%}
+.bar{margin:0 0 12px;color:var(--sub);font-size:14px}.bar b{color:var(--t)}
+aside{background:#121e2c;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.sidehead{padding:14px;border-bottom:1px solid var(--line)}.sidehead select{font-size:12px}#list{height:clamp(506px,54vw,810px);overflow:auto}
+#list button{display:flex;align-items:center;width:100%;border:0;border-radius:0;text-align:left;padding:10px 14px;gap:14px;color:#dce9f2;background:none;border-left:3px solid transparent}
+#list button:hover{background:#233447}#list .current{border-color:var(--green);background:#213e41;color:#f5fffa}
+#list .boss{color:var(--warm)}#list span{font:13px monospace;color:var(--sub)}
+#curve{width:100%;display:block;border:1px solid var(--line);border-radius:5px;cursor:pointer}
+#legend{display:flex;gap:25px;margin-top:5px;font-size:13px}#legend b{font-weight:500;color:var(--green)}
+#summary{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;border-top:1px solid var(--line);padding:15px 0 8px;color:var(--sub)}
+#summary strong{color:var(--t);display:block;font-size:21px;font-variant-numeric:tabular-nums}
+footer{font-size:12px;word-break:break-all;border-top:1px solid var(--line);margin-top:17px;padding:15px 0}
+#fail{color:#ffaf93}#now{max-width:65%;overflow-wrap:anywhere}#receipt{margin:5px 0}#version{font-size:14px}
+@media(max-width:925px){main>section{grid-template-columns:1fr}#list{height:290px}main{padding:14px}.sidehead{padding:10px}#summary{grid-template-columns:repeat(2,1fr)}}
+</style></head>
+<body><main><header><div><div class="tag">SKULGYM　/　NORMAL MODE</div><h1 id="heading"></h1><span id="version"></span></div><a class="file" id="source">打开原始 MP4 ↗</a></header>
+<section><article>
+<div class="bar"><b id="now"></b><span id="clock"></span></div>
+<video id="player" controls muted playsinline preload="metadata"></video>
+<p id="fail" role="status"></p>
+<nav><button id="previous">−1 帧</button><button id="next">+1 帧</button><button id="begin">回到开局</button><select id="speed" aria-label="播放速度"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option></select><select id="jump" aria-label="定位战斗"></select></nav>
+<canvas id="curve" width="1200" height="97" aria-label="实测生命曲线，单击跳转"></canvas>
+<div id="legend"><b>● 每帧生命</b><span>虚线为上限</span><span>竖线为换房</span></div>
+<div id="summary"></div>
+<div id="receipt"></div>
+<small>录像仅含本局客户端画面，静音。视频使用游戏的 60 Hz 时钟。下方读数来自同局原始回执，浏览器逐帧定位存在解码容差。点击生命曲线、事件或菜单可跳转。快捷键为空格和左右方向键。</small>
+</article>
+<aside><div class="sidehead"><h2>节点与回执</h2><select id="scope"><option>重要节点</option><option>所有房间</option><option>受伤</option><option>恢复</option><option>购物与拾取</option><option>首领</option></select></div><div id="list"></div></aside>
+</section><footer id="fingerprints"></footer></main><script>
+const r=/* RECORD */;
+const $=id=>document.getElementById(id),v=$('player'),C=$('curve'),ctx=C.getContext('2d');
+let at=0,selected=null,menu=[],plot=document.createElement('canvas');plot.width=1200;plot.height=97;
+const clock=t=>Math.floor(t/3600).toString().padStart(2,'0')+':'+Math.floor(t/60%60).toString().padStart(2,'0');
+const nice=x=>Math.round(x*100)/100;
+const go=(t,pause=true)=>{if(pause)v.pause();v.currentTime=Math.max(0,Math.min(r.ticks-1,Math.round(t)-1)+.14)/60;update()};
+function latest(rows,t){let i=0,h=rows.length;while(i<h){let m=(h+i)>>1;if(rows[m][0]<=t)i=m+1;else h=m}return Math.max(0,i-1)}
+function curve(){
+ const g=plot.getContext('2d'),top=Math.max(...r.rooms.map(z=>z[4]),100),u=1199/r.ticks;
+ g.fillStyle='#101c2a';g.fillRect(0,0,1200,97);
+ for(let a of r.rooms){g.fillStyle=a[3]==='boss'?'#ad8250':'#2b4153';g.fillRect(a[0]*u,0,1,97)}
+ for(let k of [2,1]){g.strokeStyle=k===1?'#78e2be':'#879aac';g.lineWidth=k===1?2:1;g.setLineDash(k===1?[]:[4,6]);g.beginPath();
+ for(let j=0;j<r.hp.length;j++){let q=r.hp[j],yy=91-q[k]/top*83;g.lineTo(q[0]*u,yy);g.lineTo((r.hp[j+1]?.[0]??r.ticks)*u,yy)}g.stroke()}
+}
+function events(){
+ let q=$('scope').value;
+ menu=r.events.filter(a=>a[1]===q||(q==='重要节点'&&a[3]));
+ $('list').replaceChildren();selected=null;
+ for(let item of menu){const b=document.createElement('button'),time=document.createElement('span');time.textContent=clock(item[0]);b.append(time,item[2]);if(item[1]==='首领')b.className='boss';b.onclick=()=>go(item[0]);$('list').append(b);item.el=b}
+ update()
+}
+const metrics=['当前 HP / 上限','累计扣血','累计恢复','累计盾吸收'].map(k=>{const frame=document.createElement('div'),a=document.createElement('strong');frame.append(k,a);$('summary').append(frame);return a});
+function update(){
+ at=Math.min(r.ticks,Math.max(1,1+Math.floor(v.currentTime*60+.00001)));
+ let q=r.rooms[latest(r.rooms,at)];
+ $('now').textContent=q[1];$('clock').textContent=clock(at-1)+' / '+clock(r.ticks)+'　·　第 '+at.toLocaleString()+' 帧';
+ const m=r.hp[latest(r.hp,at)];
+ [nice(m[1])+' / '+nice(m[2]),nice(m[3]),nice(m[4]),nice(m[5])].forEach((x,i)=>metrics[i].textContent=x);
+ const b=r.gear[latest(r.gear,at)];
+ $('receipt').textContent='金币 '+b[1]+'　·　精髓 '+(b[3]||'无')+'　·　装备 '+(b[2].join('、')||'无');
+ const here=menu.length&&at>=menu[0][0]?menu[latest(menu,at)].el:null;
+ if(here!==selected){selected?.classList.remove('current');here?.classList.add('current');selected=here}
+ ctx.drawImage(plot,0,0);ctx.fillStyle='#fff';ctx.fillRect(at/r.ticks*1198,0,2,97)
+}
+function loop(){if(!v.paused&&!v.ended){update();requestAnimationFrame(loop)}}
+$('heading').textContent=r.title;
+$('version').textContent=r.description+'　·　'+r.batch+' / '+r.trial;
+$('source').href=r.video;v.src=r.video;
+$('jump').append(new Option('定位章节或首领',''));for(let a of r.events)if(a[3])$('jump').append(new Option(a[2]+'　'+clock(a[0]),a[0]));
+$('fingerprints').textContent='录像 SHA256　'+r.movieHash+'　｜　实机轨迹 SHA256　'+r.traceHash;
+v.onloadedmetadata=()=>{const t=Number(new URLSearchParams(location.hash.slice(1)).get('tick'));if(t)go(t);else update()};
+v.onerror=()=>{$('fail').textContent='未能解码。请将网页保留在原 MP4 旁边，或直接打开 MP4。'};
+v.onplay=loop;v.ontimeupdate=update;v.onseeked=update;
+$('previous').onclick=()=>go(at-1);$('next').onclick=()=>go(at+1);$('begin').onclick=()=>go(1);
+$('jump').onchange=e=>{if(e.target.value)go(Number(e.target.value))};
+$('scope').onchange=events;$('speed').onchange=e=>v.playbackRate=Number(e.target.value);
+C.onclick=e=>go(r.ticks*e.offsetX/C.clientWidth);
+document.addEventListener('keydown',e=>{if(['SELECT','INPUT','BUTTON','VIDEO'].includes(e.target.tagName))return;
+if(e.key===' '||e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();if(e.key===' ')v.paused?v.play():v.pause();else go(at+(e.key==='ArrowRight'?1:-1))}});
+curve();events();
+</script></body></html>

@@ -1,0 +1,12056 @@
+[
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": -2901,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 7,
+    "speed": 63,
+    "wind": 46,
+    "delay": 3
+   },
+   {
+    "id": 2,
+    "x": -4656,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 5,
+    "speed": 48,
+    "wind": 44,
+    "delay": 5
+   },
+   {
+    "id": 3,
+    "x": -3731,
+    "phase": 0,
+    "instance": 0,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": 1,
+    "damage": 7,
+    "speed": 49,
+    "wind": 59,
+    "delay": 2
+   }
+  ],
+  "rng": 61331,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": 1,
+  "cd": 38,
+  "program": 0,
+  "rep": 0,
+  "group": 0
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": -3049,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 7,
+    "speed": 54,
+    "wind": 45,
+    "delay": 8
+   },
+   {
+    "id": 2,
+    "x": -4647,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 9,
+    "speed": 61,
+    "wind": 44,
+    "delay": 6
+   },
+   {
+    "id": 3,
+    "x": -3671,
+    "phase": 0,
+    "instance": 0,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": 1,
+    "damage": 5,
+    "speed": 50,
+    "wind": 60,
+    "delay": 4
+   }
+  ],
+  "rng": 51932,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": 1,
+  "cd": 38,
+  "program": 0,
+  "rep": 1,
+  "group": 0
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": -2980,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 5,
+    "speed": 56,
+    "wind": 46,
+    "delay": 1
+   },
+   {
+    "id": 2,
+    "x": -4605,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 8,
+    "speed": 49,
+    "wind": 45,
+    "delay": 11
+   },
+   {
+    "id": 3,
+    "x": -3631,
+    "phase": 0,
+    "instance": 0,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": 1,
+    "damage": 8,
+    "speed": 54,
+    "wind": 61,
+    "delay": 0
+   }
+  ],
+  "rng": 10463,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": 1,
+  "cd": 38,
+  "program": 0,
+  "rep": 2,
+  "group": 0
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": -4316,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 9,
+    "speed": 62,
+    "wind": 45,
+    "delay": 0
+   },
+   {
+    "id": 2,
+    "x": 4249,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 5,
+    "speed": 61,
+    "wind": 45,
+    "delay": 0
+   },
+   {
+    "id": 3,
+    "x": -2624,
+    "phase": 50,
+    "instance": 1,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": 1,
+    "damage": 5,
+    "speed": 50,
+    "wind": 60,
+    "delay": 0
+   }
+  ],
+  "rng": 77269,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 38,
+  "program": 1,
+  "rep": 0,
+  "group": 1
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": -4417,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 9,
+    "speed": 63,
+    "wind": 44,
+    "delay": 11
+   },
+   {
+    "id": 2,
+    "x": 4129,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 8,
+    "speed": 48,
+    "wind": 45,
+    "delay": 9
+   },
+   {
+    "id": 3,
+    "x": -2505,
+    "phase": 50,
+    "instance": 1,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": 1,
+    "damage": 7,
+    "speed": 49,
+    "wind": 59,
+    "delay": 0
+   }
+  ],
+  "rng": 29942,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 38,
+  "program": 1,
+  "rep": 1,
+  "group": 1
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": -4282,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 8,
+    "speed": 62,
+    "wind": 46,
+    "delay": 10
+   },
+   {
+    "id": 2,
+    "x": 4353,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 6,
+    "speed": 55,
+    "wind": 46,
+    "delay": 8
+   },
+   {
+    "id": 3,
+    "x": -2522,
+    "phase": 47,
+    "instance": 1,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": -1,
+    "damage": 9,
+    "speed": 48,
+    "wind": 60,
+    "delay": 0
+   }
+  ],
+  "rng": 11496,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 38,
+  "program": 1,
+  "rep": 2,
+  "group": 1
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": 3351,
+    "phase": 0,
+    "instance": 0,
+    "hp": 4,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 8,
+    "speed": 61,
+    "wind": 44,
+    "delay": 6
+   },
+   {
+    "id": 2,
+    "x": 2584,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 7,
+    "speed": 52,
+    "wind": 45,
+    "delay": 8
+   },
+   {
+    "id": 3,
+    "x": -1289,
+    "phase": 33,
+    "instance": 1,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": 1,
+    "damage": 9,
+    "speed": 63,
+    "wind": 60,
+    "delay": 0
+   }
+  ],
+  "rng": 25272,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 0,
+  "program": 2,
+  "rep": 0,
+  "group": 2
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": 3337,
+    "phase": 0,
+    "instance": 0,
+    "hp": 4,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 7,
+    "speed": 62,
+    "wind": 45,
+    "delay": 10
+   },
+   {
+    "id": 2,
+    "x": 2695,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 8,
+    "speed": 63,
+    "wind": 44,
+    "delay": 4
+   },
+   {
+    "id": 3,
+    "x": -1148,
+    "phase": 30,
+    "instance": 1,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": 1,
+    "damage": 9,
+    "speed": 62,
+    "wind": 60,
+    "delay": 0
+   }
+  ],
+  "rng": 65233,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 0,
+  "program": 2,
+  "rep": 1,
+  "group": 2
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": 3389,
+    "phase": 0,
+    "instance": 0,
+    "hp": 4,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 7,
+    "speed": 61,
+    "wind": 46,
+    "delay": 7
+   },
+   {
+    "id": 2,
+    "x": 2727,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 8,
+    "speed": 49,
+    "wind": 45,
+    "delay": 1
+   },
+   {
+    "id": 3,
+    "x": -1351,
+    "phase": 34,
+    "instance": 1,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": 1,
+    "damage": 7,
+    "speed": 63,
+    "wind": 59,
+    "delay": 0
+   }
+  ],
+  "rng": 77738,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 0,
+  "program": 2,
+  "rep": 2,
+  "group": 2
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": 2645,
+    "phase": 0,
+    "instance": 0,
+    "hp": 4,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 8,
+    "speed": 52,
+    "wind": 46,
+    "delay": 1
+   },
+   {
+    "id": 2,
+    "x": -3118,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 5,
+    "speed": 51,
+    "wind": 46,
+    "delay": 10
+   },
+   {
+    "id": 3,
+    "x": 5459,
+    "phase": 0,
+    "instance": 0,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": -1,
+    "damage": 6,
+    "speed": 52,
+    "wind": 59,
+    "delay": 5
+   },
+   {
+    "id": 4,
+    "x": 5742,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 0,
+    "face": -1,
+    "damage": 6,
+    "speed": 63,
+    "wind": 45,
+    "delay": 0
+   }
+  ],
+  "rng": 90765,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": 1,
+  "cd": 38,
+  "program": 3,
+  "rep": 0,
+  "group": 3
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": 2851,
+    "phase": 0,
+    "instance": 0,
+    "hp": 4,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 6,
+    "speed": 56,
+    "wind": 45,
+    "delay": 10
+   },
+   {
+    "id": 2,
+    "x": -3040,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 9,
+    "speed": 53,
+    "wind": 44,
+    "delay": 4
+   },
+   {
+    "id": 3,
+    "x": 5479,
+    "phase": 0,
+    "instance": 0,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": -1,
+    "damage": 8,
+    "speed": 59,
+    "wind": 60,
+    "delay": 4
+   },
+   {
+    "id": 4,
+    "x": 5907,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 0,
+    "face": -1,
+    "damage": 9,
+    "speed": 55,
+    "wind": 45,
+    "delay": 2
+   }
+  ],
+  "rng": 72706,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": 1,
+  "cd": 38,
+  "program": 3,
+  "rep": 1,
+  "group": 3
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": 2774,
+    "phase": 0,
+    "instance": 0,
+    "hp": 4,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 9,
+    "speed": 59,
+    "wind": 44,
+    "delay": 11
+   },
+   {
+    "id": 2,
+    "x": -3036,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 8,
+    "speed": 49,
+    "wind": 46,
+    "delay": 8
+   },
+   {
+    "id": 3,
+    "x": 5483,
+    "phase": 0,
+    "instance": 0,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": -1,
+    "damage": 8,
+    "speed": 51,
+    "wind": 61,
+    "delay": 3
+   },
+   {
+    "id": 4,
+    "x": 5846,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 0,
+    "face": -1,
+    "damage": 6,
+    "speed": 60,
+    "wind": 45,
+    "delay": 2
+   }
+  ],
+  "rng": 36662,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": 1,
+  "cd": 38,
+  "program": 3,
+  "rep": 2,
+  "group": 3
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": 2147,
+    "phase": 0,
+    "instance": 0,
+    "hp": 10,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 8,
+    "speed": 59,
+    "wind": 46,
+    "delay": 2
+   },
+   {
+    "id": 2,
+    "x": 775,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 9,
+    "speed": 56,
+    "wind": 46,
+    "delay": 6
+   },
+   {
+    "id": 3,
+    "x": 7733,
+    "phase": 28,
+    "instance": 1,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": 1,
+    "damage": 7,
+    "speed": 54,
+    "wind": 59,
+    "delay": 0
+   },
+   {
+    "id": 4,
+    "x": 6257,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 0,
+    "face": -1,
+    "damage": 7,
+    "speed": 52,
+    "wind": 44,
+    "delay": 8
+   }
+  ],
+  "rng": 8658,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": 1,
+  "cd": 29,
+  "program": 4,
+  "rep": 0,
+  "group": 4
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": 1981,
+    "phase": 0,
+    "instance": 0,
+    "hp": 10,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 6,
+    "speed": 59,
+    "wind": 46,
+    "delay": 0
+   },
+   {
+    "id": 2,
+    "x": 644,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 7,
+    "speed": 59,
+    "wind": 45,
+    "delay": 1
+   },
+   {
+    "id": 3,
+    "x": 7635,
+    "phase": 28,
+    "instance": 1,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": -1,
+    "damage": 6,
+    "speed": 53,
+    "wind": 60,
+    "delay": 0
+   },
+   {
+    "id": 4,
+    "x": 6011,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 0,
+    "face": -1,
+    "damage": 6,
+    "speed": 64,
+    "wind": 44,
+    "delay": 3
+   }
+  ],
+  "rng": 36355,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": 1,
+  "cd": 29,
+  "program": 4,
+  "rep": 1,
+  "group": 4
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": 1976,
+    "phase": 0,
+    "instance": 0,
+    "hp": 10,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 6,
+    "speed": 49,
+    "wind": 44,
+    "delay": 10
+   },
+   {
+    "id": 2,
+    "x": 612,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 7,
+    "speed": 58,
+    "wind": 44,
+    "delay": 0
+   },
+   {
+    "id": 3,
+    "x": 7549,
+    "phase": 29,
+    "instance": 1,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": -1,
+    "damage": 8,
+    "speed": 62,
+    "wind": 59,
+    "delay": 0
+   },
+   {
+    "id": 4,
+    "x": 6202,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 0,
+    "face": -1,
+    "damage": 5,
+    "speed": 58,
+    "wind": 46,
+    "delay": 11
+   }
+  ],
+  "rng": 67681,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": 1,
+  "cd": 29,
+  "program": 4,
+  "rep": 2,
+  "group": 4
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": 1258,
+    "phase": 35,
+    "instance": 1,
+    "hp": 41,
+    "family": 1,
+    "goal": 1,
+    "face": -1,
+    "damage": 8,
+    "speed": 63,
+    "wind": 44,
+    "delay": 0
+   },
+   {
+    "id": 2,
+    "x": -3390,
+    "phase": 0,
+    "instance": 0,
+    "hp": 41,
+    "family": 1,
+    "goal": 1,
+    "face": 1,
+    "damage": 8,
+    "speed": 52,
+    "wind": 46,
+    "delay": 4
+   },
+   {
+    "id": 3,
+    "x": 1452,
+    "phase": 15,
+    "instance": 1,
+    "hp": 41,
+    "family": 1,
+    "goal": 1,
+    "face": -1,
+    "damage": 9,
+    "speed": 62,
+    "wind": 46,
+    "delay": 0
+   },
+   {
+    "id": 4,
+    "x": 4860,
+    "phase": 0,
+    "instance": 0,
+    "hp": 41,
+    "family": 1,
+    "goal": 0,
+    "face": -1,
+    "damage": 9,
+    "speed": 56,
+    "wind": 44,
+    "delay": 7
+   }
+  ],
+  "rng": 96770,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": 1,
+  "cd": 0,
+  "program": 5,
+  "rep": 0,
+  "group": 5
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": 1248,
+    "phase": 32,
+    "instance": 1,
+    "hp": 41,
+    "family": 1,
+    "goal": 1,
+    "face": -1,
+    "damage": 9,
+    "speed": 55,
+    "wind": 44,
+    "delay": 0
+   },
+   {
+    "id": 2,
+    "x": -3278,
+    "phase": 0,
+    "instance": 0,
+    "hp": 41,
+    "family": 1,
+    "goal": 1,
+    "face": 1,
+    "damage": 6,
+    "speed": 51,
+    "wind": 44,
+    "delay": 5
+   },
+   {
+    "id": 3,
+    "x": 1388,
+    "phase": 19,
+    "instance": 1,
+    "hp": 41,
+    "family": 1,
+    "goal": 1,
+    "face": -1,
+    "damage": 8,
+    "speed": 48,
+    "wind": 46,
+    "delay": 0
+   },
+   {
+    "id": 4,
+    "x": 4603,
+    "phase": 0,
+    "instance": 0,
+    "hp": 41,
+    "family": 1,
+    "goal": 0,
+    "face": -1,
+    "damage": 6,
+    "speed": 60,
+    "wind": 45,
+    "delay": 10
+   }
+  ],
+  "rng": 42113,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": 1,
+  "cd": 0,
+  "program": 5,
+  "rep": 1,
+  "group": 5
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": 1235,
+    "phase": 34,
+    "instance": 1,
+    "hp": 41,
+    "family": 1,
+    "goal": 1,
+    "face": -1,
+    "damage": 8,
+    "speed": 55,
+    "wind": 44,
+    "delay": 0
+   },
+   {
+    "id": 2,
+    "x": -3214,
+    "phase": 0,
+    "instance": 0,
+    "hp": 41,
+    "family": 1,
+    "goal": 1,
+    "face": -1,
+    "damage": 7,
+    "speed": 59,
+    "wind": 46,
+    "delay": 5
+   },
+   {
+    "id": 3,
+    "x": 1365,
+    "phase": 18,
+    "instance": 1,
+    "hp": 41,
+    "family": 1,
+    "goal": 1,
+    "face": -1,
+    "damage": 7,
+    "speed": 50,
+    "wind": 46,
+    "delay": 0
+   },
+   {
+    "id": 4,
+    "x": 4817,
+    "phase": 0,
+    "instance": 0,
+    "hp": 41,
+    "family": 1,
+    "goal": 0,
+    "face": -1,
+    "damage": 8,
+    "speed": 61,
+    "wind": 45,
+    "delay": 1
+   }
+  ],
+  "rng": 34427,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": 1,
+  "cd": 0,
+  "program": 5,
+  "rep": 2,
+  "group": 5
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": -4507,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 9,
+    "speed": 52,
+    "wind": 45,
+    "delay": 0
+   },
+   {
+    "id": 2,
+    "x": -5103,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 6,
+    "speed": 62,
+    "wind": 46,
+    "delay": 11
+   },
+   {
+    "id": 3,
+    "x": -2787,
+    "phase": 0,
+    "instance": 0,
+    "hp": 19,
+    "family": 3,
+    "goal": 1,
+    "face": 1,
+    "damage": 8,
+    "speed": 51,
+    "wind": 60,
+    "delay": 7
+   }
+  ],
+  "rng": 37084,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": 1,
+  "cd": 0,
+  "program": 6,
+  "rep": 0,
+  "group": 0
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": -4500,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 8,
+    "speed": 54,
+    "wind": 44,
+    "delay": 11
+   },
+   {
+    "id": 2,
+    "x": -4931,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 7,
+    "speed": 55,
+    "wind": 46,
+    "delay": 10
+   },
+   {
+    "id": 3,
+    "x": -2746,
+    "phase": 0,
+    "instance": 0,
+    "hp": 19,
+    "family": 3,
+    "goal": 1,
+    "face": 1,
+    "damage": 8,
+    "speed": 48,
+    "wind": 60,
+    "delay": 0
+   }
+  ],
+  "rng": 23076,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": 1,
+  "cd": 0,
+  "program": 6,
+  "rep": 1,
+  "group": 0
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": -4507,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 5,
+    "speed": 56,
+    "wind": 46,
+    "delay": 10
+   },
+   {
+    "id": 2,
+    "x": -4931,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 6,
+    "speed": 51,
+    "wind": 44,
+    "delay": 4
+   },
+   {
+    "id": 3,
+    "x": -2639,
+    "phase": 0,
+    "instance": 0,
+    "hp": 19,
+    "family": 3,
+    "goal": 1,
+    "face": 1,
+    "damage": 8,
+    "speed": 59,
+    "wind": 61,
+    "delay": 3
+   }
+  ],
+  "rng": 14512,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": 1,
+  "cd": 0,
+  "program": 6,
+  "rep": 2,
+  "group": 0
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": 3079,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 7,
+    "speed": 64,
+    "wind": 45,
+    "delay": 5
+   },
+   {
+    "id": 2,
+    "x": -2602,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 6,
+    "speed": 48,
+    "wind": 44,
+    "delay": 1
+   },
+   {
+    "id": 3,
+    "x": 6902,
+    "phase": 16,
+    "instance": 1,
+    "hp": 19,
+    "family": 3,
+    "goal": 1,
+    "face": -1,
+    "damage": 9,
+    "speed": 61,
+    "wind": 60,
+    "delay": 0
+   }
+  ],
+  "rng": 49011,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 38,
+  "program": 7,
+  "rep": 0,
+  "group": 1
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": 3077,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 9,
+    "speed": 51,
+    "wind": 45,
+    "delay": 5
+   },
+   {
+    "id": 2,
+    "x": -2520,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 8,
+    "speed": 61,
+    "wind": 46,
+    "delay": 0
+   },
+   {
+    "id": 3,
+    "x": 6962,
+    "phase": 19,
+    "instance": 1,
+    "hp": 19,
+    "family": 3,
+    "goal": 1,
+    "face": -1,
+    "damage": 6,
+    "speed": 57,
+    "wind": 60,
+    "delay": 0
+   }
+  ],
+  "rng": 82039,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 38,
+  "program": 7,
+  "rep": 1,
+  "group": 1
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": 3388,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 9,
+    "speed": 50,
+    "wind": 44,
+    "delay": 10
+   },
+   {
+    "id": 2,
+    "x": -2701,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 6,
+    "speed": 56,
+    "wind": 44,
+    "delay": 0
+   },
+   {
+    "id": 3,
+    "x": 6989,
+    "phase": 18,
+    "instance": 1,
+    "hp": 19,
+    "family": 3,
+    "goal": 1,
+    "face": -1,
+    "damage": 6,
+    "speed": 64,
+    "wind": 60,
+    "delay": 0
+   }
+  ],
+  "rng": 27412,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 38,
+  "program": 7,
+  "rep": 2,
+  "group": 1
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": -4192,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 8,
+    "speed": 54,
+    "wind": 46,
+    "delay": 9
+   },
+   {
+    "id": 2,
+    "x": -3642,
+    "phase": 0,
+    "instance": 0,
+    "hp": 22,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 6,
+    "speed": 59,
+    "wind": 45,
+    "delay": 7
+   },
+   {
+    "id": 3,
+    "x": 1850,
+    "phase": 43,
+    "instance": 1,
+    "hp": 18,
+    "family": 3,
+    "goal": 1,
+    "face": -1,
+    "damage": 8,
+    "speed": 55,
+    "wind": 60,
+    "delay": 0
+   }
+  ],
+  "rng": 17414,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 20,
+  "program": 8,
+  "rep": 0,
+  "group": 2
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": -4248,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 5,
+    "speed": 62,
+    "wind": 46,
+    "delay": 10
+   },
+   {
+    "id": 2,
+    "x": -3946,
+    "phase": 0,
+    "instance": 0,
+    "hp": 22,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 6,
+    "speed": 58,
+    "wind": 45,
+    "delay": 3
+   },
+   {
+    "id": 3,
+    "x": 1883,
+    "phase": 41,
+    "instance": 1,
+    "hp": 18,
+    "family": 3,
+    "goal": 1,
+    "face": -1,
+    "damage": 6,
+    "speed": 59,
+    "wind": 60,
+    "delay": 0
+   }
+  ],
+  "rng": 3325,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 20,
+  "program": 8,
+  "rep": 1,
+  "group": 2
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": -4125,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 7,
+    "speed": 60,
+    "wind": 44,
+    "delay": 2
+   },
+   {
+    "id": 2,
+    "x": -3831,
+    "phase": 0,
+    "instance": 0,
+    "hp": 22,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 8,
+    "speed": 49,
+    "wind": 45,
+    "delay": 2
+   },
+   {
+    "id": 3,
+    "x": 1838,
+    "phase": 41,
+    "instance": 1,
+    "hp": 18,
+    "family": 3,
+    "goal": 1,
+    "face": -1,
+    "damage": 7,
+    "speed": 60,
+    "wind": 59,
+    "delay": 0
+   }
+  ],
+  "rng": 74765,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 20,
+  "program": 8,
+  "rep": 2,
+  "group": 2
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": -1695,
+    "phase": 0,
+    "instance": 0,
+    "hp": 10,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 8,
+    "speed": 55,
+    "wind": 45,
+    "delay": 0
+   },
+   {
+    "id": 2,
+    "x": 1089,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 9,
+    "speed": 63,
+    "wind": 44,
+    "delay": 0
+   },
+   {
+    "id": 3,
+    "x": -4401,
+    "phase": 0,
+    "instance": 0,
+    "hp": 9,
+    "family": 3,
+    "goal": 1,
+    "face": 1,
+    "damage": 6,
+    "speed": 51,
+    "wind": 60,
+    "delay": 5
+   },
+   {
+    "id": 4,
+    "x": -7709,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 0,
+    "face": 1,
+    "damage": 8,
+    "speed": 59,
+    "wind": 46,
+    "delay": 0
+   }
+  ],
+  "rng": 57184,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 0,
+  "program": 9,
+  "rep": 0,
+  "group": 3
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": -1464,
+    "phase": 0,
+    "instance": 0,
+    "hp": 10,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 5,
+    "speed": 63,
+    "wind": 44,
+    "delay": 7
+   },
+   {
+    "id": 2,
+    "x": 1255,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 9,
+    "speed": 56,
+    "wind": 45,
+    "delay": 5
+   },
+   {
+    "id": 3,
+    "x": -4251,
+    "phase": 0,
+    "instance": 0,
+    "hp": 9,
+    "family": 3,
+    "goal": 1,
+    "face": 1,
+    "damage": 5,
+    "speed": 51,
+    "wind": 59,
+    "delay": 9
+   },
+   {
+    "id": 4,
+    "x": -7693,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 0,
+    "face": 1,
+    "damage": 8,
+    "speed": 64,
+    "wind": 46,
+    "delay": 1
+   }
+  ],
+  "rng": 45086,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 0,
+  "program": 9,
+  "rep": 1,
+  "group": 3
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": -1481,
+    "phase": 0,
+    "instance": 0,
+    "hp": 10,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 6,
+    "speed": 50,
+    "wind": 46,
+    "delay": 5
+   },
+   {
+    "id": 2,
+    "x": 1222,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 6,
+    "speed": 51,
+    "wind": 45,
+    "delay": 11
+   },
+   {
+    "id": 3,
+    "x": -4285,
+    "phase": 0,
+    "instance": 0,
+    "hp": 9,
+    "family": 3,
+    "goal": 1,
+    "face": -1,
+    "damage": 9,
+    "speed": 54,
+    "wind": 60,
+    "delay": 5
+   },
+   {
+    "id": 4,
+    "x": -7474,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 0,
+    "face": 1,
+    "damage": 6,
+    "speed": 55,
+    "wind": 44,
+    "delay": 5
+   }
+  ],
+  "rng": 11933,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 0,
+  "program": 9,
+  "rep": 2,
+  "group": 3
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": 1814,
+    "phase": 10,
+    "instance": 1,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 8,
+    "speed": 50,
+    "wind": 45,
+    "delay": 0
+   },
+   {
+    "id": 2,
+    "x": 3880,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 9,
+    "speed": 48,
+    "wind": 46,
+    "delay": 10
+   },
+   {
+    "id": 3,
+    "x": 6040,
+    "phase": 45,
+    "instance": 1,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": -1,
+    "damage": 7,
+    "speed": 55,
+    "wind": 59,
+    "delay": 0
+   },
+   {
+    "id": 4,
+    "x": 6803,
+    "phase": 0,
+    "instance": 0,
+    "hp": 16,
+    "family": 2,
+    "goal": 0,
+    "face": -1,
+    "damage": 8,
+    "speed": 62,
+    "wind": 44,
+    "delay": 3
+   }
+  ],
+  "rng": 60947,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 13,
+  "program": 10,
+  "rep": 0,
+  "group": 4
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": 1640,
+    "phase": 14,
+    "instance": 1,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 8,
+    "speed": 51,
+    "wind": 45,
+    "delay": 0
+   },
+   {
+    "id": 2,
+    "x": 3721,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 8,
+    "speed": 59,
+    "wind": 44,
+    "delay": 9
+   },
+   {
+    "id": 3,
+    "x": 5914,
+    "phase": 44,
+    "instance": 1,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": -1,
+    "damage": 7,
+    "speed": 58,
+    "wind": 60,
+    "delay": 0
+   },
+   {
+    "id": 4,
+    "x": 6871,
+    "phase": 0,
+    "instance": 0,
+    "hp": 16,
+    "family": 2,
+    "goal": 0,
+    "face": -1,
+    "damage": 7,
+    "speed": 55,
+    "wind": 44,
+    "delay": 7
+   }
+  ],
+  "rng": 27817,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 13,
+  "program": 10,
+  "rep": 1,
+  "group": 4
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": 1693,
+    "phase": 13,
+    "instance": 1,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 5,
+    "speed": 58,
+    "wind": 45,
+    "delay": 0
+   },
+   {
+    "id": 2,
+    "x": 3939,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 5,
+    "speed": 59,
+    "wind": 46,
+    "delay": 9
+   },
+   {
+    "id": 3,
+    "x": 6007,
+    "phase": 45,
+    "instance": 1,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": -1,
+    "damage": 8,
+    "speed": 51,
+    "wind": 59,
+    "delay": 0
+   },
+   {
+    "id": 4,
+    "x": 6969,
+    "phase": 0,
+    "instance": 0,
+    "hp": 16,
+    "family": 2,
+    "goal": 0,
+    "face": 1,
+    "damage": 7,
+    "speed": 63,
+    "wind": 45,
+    "delay": 9
+   }
+  ],
+  "rng": 88918,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 13,
+  "program": 10,
+  "rep": 2,
+  "group": 4
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": 1601,
+    "phase": 37,
+    "instance": 1,
+    "hp": 41,
+    "family": 1,
+    "goal": 1,
+    "face": -1,
+    "damage": 7,
+    "speed": 55,
+    "wind": 44,
+    "delay": 0
+   },
+   {
+    "id": 2,
+    "x": -2157,
+    "phase": 0,
+    "instance": 0,
+    "hp": 41,
+    "family": 1,
+    "goal": 1,
+    "face": 1,
+    "damage": 7,
+    "speed": 62,
+    "wind": 45,
+    "delay": 3
+   },
+   {
+    "id": 3,
+    "x": 3428,
+    "phase": 0,
+    "instance": 0,
+    "hp": 41,
+    "family": 1,
+    "goal": 1,
+    "face": -1,
+    "damage": 5,
+    "speed": 63,
+    "wind": 46,
+    "delay": 9
+   },
+   {
+    "id": 4,
+    "x": 4865,
+    "phase": 0,
+    "instance": 0,
+    "hp": 41,
+    "family": 1,
+    "goal": 0,
+    "face": -1,
+    "damage": 5,
+    "speed": 48,
+    "wind": 46,
+    "delay": 11
+   }
+  ],
+  "rng": 95810,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 0,
+  "program": 11,
+  "rep": 0,
+  "group": 5
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": 1428,
+    "phase": 38,
+    "instance": 1,
+    "hp": 41,
+    "family": 1,
+    "goal": 1,
+    "face": -1,
+    "damage": 7,
+    "speed": 58,
+    "wind": 45,
+    "delay": 0
+   },
+   {
+    "id": 2,
+    "x": -2419,
+    "phase": 0,
+    "instance": 0,
+    "hp": 41,
+    "family": 1,
+    "goal": 1,
+    "face": 1,
+    "damage": 8,
+    "speed": 54,
+    "wind": 45,
+    "delay": 0
+   },
+   {
+    "id": 3,
+    "x": 3361,
+    "phase": 0,
+    "instance": 0,
+    "hp": 41,
+    "family": 1,
+    "goal": 1,
+    "face": -1,
+    "damage": 8,
+    "speed": 51,
+    "wind": 45,
+    "delay": 8
+   },
+   {
+    "id": 4,
+    "x": 4789,
+    "phase": 0,
+    "instance": 0,
+    "hp": 41,
+    "family": 1,
+    "goal": 0,
+    "face": -1,
+    "damage": 9,
+    "speed": 61,
+    "wind": 44,
+    "delay": 0
+   }
+  ],
+  "rng": 97047,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 0,
+  "program": 11,
+  "rep": 1,
+  "group": 5
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": 1498,
+    "phase": 38,
+    "instance": 1,
+    "hp": 41,
+    "family": 1,
+    "goal": 1,
+    "face": -1,
+    "damage": 9,
+    "speed": 60,
+    "wind": 44,
+    "delay": 0
+   },
+   {
+    "id": 2,
+    "x": -2298,
+    "phase": 0,
+    "instance": 0,
+    "hp": 41,
+    "family": 1,
+    "goal": 1,
+    "face": 1,
+    "damage": 7,
+    "speed": 52,
+    "wind": 44,
+    "delay": 10
+   },
+   {
+    "id": 3,
+    "x": 3406,
+    "phase": 0,
+    "instance": 0,
+    "hp": 41,
+    "family": 1,
+    "goal": 1,
+    "face": -1,
+    "damage": 6,
+    "speed": 62,
+    "wind": 46,
+    "delay": 0
+   },
+   {
+    "id": 4,
+    "x": 4691,
+    "phase": 0,
+    "instance": 0,
+    "hp": 41,
+    "family": 1,
+    "goal": 0,
+    "face": -1,
+    "damage": 7,
+    "speed": 52,
+    "wind": 46,
+    "delay": 2
+   }
+  ],
+  "rng": 20364,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 0,
+  "program": 11,
+  "rep": 2,
+  "group": 5
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": 5288,
+    "phase": 0,
+    "instance": 0,
+    "hp": 28,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 8,
+    "speed": 58,
+    "wind": 45,
+    "delay": 6
+   },
+   {
+    "id": 2,
+    "x": 3006,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 9,
+    "speed": 61,
+    "wind": 45,
+    "delay": 8
+   },
+   {
+    "id": 3,
+    "x": 7534,
+    "phase": 0,
+    "instance": 0,
+    "hp": 14,
+    "family": 3,
+    "goal": 1,
+    "face": -1,
+    "damage": 7,
+    "speed": 54,
+    "wind": 59,
+    "delay": 10
+   }
+  ],
+  "rng": 91977,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": 1,
+  "cd": 0,
+  "program": 12,
+  "rep": 0,
+  "group": 0
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": 5216,
+    "phase": 0,
+    "instance": 0,
+    "hp": 28,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 7,
+    "speed": 56,
+    "wind": 46,
+    "delay": 2
+   },
+   {
+    "id": 2,
+    "x": 3064,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 9,
+    "speed": 54,
+    "wind": 44,
+    "delay": 1
+   },
+   {
+    "id": 3,
+    "x": 7498,
+    "phase": 0,
+    "instance": 0,
+    "hp": 14,
+    "family": 3,
+    "goal": 1,
+    "face": 1,
+    "damage": 8,
+    "speed": 61,
+    "wind": 59,
+    "delay": 8
+   }
+  ],
+  "rng": 86970,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": 1,
+  "cd": 0,
+  "program": 12,
+  "rep": 1,
+  "group": 0
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": 5266,
+    "phase": 0,
+    "instance": 0,
+    "hp": 28,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 9,
+    "speed": 52,
+    "wind": 45,
+    "delay": 9
+   },
+   {
+    "id": 2,
+    "x": 3214,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 6,
+    "speed": 49,
+    "wind": 44,
+    "delay": 5
+   },
+   {
+    "id": 3,
+    "x": 7562,
+    "phase": 0,
+    "instance": 0,
+    "hp": 14,
+    "family": 3,
+    "goal": 1,
+    "face": -1,
+    "damage": 6,
+    "speed": 60,
+    "wind": 59,
+    "delay": 5
+   }
+  ],
+  "rng": 94313,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": 1,
+  "cd": 0,
+  "program": 12,
+  "rep": 2,
+  "group": 0
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": -984,
+    "phase": 0,
+    "instance": 0,
+    "hp": 26,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 8,
+    "speed": 50,
+    "wind": 45,
+    "delay": 8
+   },
+   {
+    "id": 2,
+    "x": 1741,
+    "phase": 32,
+    "instance": 1,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 7,
+    "speed": 48,
+    "wind": 45,
+    "delay": 0
+   },
+   {
+    "id": 3,
+    "x": -6907,
+    "phase": 55,
+    "instance": 1,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": 1,
+    "damage": 9,
+    "speed": 50,
+    "wind": 60,
+    "delay": 0
+   }
+  ],
+  "rng": 37485,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 8,
+  "program": 13,
+  "rep": 0,
+  "group": 1
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": -790,
+    "phase": 0,
+    "instance": 0,
+    "hp": 26,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 9,
+    "speed": 60,
+    "wind": 44,
+    "delay": 1
+   },
+   {
+    "id": 2,
+    "x": 2083,
+    "phase": 32,
+    "instance": 1,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 9,
+    "speed": 64,
+    "wind": 45,
+    "delay": 0
+   },
+   {
+    "id": 3,
+    "x": -7074,
+    "phase": 55,
+    "instance": 1,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": 1,
+    "damage": 9,
+    "speed": 62,
+    "wind": 59,
+    "delay": 0
+   }
+  ],
+  "rng": 83887,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 8,
+  "program": 13,
+  "rep": 1,
+  "group": 1
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": -1006,
+    "phase": 0,
+    "instance": 0,
+    "hp": 26,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 7,
+    "speed": 54,
+    "wind": 46,
+    "delay": 3
+   },
+   {
+    "id": 2,
+    "x": 2043,
+    "phase": 32,
+    "instance": 1,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 7,
+    "speed": 63,
+    "wind": 44,
+    "delay": 0
+   },
+   {
+    "id": 3,
+    "x": -6924,
+    "phase": 53,
+    "instance": 1,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": 1,
+    "damage": 8,
+    "speed": 61,
+    "wind": 59,
+    "delay": 0
+   }
+  ],
+  "rng": 81312,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 8,
+  "program": 13,
+  "rep": 2,
+  "group": 1
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": -3269,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 8,
+    "speed": 52,
+    "wind": 44,
+    "delay": 1
+   },
+   {
+    "id": 2,
+    "x": -2836,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 7,
+    "speed": 56,
+    "wind": 46,
+    "delay": 6
+   },
+   {
+    "id": 3,
+    "x": 871,
+    "phase": 30,
+    "instance": 1,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": -1,
+    "damage": 7,
+    "speed": 63,
+    "wind": 61,
+    "delay": 0
+   }
+  ],
+  "rng": 40040,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": 1,
+  "cd": 0,
+  "program": 14,
+  "rep": 0,
+  "group": 2
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": -3069,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 7,
+    "speed": 58,
+    "wind": 44,
+    "delay": 1
+   },
+   {
+    "id": 2,
+    "x": -3010,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 6,
+    "speed": 62,
+    "wind": 45,
+    "delay": 3
+   },
+   {
+    "id": 3,
+    "x": 925,
+    "phase": 31,
+    "instance": 1,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": -1,
+    "damage": 8,
+    "speed": 49,
+    "wind": 59,
+    "delay": 0
+   }
+  ],
+  "rng": 17307,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": 1,
+  "cd": 0,
+  "program": 14,
+  "rep": 1,
+  "group": 2
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": -3061,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 8,
+    "speed": 57,
+    "wind": 45,
+    "delay": 8
+   },
+   {
+    "id": 2,
+    "x": -2964,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 6,
+    "speed": 48,
+    "wind": 46,
+    "delay": 11
+   },
+   {
+    "id": 3,
+    "x": 1047,
+    "phase": 28,
+    "instance": 1,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": -1,
+    "damage": 6,
+    "speed": 55,
+    "wind": 61,
+    "delay": 0
+   }
+  ],
+  "rng": 33588,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": 1,
+  "cd": 0,
+  "program": 14,
+  "rep": 2,
+  "group": 2
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": -1744,
+    "phase": 0,
+    "instance": 0,
+    "hp": 5,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 9,
+    "speed": 56,
+    "wind": 44,
+    "delay": 5
+   },
+   {
+    "id": 2,
+    "x": 3656,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 9,
+    "speed": 48,
+    "wind": 44,
+    "delay": 1
+   },
+   {
+    "id": 3,
+    "x": -5860,
+    "phase": 0,
+    "instance": 0,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": 1,
+    "damage": 8,
+    "speed": 62,
+    "wind": 60,
+    "delay": 1
+   },
+   {
+    "id": 4,
+    "x": -5061,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 0,
+    "face": 1,
+    "damage": 9,
+    "speed": 62,
+    "wind": 46,
+    "delay": 2
+   }
+  ],
+  "rng": 71174,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 38,
+  "program": 15,
+  "rep": 0,
+  "group": 3
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": -1886,
+    "phase": 0,
+    "instance": 0,
+    "hp": 5,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 8,
+    "speed": 53,
+    "wind": 45,
+    "delay": 2
+   },
+   {
+    "id": 2,
+    "x": 3694,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 6,
+    "speed": 62,
+    "wind": 45,
+    "delay": 11
+   },
+   {
+    "id": 3,
+    "x": -5758,
+    "phase": 0,
+    "instance": 0,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": 1,
+    "damage": 9,
+    "speed": 61,
+    "wind": 61,
+    "delay": 6
+   },
+   {
+    "id": 4,
+    "x": -5121,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 0,
+    "face": -1,
+    "damage": 9,
+    "speed": 60,
+    "wind": 46,
+    "delay": 6
+   }
+  ],
+  "rng": 72507,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 38,
+  "program": 15,
+  "rep": 1,
+  "group": 3
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": -1946,
+    "phase": 0,
+    "instance": 0,
+    "hp": 5,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 9,
+    "speed": 62,
+    "wind": 46,
+    "delay": 3
+   },
+   {
+    "id": 2,
+    "x": 3625,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 6,
+    "speed": 53,
+    "wind": 45,
+    "delay": 2
+   },
+   {
+    "id": 3,
+    "x": -5766,
+    "phase": 0,
+    "instance": 0,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": 1,
+    "damage": 8,
+    "speed": 60,
+    "wind": 59,
+    "delay": 11
+   },
+   {
+    "id": 4,
+    "x": -5103,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 0,
+    "face": 1,
+    "damage": 6,
+    "speed": 57,
+    "wind": 46,
+    "delay": 10
+   }
+  ],
+  "rng": 71928,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 38,
+  "program": 15,
+  "rep": 2,
+  "group": 3
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": 2516,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 5,
+    "speed": 52,
+    "wind": 45,
+    "delay": 3
+   },
+   {
+    "id": 2,
+    "x": 3139,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 9,
+    "speed": 61,
+    "wind": 44,
+    "delay": 11
+   },
+   {
+    "id": 3,
+    "x": 7383,
+    "phase": 25,
+    "instance": 1,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": -1,
+    "damage": 5,
+    "speed": 63,
+    "wind": 60,
+    "delay": 0
+   },
+   {
+    "id": 4,
+    "x": 7297,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 0,
+    "face": -1,
+    "damage": 6,
+    "speed": 50,
+    "wind": 44,
+    "delay": 10
+   }
+  ],
+  "rng": 8456,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": 1,
+  "cd": 36,
+  "program": 16,
+  "rep": 0,
+  "group": 4
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": 2651,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 7,
+    "speed": 59,
+    "wind": 44,
+    "delay": 0
+   },
+   {
+    "id": 2,
+    "x": 3277,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 5,
+    "speed": 62,
+    "wind": 46,
+    "delay": 2
+   },
+   {
+    "id": 3,
+    "x": 7466,
+    "phase": 28,
+    "instance": 1,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": -1,
+    "damage": 9,
+    "speed": 64,
+    "wind": 59,
+    "delay": 0
+   },
+   {
+    "id": 4,
+    "x": 7551,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 0,
+    "face": -1,
+    "damage": 7,
+    "speed": 64,
+    "wind": 45,
+    "delay": 11
+   }
+  ],
+  "rng": 31550,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": 1,
+  "cd": 36,
+  "program": 16,
+  "rep": 1,
+  "group": 4
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": 2578,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 9,
+    "speed": 57,
+    "wind": 44,
+    "delay": 2
+   },
+   {
+    "id": 2,
+    "x": 3210,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 8,
+    "speed": 55,
+    "wind": 46,
+    "delay": 3
+   },
+   {
+    "id": 3,
+    "x": 7506,
+    "phase": 25,
+    "instance": 1,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": -1,
+    "damage": 5,
+    "speed": 60,
+    "wind": 61,
+    "delay": 0
+   },
+   {
+    "id": 4,
+    "x": 7322,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 0,
+    "face": -1,
+    "damage": 5,
+    "speed": 60,
+    "wind": 46,
+    "delay": 5
+   }
+  ],
+  "rng": 15196,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": 1,
+  "cd": 36,
+  "program": 16,
+  "rep": 2,
+  "group": 4
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": 2660,
+    "phase": 0,
+    "instance": 0,
+    "hp": 41,
+    "family": 1,
+    "goal": 1,
+    "face": -1,
+    "damage": 8,
+    "speed": 56,
+    "wind": 45,
+    "delay": 0
+   },
+   {
+    "id": 2,
+    "x": -4144,
+    "phase": 0,
+    "instance": 0,
+    "hp": 41,
+    "family": 1,
+    "goal": 1,
+    "face": 1,
+    "damage": 6,
+    "speed": 49,
+    "wind": 46,
+    "delay": 8
+   },
+   {
+    "id": 3,
+    "x": 1743,
+    "phase": 29,
+    "instance": 1,
+    "hp": 30,
+    "family": 1,
+    "goal": 1,
+    "face": -1,
+    "damage": 9,
+    "speed": 49,
+    "wind": 44,
+    "delay": 0
+   },
+   {
+    "id": 4,
+    "x": 6800,
+    "phase": 0,
+    "instance": 0,
+    "hp": 41,
+    "family": 1,
+    "goal": 0,
+    "face": -1,
+    "damage": 8,
+    "speed": 63,
+    "wind": 46,
+    "delay": 4
+   }
+  ],
+  "rng": 23861,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 20,
+  "program": 17,
+  "rep": 0,
+  "group": 5
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": 2560,
+    "phase": 0,
+    "instance": 0,
+    "hp": 41,
+    "family": 1,
+    "goal": 1,
+    "face": 1,
+    "damage": 7,
+    "speed": 63,
+    "wind": 44,
+    "delay": 4
+   },
+   {
+    "id": 2,
+    "x": -4226,
+    "phase": 0,
+    "instance": 0,
+    "hp": 41,
+    "family": 1,
+    "goal": 1,
+    "face": 1,
+    "damage": 9,
+    "speed": 51,
+    "wind": 46,
+    "delay": 7
+   },
+   {
+    "id": 3,
+    "x": 1805,
+    "phase": 30,
+    "instance": 1,
+    "hp": 30,
+    "family": 1,
+    "goal": 1,
+    "face": -1,
+    "damage": 9,
+    "speed": 63,
+    "wind": 44,
+    "delay": 0
+   },
+   {
+    "id": 4,
+    "x": 6758,
+    "phase": 0,
+    "instance": 0,
+    "hp": 41,
+    "family": 1,
+    "goal": 0,
+    "face": -1,
+    "damage": 6,
+    "speed": 60,
+    "wind": 45,
+    "delay": 8
+   }
+  ],
+  "rng": 83804,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 20,
+  "program": 17,
+  "rep": 1,
+  "group": 5
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": 2610,
+    "phase": 0,
+    "instance": 0,
+    "hp": 41,
+    "family": 1,
+    "goal": 1,
+    "face": 1,
+    "damage": 8,
+    "speed": 62,
+    "wind": 46,
+    "delay": 8
+   },
+   {
+    "id": 2,
+    "x": -4055,
+    "phase": 0,
+    "instance": 0,
+    "hp": 41,
+    "family": 1,
+    "goal": 1,
+    "face": 1,
+    "damage": 8,
+    "speed": 52,
+    "wind": 44,
+    "delay": 2
+   },
+   {
+    "id": 3,
+    "x": 1798,
+    "phase": 30,
+    "instance": 1,
+    "hp": 30,
+    "family": 1,
+    "goal": 1,
+    "face": -1,
+    "damage": 8,
+    "speed": 57,
+    "wind": 45,
+    "delay": 0
+   },
+   {
+    "id": 4,
+    "x": 6757,
+    "phase": 0,
+    "instance": 0,
+    "hp": 41,
+    "family": 1,
+    "goal": 0,
+    "face": -1,
+    "damage": 9,
+    "speed": 61,
+    "wind": 45,
+    "delay": 6
+   }
+  ],
+  "rng": 2203,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 20,
+  "program": 17,
+  "rep": 2,
+  "group": 5
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": -3897,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 6,
+    "speed": 64,
+    "wind": 44,
+    "delay": 10
+   },
+   {
+    "id": 2,
+    "x": -5023,
+    "phase": 0,
+    "instance": 0,
+    "hp": 6,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 6,
+    "speed": 64,
+    "wind": 45,
+    "delay": 2
+   },
+   {
+    "id": 3,
+    "x": -4814,
+    "phase": 0,
+    "instance": 0,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": 1,
+    "damage": 5,
+    "speed": 49,
+    "wind": 59,
+    "delay": 5
+   }
+  ],
+  "rng": 54504,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 8,
+  "program": 18,
+  "rep": 0,
+  "group": 0
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": -3911,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 8,
+    "speed": 55,
+    "wind": 46,
+    "delay": 3
+   },
+   {
+    "id": 2,
+    "x": -5079,
+    "phase": 0,
+    "instance": 0,
+    "hp": 6,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 6,
+    "speed": 64,
+    "wind": 44,
+    "delay": 9
+   },
+   {
+    "id": 3,
+    "x": -4520,
+    "phase": 0,
+    "instance": 0,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": 1,
+    "damage": 6,
+    "speed": 48,
+    "wind": 59,
+    "delay": 9
+   }
+  ],
+  "rng": 61868,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 8,
+  "program": 18,
+  "rep": 1,
+  "group": 0
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": -3711,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 9,
+    "speed": 56,
+    "wind": 44,
+    "delay": 9
+   },
+   {
+    "id": 2,
+    "x": -4961,
+    "phase": 0,
+    "instance": 0,
+    "hp": 6,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 6,
+    "speed": 57,
+    "wind": 46,
+    "delay": 5
+   },
+   {
+    "id": 3,
+    "x": -4852,
+    "phase": 0,
+    "instance": 0,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": 1,
+    "damage": 8,
+    "speed": 49,
+    "wind": 59,
+    "delay": 6
+   }
+  ],
+  "rng": 20125,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 8,
+  "program": 18,
+  "rep": 2,
+  "group": 0
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": 2876,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 8,
+    "speed": 54,
+    "wind": 44,
+    "delay": 3
+   },
+   {
+    "id": 2,
+    "x": -4169,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 8,
+    "speed": 51,
+    "wind": 44,
+    "delay": 7
+   },
+   {
+    "id": 3,
+    "x": 3997,
+    "phase": 29,
+    "instance": 1,
+    "hp": 6,
+    "family": 3,
+    "goal": 1,
+    "face": -1,
+    "damage": 6,
+    "speed": 49,
+    "wind": 61,
+    "delay": 0
+   }
+  ],
+  "rng": 74405,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": 1,
+  "cd": 0,
+  "program": 19,
+  "rep": 0,
+  "group": 1
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": 2888,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 6,
+    "speed": 48,
+    "wind": 45,
+    "delay": 4
+   },
+   {
+    "id": 2,
+    "x": -4077,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 7,
+    "speed": 56,
+    "wind": 44,
+    "delay": 3
+   },
+   {
+    "id": 3,
+    "x": 3889,
+    "phase": 32,
+    "instance": 1,
+    "hp": 6,
+    "family": 3,
+    "goal": 1,
+    "face": -1,
+    "damage": 6,
+    "speed": 52,
+    "wind": 59,
+    "delay": 0
+   }
+  ],
+  "rng": 89320,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": 1,
+  "cd": 0,
+  "program": 19,
+  "rep": 1,
+  "group": 1
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": 3185,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 9,
+    "speed": 50,
+    "wind": 44,
+    "delay": 0
+   },
+   {
+    "id": 2,
+    "x": -4145,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 9,
+    "speed": 54,
+    "wind": 46,
+    "delay": 8
+   },
+   {
+    "id": 3,
+    "x": 3894,
+    "phase": 28,
+    "instance": 1,
+    "hp": 6,
+    "family": 3,
+    "goal": 1,
+    "face": -1,
+    "damage": 9,
+    "speed": 56,
+    "wind": 61,
+    "delay": 0
+   }
+  ],
+  "rng": 4845,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": 1,
+  "cd": 0,
+  "program": 19,
+  "rep": 2,
+  "group": 1
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": -2964,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 9,
+    "speed": 56,
+    "wind": 46,
+    "delay": 4
+   },
+   {
+    "id": 2,
+    "x": -1913,
+    "phase": 38,
+    "instance": 1,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 6,
+    "speed": 48,
+    "wind": 45,
+    "delay": 0
+   },
+   {
+    "id": 3,
+    "x": 1082,
+    "phase": 52,
+    "instance": 1,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": -1,
+    "damage": 9,
+    "speed": 49,
+    "wind": 61,
+    "delay": 0
+   }
+  ],
+  "rng": 22005,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 0,
+  "program": 20,
+  "rep": 0,
+  "group": 2
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": -2945,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 6,
+    "speed": 53,
+    "wind": 44,
+    "delay": 5
+   },
+   {
+    "id": 2,
+    "x": -1890,
+    "phase": 37,
+    "instance": 1,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 7,
+    "speed": 48,
+    "wind": 45,
+    "delay": 0
+   },
+   {
+    "id": 3,
+    "x": 1033,
+    "phase": 50,
+    "instance": 1,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": -1,
+    "damage": 7,
+    "speed": 59,
+    "wind": 60,
+    "delay": 0
+   }
+  ],
+  "rng": 48602,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 0,
+  "program": 20,
+  "rep": 1,
+  "group": 2
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": -3030,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 6,
+    "speed": 62,
+    "wind": 46,
+    "delay": 6
+   },
+   {
+    "id": 2,
+    "x": -1873,
+    "phase": 39,
+    "instance": 1,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 5,
+    "speed": 52,
+    "wind": 44,
+    "delay": 0
+   },
+   {
+    "id": 3,
+    "x": 983,
+    "phase": 53,
+    "instance": 1,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": -1,
+    "damage": 7,
+    "speed": 50,
+    "wind": 59,
+    "delay": 0
+   }
+  ],
+  "rng": 61022,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 0,
+  "program": 20,
+  "rep": 2,
+  "group": 2
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": -822,
+    "phase": 24,
+    "instance": 1,
+    "hp": 8,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 9,
+    "speed": 57,
+    "wind": 46,
+    "delay": 0
+   },
+   {
+    "id": 2,
+    "x": 3479,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 9,
+    "speed": 61,
+    "wind": 46,
+    "delay": 0
+   },
+   {
+    "id": 3,
+    "x": -5212,
+    "phase": 0,
+    "instance": 0,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": 1,
+    "damage": 9,
+    "speed": 49,
+    "wind": 59,
+    "delay": 7
+   },
+   {
+    "id": 4,
+    "x": -5515,
+    "phase": 0,
+    "instance": 0,
+    "hp": 16,
+    "family": 2,
+    "goal": 0,
+    "face": 1,
+    "damage": 6,
+    "speed": 64,
+    "wind": 46,
+    "delay": 6
+   }
+  ],
+  "rng": 26653,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": 1,
+  "cd": 0,
+  "program": 21,
+  "rep": 0,
+  "group": 3
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": -829,
+    "phase": 25,
+    "instance": 1,
+    "hp": 8,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 5,
+    "speed": 48,
+    "wind": 44,
+    "delay": 0
+   },
+   {
+    "id": 2,
+    "x": 3385,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 6,
+    "speed": 51,
+    "wind": 46,
+    "delay": 5
+   },
+   {
+    "id": 3,
+    "x": -5377,
+    "phase": 0,
+    "instance": 0,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": 1,
+    "damage": 7,
+    "speed": 64,
+    "wind": 59,
+    "delay": 11
+   },
+   {
+    "id": 4,
+    "x": -5430,
+    "phase": 0,
+    "instance": 0,
+    "hp": 16,
+    "family": 2,
+    "goal": 0,
+    "face": 1,
+    "damage": 9,
+    "speed": 51,
+    "wind": 44,
+    "delay": 2
+   }
+  ],
+  "rng": 85953,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": 1,
+  "cd": 0,
+  "program": 21,
+  "rep": 1,
+  "group": 3
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": -950,
+    "phase": 23,
+    "instance": 1,
+    "hp": 8,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 8,
+    "speed": 60,
+    "wind": 46,
+    "delay": 0
+   },
+   {
+    "id": 2,
+    "x": 3353,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 5,
+    "speed": 62,
+    "wind": 46,
+    "delay": 10
+   },
+   {
+    "id": 3,
+    "x": -5196,
+    "phase": 0,
+    "instance": 0,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": 1,
+    "damage": 8,
+    "speed": 56,
+    "wind": 60,
+    "delay": 7
+   },
+   {
+    "id": 4,
+    "x": -5420,
+    "phase": 0,
+    "instance": 0,
+    "hp": 16,
+    "family": 2,
+    "goal": 0,
+    "face": 1,
+    "damage": 7,
+    "speed": 54,
+    "wind": 46,
+    "delay": 7
+   }
+  ],
+  "rng": 65024,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": 1,
+  "cd": 0,
+  "program": 21,
+  "rep": 2,
+  "group": 3
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": -3370,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 7,
+    "speed": 52,
+    "wind": 44,
+    "delay": 5
+   },
+   {
+    "id": 2,
+    "x": -2260,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 8,
+    "speed": 48,
+    "wind": 46,
+    "delay": 8
+   },
+   {
+    "id": 3,
+    "x": -2999,
+    "phase": 30,
+    "instance": 1,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": 1,
+    "damage": 6,
+    "speed": 58,
+    "wind": 61,
+    "delay": 0
+   },
+   {
+    "id": 4,
+    "x": -5808,
+    "phase": 0,
+    "instance": 0,
+    "hp": 4,
+    "family": 2,
+    "goal": 0,
+    "face": 1,
+    "damage": 5,
+    "speed": 52,
+    "wind": 44,
+    "delay": 3
+   }
+  ],
+  "rng": 31020,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": 1,
+  "cd": 25,
+  "program": 22,
+  "rep": 0,
+  "group": 4
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": -3515,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 9,
+    "speed": 49,
+    "wind": 44,
+    "delay": 2
+   },
+   {
+    "id": 2,
+    "x": -2153,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 7,
+    "speed": 55,
+    "wind": 45,
+    "delay": 2
+   },
+   {
+    "id": 3,
+    "x": -3095,
+    "phase": 28,
+    "instance": 1,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": 1,
+    "damage": 8,
+    "speed": 63,
+    "wind": 60,
+    "delay": 0
+   },
+   {
+    "id": 4,
+    "x": -6090,
+    "phase": 0,
+    "instance": 0,
+    "hp": 4,
+    "family": 2,
+    "goal": 0,
+    "face": 1,
+    "damage": 7,
+    "speed": 52,
+    "wind": 46,
+    "delay": 1
+   }
+  ],
+  "rng": 38411,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": 1,
+  "cd": 25,
+  "program": 22,
+  "rep": 1,
+  "group": 4
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": -3308,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 8,
+    "speed": 58,
+    "wind": 46,
+    "delay": 1
+   },
+   {
+    "id": 2,
+    "x": -2245,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 8,
+    "speed": 57,
+    "wind": 44,
+    "delay": 10
+   },
+   {
+    "id": 3,
+    "x": -3092,
+    "phase": 30,
+    "instance": 1,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": 1,
+    "damage": 5,
+    "speed": 64,
+    "wind": 59,
+    "delay": 0
+   },
+   {
+    "id": 4,
+    "x": -5967,
+    "phase": 0,
+    "instance": 0,
+    "hp": 4,
+    "family": 2,
+    "goal": 0,
+    "face": 1,
+    "damage": 9,
+    "speed": 50,
+    "wind": 45,
+    "delay": 0
+   }
+  ],
+  "rng": 67322,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": 1,
+  "cd": 25,
+  "program": 22,
+  "rep": 2,
+  "group": 4
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": 1846,
+    "phase": 0,
+    "instance": 0,
+    "hp": 41,
+    "family": 1,
+    "goal": 1,
+    "face": -1,
+    "damage": 6,
+    "speed": 50,
+    "wind": 44,
+    "delay": 9
+   },
+   {
+    "id": 2,
+    "x": -2249,
+    "phase": 0,
+    "instance": 0,
+    "hp": 27,
+    "family": 1,
+    "goal": 1,
+    "face": 1,
+    "damage": 7,
+    "speed": 57,
+    "wind": 44,
+    "delay": 2
+   },
+   {
+    "id": 3,
+    "x": 1643,
+    "phase": 0,
+    "instance": 0,
+    "hp": 41,
+    "family": 1,
+    "goal": 1,
+    "face": -1,
+    "damage": 5,
+    "speed": 53,
+    "wind": 45,
+    "delay": 11
+   },
+   {
+    "id": 4,
+    "x": 4442,
+    "phase": 0,
+    "instance": 0,
+    "hp": 34,
+    "family": 1,
+    "goal": 0,
+    "face": -1,
+    "damage": 6,
+    "speed": 54,
+    "wind": 46,
+    "delay": 7
+   }
+  ],
+  "rng": 11737,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": 1,
+  "cd": 0,
+  "program": 23,
+  "rep": 0,
+  "group": 5
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": 1773,
+    "phase": 0,
+    "instance": 0,
+    "hp": 41,
+    "family": 1,
+    "goal": 1,
+    "face": -1,
+    "damage": 5,
+    "speed": 51,
+    "wind": 46,
+    "delay": 10
+   },
+   {
+    "id": 2,
+    "x": -2407,
+    "phase": 0,
+    "instance": 0,
+    "hp": 27,
+    "family": 1,
+    "goal": 1,
+    "face": 1,
+    "damage": 6,
+    "speed": 56,
+    "wind": 45,
+    "delay": 11
+   },
+   {
+    "id": 3,
+    "x": 1470,
+    "phase": 0,
+    "instance": 0,
+    "hp": 41,
+    "family": 1,
+    "goal": 1,
+    "face": -1,
+    "damage": 8,
+    "speed": 50,
+    "wind": 45,
+    "delay": 9
+   },
+   {
+    "id": 4,
+    "x": 4447,
+    "phase": 0,
+    "instance": 0,
+    "hp": 34,
+    "family": 1,
+    "goal": 0,
+    "face": -1,
+    "damage": 7,
+    "speed": 64,
+    "wind": 45,
+    "delay": 8
+   }
+  ],
+  "rng": 88611,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": 1,
+  "cd": 0,
+  "program": 23,
+  "rep": 1,
+  "group": 5
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": 2062,
+    "phase": 0,
+    "instance": 0,
+    "hp": 41,
+    "family": 1,
+    "goal": 1,
+    "face": -1,
+    "damage": 5,
+    "speed": 50,
+    "wind": 44,
+    "delay": 8
+   },
+   {
+    "id": 2,
+    "x": -2404,
+    "phase": 0,
+    "instance": 0,
+    "hp": 27,
+    "family": 1,
+    "goal": 1,
+    "face": 1,
+    "damage": 8,
+    "speed": 64,
+    "wind": 45,
+    "delay": 5
+   },
+   {
+    "id": 3,
+    "x": 1532,
+    "phase": 0,
+    "instance": 0,
+    "hp": 41,
+    "family": 1,
+    "goal": 1,
+    "face": -1,
+    "damage": 8,
+    "speed": 64,
+    "wind": 45,
+    "delay": 0
+   },
+   {
+    "id": 4,
+    "x": 4442,
+    "phase": 0,
+    "instance": 0,
+    "hp": 34,
+    "family": 1,
+    "goal": 0,
+    "face": -1,
+    "damage": 7,
+    "speed": 58,
+    "wind": 44,
+    "delay": 1
+   }
+  ],
+  "rng": 22411,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": 1,
+  "cd": 0,
+  "program": 23,
+  "rep": 2,
+  "group": 5
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": -2232,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 5,
+    "speed": 58,
+    "wind": 45,
+    "delay": 7
+   },
+   {
+    "id": 2,
+    "x": -4165,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 7,
+    "speed": 55,
+    "wind": 45,
+    "delay": 4
+   },
+   {
+    "id": 3,
+    "x": -4682,
+    "phase": 0,
+    "instance": 0,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": 1,
+    "damage": 7,
+    "speed": 49,
+    "wind": 59,
+    "delay": 10
+   }
+  ],
+  "rng": 43781,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 38,
+  "program": 24,
+  "rep": 0,
+  "group": 0
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": -2148,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 9,
+    "speed": 50,
+    "wind": 46,
+    "delay": 5
+   },
+   {
+    "id": 2,
+    "x": -4183,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 5,
+    "speed": 62,
+    "wind": 45,
+    "delay": 10
+   },
+   {
+    "id": 3,
+    "x": -4814,
+    "phase": 0,
+    "instance": 0,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": -1,
+    "damage": 6,
+    "speed": 52,
+    "wind": 59,
+    "delay": 2
+   }
+  ],
+  "rng": 82069,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 38,
+  "program": 24,
+  "rep": 1,
+  "group": 0
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": -2408,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 8,
+    "speed": 58,
+    "wind": 45,
+    "delay": 7
+   },
+   {
+    "id": 2,
+    "x": -4015,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 9,
+    "speed": 55,
+    "wind": 44,
+    "delay": 10
+   },
+   {
+    "id": 3,
+    "x": -4896,
+    "phase": 0,
+    "instance": 0,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": -1,
+    "damage": 6,
+    "speed": 64,
+    "wind": 59,
+    "delay": 0
+   }
+  ],
+  "rng": 49664,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 38,
+  "program": 24,
+  "rep": 2,
+  "group": 0
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": 2621,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 5,
+    "speed": 58,
+    "wind": 45,
+    "delay": 0
+   },
+   {
+    "id": 2,
+    "x": -1442,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 9,
+    "speed": 48,
+    "wind": 44,
+    "delay": 10
+   },
+   {
+    "id": 3,
+    "x": 4680,
+    "phase": 39,
+    "instance": 1,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": 1,
+    "damage": 9,
+    "speed": 63,
+    "wind": 59,
+    "delay": 0
+   }
+  ],
+  "rng": 24734,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": 1,
+  "cd": 8,
+  "program": 25,
+  "rep": 0,
+  "group": 1
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": 2815,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 8,
+    "speed": 57,
+    "wind": 46,
+    "delay": 2
+   },
+   {
+    "id": 2,
+    "x": -1436,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 8,
+    "speed": 48,
+    "wind": 45,
+    "delay": 0
+   },
+   {
+    "id": 3,
+    "x": 4861,
+    "phase": 42,
+    "instance": 1,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": -1,
+    "damage": 8,
+    "speed": 56,
+    "wind": 61,
+    "delay": 0
+   }
+  ],
+  "rng": 48534,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": 1,
+  "cd": 8,
+  "program": 25,
+  "rep": 1,
+  "group": 1
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": 2743,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 7,
+    "speed": 51,
+    "wind": 46,
+    "delay": 9
+   },
+   {
+    "id": 2,
+    "x": -1163,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 8,
+    "speed": 64,
+    "wind": 45,
+    "delay": 10
+   },
+   {
+    "id": 3,
+    "x": 4596,
+    "phase": 38,
+    "instance": 1,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": 1,
+    "damage": 7,
+    "speed": 51,
+    "wind": 61,
+    "delay": 0
+   }
+  ],
+  "rng": 55795,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": 1,
+  "cd": 8,
+  "program": 25,
+  "rep": 2,
+  "group": 1
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": -2211,
+    "phase": 0,
+    "instance": 0,
+    "hp": 17,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 6,
+    "speed": 51,
+    "wind": 46,
+    "delay": 4
+   },
+   {
+    "id": 2,
+    "x": -1967,
+    "phase": 11,
+    "instance": 1,
+    "hp": 16,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 6,
+    "speed": 55,
+    "wind": 46,
+    "delay": 0
+   },
+   {
+    "id": 3,
+    "x": 1645,
+    "phase": 17,
+    "instance": 1,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": -1,
+    "damage": 7,
+    "speed": 59,
+    "wind": 61,
+    "delay": 0
+   }
+  ],
+  "rng": 1060,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 20,
+  "program": 26,
+  "rep": 0,
+  "group": 2
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": -2237,
+    "phase": 0,
+    "instance": 0,
+    "hp": 17,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 7,
+    "speed": 48,
+    "wind": 44,
+    "delay": 3
+   },
+   {
+    "id": 2,
+    "x": -1752,
+    "phase": 14,
+    "instance": 1,
+    "hp": 16,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 8,
+    "speed": 63,
+    "wind": 45,
+    "delay": 0
+   },
+   {
+    "id": 3,
+    "x": 1579,
+    "phase": 19,
+    "instance": 1,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": -1,
+    "damage": 6,
+    "speed": 60,
+    "wind": 59,
+    "delay": 0
+   }
+  ],
+  "rng": 55491,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 20,
+  "program": 26,
+  "rep": 1,
+  "group": 2
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": -2188,
+    "phase": 0,
+    "instance": 0,
+    "hp": 17,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 7,
+    "speed": 50,
+    "wind": 46,
+    "delay": 2
+   },
+   {
+    "id": 2,
+    "x": -2063,
+    "phase": 12,
+    "instance": 1,
+    "hp": 16,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 8,
+    "speed": 51,
+    "wind": 46,
+    "delay": 0
+   },
+   {
+    "id": 3,
+    "x": 1351,
+    "phase": 21,
+    "instance": 1,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": -1,
+    "damage": 9,
+    "speed": 64,
+    "wind": 61,
+    "delay": 0
+   }
+  ],
+  "rng": 16596,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 20,
+  "program": 26,
+  "rep": 2,
+  "group": 2
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": -2175,
+    "phase": 0,
+    "instance": 0,
+    "hp": 8,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 9,
+    "speed": 54,
+    "wind": 46,
+    "delay": 0
+   },
+   {
+    "id": 2,
+    "x": 3463,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 7,
+    "speed": 60,
+    "wind": 45,
+    "delay": 5
+   },
+   {
+    "id": 3,
+    "x": -3594,
+    "phase": 0,
+    "instance": 0,
+    "hp": 19,
+    "family": 3,
+    "goal": 1,
+    "face": 1,
+    "damage": 6,
+    "speed": 51,
+    "wind": 60,
+    "delay": 9
+   },
+   {
+    "id": 4,
+    "x": -6444,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 0,
+    "face": 1,
+    "damage": 7,
+    "speed": 60,
+    "wind": 45,
+    "delay": 9
+   }
+  ],
+  "rng": 39649,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 0,
+  "program": 27,
+  "rep": 0,
+  "group": 3
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": -2305,
+    "phase": 0,
+    "instance": 0,
+    "hp": 8,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 5,
+    "speed": 49,
+    "wind": 45,
+    "delay": 10
+   },
+   {
+    "id": 2,
+    "x": 3605,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 8,
+    "speed": 49,
+    "wind": 44,
+    "delay": 2
+   },
+   {
+    "id": 3,
+    "x": -3716,
+    "phase": 0,
+    "instance": 0,
+    "hp": 19,
+    "family": 3,
+    "goal": 1,
+    "face": 1,
+    "damage": 7,
+    "speed": 64,
+    "wind": 59,
+    "delay": 7
+   },
+   {
+    "id": 4,
+    "x": -6409,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 0,
+    "face": 1,
+    "damage": 6,
+    "speed": 50,
+    "wind": 45,
+    "delay": 5
+   }
+  ],
+  "rng": 23871,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 0,
+  "program": 27,
+  "rep": 1,
+  "group": 3
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": -2196,
+    "phase": 0,
+    "instance": 0,
+    "hp": 8,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 5,
+    "speed": 56,
+    "wind": 46,
+    "delay": 4
+   },
+   {
+    "id": 2,
+    "x": 3555,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 9,
+    "speed": 61,
+    "wind": 44,
+    "delay": 5
+   },
+   {
+    "id": 3,
+    "x": -3499,
+    "phase": 0,
+    "instance": 0,
+    "hp": 19,
+    "family": 3,
+    "goal": 1,
+    "face": 1,
+    "damage": 7,
+    "speed": 60,
+    "wind": 61,
+    "delay": 6
+   },
+   {
+    "id": 4,
+    "x": -6333,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 0,
+    "face": 1,
+    "damage": 9,
+    "speed": 58,
+    "wind": 46,
+    "delay": 10
+   }
+  ],
+  "rng": 8933,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 0,
+  "program": 27,
+  "rep": 2,
+  "group": 3
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": 2623,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 6,
+    "speed": 52,
+    "wind": 44,
+    "delay": 7
+   },
+   {
+    "id": 2,
+    "x": 1824,
+    "phase": 0,
+    "instance": 0,
+    "hp": 20,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 9,
+    "speed": 59,
+    "wind": 44,
+    "delay": 8
+   },
+   {
+    "id": 3,
+    "x": 2506,
+    "phase": 34,
+    "instance": 1,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": -1,
+    "damage": 7,
+    "speed": 55,
+    "wind": 61,
+    "delay": 0
+   },
+   {
+    "id": 4,
+    "x": 6569,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 0,
+    "face": -1,
+    "damage": 7,
+    "speed": 56,
+    "wind": 46,
+    "delay": 5
+   }
+  ],
+  "rng": 34848,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 23,
+  "program": 28,
+  "rep": 0,
+  "group": 4
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": 2734,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 9,
+    "speed": 57,
+    "wind": 44,
+    "delay": 1
+   },
+   {
+    "id": 2,
+    "x": 1863,
+    "phase": 0,
+    "instance": 0,
+    "hp": 20,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 8,
+    "speed": 49,
+    "wind": 45,
+    "delay": 3
+   },
+   {
+    "id": 3,
+    "x": 2575,
+    "phase": 34,
+    "instance": 1,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": -1,
+    "damage": 5,
+    "speed": 64,
+    "wind": 60,
+    "delay": 0
+   },
+   {
+    "id": 4,
+    "x": 6582,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 0,
+    "face": -1,
+    "damage": 5,
+    "speed": 58,
+    "wind": 45,
+    "delay": 0
+   }
+  ],
+  "rng": 78635,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 23,
+  "program": 28,
+  "rep": 1,
+  "group": 4
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": 2760,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 8,
+    "speed": 53,
+    "wind": 46,
+    "delay": 6
+   },
+   {
+    "id": 2,
+    "x": 1878,
+    "phase": 0,
+    "instance": 0,
+    "hp": 20,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 7,
+    "speed": 48,
+    "wind": 44,
+    "delay": 8
+   },
+   {
+    "id": 3,
+    "x": 2609,
+    "phase": 35,
+    "instance": 1,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": -1,
+    "damage": 5,
+    "speed": 61,
+    "wind": 60,
+    "delay": 0
+   },
+   {
+    "id": 4,
+    "x": 6236,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 0,
+    "face": -1,
+    "damage": 9,
+    "speed": 48,
+    "wind": 46,
+    "delay": 7
+   }
+  ],
+  "rng": 54923,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 23,
+  "program": 28,
+  "rep": 2,
+  "group": 4
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": -4142,
+    "phase": 0,
+    "instance": 0,
+    "hp": 41,
+    "family": 1,
+    "goal": 1,
+    "face": 1,
+    "damage": 5,
+    "speed": 49,
+    "wind": 44,
+    "delay": 7
+   },
+   {
+    "id": 2,
+    "x": 987,
+    "phase": 6,
+    "instance": 1,
+    "hp": 41,
+    "family": 1,
+    "goal": 1,
+    "face": -1,
+    "damage": 9,
+    "speed": 58,
+    "wind": 46,
+    "delay": 0
+   },
+   {
+    "id": 3,
+    "x": -1932,
+    "phase": 25,
+    "instance": 1,
+    "hp": 41,
+    "family": 1,
+    "goal": 1,
+    "face": 1,
+    "damage": 5,
+    "speed": 60,
+    "wind": 46,
+    "delay": 0
+   },
+   {
+    "id": 4,
+    "x": -6046,
+    "phase": 0,
+    "instance": 0,
+    "hp": 5,
+    "family": 1,
+    "goal": 0,
+    "face": 1,
+    "damage": 9,
+    "speed": 64,
+    "wind": 44,
+    "delay": 4
+   }
+  ],
+  "rng": 71963,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 0,
+  "program": 29,
+  "rep": 0,
+  "group": 5
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": -4054,
+    "phase": 0,
+    "instance": 0,
+    "hp": 41,
+    "family": 1,
+    "goal": 1,
+    "face": 1,
+    "damage": 6,
+    "speed": 48,
+    "wind": 46,
+    "delay": 10
+   },
+   {
+    "id": 2,
+    "x": 719,
+    "phase": 6,
+    "instance": 1,
+    "hp": 41,
+    "family": 1,
+    "goal": 1,
+    "face": -1,
+    "damage": 5,
+    "speed": 51,
+    "wind": 46,
+    "delay": 0
+   },
+   {
+    "id": 3,
+    "x": -1970,
+    "phase": 26,
+    "instance": 1,
+    "hp": 41,
+    "family": 1,
+    "goal": 1,
+    "face": 1,
+    "damage": 7,
+    "speed": 50,
+    "wind": 44,
+    "delay": 0
+   },
+   {
+    "id": 4,
+    "x": -6081,
+    "phase": 0,
+    "instance": 0,
+    "hp": 5,
+    "family": 1,
+    "goal": 0,
+    "face": 1,
+    "damage": 7,
+    "speed": 52,
+    "wind": 44,
+    "delay": 11
+   }
+  ],
+  "rng": 46827,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 0,
+  "program": 29,
+  "rep": 1,
+  "group": 5
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": -4015,
+    "phase": 0,
+    "instance": 0,
+    "hp": 41,
+    "family": 1,
+    "goal": 1,
+    "face": -1,
+    "damage": 5,
+    "speed": 58,
+    "wind": 46,
+    "delay": 6
+   },
+   {
+    "id": 2,
+    "x": 772,
+    "phase": 5,
+    "instance": 1,
+    "hp": 41,
+    "family": 1,
+    "goal": 1,
+    "face": -1,
+    "damage": 5,
+    "speed": 64,
+    "wind": 44,
+    "delay": 0
+   },
+   {
+    "id": 3,
+    "x": -1971,
+    "phase": 26,
+    "instance": 1,
+    "hp": 41,
+    "family": 1,
+    "goal": 1,
+    "face": 1,
+    "damage": 7,
+    "speed": 59,
+    "wind": 46,
+    "delay": 0
+   },
+   {
+    "id": 4,
+    "x": -5911,
+    "phase": 0,
+    "instance": 0,
+    "hp": 5,
+    "family": 1,
+    "goal": 0,
+    "face": 1,
+    "damage": 9,
+    "speed": 50,
+    "wind": 45,
+    "delay": 0
+   }
+  ],
+  "rng": 86871,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 0,
+  "program": 29,
+  "rep": 2,
+  "group": 5
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": 4054,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 8,
+    "speed": 59,
+    "wind": 46,
+    "delay": 5
+   },
+   {
+    "id": 2,
+    "x": 4631,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 9,
+    "speed": 59,
+    "wind": 46,
+    "delay": 11
+   },
+   {
+    "id": 3,
+    "x": 6682,
+    "phase": 0,
+    "instance": 0,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": -1,
+    "damage": 6,
+    "speed": 48,
+    "wind": 60,
+    "delay": 4
+   }
+  ],
+  "rng": 33998,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": 1,
+  "cd": 20,
+  "program": 30,
+  "rep": 0,
+  "group": 0
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": 3858,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 9,
+    "speed": 59,
+    "wind": 46,
+    "delay": 2
+   },
+   {
+    "id": 2,
+    "x": 4667,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 9,
+    "speed": 51,
+    "wind": 45,
+    "delay": 7
+   },
+   {
+    "id": 3,
+    "x": 6753,
+    "phase": 0,
+    "instance": 0,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": -1,
+    "damage": 7,
+    "speed": 51,
+    "wind": 59,
+    "delay": 6
+   }
+  ],
+  "rng": 59130,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": 1,
+  "cd": 20,
+  "program": 30,
+  "rep": 1,
+  "group": 0
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": 4063,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 5,
+    "speed": 50,
+    "wind": 44,
+    "delay": 11
+   },
+   {
+    "id": 2,
+    "x": 4652,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 9,
+    "speed": 62,
+    "wind": 46,
+    "delay": 3
+   },
+   {
+    "id": 3,
+    "x": 6795,
+    "phase": 0,
+    "instance": 0,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": -1,
+    "damage": 5,
+    "speed": 59,
+    "wind": 61,
+    "delay": 6
+   }
+  ],
+  "rng": 46668,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": 1,
+  "cd": 20,
+  "program": 30,
+  "rep": 2,
+  "group": 0
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": 1024,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 8,
+    "speed": 51,
+    "wind": 45,
+    "delay": 2
+   },
+   {
+    "id": 2,
+    "x": -3037,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 9,
+    "speed": 50,
+    "wind": 45,
+    "delay": 11
+   },
+   {
+    "id": 3,
+    "x": 6945,
+    "phase": 53,
+    "instance": 1,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": -1,
+    "damage": 5,
+    "speed": 50,
+    "wind": 61,
+    "delay": 0
+   }
+  ],
+  "rng": 9035,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 0,
+  "program": 31,
+  "rep": 0,
+  "group": 1
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": 1114,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 5,
+    "speed": 58,
+    "wind": 45,
+    "delay": 5
+   },
+   {
+    "id": 2,
+    "x": -3040,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 9,
+    "speed": 62,
+    "wind": 45,
+    "delay": 0
+   },
+   {
+    "id": 3,
+    "x": 6993,
+    "phase": 56,
+    "instance": 1,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": -1,
+    "damage": 5,
+    "speed": 63,
+    "wind": 61,
+    "delay": 0
+   }
+  ],
+  "rng": 96718,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 0,
+  "program": 31,
+  "rep": 1,
+  "group": 1
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": 853,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 6,
+    "speed": 50,
+    "wind": 46,
+    "delay": 1
+   },
+   {
+    "id": 2,
+    "x": -2883,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 5,
+    "speed": 49,
+    "wind": 46,
+    "delay": 5
+   },
+   {
+    "id": 3,
+    "x": 7091,
+    "phase": 55,
+    "instance": 1,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": -1,
+    "damage": 9,
+    "speed": 63,
+    "wind": 61,
+    "delay": 0
+   }
+  ],
+  "rng": 15389,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 0,
+  "program": 31,
+  "rep": 2,
+  "group": 1
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": -1055,
+    "phase": 10,
+    "instance": 1,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 9,
+    "speed": 62,
+    "wind": 45,
+    "delay": 0
+   },
+   {
+    "id": 2,
+    "x": -2336,
+    "phase": 0,
+    "instance": 0,
+    "hp": 15,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 7,
+    "speed": 64,
+    "wind": 45,
+    "delay": 5
+   },
+   {
+    "id": 3,
+    "x": 2112,
+    "phase": 38,
+    "instance": 1,
+    "hp": 14,
+    "family": 3,
+    "goal": 1,
+    "face": -1,
+    "damage": 9,
+    "speed": 54,
+    "wind": 59,
+    "delay": 0
+   }
+  ],
+  "rng": 1090,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": 1,
+  "cd": 20,
+  "program": 32,
+  "rep": 0,
+  "group": 2
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": -783,
+    "phase": 11,
+    "instance": 1,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 9,
+    "speed": 49,
+    "wind": 45,
+    "delay": 0
+   },
+   {
+    "id": 2,
+    "x": -2298,
+    "phase": 0,
+    "instance": 0,
+    "hp": 15,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 9,
+    "speed": 52,
+    "wind": 46,
+    "delay": 6
+   },
+   {
+    "id": 3,
+    "x": 1969,
+    "phase": 37,
+    "instance": 1,
+    "hp": 14,
+    "family": 3,
+    "goal": 1,
+    "face": -1,
+    "damage": 8,
+    "speed": 54,
+    "wind": 60,
+    "delay": 0
+   }
+  ],
+  "rng": 59057,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": 1,
+  "cd": 20,
+  "program": 32,
+  "rep": 1,
+  "group": 2
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": -767,
+    "phase": 11,
+    "instance": 1,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 6,
+    "speed": 55,
+    "wind": 46,
+    "delay": 0
+   },
+   {
+    "id": 2,
+    "x": -2476,
+    "phase": 0,
+    "instance": 0,
+    "hp": 15,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 5,
+    "speed": 61,
+    "wind": 44,
+    "delay": 3
+   },
+   {
+    "id": 3,
+    "x": 1981,
+    "phase": 37,
+    "instance": 1,
+    "hp": 14,
+    "family": 3,
+    "goal": 1,
+    "face": -1,
+    "damage": 9,
+    "speed": 63,
+    "wind": 59,
+    "delay": 0
+   }
+  ],
+  "rng": 30354,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": 1,
+  "cd": 20,
+  "program": 32,
+  "rep": 2,
+  "group": 2
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": -2067,
+    "phase": 8,
+    "instance": 1,
+    "hp": 11,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 5,
+    "speed": 49,
+    "wind": 46,
+    "delay": 0
+   },
+   {
+    "id": 2,
+    "x": 3632,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 9,
+    "speed": 51,
+    "wind": 45,
+    "delay": 8
+   },
+   {
+    "id": 3,
+    "x": -4343,
+    "phase": 0,
+    "instance": 0,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": 1,
+    "damage": 9,
+    "speed": 48,
+    "wind": 61,
+    "delay": 5
+   },
+   {
+    "id": 4,
+    "x": -7424,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 0,
+    "face": 1,
+    "damage": 8,
+    "speed": 64,
+    "wind": 44,
+    "delay": 2
+   }
+  ],
+  "rng": 6232,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 8,
+  "program": 33,
+  "rep": 0,
+  "group": 3
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": -1916,
+    "phase": 7,
+    "instance": 1,
+    "hp": 11,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 6,
+    "speed": 63,
+    "wind": 45,
+    "delay": 0
+   },
+   {
+    "id": 2,
+    "x": 3900,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 9,
+    "speed": 48,
+    "wind": 46,
+    "delay": 8
+   },
+   {
+    "id": 3,
+    "x": -4308,
+    "phase": 0,
+    "instance": 0,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": 1,
+    "damage": 7,
+    "speed": 51,
+    "wind": 60,
+    "delay": 11
+   },
+   {
+    "id": 4,
+    "x": -7396,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 0,
+    "face": 1,
+    "damage": 5,
+    "speed": 48,
+    "wind": 45,
+    "delay": 5
+   }
+  ],
+  "rng": 86050,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 8,
+  "program": 33,
+  "rep": 1,
+  "group": 3
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": -2197,
+    "phase": 6,
+    "instance": 1,
+    "hp": 11,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 8,
+    "speed": 59,
+    "wind": 45,
+    "delay": 0
+   },
+   {
+    "id": 2,
+    "x": 3694,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 6,
+    "speed": 52,
+    "wind": 46,
+    "delay": 8
+   },
+   {
+    "id": 3,
+    "x": -4286,
+    "phase": 0,
+    "instance": 0,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": 1,
+    "damage": 6,
+    "speed": 58,
+    "wind": 60,
+    "delay": 8
+   },
+   {
+    "id": 4,
+    "x": -7513,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 0,
+    "face": 1,
+    "damage": 8,
+    "speed": 51,
+    "wind": 45,
+    "delay": 1
+   }
+  ],
+  "rng": 7451,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 8,
+  "program": 33,
+  "rep": 2,
+  "group": 3
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": -4030,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 5,
+    "speed": 52,
+    "wind": 45,
+    "delay": 2
+   },
+   {
+    "id": 2,
+    "x": -3920,
+    "phase": 0,
+    "instance": 0,
+    "hp": 13,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 9,
+    "speed": 49,
+    "wind": 44,
+    "delay": 4
+   },
+   {
+    "id": 3,
+    "x": -7187,
+    "phase": 44,
+    "instance": 1,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": 1,
+    "damage": 6,
+    "speed": 52,
+    "wind": 59,
+    "delay": 0
+   },
+   {
+    "id": 4,
+    "x": -5424,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 0,
+    "face": 1,
+    "damage": 8,
+    "speed": 52,
+    "wind": 46,
+    "delay": 3
+   }
+  ],
+  "rng": 59224,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": 1,
+  "cd": 26,
+  "program": 34,
+  "rep": 0,
+  "group": 4
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": -4017,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 8,
+    "speed": 63,
+    "wind": 44,
+    "delay": 2
+   },
+   {
+    "id": 2,
+    "x": -3930,
+    "phase": 0,
+    "instance": 0,
+    "hp": 13,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 8,
+    "speed": 49,
+    "wind": 44,
+    "delay": 11
+   },
+   {
+    "id": 3,
+    "x": -7119,
+    "phase": 41,
+    "instance": 1,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": 1,
+    "damage": 5,
+    "speed": 53,
+    "wind": 61,
+    "delay": 0
+   },
+   {
+    "id": 4,
+    "x": -5346,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 0,
+    "face": -1,
+    "damage": 6,
+    "speed": 61,
+    "wind": 44,
+    "delay": 3
+   }
+  ],
+  "rng": 27308,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": 1,
+  "cd": 26,
+  "program": 34,
+  "rep": 1,
+  "group": 4
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": -4091,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 8,
+    "speed": 57,
+    "wind": 45,
+    "delay": 7
+   },
+   {
+    "id": 2,
+    "x": -4147,
+    "phase": 0,
+    "instance": 0,
+    "hp": 13,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 8,
+    "speed": 55,
+    "wind": 44,
+    "delay": 7
+   },
+   {
+    "id": 3,
+    "x": -7284,
+    "phase": 41,
+    "instance": 1,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": 1,
+    "damage": 7,
+    "speed": 49,
+    "wind": 60,
+    "delay": 0
+   },
+   {
+    "id": 4,
+    "x": -5511,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 0,
+    "face": 1,
+    "damage": 9,
+    "speed": 59,
+    "wind": 45,
+    "delay": 9
+   }
+  ],
+  "rng": 30579,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": 1,
+  "cd": 26,
+  "program": 34,
+  "rep": 2,
+  "group": 4
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": 4111,
+    "phase": 0,
+    "instance": 0,
+    "hp": 41,
+    "family": 1,
+    "goal": 1,
+    "face": -1,
+    "damage": 9,
+    "speed": 48,
+    "wind": 44,
+    "delay": 5
+   },
+   {
+    "id": 2,
+    "x": -3454,
+    "phase": 0,
+    "instance": 0,
+    "hp": 41,
+    "family": 1,
+    "goal": 1,
+    "face": 1,
+    "damage": 9,
+    "speed": 62,
+    "wind": 44,
+    "delay": 4
+   },
+   {
+    "id": 3,
+    "x": 1035,
+    "phase": 42,
+    "instance": 1,
+    "hp": 41,
+    "family": 1,
+    "goal": 1,
+    "face": -1,
+    "damage": 8,
+    "speed": 62,
+    "wind": 44,
+    "delay": 0
+   },
+   {
+    "id": 4,
+    "x": 5384,
+    "phase": 0,
+    "instance": 0,
+    "hp": 41,
+    "family": 1,
+    "goal": 0,
+    "face": -1,
+    "damage": 6,
+    "speed": 50,
+    "wind": 45,
+    "delay": 5
+   }
+  ],
+  "rng": 33227,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": 1,
+  "cd": 20,
+  "program": 35,
+  "rep": 0,
+  "group": 5
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": 4165,
+    "phase": 0,
+    "instance": 0,
+    "hp": 41,
+    "family": 1,
+    "goal": 1,
+    "face": -1,
+    "damage": 8,
+    "speed": 49,
+    "wind": 46,
+    "delay": 10
+   },
+   {
+    "id": 2,
+    "x": -3358,
+    "phase": 0,
+    "instance": 0,
+    "hp": 41,
+    "family": 1,
+    "goal": 1,
+    "face": 1,
+    "damage": 9,
+    "speed": 49,
+    "wind": 45,
+    "delay": 1
+   },
+   {
+    "id": 3,
+    "x": 1179,
+    "phase": 43,
+    "instance": 1,
+    "hp": 41,
+    "family": 1,
+    "goal": 1,
+    "face": -1,
+    "damage": 9,
+    "speed": 60,
+    "wind": 44,
+    "delay": 0
+   },
+   {
+    "id": 4,
+    "x": 5489,
+    "phase": 0,
+    "instance": 0,
+    "hp": 41,
+    "family": 1,
+    "goal": 0,
+    "face": -1,
+    "damage": 6,
+    "speed": 63,
+    "wind": 44,
+    "delay": 2
+   }
+  ],
+  "rng": 16364,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": 1,
+  "cd": 20,
+  "program": 35,
+  "rep": 1,
+  "group": 5
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": 4021,
+    "phase": 0,
+    "instance": 0,
+    "hp": 41,
+    "family": 1,
+    "goal": 1,
+    "face": -1,
+    "damage": 8,
+    "speed": 53,
+    "wind": 45,
+    "delay": 6
+   },
+   {
+    "id": 2,
+    "x": -3557,
+    "phase": 0,
+    "instance": 0,
+    "hp": 41,
+    "family": 1,
+    "goal": 1,
+    "face": 1,
+    "damage": 5,
+    "speed": 48,
+    "wind": 44,
+    "delay": 1
+   },
+   {
+    "id": 3,
+    "x": 1131,
+    "phase": 41,
+    "instance": 1,
+    "hp": 41,
+    "family": 1,
+    "goal": 1,
+    "face": -1,
+    "damage": 6,
+    "speed": 52,
+    "wind": 46,
+    "delay": 0
+   },
+   {
+    "id": 4,
+    "x": 5319,
+    "phase": 0,
+    "instance": 0,
+    "hp": 41,
+    "family": 1,
+    "goal": 0,
+    "face": -1,
+    "damage": 7,
+    "speed": 59,
+    "wind": 46,
+    "delay": 0
+   }
+  ],
+  "rng": 90035,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": 1,
+  "cd": 20,
+  "program": 35,
+  "rep": 2,
+  "group": 5
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": 2454,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 5,
+    "speed": 59,
+    "wind": 46,
+    "delay": 0
+   },
+   {
+    "id": 2,
+    "x": 4077,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 5,
+    "speed": 53,
+    "wind": 44,
+    "delay": 2
+   },
+   {
+    "id": 3,
+    "x": 7083,
+    "phase": 0,
+    "instance": 0,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": -1,
+    "damage": 5,
+    "speed": 49,
+    "wind": 60,
+    "delay": 11
+   }
+  ],
+  "rng": 56561,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": 1,
+  "cd": 20,
+  "program": 36,
+  "rep": 0,
+  "group": 0
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": 2154,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 5,
+    "speed": 49,
+    "wind": 46,
+    "delay": 8
+   },
+   {
+    "id": 2,
+    "x": 4400,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 5,
+    "speed": 58,
+    "wind": 46,
+    "delay": 4
+   },
+   {
+    "id": 3,
+    "x": 7043,
+    "phase": 0,
+    "instance": 0,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": -1,
+    "damage": 7,
+    "speed": 52,
+    "wind": 61,
+    "delay": 6
+   }
+  ],
+  "rng": 33922,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": 1,
+  "cd": 20,
+  "program": 36,
+  "rep": 1,
+  "group": 0
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": 2333,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 9,
+    "speed": 58,
+    "wind": 45,
+    "delay": 6
+   },
+   {
+    "id": 2,
+    "x": 4173,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 7,
+    "speed": 62,
+    "wind": 45,
+    "delay": 2
+   },
+   {
+    "id": 3,
+    "x": 7156,
+    "phase": 0,
+    "instance": 0,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": -1,
+    "damage": 6,
+    "speed": 59,
+    "wind": 61,
+    "delay": 4
+   }
+  ],
+  "rng": 20031,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": 1,
+  "cd": 20,
+  "program": 36,
+  "rep": 2,
+  "group": 0
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": 2504,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 6,
+    "speed": 54,
+    "wind": 45,
+    "delay": 4
+   },
+   {
+    "id": 2,
+    "x": -4302,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 7,
+    "speed": 52,
+    "wind": 44,
+    "delay": 2
+   },
+   {
+    "id": 3,
+    "x": 4136,
+    "phase": 27,
+    "instance": 1,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": -1,
+    "damage": 6,
+    "speed": 48,
+    "wind": 61,
+    "delay": 0
+   }
+  ],
+  "rng": 19451,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": 1,
+  "cd": 8,
+  "program": 37,
+  "rep": 0,
+  "group": 1
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": 2586,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 9,
+    "speed": 60,
+    "wind": 45,
+    "delay": 4
+   },
+   {
+    "id": 2,
+    "x": -4207,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 5,
+    "speed": 64,
+    "wind": 45,
+    "delay": 10
+   },
+   {
+    "id": 3,
+    "x": 3890,
+    "phase": 27,
+    "instance": 1,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": -1,
+    "damage": 9,
+    "speed": 59,
+    "wind": 61,
+    "delay": 0
+   }
+  ],
+  "rng": 91665,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": 1,
+  "cd": 8,
+  "program": 37,
+  "rep": 1,
+  "group": 1
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": 2685,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 6,
+    "speed": 49,
+    "wind": 45,
+    "delay": 9
+   },
+   {
+    "id": 2,
+    "x": -4097,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 6,
+    "speed": 54,
+    "wind": 45,
+    "delay": 0
+   },
+   {
+    "id": 3,
+    "x": 4193,
+    "phase": 27,
+    "instance": 1,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": -1,
+    "damage": 5,
+    "speed": 51,
+    "wind": 59,
+    "delay": 0
+   }
+  ],
+  "rng": 40159,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": 1,
+  "cd": 8,
+  "program": 37,
+  "rep": 2,
+  "group": 1
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": -4095,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 6,
+    "speed": 64,
+    "wind": 46,
+    "delay": 7
+   },
+   {
+    "id": 2,
+    "x": -3473,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 6,
+    "speed": 56,
+    "wind": 44,
+    "delay": 9
+   },
+   {
+    "id": 3,
+    "x": 2584,
+    "phase": 33,
+    "instance": 1,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": -1,
+    "damage": 6,
+    "speed": 54,
+    "wind": 61,
+    "delay": 0
+   }
+  ],
+  "rng": 45685,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 8,
+  "program": 38,
+  "rep": 0,
+  "group": 2
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": -3834,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 6,
+    "speed": 61,
+    "wind": 46,
+    "delay": 10
+   },
+   {
+    "id": 2,
+    "x": -3694,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 5,
+    "speed": 59,
+    "wind": 45,
+    "delay": 3
+   },
+   {
+    "id": 3,
+    "x": 2264,
+    "phase": 35,
+    "instance": 1,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": -1,
+    "damage": 6,
+    "speed": 60,
+    "wind": 60,
+    "delay": 0
+   }
+  ],
+  "rng": 81959,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 8,
+  "program": 38,
+  "rep": 1,
+  "group": 2
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": -4020,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 7,
+    "speed": 51,
+    "wind": 44,
+    "delay": 2
+   },
+   {
+    "id": 2,
+    "x": -3545,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 9,
+    "speed": 55,
+    "wind": 46,
+    "delay": 8
+   },
+   {
+    "id": 3,
+    "x": 2373,
+    "phase": 35,
+    "instance": 1,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": -1,
+    "damage": 8,
+    "speed": 63,
+    "wind": 61,
+    "delay": 0
+   }
+  ],
+  "rng": 56072,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 8,
+  "program": 38,
+  "rep": 2,
+  "group": 2
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": -4140,
+    "phase": 0,
+    "instance": 0,
+    "hp": 8,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 9,
+    "speed": 49,
+    "wind": 44,
+    "delay": 9
+   },
+   {
+    "id": 2,
+    "x": 1746,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 9,
+    "speed": 56,
+    "wind": 45,
+    "delay": 4
+   },
+   {
+    "id": 3,
+    "x": -2207,
+    "phase": 0,
+    "instance": 0,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": 1,
+    "damage": 6,
+    "speed": 57,
+    "wind": 61,
+    "delay": 9
+   },
+   {
+    "id": 4,
+    "x": -6401,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 0,
+    "face": 1,
+    "damage": 9,
+    "speed": 58,
+    "wind": 46,
+    "delay": 4
+   }
+  ],
+  "rng": 590,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": 1,
+  "cd": 0,
+  "program": 39,
+  "rep": 0,
+  "group": 3
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": -4022,
+    "phase": 0,
+    "instance": 0,
+    "hp": 8,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 7,
+    "speed": 53,
+    "wind": 44,
+    "delay": 0
+   },
+   {
+    "id": 2,
+    "x": 1571,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 8,
+    "speed": 58,
+    "wind": 45,
+    "delay": 1
+   },
+   {
+    "id": 3,
+    "x": -2338,
+    "phase": 0,
+    "instance": 0,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": 1,
+    "damage": 7,
+    "speed": 50,
+    "wind": 61,
+    "delay": 0
+   },
+   {
+    "id": 4,
+    "x": -6256,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 0,
+    "face": 1,
+    "damage": 7,
+    "speed": 55,
+    "wind": 46,
+    "delay": 0
+   }
+  ],
+  "rng": 65881,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": 1,
+  "cd": 0,
+  "program": 39,
+  "rep": 1,
+  "group": 3
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": -4041,
+    "phase": 0,
+    "instance": 0,
+    "hp": 8,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 7,
+    "speed": 51,
+    "wind": 46,
+    "delay": 2
+   },
+   {
+    "id": 2,
+    "x": 1517,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 5,
+    "speed": 51,
+    "wind": 44,
+    "delay": 1
+   },
+   {
+    "id": 3,
+    "x": -2356,
+    "phase": 0,
+    "instance": 0,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": 1,
+    "damage": 6,
+    "speed": 49,
+    "wind": 59,
+    "delay": 8
+   },
+   {
+    "id": 4,
+    "x": -6525,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 0,
+    "face": 1,
+    "damage": 9,
+    "speed": 58,
+    "wind": 46,
+    "delay": 3
+   }
+  ],
+  "rng": 27496,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": 1,
+  "cd": 0,
+  "program": 39,
+  "rep": 2,
+  "group": 3
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": -2568,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 7,
+    "speed": 57,
+    "wind": 46,
+    "delay": 8
+   },
+   {
+    "id": 2,
+    "x": -2713,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 6,
+    "speed": 63,
+    "wind": 45,
+    "delay": 2
+   },
+   {
+    "id": 3,
+    "x": -7376,
+    "phase": 50,
+    "instance": 1,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": 1,
+    "damage": 6,
+    "speed": 63,
+    "wind": 61,
+    "delay": 0
+   },
+   {
+    "id": 4,
+    "x": -4887,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 0,
+    "face": 1,
+    "damage": 6,
+    "speed": 49,
+    "wind": 45,
+    "delay": 7
+   }
+  ],
+  "rng": 48917,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 16,
+  "program": 40,
+  "rep": 0,
+  "group": 4
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": -2873,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 8,
+    "speed": 59,
+    "wind": 46,
+    "delay": 3
+   },
+   {
+    "id": 2,
+    "x": -2735,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 5,
+    "speed": 51,
+    "wind": 45,
+    "delay": 4
+   },
+   {
+    "id": 3,
+    "x": -7294,
+    "phase": 51,
+    "instance": 1,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": 1,
+    "damage": 7,
+    "speed": 55,
+    "wind": 59,
+    "delay": 0
+   },
+   {
+    "id": 4,
+    "x": -5056,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 0,
+    "face": 1,
+    "damage": 6,
+    "speed": 63,
+    "wind": 44,
+    "delay": 7
+   }
+  ],
+  "rng": 20266,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 16,
+  "program": 40,
+  "rep": 1,
+  "group": 4
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": -2623,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 5,
+    "speed": 64,
+    "wind": 44,
+    "delay": 10
+   },
+   {
+    "id": 2,
+    "x": -2693,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 9,
+    "speed": 49,
+    "wind": 45,
+    "delay": 5
+   },
+   {
+    "id": 3,
+    "x": -7330,
+    "phase": 50,
+    "instance": 1,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": 1,
+    "damage": 7,
+    "speed": 60,
+    "wind": 61,
+    "delay": 0
+   },
+   {
+    "id": 4,
+    "x": -4939,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 0,
+    "face": 1,
+    "damage": 7,
+    "speed": 53,
+    "wind": 45,
+    "delay": 9
+   }
+  ],
+  "rng": 43741,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 16,
+  "program": 40,
+  "rep": 2,
+  "group": 4
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": 1744,
+    "phase": 0,
+    "instance": 0,
+    "hp": 41,
+    "family": 1,
+    "goal": 1,
+    "face": -1,
+    "damage": 9,
+    "speed": 54,
+    "wind": 45,
+    "delay": 1
+   },
+   {
+    "id": 2,
+    "x": -4206,
+    "phase": 0,
+    "instance": 0,
+    "hp": 41,
+    "family": 1,
+    "goal": 1,
+    "face": 1,
+    "damage": 7,
+    "speed": 58,
+    "wind": 45,
+    "delay": 3
+   },
+   {
+    "id": 3,
+    "x": 3173,
+    "phase": 0,
+    "instance": 0,
+    "hp": 18,
+    "family": 1,
+    "goal": 1,
+    "face": -1,
+    "damage": 8,
+    "speed": 60,
+    "wind": 45,
+    "delay": 7
+   },
+   {
+    "id": 4,
+    "x": 6109,
+    "phase": 0,
+    "instance": 0,
+    "hp": 41,
+    "family": 1,
+    "goal": 0,
+    "face": -1,
+    "damage": 8,
+    "speed": 54,
+    "wind": 46,
+    "delay": 10
+   }
+  ],
+  "rng": 48370,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 38,
+  "program": 41,
+  "rep": 0,
+  "group": 5
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": 1702,
+    "phase": 0,
+    "instance": 0,
+    "hp": 41,
+    "family": 1,
+    "goal": 1,
+    "face": -1,
+    "damage": 5,
+    "speed": 52,
+    "wind": 45,
+    "delay": 5
+   },
+   {
+    "id": 2,
+    "x": -4090,
+    "phase": 0,
+    "instance": 0,
+    "hp": 41,
+    "family": 1,
+    "goal": 1,
+    "face": 1,
+    "damage": 5,
+    "speed": 62,
+    "wind": 44,
+    "delay": 11
+   },
+   {
+    "id": 3,
+    "x": 3407,
+    "phase": 0,
+    "instance": 0,
+    "hp": 18,
+    "family": 1,
+    "goal": 1,
+    "face": -1,
+    "damage": 6,
+    "speed": 57,
+    "wind": 45,
+    "delay": 0
+   },
+   {
+    "id": 4,
+    "x": 6076,
+    "phase": 0,
+    "instance": 0,
+    "hp": 41,
+    "family": 1,
+    "goal": 0,
+    "face": -1,
+    "damage": 6,
+    "speed": 48,
+    "wind": 44,
+    "delay": 2
+   }
+  ],
+  "rng": 13696,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 38,
+  "program": 41,
+  "rep": 1,
+  "group": 5
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": 1639,
+    "phase": 0,
+    "instance": 0,
+    "hp": 41,
+    "family": 1,
+    "goal": 1,
+    "face": -1,
+    "damage": 9,
+    "speed": 53,
+    "wind": 46,
+    "delay": 2
+   },
+   {
+    "id": 2,
+    "x": -4036,
+    "phase": 0,
+    "instance": 0,
+    "hp": 41,
+    "family": 1,
+    "goal": 1,
+    "face": 1,
+    "damage": 8,
+    "speed": 63,
+    "wind": 46,
+    "delay": 7
+   },
+   {
+    "id": 3,
+    "x": 3137,
+    "phase": 0,
+    "instance": 0,
+    "hp": 18,
+    "family": 1,
+    "goal": 1,
+    "face": 1,
+    "damage": 7,
+    "speed": 49,
+    "wind": 45,
+    "delay": 2
+   },
+   {
+    "id": 4,
+    "x": 6152,
+    "phase": 0,
+    "instance": 0,
+    "hp": 41,
+    "family": 1,
+    "goal": 0,
+    "face": -1,
+    "damage": 8,
+    "speed": 60,
+    "wind": 46,
+    "delay": 4
+   }
+  ],
+  "rng": 30805,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 38,
+  "program": 41,
+  "rep": 2,
+  "group": 5
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": -3400,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 8,
+    "speed": 50,
+    "wind": 46,
+    "delay": 10
+   },
+   {
+    "id": 2,
+    "x": -5182,
+    "phase": 0,
+    "instance": 0,
+    "hp": 14,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 7,
+    "speed": 49,
+    "wind": 44,
+    "delay": 11
+   },
+   {
+    "id": 3,
+    "x": -4531,
+    "phase": 0,
+    "instance": 0,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": 1,
+    "damage": 7,
+    "speed": 50,
+    "wind": 61,
+    "delay": 4
+   }
+  ],
+  "rng": 48501,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 8,
+  "program": 42,
+  "rep": 0,
+  "group": 0
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": -3276,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 9,
+    "speed": 60,
+    "wind": 44,
+    "delay": 4
+   },
+   {
+    "id": 2,
+    "x": -5213,
+    "phase": 0,
+    "instance": 0,
+    "hp": 14,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 6,
+    "speed": 50,
+    "wind": 45,
+    "delay": 1
+   },
+   {
+    "id": 3,
+    "x": -4599,
+    "phase": 0,
+    "instance": 0,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": 1,
+    "damage": 7,
+    "speed": 50,
+    "wind": 59,
+    "delay": 4
+   }
+  ],
+  "rng": 83313,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 8,
+  "program": 42,
+  "rep": 1,
+  "group": 0
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": -3551,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 7,
+    "speed": 54,
+    "wind": 45,
+    "delay": 9
+   },
+   {
+    "id": 2,
+    "x": -5117,
+    "phase": 0,
+    "instance": 0,
+    "hp": 14,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 9,
+    "speed": 49,
+    "wind": 44,
+    "delay": 6
+   },
+   {
+    "id": 3,
+    "x": -4464,
+    "phase": 0,
+    "instance": 0,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": 1,
+    "damage": 5,
+    "speed": 62,
+    "wind": 59,
+    "delay": 8
+   }
+  ],
+  "rng": 5500,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 8,
+  "program": 42,
+  "rep": 2,
+  "group": 0
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": 840,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 6,
+    "speed": 52,
+    "wind": 44,
+    "delay": 2
+   },
+   {
+    "id": 2,
+    "x": -4082,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 8,
+    "speed": 63,
+    "wind": 44,
+    "delay": 3
+   },
+   {
+    "id": 3,
+    "x": 2825,
+    "phase": 56,
+    "instance": 1,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": -1,
+    "damage": 6,
+    "speed": 49,
+    "wind": 61,
+    "delay": 0
+   }
+  ],
+  "rng": 66269,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": 1,
+  "cd": 8,
+  "program": 43,
+  "rep": 0,
+  "group": 1
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": 1122,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 6,
+    "speed": 61,
+    "wind": 45,
+    "delay": 10
+   },
+   {
+    "id": 2,
+    "x": -4381,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 9,
+    "speed": 52,
+    "wind": 46,
+    "delay": 7
+   },
+   {
+    "id": 3,
+    "x": 3001,
+    "phase": 57,
+    "instance": 1,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": -1,
+    "damage": 5,
+    "speed": 55,
+    "wind": 59,
+    "delay": 0
+   }
+  ],
+  "rng": 33356,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": 1,
+  "cd": 8,
+  "program": 43,
+  "rep": 1,
+  "group": 1
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": 1060,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 9,
+    "speed": 59,
+    "wind": 45,
+    "delay": 2
+   },
+   {
+    "id": 2,
+    "x": -4412,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 9,
+    "speed": 62,
+    "wind": 45,
+    "delay": 6
+   },
+   {
+    "id": 3,
+    "x": 2975,
+    "phase": 58,
+    "instance": 1,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": -1,
+    "damage": 9,
+    "speed": 59,
+    "wind": 60,
+    "delay": 0
+   }
+  ],
+  "rng": 84839,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": 1,
+  "cd": 8,
+  "program": 43,
+  "rep": 2,
+  "group": 1
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": -1484,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 7,
+    "speed": 53,
+    "wind": 44,
+    "delay": 9
+   },
+   {
+    "id": 2,
+    "x": -4185,
+    "phase": 0,
+    "instance": 0,
+    "hp": 30,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 5,
+    "speed": 64,
+    "wind": 46,
+    "delay": 1
+   },
+   {
+    "id": 3,
+    "x": 1932,
+    "phase": 51,
+    "instance": 1,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": -1,
+    "damage": 5,
+    "speed": 55,
+    "wind": 60,
+    "delay": 0
+   }
+  ],
+  "rng": 39091,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 20,
+  "program": 44,
+  "rep": 0,
+  "group": 2
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": -1450,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 5,
+    "speed": 59,
+    "wind": 46,
+    "delay": 9
+   },
+   {
+    "id": 2,
+    "x": -4475,
+    "phase": 0,
+    "instance": 0,
+    "hp": 30,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 5,
+    "speed": 59,
+    "wind": 46,
+    "delay": 8
+   },
+   {
+    "id": 3,
+    "x": 2189,
+    "phase": 54,
+    "instance": 1,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": -1,
+    "damage": 9,
+    "speed": 62,
+    "wind": 60,
+    "delay": 0
+   }
+  ],
+  "rng": 75942,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 20,
+  "program": 44,
+  "rep": 1,
+  "group": 2
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": -1773,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 5,
+    "speed": 61,
+    "wind": 44,
+    "delay": 0
+   },
+   {
+    "id": 2,
+    "x": -4454,
+    "phase": 0,
+    "instance": 0,
+    "hp": 30,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 7,
+    "speed": 64,
+    "wind": 46,
+    "delay": 11
+   },
+   {
+    "id": 3,
+    "x": 1909,
+    "phase": 51,
+    "instance": 1,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": 1,
+    "damage": 6,
+    "speed": 63,
+    "wind": 61,
+    "delay": 0
+   }
+  ],
+  "rng": 60576,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 20,
+  "program": 44,
+  "rep": 2,
+  "group": 2
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": 2287,
+    "phase": 0,
+    "instance": 0,
+    "hp": 4,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 6,
+    "speed": 49,
+    "wind": 44,
+    "delay": 1
+   },
+   {
+    "id": 2,
+    "x": -2949,
+    "phase": 0,
+    "instance": 0,
+    "hp": 13,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 9,
+    "speed": 57,
+    "wind": 46,
+    "delay": 11
+   },
+   {
+    "id": 3,
+    "x": 7230,
+    "phase": 0,
+    "instance": 0,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": -1,
+    "damage": 5,
+    "speed": 61,
+    "wind": 61,
+    "delay": 8
+   },
+   {
+    "id": 4,
+    "x": 7061,
+    "phase": 0,
+    "instance": 0,
+    "hp": 23,
+    "family": 2,
+    "goal": 0,
+    "face": -1,
+    "damage": 6,
+    "speed": 61,
+    "wind": 44,
+    "delay": 6
+   }
+  ],
+  "rng": 45856,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 0,
+  "program": 45,
+  "rep": 0,
+  "group": 3
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": 2526,
+    "phase": 0,
+    "instance": 0,
+    "hp": 4,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 9,
+    "speed": 63,
+    "wind": 44,
+    "delay": 6
+   },
+   {
+    "id": 2,
+    "x": -2897,
+    "phase": 0,
+    "instance": 0,
+    "hp": 13,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 7,
+    "speed": 52,
+    "wind": 45,
+    "delay": 8
+   },
+   {
+    "id": 3,
+    "x": 7311,
+    "phase": 0,
+    "instance": 0,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": 1,
+    "damage": 7,
+    "speed": 60,
+    "wind": 60,
+    "delay": 9
+   },
+   {
+    "id": 4,
+    "x": 6978,
+    "phase": 0,
+    "instance": 0,
+    "hp": 23,
+    "family": 2,
+    "goal": 0,
+    "face": -1,
+    "damage": 5,
+    "speed": 53,
+    "wind": 46,
+    "delay": 3
+   }
+  ],
+  "rng": 60705,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 0,
+  "program": 45,
+  "rep": 1,
+  "group": 3
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": 2289,
+    "phase": 0,
+    "instance": 0,
+    "hp": 4,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 7,
+    "speed": 63,
+    "wind": 46,
+    "delay": 3
+   },
+   {
+    "id": 2,
+    "x": -2884,
+    "phase": 0,
+    "instance": 0,
+    "hp": 13,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 9,
+    "speed": 64,
+    "wind": 45,
+    "delay": 7
+   },
+   {
+    "id": 3,
+    "x": 7092,
+    "phase": 0,
+    "instance": 0,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": -1,
+    "damage": 9,
+    "speed": 64,
+    "wind": 59,
+    "delay": 5
+   },
+   {
+    "id": 4,
+    "x": 6972,
+    "phase": 0,
+    "instance": 0,
+    "hp": 23,
+    "family": 2,
+    "goal": 0,
+    "face": -1,
+    "damage": 9,
+    "speed": 50,
+    "wind": 46,
+    "delay": 5
+   }
+  ],
+  "rng": 17743,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 0,
+  "program": 45,
+  "rep": 2,
+  "group": 3
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": -890,
+    "phase": 10,
+    "instance": 1,
+    "hp": 10,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 5,
+    "speed": 60,
+    "wind": 45,
+    "delay": 0
+   },
+   {
+    "id": 2,
+    "x": -4093,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 5,
+    "speed": 51,
+    "wind": 45,
+    "delay": 6
+   },
+   {
+    "id": 3,
+    "x": -5347,
+    "phase": 27,
+    "instance": 1,
+    "hp": 19,
+    "family": 3,
+    "goal": 1,
+    "face": 1,
+    "damage": 7,
+    "speed": 57,
+    "wind": 61,
+    "delay": 0
+   },
+   {
+    "id": 4,
+    "x": -4946,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 0,
+    "face": 1,
+    "damage": 8,
+    "speed": 58,
+    "wind": 46,
+    "delay": 3
+   }
+  ],
+  "rng": 74467,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 33,
+  "program": 46,
+  "rep": 0,
+  "group": 4
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": -932,
+    "phase": 7,
+    "instance": 1,
+    "hp": 10,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 8,
+    "speed": 56,
+    "wind": 45,
+    "delay": 0
+   },
+   {
+    "id": 2,
+    "x": -4197,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 7,
+    "speed": 49,
+    "wind": 44,
+    "delay": 7
+   },
+   {
+    "id": 3,
+    "x": -5139,
+    "phase": 26,
+    "instance": 1,
+    "hp": 19,
+    "family": 3,
+    "goal": 1,
+    "face": 1,
+    "damage": 6,
+    "speed": 60,
+    "wind": 60,
+    "delay": 0
+   },
+   {
+    "id": 4,
+    "x": -4885,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 0,
+    "face": 1,
+    "damage": 6,
+    "speed": 62,
+    "wind": 46,
+    "delay": 0
+   }
+  ],
+  "rng": 42396,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 33,
+  "program": 46,
+  "rep": 1,
+  "group": 4
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": -938,
+    "phase": 7,
+    "instance": 1,
+    "hp": 10,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 6,
+    "speed": 59,
+    "wind": 45,
+    "delay": 0
+   },
+   {
+    "id": 2,
+    "x": -3931,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 7,
+    "speed": 51,
+    "wind": 45,
+    "delay": 2
+   },
+   {
+    "id": 3,
+    "x": -5256,
+    "phase": 25,
+    "instance": 1,
+    "hp": 19,
+    "family": 3,
+    "goal": 1,
+    "face": 1,
+    "damage": 8,
+    "speed": 50,
+    "wind": 61,
+    "delay": 0
+   },
+   {
+    "id": 4,
+    "x": -4983,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 0,
+    "face": 1,
+    "damage": 8,
+    "speed": 50,
+    "wind": 45,
+    "delay": 9
+   }
+  ],
+  "rng": 68862,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 33,
+  "program": 46,
+  "rep": 2,
+  "group": 4
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": -4511,
+    "phase": 0,
+    "instance": 0,
+    "hp": 41,
+    "family": 1,
+    "goal": 1,
+    "face": 1,
+    "damage": 6,
+    "speed": 60,
+    "wind": 46,
+    "delay": 10
+   },
+   {
+    "id": 2,
+    "x": 1757,
+    "phase": 3,
+    "instance": 1,
+    "hp": 41,
+    "family": 1,
+    "goal": 1,
+    "face": -1,
+    "damage": 7,
+    "speed": 57,
+    "wind": 44,
+    "delay": 0
+   },
+   {
+    "id": 3,
+    "x": -3328,
+    "phase": 0,
+    "instance": 0,
+    "hp": 41,
+    "family": 1,
+    "goal": 1,
+    "face": 1,
+    "damage": 8,
+    "speed": 55,
+    "wind": 46,
+    "delay": 5
+   },
+   {
+    "id": 4,
+    "x": -5531,
+    "phase": 0,
+    "instance": 0,
+    "hp": 20,
+    "family": 1,
+    "goal": 0,
+    "face": 1,
+    "damage": 6,
+    "speed": 49,
+    "wind": 44,
+    "delay": 5
+   }
+  ],
+  "rng": 41916,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 8,
+  "program": 47,
+  "rep": 0,
+  "group": 5
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": -4361,
+    "phase": 0,
+    "instance": 0,
+    "hp": 41,
+    "family": 1,
+    "goal": 1,
+    "face": 1,
+    "damage": 8,
+    "speed": 63,
+    "wind": 44,
+    "delay": 10
+   },
+   {
+    "id": 2,
+    "x": 1759,
+    "phase": 6,
+    "instance": 1,
+    "hp": 41,
+    "family": 1,
+    "goal": 1,
+    "face": -1,
+    "damage": 7,
+    "speed": 59,
+    "wind": 44,
+    "delay": 0
+   },
+   {
+    "id": 3,
+    "x": -3179,
+    "phase": 0,
+    "instance": 0,
+    "hp": 41,
+    "family": 1,
+    "goal": 1,
+    "face": 1,
+    "damage": 9,
+    "speed": 50,
+    "wind": 45,
+    "delay": 7
+   },
+   {
+    "id": 4,
+    "x": -5639,
+    "phase": 0,
+    "instance": 0,
+    "hp": 20,
+    "family": 1,
+    "goal": 0,
+    "face": 1,
+    "damage": 8,
+    "speed": 57,
+    "wind": 46,
+    "delay": 11
+   }
+  ],
+  "rng": 15114,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 8,
+  "program": 47,
+  "rep": 1,
+  "group": 5
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": -4546,
+    "phase": 0,
+    "instance": 0,
+    "hp": 41,
+    "family": 1,
+    "goal": 1,
+    "face": 1,
+    "damage": 9,
+    "speed": 57,
+    "wind": 44,
+    "delay": 3
+   },
+   {
+    "id": 2,
+    "x": 1659,
+    "phase": 6,
+    "instance": 1,
+    "hp": 41,
+    "family": 1,
+    "goal": 1,
+    "face": -1,
+    "damage": 7,
+    "speed": 64,
+    "wind": 44,
+    "delay": 0
+   },
+   {
+    "id": 3,
+    "x": -3240,
+    "phase": 0,
+    "instance": 0,
+    "hp": 41,
+    "family": 1,
+    "goal": 1,
+    "face": 1,
+    "damage": 5,
+    "speed": 64,
+    "wind": 45,
+    "delay": 2
+   },
+   {
+    "id": 4,
+    "x": -5710,
+    "phase": 0,
+    "instance": 0,
+    "hp": 20,
+    "family": 1,
+    "goal": 0,
+    "face": 1,
+    "damage": 9,
+    "speed": 49,
+    "wind": 45,
+    "delay": 6
+   }
+  ],
+  "rng": 71617,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 8,
+  "program": 47,
+  "rep": 2,
+  "group": 5
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": -2632,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 9,
+    "speed": 56,
+    "wind": 44,
+    "delay": 7
+   },
+   {
+    "id": 2,
+    "x": -2333,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 9,
+    "speed": 63,
+    "wind": 45,
+    "delay": 10
+   },
+   {
+    "id": 3,
+    "x": -4097,
+    "phase": 0,
+    "instance": 0,
+    "hp": 7,
+    "family": 3,
+    "goal": 1,
+    "face": 1,
+    "damage": 9,
+    "speed": 59,
+    "wind": 59,
+    "delay": 0
+   }
+  ],
+  "rng": 56005,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 8,
+  "program": 48,
+  "rep": 0,
+  "group": 0
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": -2509,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 7,
+    "speed": 62,
+    "wind": 45,
+    "delay": 4
+   },
+   {
+    "id": 2,
+    "x": -2434,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 5,
+    "speed": 62,
+    "wind": 46,
+    "delay": 8
+   },
+   {
+    "id": 3,
+    "x": -4021,
+    "phase": 0,
+    "instance": 0,
+    "hp": 7,
+    "family": 3,
+    "goal": 1,
+    "face": 1,
+    "damage": 7,
+    "speed": 56,
+    "wind": 60,
+    "delay": 9
+   }
+  ],
+  "rng": 56509,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 8,
+  "program": 48,
+  "rep": 1,
+  "group": 0
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": -2733,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 7,
+    "speed": 50,
+    "wind": 45,
+    "delay": 11
+   },
+   {
+    "id": 2,
+    "x": -2510,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 5,
+    "speed": 56,
+    "wind": 44,
+    "delay": 1
+   },
+   {
+    "id": 3,
+    "x": -4175,
+    "phase": 0,
+    "instance": 0,
+    "hp": 7,
+    "family": 3,
+    "goal": 1,
+    "face": 1,
+    "damage": 7,
+    "speed": 48,
+    "wind": 61,
+    "delay": 0
+   }
+  ],
+  "rng": 39815,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 8,
+  "program": 48,
+  "rep": 2,
+  "group": 0
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": 1876,
+    "phase": 0,
+    "instance": 0,
+    "hp": 25,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 9,
+    "speed": 48,
+    "wind": 45,
+    "delay": 6
+   },
+   {
+    "id": 2,
+    "x": -1824,
+    "phase": 34,
+    "instance": 1,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 7,
+    "speed": 59,
+    "wind": 45,
+    "delay": 0
+   },
+   {
+    "id": 3,
+    "x": 6624,
+    "phase": 18,
+    "instance": 1,
+    "hp": 20,
+    "family": 3,
+    "goal": 1,
+    "face": -1,
+    "damage": 8,
+    "speed": 51,
+    "wind": 59,
+    "delay": 0
+   }
+  ],
+  "rng": 2608,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 20,
+  "program": 49,
+  "rep": 0,
+  "group": 1
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": 1747,
+    "phase": 0,
+    "instance": 0,
+    "hp": 25,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 6,
+    "speed": 50,
+    "wind": 45,
+    "delay": 10
+   },
+   {
+    "id": 2,
+    "x": -1811,
+    "phase": 37,
+    "instance": 1,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 9,
+    "speed": 58,
+    "wind": 44,
+    "delay": 0
+   },
+   {
+    "id": 3,
+    "x": 6827,
+    "phase": 15,
+    "instance": 1,
+    "hp": 20,
+    "family": 3,
+    "goal": 1,
+    "face": -1,
+    "damage": 8,
+    "speed": 55,
+    "wind": 59,
+    "delay": 0
+   }
+  ],
+  "rng": 5389,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 20,
+  "program": 49,
+  "rep": 1,
+  "group": 1
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": 1657,
+    "phase": 0,
+    "instance": 0,
+    "hp": 25,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 8,
+    "speed": 59,
+    "wind": 46,
+    "delay": 1
+   },
+   {
+    "id": 2,
+    "x": -2003,
+    "phase": 37,
+    "instance": 1,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 6,
+    "speed": 58,
+    "wind": 44,
+    "delay": 0
+   },
+   {
+    "id": 3,
+    "x": 6782,
+    "phase": 18,
+    "instance": 1,
+    "hp": 20,
+    "family": 3,
+    "goal": 1,
+    "face": -1,
+    "damage": 7,
+    "speed": 62,
+    "wind": 60,
+    "delay": 0
+   }
+  ],
+  "rng": 53483,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 20,
+  "program": 49,
+  "rep": 2,
+  "group": 1
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": -3677,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 9,
+    "speed": 62,
+    "wind": 44,
+    "delay": 8
+   },
+   {
+    "id": 2,
+    "x": -3268,
+    "phase": 0,
+    "instance": 0,
+    "hp": 23,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 5,
+    "speed": 51,
+    "wind": 46,
+    "delay": 7
+   },
+   {
+    "id": 3,
+    "x": 2061,
+    "phase": 12,
+    "instance": 1,
+    "hp": 12,
+    "family": 3,
+    "goal": 1,
+    "face": -1,
+    "damage": 5,
+    "speed": 50,
+    "wind": 61,
+    "delay": 0
+   }
+  ],
+  "rng": 3945,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 0,
+  "program": 50,
+  "rep": 0,
+  "group": 2
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": -3641,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 6,
+    "speed": 62,
+    "wind": 45,
+    "delay": 11
+   },
+   {
+    "id": 2,
+    "x": -3464,
+    "phase": 0,
+    "instance": 0,
+    "hp": 23,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 8,
+    "speed": 61,
+    "wind": 44,
+    "delay": 3
+   },
+   {
+    "id": 3,
+    "x": 2088,
+    "phase": 10,
+    "instance": 1,
+    "hp": 12,
+    "family": 3,
+    "goal": 1,
+    "face": -1,
+    "damage": 7,
+    "speed": 49,
+    "wind": 60,
+    "delay": 0
+   }
+  ],
+  "rng": 42273,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 0,
+  "program": 50,
+  "rep": 1,
+  "group": 2
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": -3659,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 6,
+    "speed": 60,
+    "wind": 45,
+    "delay": 4
+   },
+   {
+    "id": 2,
+    "x": -3495,
+    "phase": 0,
+    "instance": 0,
+    "hp": 23,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 6,
+    "speed": 64,
+    "wind": 44,
+    "delay": 1
+   },
+   {
+    "id": 3,
+    "x": 1961,
+    "phase": 9,
+    "instance": 1,
+    "hp": 12,
+    "family": 3,
+    "goal": 1,
+    "face": -1,
+    "damage": 9,
+    "speed": 48,
+    "wind": 60,
+    "delay": 0
+   }
+  ],
+  "rng": 72161,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 0,
+  "program": 50,
+  "rep": 2,
+  "group": 2
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": 3709,
+    "phase": 0,
+    "instance": 0,
+    "hp": 9,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 5,
+    "speed": 48,
+    "wind": 44,
+    "delay": 7
+   },
+   {
+    "id": 2,
+    "x": -825,
+    "phase": 36,
+    "instance": 1,
+    "hp": 15,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 5,
+    "speed": 48,
+    "wind": 46,
+    "delay": 0
+   },
+   {
+    "id": 3,
+    "x": 7437,
+    "phase": 0,
+    "instance": 0,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": -1,
+    "damage": 6,
+    "speed": 61,
+    "wind": 60,
+    "delay": 3
+   },
+   {
+    "id": 4,
+    "x": 5630,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 0,
+    "face": 1,
+    "damage": 7,
+    "speed": 49,
+    "wind": 46,
+    "delay": 2
+   }
+  ],
+  "rng": 90851,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 20,
+  "program": 51,
+  "rep": 0,
+  "group": 3
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": 3521,
+    "phase": 0,
+    "instance": 0,
+    "hp": 9,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 7,
+    "speed": 52,
+    "wind": 46,
+    "delay": 6
+   },
+   {
+    "id": 2,
+    "x": -1055,
+    "phase": 33,
+    "instance": 1,
+    "hp": 15,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 5,
+    "speed": 63,
+    "wind": 44,
+    "delay": 0
+   },
+   {
+    "id": 3,
+    "x": 7442,
+    "phase": 0,
+    "instance": 0,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": -1,
+    "damage": 7,
+    "speed": 53,
+    "wind": 60,
+    "delay": 9
+   },
+   {
+    "id": 4,
+    "x": 5569,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 0,
+    "face": 1,
+    "damage": 7,
+    "speed": 61,
+    "wind": 46,
+    "delay": 4
+   }
+  ],
+  "rng": 42808,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 20,
+  "program": 51,
+  "rep": 1,
+  "group": 3
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": 3764,
+    "phase": 0,
+    "instance": 0,
+    "hp": 9,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 7,
+    "speed": 48,
+    "wind": 45,
+    "delay": 1
+   },
+   {
+    "id": 2,
+    "x": -1090,
+    "phase": 34,
+    "instance": 1,
+    "hp": 15,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 7,
+    "speed": 63,
+    "wind": 44,
+    "delay": 0
+   },
+   {
+    "id": 3,
+    "x": 7483,
+    "phase": 0,
+    "instance": 0,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": -1,
+    "damage": 9,
+    "speed": 48,
+    "wind": 60,
+    "delay": 1
+   },
+   {
+    "id": 4,
+    "x": 5730,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 0,
+    "face": 1,
+    "damage": 6,
+    "speed": 64,
+    "wind": 46,
+    "delay": 0
+   }
+  ],
+  "rng": 65844,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 20,
+  "program": 51,
+  "rep": 2,
+  "group": 3
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": -3853,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 7,
+    "speed": 53,
+    "wind": 45,
+    "delay": 6
+   },
+   {
+    "id": 2,
+    "x": -2192,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 6,
+    "speed": 59,
+    "wind": 46,
+    "delay": 0
+   },
+   {
+    "id": 3,
+    "x": -3720,
+    "phase": 17,
+    "instance": 1,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": 1,
+    "damage": 5,
+    "speed": 55,
+    "wind": 59,
+    "delay": 0
+   },
+   {
+    "id": 4,
+    "x": -6120,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 0,
+    "face": 1,
+    "damage": 6,
+    "speed": 53,
+    "wind": 44,
+    "delay": 11
+   }
+  ],
+  "rng": 79941,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": 1,
+  "cd": 16,
+  "program": 52,
+  "rep": 0,
+  "group": 4
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": -3799,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 5,
+    "speed": 48,
+    "wind": 45,
+    "delay": 1
+   },
+   {
+    "id": 2,
+    "x": -2319,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 8,
+    "speed": 61,
+    "wind": 45,
+    "delay": 3
+   },
+   {
+    "id": 3,
+    "x": -3774,
+    "phase": 18,
+    "instance": 1,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": 1,
+    "damage": 8,
+    "speed": 63,
+    "wind": 59,
+    "delay": 0
+   },
+   {
+    "id": 4,
+    "x": -6256,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 0,
+    "face": 1,
+    "damage": 9,
+    "speed": 56,
+    "wind": 44,
+    "delay": 9
+   }
+  ],
+  "rng": 12158,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": 1,
+  "cd": 16,
+  "program": 52,
+  "rep": 1,
+  "group": 4
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": -3831,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 5,
+    "speed": 54,
+    "wind": 46,
+    "delay": 7
+   },
+   {
+    "id": 2,
+    "x": -2120,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 6,
+    "speed": 50,
+    "wind": 45,
+    "delay": 6
+   },
+   {
+    "id": 3,
+    "x": -3840,
+    "phase": 14,
+    "instance": 1,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": 1,
+    "damage": 7,
+    "speed": 62,
+    "wind": 61,
+    "delay": 0
+   },
+   {
+    "id": 4,
+    "x": -6336,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 0,
+    "face": 1,
+    "damage": 9,
+    "speed": 51,
+    "wind": 45,
+    "delay": 5
+   }
+  ],
+  "rng": 91229,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": 1,
+  "cd": 16,
+  "program": 52,
+  "rep": 2,
+  "group": 4
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": 4151,
+    "phase": 0,
+    "instance": 0,
+    "hp": 41,
+    "family": 1,
+    "goal": 1,
+    "face": -1,
+    "damage": 9,
+    "speed": 50,
+    "wind": 44,
+    "delay": 9
+   },
+   {
+    "id": 2,
+    "x": -4386,
+    "phase": 0,
+    "instance": 0,
+    "hp": 41,
+    "family": 1,
+    "goal": 1,
+    "face": 1,
+    "damage": 9,
+    "speed": 54,
+    "wind": 46,
+    "delay": 1
+   },
+   {
+    "id": 3,
+    "x": 3354,
+    "phase": 0,
+    "instance": 0,
+    "hp": 41,
+    "family": 1,
+    "goal": 1,
+    "face": -1,
+    "damage": 8,
+    "speed": 64,
+    "wind": 46,
+    "delay": 7
+   },
+   {
+    "id": 4,
+    "x": 6476,
+    "phase": 0,
+    "instance": 0,
+    "hp": 41,
+    "family": 1,
+    "goal": 0,
+    "face": -1,
+    "damage": 9,
+    "speed": 54,
+    "wind": 45,
+    "delay": 0
+   }
+  ],
+  "rng": 14579,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 38,
+  "program": 53,
+  "rep": 0,
+  "group": 5
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": 4283,
+    "phase": 0,
+    "instance": 0,
+    "hp": 41,
+    "family": 1,
+    "goal": 1,
+    "face": -1,
+    "damage": 5,
+    "speed": 51,
+    "wind": 46,
+    "delay": 7
+   },
+   {
+    "id": 2,
+    "x": -4221,
+    "phase": 0,
+    "instance": 0,
+    "hp": 41,
+    "family": 1,
+    "goal": 1,
+    "face": 1,
+    "damage": 5,
+    "speed": 49,
+    "wind": 46,
+    "delay": 6
+   },
+   {
+    "id": 3,
+    "x": 3334,
+    "phase": 0,
+    "instance": 0,
+    "hp": 41,
+    "family": 1,
+    "goal": 1,
+    "face": -1,
+    "damage": 9,
+    "speed": 55,
+    "wind": 44,
+    "delay": 9
+   },
+   {
+    "id": 4,
+    "x": 6572,
+    "phase": 0,
+    "instance": 0,
+    "hp": 41,
+    "family": 1,
+    "goal": 0,
+    "face": -1,
+    "damage": 8,
+    "speed": 63,
+    "wind": 44,
+    "delay": 10
+   }
+  ],
+  "rng": 63545,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 38,
+  "program": 53,
+  "rep": 1,
+  "group": 5
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": 4236,
+    "phase": 0,
+    "instance": 0,
+    "hp": 41,
+    "family": 1,
+    "goal": 1,
+    "face": -1,
+    "damage": 7,
+    "speed": 55,
+    "wind": 46,
+    "delay": 10
+   },
+   {
+    "id": 2,
+    "x": -4107,
+    "phase": 0,
+    "instance": 0,
+    "hp": 41,
+    "family": 1,
+    "goal": 1,
+    "face": 1,
+    "damage": 8,
+    "speed": 48,
+    "wind": 44,
+    "delay": 1
+   },
+   {
+    "id": 3,
+    "x": 3270,
+    "phase": 0,
+    "instance": 0,
+    "hp": 41,
+    "family": 1,
+    "goal": 1,
+    "face": -1,
+    "damage": 7,
+    "speed": 64,
+    "wind": 44,
+    "delay": 5
+   },
+   {
+    "id": 4,
+    "x": 6469,
+    "phase": 0,
+    "instance": 0,
+    "hp": 41,
+    "family": 1,
+    "goal": 0,
+    "face": -1,
+    "damage": 5,
+    "speed": 59,
+    "wind": 44,
+    "delay": 9
+   }
+  ],
+  "rng": 54145,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 38,
+  "program": 53,
+  "rep": 2,
+  "group": 5
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": -4175,
+    "phase": 0,
+    "instance": 0,
+    "hp": 28,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 8,
+    "speed": 56,
+    "wind": 46,
+    "delay": 8
+   },
+   {
+    "id": 2,
+    "x": -2413,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 5,
+    "speed": 51,
+    "wind": 46,
+    "delay": 9
+   },
+   {
+    "id": 3,
+    "x": -3913,
+    "phase": 0,
+    "instance": 0,
+    "hp": 18,
+    "family": 3,
+    "goal": 1,
+    "face": 1,
+    "damage": 9,
+    "speed": 51,
+    "wind": 60,
+    "delay": 3
+   }
+  ],
+  "rng": 19000,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": 1,
+  "cd": 0,
+  "program": 54,
+  "rep": 0,
+  "group": 0
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": -4500,
+    "phase": 0,
+    "instance": 0,
+    "hp": 28,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 5,
+    "speed": 59,
+    "wind": 46,
+    "delay": 1
+   },
+   {
+    "id": 2,
+    "x": -2243,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 7,
+    "speed": 60,
+    "wind": 44,
+    "delay": 5
+   },
+   {
+    "id": 3,
+    "x": -3692,
+    "phase": 0,
+    "instance": 0,
+    "hp": 18,
+    "family": 3,
+    "goal": 1,
+    "face": 1,
+    "damage": 8,
+    "speed": 55,
+    "wind": 60,
+    "delay": 11
+   }
+  ],
+  "rng": 77510,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": 1,
+  "cd": 0,
+  "program": 54,
+  "rep": 1,
+  "group": 0
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": -4469,
+    "phase": 0,
+    "instance": 0,
+    "hp": 28,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 7,
+    "speed": 48,
+    "wind": 44,
+    "delay": 7
+   },
+   {
+    "id": 2,
+    "x": -2287,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 9,
+    "speed": 52,
+    "wind": 44,
+    "delay": 11
+   },
+   {
+    "id": 3,
+    "x": -3687,
+    "phase": 0,
+    "instance": 0,
+    "hp": 18,
+    "family": 3,
+    "goal": 1,
+    "face": 1,
+    "damage": 9,
+    "speed": 52,
+    "wind": 61,
+    "delay": 11
+   }
+  ],
+  "rng": 23531,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": 1,
+  "cd": 0,
+  "program": 54,
+  "rep": 2,
+  "group": 0
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": 889,
+    "phase": 13,
+    "instance": 1,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 8,
+    "speed": 56,
+    "wind": 45,
+    "delay": 0
+   },
+   {
+    "id": 2,
+    "x": -1451,
+    "phase": 27,
+    "instance": 1,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 7,
+    "speed": 58,
+    "wind": 44,
+    "delay": 0
+   },
+   {
+    "id": 3,
+    "x": 5975,
+    "phase": 40,
+    "instance": 1,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": -1,
+    "damage": 7,
+    "speed": 56,
+    "wind": 59,
+    "delay": 0
+   }
+  ],
+  "rng": 97703,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 38,
+  "program": 55,
+  "rep": 0,
+  "group": 1
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": 825,
+    "phase": 10,
+    "instance": 1,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 5,
+    "speed": 61,
+    "wind": 44,
+    "delay": 0
+   },
+   {
+    "id": 2,
+    "x": -1419,
+    "phase": 25,
+    "instance": 1,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 8,
+    "speed": 58,
+    "wind": 45,
+    "delay": 0
+   },
+   {
+    "id": 3,
+    "x": 6087,
+    "phase": 37,
+    "instance": 1,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": -1,
+    "damage": 9,
+    "speed": 59,
+    "wind": 59,
+    "delay": 0
+   }
+  ],
+  "rng": 52452,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 38,
+  "program": 55,
+  "rep": 1,
+  "group": 1
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": 927,
+    "phase": 10,
+    "instance": 1,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 8,
+    "speed": 51,
+    "wind": 45,
+    "delay": 0
+   },
+   {
+    "id": 2,
+    "x": -1519,
+    "phase": 29,
+    "instance": 1,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 8,
+    "speed": 55,
+    "wind": 44,
+    "delay": 0
+   },
+   {
+    "id": 3,
+    "x": 6086,
+    "phase": 36,
+    "instance": 1,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": -1,
+    "damage": 8,
+    "speed": 54,
+    "wind": 59,
+    "delay": 0
+   }
+  ],
+  "rng": 57496,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 38,
+  "program": 55,
+  "rep": 2,
+  "group": 1
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": 2326,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 7,
+    "speed": 63,
+    "wind": 44,
+    "delay": 1
+   },
+   {
+    "id": 2,
+    "x": 4059,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 6,
+    "speed": 50,
+    "wind": 45,
+    "delay": 9
+   },
+   {
+    "id": 3,
+    "x": -1617,
+    "phase": 13,
+    "instance": 1,
+    "hp": 20,
+    "family": 3,
+    "goal": 1,
+    "face": 1,
+    "damage": 7,
+    "speed": 63,
+    "wind": 60,
+    "delay": 0
+   }
+  ],
+  "rng": 70933,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 8,
+  "program": 56,
+  "rep": 0,
+  "group": 2
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": 2442,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 7,
+    "speed": 60,
+    "wind": 45,
+    "delay": 4
+   },
+   {
+    "id": 2,
+    "x": 4124,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 5,
+    "speed": 53,
+    "wind": 44,
+    "delay": 5
+   },
+   {
+    "id": 3,
+    "x": -1648,
+    "phase": 15,
+    "instance": 1,
+    "hp": 20,
+    "family": 3,
+    "goal": 1,
+    "face": 1,
+    "damage": 5,
+    "speed": 63,
+    "wind": 60,
+    "delay": 0
+   }
+  ],
+  "rng": 93147,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 8,
+  "program": 56,
+  "rep": 1,
+  "group": 2
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": 2604,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 6,
+    "speed": 55,
+    "wind": 44,
+    "delay": 10
+   },
+   {
+    "id": 2,
+    "x": 4294,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 6,
+    "speed": 53,
+    "wind": 45,
+    "delay": 9
+   },
+   {
+    "id": 3,
+    "x": -1762,
+    "phase": 13,
+    "instance": 1,
+    "hp": 20,
+    "family": 3,
+    "goal": 1,
+    "face": 1,
+    "damage": 6,
+    "speed": 54,
+    "wind": 59,
+    "delay": 0
+   }
+  ],
+  "rng": 78644,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 8,
+  "program": 56,
+  "rep": 2,
+  "group": 2
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": 4150,
+    "phase": 0,
+    "instance": 0,
+    "hp": 12,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 5,
+    "speed": 57,
+    "wind": 44,
+    "delay": 8
+   },
+   {
+    "id": 2,
+    "x": -1304,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 6,
+    "speed": 62,
+    "wind": 46,
+    "delay": 11
+   },
+   {
+    "id": 3,
+    "x": 6927,
+    "phase": 0,
+    "instance": 0,
+    "hp": 16,
+    "family": 3,
+    "goal": 1,
+    "face": 1,
+    "damage": 6,
+    "speed": 64,
+    "wind": 59,
+    "delay": 3
+   },
+   {
+    "id": 4,
+    "x": 5606,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 0,
+    "face": -1,
+    "damage": 5,
+    "speed": 56,
+    "wind": 45,
+    "delay": 7
+   }
+  ],
+  "rng": 41405,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 8,
+  "program": 57,
+  "rep": 0,
+  "group": 3
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": 4237,
+    "phase": 0,
+    "instance": 0,
+    "hp": 12,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 6,
+    "speed": 62,
+    "wind": 45,
+    "delay": 7
+   },
+   {
+    "id": 2,
+    "x": -1435,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 7,
+    "speed": 60,
+    "wind": 46,
+    "delay": 2
+   },
+   {
+    "id": 3,
+    "x": 7059,
+    "phase": 0,
+    "instance": 0,
+    "hp": 16,
+    "family": 3,
+    "goal": 1,
+    "face": -1,
+    "damage": 7,
+    "speed": 62,
+    "wind": 61,
+    "delay": 9
+   },
+   {
+    "id": 4,
+    "x": 5736,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 0,
+    "face": -1,
+    "damage": 7,
+    "speed": 63,
+    "wind": 45,
+    "delay": 11
+   }
+  ],
+  "rng": 22205,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 8,
+  "program": 57,
+  "rep": 1,
+  "group": 3
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": 4347,
+    "phase": 0,
+    "instance": 0,
+    "hp": 12,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 9,
+    "speed": 63,
+    "wind": 46,
+    "delay": 1
+   },
+   {
+    "id": 2,
+    "x": -1219,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 5,
+    "speed": 56,
+    "wind": 46,
+    "delay": 8
+   },
+   {
+    "id": 3,
+    "x": 6784,
+    "phase": 0,
+    "instance": 0,
+    "hp": 16,
+    "family": 3,
+    "goal": 1,
+    "face": -1,
+    "damage": 6,
+    "speed": 60,
+    "wind": 59,
+    "delay": 3
+   },
+   {
+    "id": 4,
+    "x": 5559,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 0,
+    "face": -1,
+    "damage": 9,
+    "speed": 64,
+    "wind": 45,
+    "delay": 2
+   }
+  ],
+  "rng": 57827,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 8,
+  "program": 57,
+  "rep": 2,
+  "group": 3
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": 3306,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 8,
+    "speed": 55,
+    "wind": 44,
+    "delay": 9
+   },
+   {
+    "id": 2,
+    "x": 2469,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 6,
+    "speed": 61,
+    "wind": 45,
+    "delay": 6
+   },
+   {
+    "id": 3,
+    "x": 4487,
+    "phase": 52,
+    "instance": 1,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": -1,
+    "damage": 8,
+    "speed": 53,
+    "wind": 59,
+    "delay": 0
+   },
+   {
+    "id": 4,
+    "x": 4590,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 0,
+    "face": -1,
+    "damage": 9,
+    "speed": 61,
+    "wind": 44,
+    "delay": 5
+   }
+  ],
+  "rng": 72057,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 14,
+  "program": 58,
+  "rep": 0,
+  "group": 4
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": 3432,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 7,
+    "speed": 57,
+    "wind": 46,
+    "delay": 3
+   },
+   {
+    "id": 2,
+    "x": 2485,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 9,
+    "speed": 62,
+    "wind": 45,
+    "delay": 10
+   },
+   {
+    "id": 3,
+    "x": 4371,
+    "phase": 54,
+    "instance": 1,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": -1,
+    "damage": 7,
+    "speed": 59,
+    "wind": 59,
+    "delay": 0
+   },
+   {
+    "id": 4,
+    "x": 4638,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 0,
+    "face": -1,
+    "damage": 5,
+    "speed": 63,
+    "wind": 44,
+    "delay": 11
+   }
+  ],
+  "rng": 20617,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 14,
+  "program": 58,
+  "rep": 1,
+  "group": 4
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": 3324,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 5,
+    "speed": 60,
+    "wind": 46,
+    "delay": 5
+   },
+   {
+    "id": 2,
+    "x": 2423,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 8,
+    "speed": 59,
+    "wind": 46,
+    "delay": 3
+   },
+   {
+    "id": 3,
+    "x": 4368,
+    "phase": 51,
+    "instance": 1,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": -1,
+    "damage": 7,
+    "speed": 50,
+    "wind": 60,
+    "delay": 0
+   },
+   {
+    "id": 4,
+    "x": 4486,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 0,
+    "face": -1,
+    "damage": 9,
+    "speed": 48,
+    "wind": 45,
+    "delay": 6
+   }
+  ],
+  "rng": 80048,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 14,
+  "program": 58,
+  "rep": 2,
+  "group": 4
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": 4404,
+    "phase": 0,
+    "instance": 0,
+    "hp": 41,
+    "family": 1,
+    "goal": 1,
+    "face": -1,
+    "damage": 8,
+    "speed": 55,
+    "wind": 44,
+    "delay": 11
+   },
+   {
+    "id": 2,
+    "x": -4337,
+    "phase": 0,
+    "instance": 0,
+    "hp": 41,
+    "family": 1,
+    "goal": 1,
+    "face": 1,
+    "damage": 6,
+    "speed": 55,
+    "wind": 44,
+    "delay": 5
+   },
+   {
+    "id": 3,
+    "x": 1479,
+    "phase": 29,
+    "instance": 1,
+    "hp": 41,
+    "family": 1,
+    "goal": 1,
+    "face": -1,
+    "damage": 7,
+    "speed": 52,
+    "wind": 46,
+    "delay": 0
+   },
+   {
+    "id": 4,
+    "x": 5962,
+    "phase": 0,
+    "instance": 0,
+    "hp": 41,
+    "family": 1,
+    "goal": 0,
+    "face": -1,
+    "damage": 7,
+    "speed": 60,
+    "wind": 46,
+    "delay": 3
+   }
+  ],
+  "rng": 7895,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 0,
+  "program": 59,
+  "rep": 0,
+  "group": 5
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": 4442,
+    "phase": 0,
+    "instance": 0,
+    "hp": 41,
+    "family": 1,
+    "goal": 1,
+    "face": -1,
+    "damage": 7,
+    "speed": 56,
+    "wind": 46,
+    "delay": 7
+   },
+   {
+    "id": 2,
+    "x": -4372,
+    "phase": 0,
+    "instance": 0,
+    "hp": 41,
+    "family": 1,
+    "goal": 1,
+    "face": -1,
+    "damage": 7,
+    "speed": 50,
+    "wind": 45,
+    "delay": 7
+   },
+   {
+    "id": 3,
+    "x": 1455,
+    "phase": 27,
+    "instance": 1,
+    "hp": 41,
+    "family": 1,
+    "goal": 1,
+    "face": -1,
+    "damage": 6,
+    "speed": 52,
+    "wind": 46,
+    "delay": 0
+   },
+   {
+    "id": 4,
+    "x": 6049,
+    "phase": 0,
+    "instance": 0,
+    "hp": 41,
+    "family": 1,
+    "goal": 0,
+    "face": -1,
+    "damage": 6,
+    "speed": 52,
+    "wind": 44,
+    "delay": 9
+   }
+  ],
+  "rng": 90991,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 0,
+  "program": 59,
+  "rep": 1,
+  "group": 5
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": 4524,
+    "phase": 0,
+    "instance": 0,
+    "hp": 41,
+    "family": 1,
+    "goal": 1,
+    "face": 1,
+    "damage": 7,
+    "speed": 60,
+    "wind": 46,
+    "delay": 3
+   },
+   {
+    "id": 2,
+    "x": -4421,
+    "phase": 0,
+    "instance": 0,
+    "hp": 41,
+    "family": 1,
+    "goal": 1,
+    "face": 1,
+    "damage": 9,
+    "speed": 53,
+    "wind": 44,
+    "delay": 2
+   },
+   {
+    "id": 3,
+    "x": 1449,
+    "phase": 29,
+    "instance": 1,
+    "hp": 41,
+    "family": 1,
+    "goal": 1,
+    "face": -1,
+    "damage": 9,
+    "speed": 57,
+    "wind": 45,
+    "delay": 0
+   },
+   {
+    "id": 4,
+    "x": 5971,
+    "phase": 0,
+    "instance": 0,
+    "hp": 41,
+    "family": 1,
+    "goal": 0,
+    "face": -1,
+    "damage": 5,
+    "speed": 58,
+    "wind": 46,
+    "delay": 11
+   }
+  ],
+  "rng": 47846,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 0,
+  "program": 59,
+  "rep": 2,
+  "group": 5
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": -3483,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 7,
+    "speed": 50,
+    "wind": 45,
+    "delay": 1
+   },
+   {
+    "id": 2,
+    "x": -2655,
+    "phase": 0,
+    "instance": 0,
+    "hp": 24,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 8,
+    "speed": 55,
+    "wind": 44,
+    "delay": 1
+   },
+   {
+    "id": 3,
+    "x": -6058,
+    "phase": 0,
+    "instance": 0,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": 1,
+    "damage": 6,
+    "speed": 62,
+    "wind": 60,
+    "delay": 1
+   }
+  ],
+  "rng": 38755,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 8,
+  "program": 60,
+  "rep": 0,
+  "group": 0
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": -3410,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 6,
+    "speed": 57,
+    "wind": 46,
+    "delay": 2
+   },
+   {
+    "id": 2,
+    "x": -2744,
+    "phase": 0,
+    "instance": 0,
+    "hp": 24,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 9,
+    "speed": 60,
+    "wind": 44,
+    "delay": 2
+   },
+   {
+    "id": 3,
+    "x": -6045,
+    "phase": 0,
+    "instance": 0,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": -1,
+    "damage": 5,
+    "speed": 63,
+    "wind": 61,
+    "delay": 10
+   }
+  ],
+  "rng": 62064,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 8,
+  "program": 60,
+  "rep": 1,
+  "group": 0
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": -3318,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 6,
+    "speed": 60,
+    "wind": 45,
+    "delay": 1
+   },
+   {
+    "id": 2,
+    "x": -2622,
+    "phase": 0,
+    "instance": 0,
+    "hp": 24,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 6,
+    "speed": 51,
+    "wind": 46,
+    "delay": 5
+   },
+   {
+    "id": 3,
+    "x": -6066,
+    "phase": 0,
+    "instance": 0,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": 1,
+    "damage": 8,
+    "speed": 55,
+    "wind": 59,
+    "delay": 0
+   }
+  ],
+  "rng": 4060,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 8,
+  "program": 60,
+  "rep": 2,
+  "group": 0
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": -2884,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 8,
+    "speed": 51,
+    "wind": 44,
+    "delay": 9
+   },
+   {
+    "id": 2,
+    "x": 1829,
+    "phase": 37,
+    "instance": 1,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 5,
+    "speed": 53,
+    "wind": 46,
+    "delay": 0
+   },
+   {
+    "id": 3,
+    "x": -6253,
+    "phase": 31,
+    "instance": 1,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": 1,
+    "damage": 6,
+    "speed": 48,
+    "wind": 60,
+    "delay": 0
+   }
+  ],
+  "rng": 91173,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": 1,
+  "cd": 0,
+  "program": 61,
+  "rep": 0,
+  "group": 1
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": -2872,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 9,
+    "speed": 52,
+    "wind": 46,
+    "delay": 1
+   },
+   {
+    "id": 2,
+    "x": 1523,
+    "phase": 35,
+    "instance": 1,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 9,
+    "speed": 64,
+    "wind": 45,
+    "delay": 0
+   },
+   {
+    "id": 3,
+    "x": -6267,
+    "phase": 31,
+    "instance": 1,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": 1,
+    "damage": 8,
+    "speed": 48,
+    "wind": 61,
+    "delay": 0
+   }
+  ],
+  "rng": 98286,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": 1,
+  "cd": 0,
+  "program": 61,
+  "rep": 1,
+  "group": 1
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": -3042,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 8,
+    "speed": 55,
+    "wind": 45,
+    "delay": 7
+   },
+   {
+    "id": 2,
+    "x": 1837,
+    "phase": 35,
+    "instance": 1,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 5,
+    "speed": 51,
+    "wind": 46,
+    "delay": 0
+   },
+   {
+    "id": 3,
+    "x": -5991,
+    "phase": 30,
+    "instance": 1,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": 1,
+    "damage": 9,
+    "speed": 52,
+    "wind": 61,
+    "delay": 0
+   }
+  ],
+  "rng": 91404,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": 1,
+  "cd": 0,
+  "program": 61,
+  "rep": 2,
+  "group": 1
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": 2174,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 5,
+    "speed": 59,
+    "wind": 45,
+    "delay": 3
+   },
+   {
+    "id": 2,
+    "x": 3384,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 9,
+    "speed": 56,
+    "wind": 44,
+    "delay": 1
+   },
+   {
+    "id": 3,
+    "x": -2019,
+    "phase": 33,
+    "instance": 1,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": 1,
+    "damage": 9,
+    "speed": 53,
+    "wind": 61,
+    "delay": 0
+   }
+  ],
+  "rng": 4755,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 20,
+  "program": 62,
+  "rep": 0,
+  "group": 2
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": 2309,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 9,
+    "speed": 58,
+    "wind": 45,
+    "delay": 0
+   },
+   {
+    "id": 2,
+    "x": 3241,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 8,
+    "speed": 54,
+    "wind": 44,
+    "delay": 1
+   },
+   {
+    "id": 3,
+    "x": -1974,
+    "phase": 32,
+    "instance": 1,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": 1,
+    "damage": 8,
+    "speed": 57,
+    "wind": 60,
+    "delay": 0
+   }
+  ],
+  "rng": 90315,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 20,
+  "program": 62,
+  "rep": 1,
+  "group": 2
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": 2196,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 6,
+    "speed": 60,
+    "wind": 44,
+    "delay": 7
+   },
+   {
+    "id": 2,
+    "x": 3436,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 7,
+    "speed": 49,
+    "wind": 44,
+    "delay": 3
+   },
+   {
+    "id": 3,
+    "x": -1988,
+    "phase": 31,
+    "instance": 1,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": 1,
+    "damage": 9,
+    "speed": 61,
+    "wind": 59,
+    "delay": 0
+   }
+  ],
+  "rng": 80318,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": -1,
+  "cd": 20,
+  "program": 62,
+  "rep": 2,
+  "group": 2
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": -3692,
+    "phase": 0,
+    "instance": 0,
+    "hp": 11,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 9,
+    "speed": 53,
+    "wind": 46,
+    "delay": 9
+   },
+   {
+    "id": 2,
+    "x": 2848,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 9,
+    "speed": 55,
+    "wind": 45,
+    "delay": 11
+   },
+   {
+    "id": 3,
+    "x": -1798,
+    "phase": 0,
+    "instance": 0,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": 1,
+    "damage": 8,
+    "speed": 64,
+    "wind": 61,
+    "delay": 10
+   },
+   {
+    "id": 4,
+    "x": -7604,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 0,
+    "face": 1,
+    "damage": 7,
+    "speed": 54,
+    "wind": 46,
+    "delay": 6
+   }
+  ],
+  "rng": 75373,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": 1,
+  "cd": 20,
+  "program": 63,
+  "rep": 0,
+  "group": 3
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": -3959,
+    "phase": 0,
+    "instance": 0,
+    "hp": 11,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 5,
+    "speed": 59,
+    "wind": 46,
+    "delay": 1
+   },
+   {
+    "id": 2,
+    "x": 2894,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 9,
+    "speed": 62,
+    "wind": 46,
+    "delay": 10
+   },
+   {
+    "id": 3,
+    "x": -1949,
+    "phase": 0,
+    "instance": 0,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": 1,
+    "damage": 8,
+    "speed": 58,
+    "wind": 59,
+    "delay": 9
+   },
+   {
+    "id": 4,
+    "x": -7843,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 0,
+    "face": 1,
+    "damage": 9,
+    "speed": 58,
+    "wind": 45,
+    "delay": 11
+   }
+  ],
+  "rng": 27422,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": 1,
+  "cd": 20,
+  "program": 63,
+  "rep": 1,
+  "group": 3
+ },
+ {
+  "actors": [
+   {
+    "id": 1,
+    "x": -3881,
+    "phase": 0,
+    "instance": 0,
+    "hp": 11,
+    "family": 2,
+    "goal": 1,
+    "face": 1,
+    "damage": 9,
+    "speed": 59,
+    "wind": 44,
+    "delay": 3
+   },
+   {
+    "id": 2,
+    "x": 2806,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 1,
+    "face": -1,
+    "damage": 7,
+    "speed": 57,
+    "wind": 44,
+    "delay": 3
+   },
+   {
+    "id": 3,
+    "x": -1911,
+    "phase": 0,
+    "instance": 0,
+    "hp": 21,
+    "family": 3,
+    "goal": 1,
+    "face": 1,
+    "damage": 8,
+    "speed": 57,
+    "wind": 60,
+    "delay": 1
+   },
+   {
+    "id": 4,
+    "x": -7673,
+    "phase": 0,
+    "instance": 0,
+    "hp": 31,
+    "family": 2,
+    "goal": 0,
+    "face": 1,
+    "damage": 8,
+    "speed": 54,
+    "wind": 44,
+    "delay": 9
+   }
+  ],
+  "rng": 63868,
+  "bounds": [
+   -9500,
+   9500
+  ],
+  "face": 1,
+  "cd": 20,
+  "program": 63,
+  "rep": 2,
+  "group": 3
+ }
+]

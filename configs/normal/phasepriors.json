@@ -1,0 +1,209 @@
+{
+ "source": "bafeef4c52ff2365609a9ad8cfc2132f5650c49469a7ddaefa9d440a8ddbd160",
+ "fit": [
+  "probe01",
+  "probe02",
+  "park01",
+  "park02",
+  "cast01"
+ ],
+ "held": "dev01",
+ "profiles": {
+  "CarleonManAtArms/Tackle": [
+   {
+    "rate": 150,
+    "first": 60,
+    "last": 65,
+    "n": 18,
+    "radius": 2.096,
+    "height": 0.72,
+    "cost": 9.416666666666666,
+    "positional": false
+   },
+   {
+    "rate": 150,
+    "first": 67,
+    "last": 70,
+    "n": 4,
+    "radius": 2.169,
+    "height": 1.579,
+    "cost": 8.666666666666666,
+    "positional": false
+   }
+  ],
+  "BlossomEnt/Attack": [
+   {
+    "rate": 96,
+    "first": 11,
+    "last": 11,
+    "n": 22,
+    "radius": 2.874,
+    "height": 0.878,
+    "cost": 4.954545454545454,
+    "positional": true
+   },
+   {
+    "rate": 96,
+    "first": 36,
+    "last": 42,
+    "n": 11,
+    "radius": 2.575,
+    "height": 1.775,
+    "cost": 4.8,
+    "positional": true
+   }
+  ],
+  "RootEnt/Attack": [
+   {
+    "rate": 162,
+    "first": 60,
+    "last": 60,
+    "n": 17,
+    "radius": 3.3,
+    "height": 2.45,
+    "cost": 7.125,
+    "positional": false
+   }
+  ],
+  "Ent/Attack": [
+   {
+    "rate": 105,
+    "first": 45,
+    "last": 45,
+    "n": 8,
+    "radius": 0.891,
+    "height": 2.223,
+    "cost": 7.142857142857143,
+    "positional": false
+   }
+  ],
+  "CarleonManAtArms/Attack": [
+   {
+    "rate": 150,
+    "first": 60,
+    "last": 60,
+    "n": 11,
+    "radius": 2.358,
+    "height": 0.72,
+    "cost": 12.333333333333334,
+    "positional": false
+   }
+  ],
+  "ForestKeeper/Attack_Melee": [
+   {
+    "rate": 120,
+    "first": 66,
+    "last": 66,
+    "n": 6,
+    "radius": 1.909,
+    "height": 0.72,
+    "cost": 12.0,
+    "positional": false
+   }
+  ],
+  "CarleonRecruit/Attack": [
+   {
+    "rate": 87,
+    "first": 45,
+    "last": 45,
+    "n": 8,
+    "radius": 1.7069999999999999,
+    "height": 0.72,
+    "cost": 5.0,
+    "positional": false
+   }
+  ],
+  "GoldManeManAtArms/Tackle": [
+   {
+    "rate": 150,
+    "first": 60,
+    "last": 76,
+    "n": 3,
+    "radius": 2.059,
+    "height": 0.85,
+    "cost": 16.0,
+    "positional": false
+   }
+  ],
+  "GoldManeSpearMan/Attack": [
+   {
+    "rate": 120,
+    "first": 43,
+    "last": 58,
+    "n": 3,
+    "radius": 3.717,
+    "height": 0.85,
+    "cost": 12.0,
+    "positional": false
+   }
+  ],
+  "ShiningRecruit/Attack": [
+   {
+    "rate": 87,
+    "first": 45,
+    "last": 46,
+    "n": 3,
+    "radius": 1.857,
+    "height": 0.85,
+    "cost": 7.0,
+    "positional": false
+   }
+  ],
+  "BroomMaid/DashAttack": [
+   {
+    "rate": 87,
+    "first": 20,
+    "last": 20,
+    "n": 3,
+    "radius": 1.251,
+    "height": 0.85,
+    "cost": 8.0,
+    "positional": false
+   }
+  ],
+  "CarleonAssassin/Attack": [
+   {
+    "rate": 84,
+    "first": 35,
+    "last": 41,
+    "n": 13,
+    "radius": 1.928,
+    "height": 0.88,
+    "cost": 6.0,
+    "positional": false
+   }
+  ],
+  "GoldManeManAtArms/Attack": [
+   {
+    "rate": 138,
+    "first": 60,
+    "last": 88,
+    "n": 8,
+    "radius": 5.343,
+    "height": 2.25,
+    "cost": 4.0,
+    "positional": false
+   }
+  ]
+ },
+ "note": "Exploratory timing, spatial_only events are not attributed. No changes to metrics or historical controller.",
+ "from_normal": {
+  "version": "onset01",
+  "learned": [
+   "GoldManeManAtArms/Tackle",
+   "GoldManeSpearMan/Attack",
+   "ShiningRecruit/Attack",
+   "BroomMaid/DashAttack"
+  ],
+  "source": "38eb47c4e4637e74b546a3506a66aaba85e9822079e4338c7a81770dc8f33abb",
+  "safety_lead": 2
+ },
+ "update2": {
+  "version": "onset02",
+  "source": "4405c0d834e6be863f1083e46d90046288c178c79719f77d059d2a8b72ec69fe",
+  "learned": [
+   "CarleonAssassin/Attack",
+   "GoldManeManAtArms/Attack"
+  ]
+ }
+}

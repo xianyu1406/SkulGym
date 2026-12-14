@@ -1,0 +1,295 @@
+{
+ "items": {
+  "AbandonedWeddingRing": {
+   "variable": false,
+   "groups": [
+    "freeze",
+    "heirloom"
+   ],
+   "stats": {
+    "cooldown": 25
+   }
+  },
+  "MedalOfCarleon": {
+   "variable": false,
+   "groups": [
+    "spoil",
+    "treasure"
+   ],
+   "stats": {}
+  },
+  "JagamonsThorn": {
+   "variable": false,
+   "groups": [
+    "ancient",
+    "bleed"
+   ],
+   "stats": {}
+  },
+  "DimLightDarkQuartz": {
+   "variable": false,
+   "groups": [
+    "antique",
+    "revenge"
+   ],
+   "stats": {}
+  },
+  "ThornPauldron": {
+   "variable": false,
+   "groups": [
+    "bleed",
+    "fortress"
+   ],
+   "stats": {}
+  },
+  "UnknownSeed": {
+   "variable": false,
+   "groups": [
+    "ancient",
+    "mana"
+   ],
+   "stats": {}
+  },
+  "TheRing": {
+   "variable": false,
+   "groups": [
+    "mutant",
+    "treasure"
+   ],
+   "stats": {
+    "physical": 40,
+    "magic": 40,
+    "speed": 30,
+    "crit": 10,
+    "cooldown": 50,
+    "vitality": 50
+   }
+  },
+  "CavalryDecoration": {
+   "variable": false,
+   "groups": [
+    "chase",
+    "heirloom"
+   ],
+   "stats": {}
+  },
+  "BerserkersGlove": {
+   "variable": false,
+   "groups": [
+    "masterpiece",
+    "revenge"
+   ],
+   "stats": {}
+  },
+  "ResentmentStone": {
+   "variable": false,
+   "groups": [
+    "artifact",
+    "execute"
+   ],
+   "stats": {
+    "vitality": 30
+   }
+  },
+  "ExecutionAxe": {
+   "variable": false,
+   "groups": [
+    "arms",
+    "execute"
+   ],
+   "stats": {
+    "physical": 50
+   }
+  },
+  "RageClaw": {
+   "variable": false,
+   "groups": [
+    "execute",
+    "hidden"
+   ],
+   "stats": {}
+  },
+  "MagicalChoker": {
+   "variable": false,
+   "groups": [
+    "mutant",
+    "strike"
+   ],
+   "stats": {}
+  },
+  "ThornBoot": {
+   "variable": false,
+   "groups": [
+    "air",
+    "bleed"
+   ],
+   "stats": {}
+  },
+  "CowardMarksmansBow": {
+   "variable": false,
+   "groups": [
+    "misfortune",
+    "strike"
+   ],
+   "stats": {}
+  },
+  "HatredStone": {
+   "variable": false,
+   "groups": [
+    "artifact",
+    "revenge"
+   ],
+   "stats": {}
+  },
+  "FragmentsOfSunWagon": {
+   "variable": false,
+   "groups": [
+    "arson",
+    "chase"
+   ],
+   "stats": {}
+  },
+  "RitualDagger": {
+   "variable": false,
+   "groups": [
+    "artifact",
+    "hidden"
+   ],
+   "stats": {
+    "crit": 10
+   }
+  },
+  "HolyFootsteps": {
+   "variable": false,
+   "groups": [
+    "chase",
+    "relic"
+   ],
+   "stats": {}
+  },
+  "HextechDagger": {
+   "variable": false,
+   "groups": [
+    "manatech",
+    "strike"
+   ],
+   "stats": {}
+  },
+  "AttendantsNecklace": {
+   "variable": false,
+   "groups": [
+    "antique",
+    "wisdom"
+   ],
+   "stats": {
+    "magic": 35
+   }
+  },
+  "RingOfGust": {
+   "variable": false,
+   "groups": [
+    "air",
+    "heirloom"
+   ],
+   "stats": {}
+  },
+  "AncestorsBracelet": {
+   "variable": false,
+   "groups": [
+    "ancient"
+   ],
+   "stats": {
+    "speed": 30
+   }
+  },
+  "Afterimage": {
+   "variable": false,
+   "groups": [
+    "wisdom"
+   ],
+   "stats": {}
+  },
+  "OldCross": {
+   "variable": false,
+   "groups": [
+    "relic"
+   ],
+   "stats": {
+    "crit": 5
+   }
+  },
+  "UnconsciousRapidSword": {
+   "variable": false,
+   "groups": [
+    "arms",
+    "duel"
+   ],
+   "stats": {}
+  },
+  "ToxicPendant": {
+   "variable": false,
+   "groups": [
+    "heirloom",
+    "poison"
+   ],
+   "stats": {
+    "physical": 20
+   }
+  },
+  "ElderEntsGratitude": {
+   "variable": false,
+   "groups": [
+    "ancient",
+    "mana"
+   ],
+   "stats": {}
+  },
+  "GiantAxe": {
+   "variable": false,
+   "groups": [
+    "arms",
+    "mutant"
+   ],
+   "stats": {
+    "physical": 40
+   }
+  },
+  "PrincesBox": {
+   "variable": true,
+   "groups": [],
+   "stats": {
+    "physical": 30,
+    "magic": 30,
+    "vitality": 20
+   }
+  },
+  "GrowingWill": {
+   "variable": false,
+   "groups": [
+    "antique",
+    "strike"
+   ],
+   "stats": {}
+  },
+  "DeterminationOfKnight": {
+   "variable": false,
+   "groups": [
+    "fortress",
+    "revenge"
+   ],
+   "stats": {}
+  },
+  "BasicCarleonArmor": {
+   "variable": false,
+   "groups": [
+    "fortress",
+    "spoil"
+   ],
+   "stats": {
+    "defense": 15
+   }
+  }
+ },
+ "note": "At least two matching observations on a visible offer. Requires independently observed inventory or a current shop shelf. No grade data.",
+ "evidence": "58074bedb5570c6b98fae1382f65ba2941c4ccfbbdf3ef6af93439b84b701b57"
+}

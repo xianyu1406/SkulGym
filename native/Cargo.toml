@@ -1,0 +1,14 @@
+[package]
+name = "skulgym_cpu"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+rayon = "1.12.0"
+
+[lib]
+crate-type = ["cdylib"]
+
+[profile.release]
+lto = "thin"
+codegen-units = 1

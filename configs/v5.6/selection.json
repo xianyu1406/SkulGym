@@ -1,0 +1,7 @@
+{
+ "primary": "Number of complete rooms followed by number of deaths (fewer), long stalls (fewer), then all-assignment HP with failure=0 (higher), repeated damage and time (lower).",
+ "rule": "Choose one of B,C,D by lexicographic rank on the eight development cases only. A remains production by default if candidate fails holdout.",
+ "tolerance": "Regression gate: at most one fewer confirmed exit in six known starts and no additional deaths. Success claims require no exit loss and no death increase. Track separate standstill cost even after exit.",
+ "limit": "3800 input ticks per room, same bounded natural transitions, no retakes. Stall threshold 480. Two entries require two resource-preserving crossings, actual second combat and third-room response.",
+ "stop": "All four development arms once per start. Freeze once. Original allocations retained even after terminal, execution or sensor failures. No further fitting on held-out games."
+}

@@ -1,0 +1,98 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>SkulGym ｜ 普通模式实机行程</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#132d32;background:#f4f5f1;font:15px/1.6 system-ui,'Microsoft YaHei',sans-serif;font-variant-numeric:tabular-nums}main{max-width:1340px;padding:28px 38px 55px;margin:auto}.eyebrow{letter-spacing:.15em;color:#0f6b62;font:600 13px/1.7 ui-monospace,monospace}h1{font-size:clamp(27px,4vw,44px);font-weight:680;line-height:1.2;margin:10px 0}h2{font-size:19px;margin:0}p{margin:.5em 0}.muted,small{color:#587275;font-size:13px}button,select{font:inherit;background:white;color:inherit;border:1px solid #b4c9c3;border-radius:6px;padding:6px 12px;cursor:pointer;max-width:100%}select{height:40px}button:hover,button[aria-current=true]{background:#e0f1eb;border-color:#237262}a{color:#096e5f;text-decoration-thickness:1px;text-underline-offset:4px}header,.row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}header{border-bottom:1px solid #ccdbd5;padding:8px 0 22px}.summary{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0}.summary>div,.section{background:#fff;border:1px solid #dfe6e2;border-radius:12px;box-shadow:0 2px 3px #162f381f;padding:16px 20px}.summary b{display:block;font-size:29px;color:#105d55}.section{margin-bottom:16px}.filters{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.area{display:grid;grid-template-columns:minmax(0,2fr) minmax(260px,1fr);gap:16px}.side{padding:16px;border-radius:10px;background:#f4f7f4;min-width:0;overflow-wrap:anywhere}.pill{display:inline-block;border-radius:40px;background:#d9ede8;padding:2px 10px;color:#0d6257}.warn{background:#ffebda;color:#864217}.rooms{overflow:auto;max-height:342px}.path{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:18px 0}.path button{text-align:left;padding:7px 11px;font-size:13px}.path small{display:block;font-size:12px}.inactive{opacity:.68;cursor:default}.path .done{color:#085c50;border:1px solid #75b4a7;background:#e7f6ef}.path .pending{color:#8b4c27;border:1px solid #e5b695;background:#fcf2e9}.numbers{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:12px 0}.numbers b{font-size:18px;display:block}.numbers span{font-size:12px;color:#527073}.line{color:#116d61}#curve{width:100%;display:block;aspect-ratio:760/266;touch-action:pan-y;cursor:crosshair}#range{width:100%;accent-color:#086357}table{width:100%;border-spacing:0;font-size:13px;white-space:nowrap}td,th{padding:7px 10px;border-bottom:1px solid #e5ebe8;text-align:right}th{background:#eff4f0;position:sticky;top:0;color:#405f62}td:first-child,th:first-child{text-align:left}table button{padding:2px 9px}.toolbar{gap:6px;display:flex;align-items:center;flex-wrap:wrap}.raw{overflow-wrap:anywhere;font:12px/1.6 monospace;color:#4e656a}details{margin:6px 0}summary{cursor:pointer}.log{display:grid;gap:5px;padding-top:9px;font-size:13px}.log span{padding:7px 10px;border-radius:6px;background:#f5f7f6}.hot{color:#a84626}.mark{display:inline-block;background:currentColor;border-radius:20px;width:9px;height:9px}.note{padding:12px 16px;border-left:3px solid #cea551;background:#fff9ed;margin:12px 0}#target{font-size:17px}#inventory{font-size:13px}.legend{display:flex;gap:16px;font-size:12px}.minor{color:#566f79}label{max-width:100%}#stamps{margin-bottom:16px}input,select{min-width:0}
+@media(max-width:820px){main{padding:16px}.area{grid-template-columns:1fr}.summary{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.summary>div,.section{padding:13px}.summary b{font-size:25px}.path{gap:3px}.path button{padding:6px 1px;text-align:center;font-size:12px}.path small{font-size:10px}#curve{aspect-ratio:760/330}#intro{font-size:14px}.row{align-items:start}.legend{gap:9px}}
+</style>
+<main>
+<header><div><div class="eyebrow">SKULGYM　/　NORMAL</div><h1>普通模式实机行程</h1><div id="intro">初始小骨 · 零天赋 · 非新手 · 100 HP 空背包开局</div></div><div class="muted" id="asof"></div></header>
+<section class="summary" id="summary"></section>
+<section class="section">
+ <div class="row"><div class="filters"><label>样本　<select id="group"><option value="any">全部已结算</option><option value="fresh">首次分配</option><option value="old">重复开发起点</option><option value="check">有待核查记录</option></select></label><label>试次　<select id="run"></select></label></div><span id="status"></span></div>
+ <p id="stamps" class="muted"></p><div class="path" id="stages"></div>
+ <div class="area"><div><div class="row"><h2>按房间查看生命收支</h2><div class="legend"><span class="line"><i class="mark"></i> 结束生命</span><span class="minor"><i class="mark"></i> 生命上限</span><span class="hot"><i class="mark"></i> 实扣</span></div></div>
+ <svg id="curve" viewBox="0 0 760 266" role="img" aria-label="本次行程各房间生命与承伤变化"></svg>
+ <input type="range" id="range" min="0" max="1" value="0" aria-label="选择房间"><div class="row"><div class="toolbar"><button id="prev">上一间</button><button id="next">下一间</button></div><span id="where"></span></div><p class="muted">按原始引擎帧定位。获得装备时，上限与当前生命可能同时变化。数值变化不直接代表治疗。</p></div>
+ <aside class="side"><b id="target"></b><div class="muted" id="time"></div><div id="values" class="numbers"></div><div id="gear"></div><div id="inventory"></div></aside></div>
+ <div class="log" id="log"></div><p id="issue" class="note"></p>
+ <details><summary>查看数据来源与输入核验</summary><p class="raw" id="sha"></p><div id="sources"></div></details>
+</section>
+<section class="section"><div class="row"><h2>全部分配与失败记录</h2><small>点击试次编号切换行程</small></div>
+ <p class="muted">包括已登记的中断和超时。同种子重开逐局保留。筛选只影响下表与浏览列表，顶部统计始终包含整批样本。</p>
+ <div class="rooms"><table><thead><tr><th>试次</th><th>起点</th><th>最远章节</th><th>实机结局</th><th>物理帧</th><th>实扣</th><th>护盾</th><th>HP 增量</th><th>上限折减</th><th>余 HP</th><th>首次 / 复核告警</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+<section class="section"><h2>统计口径</h2><p>某章通过需要对应的首领击杀、角色存活、必要的过门和接管证据。第二章另核对第一名姐妹死亡、觉醒、最终击杀和第三章接战。普通模式正式胜利需要同局通过五章、最终死亡与原生胜利事件一致，并完成全程逐键校验。</p>
+<p>实扣按角色生命变化和原生扣款逐项核对，另列护盾消耗、生命增加及能独立解释的上限缩减。失败试次记录真实结局。存在归属争议的原始数字不会据此宣告通过。首次分配可以是开发试验，不能代替模型冻结后的盲测。</p><a href="journeys.json">查看支撑本页的逐局数据及文件指纹</a></section>
+</main>
+<script type="application/json" id="data">__JOURNEYS__</script>
+<script>
+const dataset=JSON.parse(document.getElementById('data').textContent), runs=dataset.runs, $=s=>document.getElementById(s);
+const fmt=x=>x==null?'—':Number(x).toLocaleString('zh-CN',{maximumFractionDigits:2}),safe=s=>String(s??'').replace(/[&<>"]/g,q=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[q]));
+const label=s=>({dead:'阵亡',mid_timeout:'冒险者战超时',combat_timeout:'普通房超时',boss_timeout:'首领战超时',technical:'技术中断',unresolved_inventory_menu:'背包交互未完成',ending_candidate:'结局待核对',shop_timeout:'商店超时',special_timeout:'特殊房超时'}[s]||s);
+const did=(v,i)=>v.eligible&&v.stages[i]?.status=='passed', gates=runs.filter(q=>did(q,1)&&q.entry[2]?.engaged);
+$('asof').textContent='生成于 '+dataset.as_of.slice(0,19).replace('T',' ');
+$('summary').innerHTML=[['实机分配',runs.length],['第二章通过',gates.length],['对应不同起点',new Set(gates.map(q=>q.seed)).size],['完整普通模式胜局',runs.filter(q=>q.win).length]].map(([n,v])=>'<div><small>'+n+'</small><b>'+v+'</b></div>').join('');
+let focus,active,at=0;
+const rowHtml=q=>'<tr><td><button data-run="'+q.key+'">'+q.key+'</button></td><td>'+q.seed+'</td><td>'+fmt(q.rooms.at(-1)?.chapter)+'</td><td>'+safe(q.win?'正式胜利':label(q.result))+'</td>'+[q.frames,q.loss,q.shield,q.healing,q.cap_loss,q.hp].map(v=>'<td>'+fmt(v)+'</td>').join('')+'<td>'+q.raw_issues.length+' / '+q.issues.length+'</td></tr>';
+function filter(){
+ const criterion=$('group').value;
+ active=runs.filter(q=>criterion=='any'||(criterion=='fresh'&&q.original)||(criterion=='old'&&!q.original)||(criterion=='check'&&q.issues.length));
+ $('rows').innerHTML=active.map(rowHtml).join('')||'<tr><td>无符合条件的记录</td></tr>';
+ $('run').innerHTML=active.map(q=>'<option value="'+q.key+'">'+q.key+'　'+q.seed+'</option>').join('');
+ if(active.length)show(active.find(q=>q.key==focus?.key)||active.at(-1));
+ else show(null);
+}
+function show(q){
+ focus=q;
+ $('run').value=q?.key||'';
+ $('status').innerHTML=q?'<span class="pill '+(q.win?'':'warn')+'">'+safe(q.win?'正式胜利':label(q.result))+'</span>':'无匹配记录';
+ $('stamps').textContent=q?[(q.original?'首次分配':'重复开发起点'),'共 '+fmt(q.frames)+' 帧',q.full_replay?'逐键复算相符':'无全程逐键复算结论'].join('　·　'):'';
+ $('issue').hidden=!q||(!q.raw_issues.length&&!q.issues.length);
+ $('issue').textContent=q?'首次检查 '+q.raw_issues.length+' 项告警，复核仍有 '+q.issues.length+' 项。'+q.issues.map(r=>JSON.stringify(r)).join(' '):'';
+ $('sha').textContent=q?.sha?'SHA-256  '+q.sha:'无可核对的完整轨迹';
+ $('sources').innerHTML=q?'<a href="../../results/'+q.batch+'/'+q.report+'.json">逐帧独立检查</a> · <a href="../../registration/'+q.batch+'.json">分配与版本</a>'+(q.full_replay?' · <a href="../../recomputed/'+q.batch+'/redact-'+q.i+'.json">按键指纹</a>':''):'';
+ $('stages').innerHTML=[0,1,2,3,4].map(i=>{
+  const first=q?.rooms.findIndex(v=>v.chapter==i+1)??-1;
+  return '<button data-step="'+first+'" class="'+(first<0?'inactive':did(q,i)?'done':'pending')+'" '+(first<0?'disabled':'')+'>第'+(i+1)+'章<small>'+(first<0?'未抵达':did(q,i)?'通过':'未确认通过')+'</small></button>';
+ }).join('');
+ $('range').max=Math.max(0,(q?.rooms.length||0)-1);scrub(Number($('range').max));
+}
+function scrub(k){
+ const zones=focus?.rooms||[],n=zones.length;at=Math.max(0,Math.min(n-1,Number(k)));$('range').value=at;$('range').disabled=!n;
+ $('prev').disabled=!n||at==0;$('next').disabled=!n||at==n-1;
+ const q=zones[at];
+ for(const name of ['where','curve','values','gear','inventory','target','time','log'])$(name).innerHTML='';
+ if(!q){$('target').textContent='未记录完整行程';return}
+ const high=50*Math.ceil(Math.max(100,...zones.map(r=>Math.max(r.cap,r.loss)))/50);
+ const x=i=>43+695*i/Math.max(1,n-1),y=h=>226-h/high*195;
+ let grid='';
+ for(let j=0;j<=4;j++){let h=high*j/4;grid+='<path d="M43 '+y(h)+' H748" stroke="#dfe8e5"/><text x="36" y="'+(y(h)+4)+'" text-anchor="end" font-size="13" fill="#536e72">'+fmt(h)+'</text>'}
+ let prev=0;
+ for(const [i,r] of zones.entries()){if(r.chapter!=prev){grid+='<text x="'+x(i)+'" y="17" font-size="13" fill="#37595d">C'+r.chapter+'</text>';prev=r.chapter}
+ grid+='<path d="M'+x(i)+' 226 V'+y(r.loss)+'" stroke="#d97e54" stroke-width="'+Math.max(2,Math.min(12,400/n))+'" opacity=".54"/>'}
+ for(const [key,c] of [['cap','#75898c'],['hp','#117365']])grid+='<polyline points="'+zones.map((r,i)=>x(i)+','+y(r[key])).join(' ')+'" stroke="'+c+'" stroke-width="'+(key=='cap'?2:3)+'" fill="none" '+(key=='cap'?'stroke-dasharray="6 4"':'')+'/>';
+ $('curve').innerHTML=grid+'<path d="M'+x(at)+' 22 V230" stroke="#123e40"/><circle cx="'+x(at)+'" cy="'+y(q.hp)+'" r="5" stroke="white" stroke-width="2" fill="#10695d"/><text x="43" y="253" fill="#52686b" font-size="13">房间顺序　1 – '+n+'</text>';
+ $('where').textContent='第 '+q.id+' 间 · 第 '+q.chapter+' 章';
+ $('target').textContent=q.level||'过场';
+ $('time').textContent=fmt(q.t)+' – '+fmt(q.end)+' 帧';
+ $('values').innerHTML=[['入场生命',q.hp0],['结束生命',q.hp],['生命上限',q.cap],['实扣',q.loss],['护盾消耗',q.shield],['HP 增量',q.gain],['对敌输出',q.damage],['击杀',q.deaths],['金币',q.wallet]].map(([n,v])=>'<div><span>'+n+'</span><b>'+fmt(v)+'</b></div>').join('');
+ $('gear').textContent='装备 '+q.gear.length+' / 9　精髓 '+(q.essence||'无');
+ $('inventory').textContent=q.gear.join(' · ');
+ const pieces=[];
+ if(q.zero!=null)pieces.push('第 '+fmt(q.zero)+' 帧观测到敌对实体归零。');
+ if(q.exit!=null)pieces.push('第 '+fmt(q.exit)+' 帧确认离场操作。');
+ for(const b of q.foes.filter(e=>e.hp>=500)){pieces.push((b.enemy=='Unspecified'?'未具名敌人':b.enemy)+' #'+b.id+'　生命上限 '+fmt(b.hp)+'　归属伤害 '+fmt(b.debit)+'　'+(b.verified?'第 '+fmt(b.kill)+' 帧击杀':b.kill?'死亡已记录，归属待核':'无击杀回执'))}
+ for(const v of focus.changes.filter(c=>c.room==q.id)){
+ let text='第 '+fmt(v.t)+' 帧';
+ if(v.removed?.length)text+='　移出 '+v.removed.join('、');
+ if(v.added?.length)text+='　获得 '+v.added.join('、');
+ if(v.spent)text+='　花费 '+fmt(v.spent)+' 金币';
+ if(v.capacity_debit)text+='　上限变动伴随减少 '+fmt(v.capacity_debit.amount)+' HP';
+ pieces.push(text);
+ }
+ $('log').innerHTML=pieces.map(v=>'<span>'+safe(v)+'</span>').join('')
+}
+$('group').onchange=filter;$('run').onchange=()=>show(active.find(v=>v.key==$('run').value));$('range').oninput=e=>scrub(e.target.value);
+$('rows').onclick=e=>{if(e.target.dataset.run)show(active.find(v=>v.key==e.target.dataset.run))};
+$('stages').onclick=e=>{const node=e.target.closest('button');if(node&&!node.disabled)scrub(node.dataset.step)};
+$('curve').onclick=e=>{if(!focus)return;const rect=e.currentTarget.getBoundingClientRect();scrub(Math.round(((e.clientX-rect.left)*760/rect.width-43)*(focus.rooms.length-1)/695))};
+$('prev').onclick=()=>scrub(at-1);$('next').onclick=()=>scrub(at+1);filter()
+</script></html>

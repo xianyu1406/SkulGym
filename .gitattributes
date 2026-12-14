@@ -1,0 +1,32 @@
+* text=auto
+*.py text eol=lf
+*.rs text eol=lf
+*.cmd text eol=crlf
+*.npz binary
+*.png binary
+*.gz binary
+*.zip binary
+reports/** -text
+configs/arena.json -text
+calibration/*.json -text
+reports-v2/**/*.json -text
+calibration/v3/** -text
+calibration/controls.py -text
+calibration/live/combat.py -text
+calibration/live/bridge/Telemetry.cs -text
+configs/v3/** -text
+reports-v3/** -text
+native/src/* -text
+src/skulgym/* -text
+src/skulgym/first_hit/** -text
+calibration/v35/** -text
+calibration/v3/policy.py -text
+configs/v3.5/** -text
+reports-v3.5/** -text
+src/skulgym/duel/** -text
+calibration/v4/** -text
+calibration/v4live/** -text
+configs/v4/** -text
+duel-native/** -text
+reports-v4/** -text
+calibration/live/** -text

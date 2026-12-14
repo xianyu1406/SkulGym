@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<title>SkulGym　普通模式实机研究</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--paper:#f6f5ef;--ink:#112f32;--serif:"Source Han Serif SC","SimSun",serif;--blue:#366991;--ok:#047962;--line:#c6d2ca;--mute:#526b67;--red:#a1472b;--gold:#bf932d}
+*{box-sizing:border-box}body{background:var(--paper);font:16px/1.7 "Microsoft YaHei",system-ui,sans-serif;color:var(--ink);margin:0}main{max-width:1350px;margin:auto;padding:22px 4.3vw 65px}
+h1,h2,h3,p{margin:0}h1{font:700 clamp(32px,4vw,54px)/1.3 var(--serif);letter-spacing:.015em}h2{font:700 clamp(23px,2.4vw,32px) var(--serif);margin:0 0 15px}
+h3{font-weight:650;margin:10px 0 8px}p{max-width:79ch;margin:10px 0}small,footer,.note{color:var(--mute);font-size:14px}
+a{color:var(--ok);text-underline-offset:4px}a:focus,button:focus,select:focus{outline:2px solid var(--gold)}
+button,select{background:white;border:1px solid var(--line);padding:7px 11px;border-radius:4px;font:inherit;font-size:14px;cursor:pointer;color:var(--ink)}
+button:hover,select:hover{background:#e5f2ed}
+header,.row,.options,nav{display:flex;gap:15px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header{font-size:13px;color:var(--mute);border-bottom:2px solid var(--ink);padding:0 0 14px}
+header b{color:var(--ink);letter-spacing:.18em}.brand{display:inline-block;background:var(--ok);width:10px;height:10px;margin-right:9px}
+nav{font-size:14px;justify-content:flex-start;padding:12px 0;gap:24px}section{padding-top:30px;margin:20px 0;border-top:1px solid var(--line)}
+.lead{display:grid;grid-template-columns:1.45fr .93fr;gap:4vw;align-items:center;padding:44px 0 34px}.lead p{font-size:17px;max-width:38em}
+.eyebrow{font:bold 12px/2 system-ui;color:var(--ok);letter-spacing:.15em;margin-bottom:9px}
+.stamp{background:var(--ink);color:white;padding:22px 28px;border-radius:5px;min-height:170px}.stamp a{color:#b4eee0}.stamp .note{color:#b2cec6}.stamp h3{font-size:25px}
+.metric{flex:1;background:#e6eeea;padding:18px;min-width:164px;border-top:3px solid #6d9384}
+.metric b{font:600 33px/1.35 "Segoe UI",system-ui;display:block;font-variant-numeric:tabular-nums}.metric small{color:#3a5b53}
+.chart{display:grid;grid-template-columns:repeat(5,1fr);align-items:end;gap:12px;margin:17px 0}
+.column{padding:0;border-top:1px dashed var(--line)}.chart .bar{background:#dfe9e5;position:relative;height:120px;margin:6px 0}.bar i,.bar em{display:block;position:absolute;inset:auto 0 0;background:#8bb0bf}.bar em{background:#23745e}
+.column b{display:block}.column span{font-size:13px;color:var(--mute)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:26px}.scroll{overflow:auto;padding-bottom:8px}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:10px 0;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}td,th{padding:9px 12px;border-bottom:1px solid #d9e0da}
+th{background:#e5ebe7;font-weight:600}th:first-child,td:first-child{text-align:left}td.fill{text-align:left;white-space:normal;overflow-wrap:anywhere}
+tr:hover{background:#fff}summary{cursor:pointer;font-weight:600;color:var(--ok)}
+.pill{color:var(--red);font-weight:600}.good{color:var(--ok);font-weight:600}.options{justify-content:flex-start}
+#detail{background:#fff;border-left:4px solid var(--ok);padding:19px 23px}#detail a{margin-right:16px}
+#detail p{max-width:none}.clip{overflow-wrap:anywhere;font-size:12px;line-height:1.6;color:var(--mute)}
+#registry{max-height:385px;overflow:auto}.rail{display:flex;gap:3px}.rail span{display:inline-block;width:15px;height:16px;background:#e1e5e3}.rail .yes{background:#23745e}.rail .attempt{background:#8bb0bf}.rail .boss{background:var(--gold)}
+#registry tr[aria-selected=true]{background:#d7eae1;box-shadow:inset 3px 0 var(--ok)}.chap{display:flex;gap:3.5px;flex-wrap:wrap}.chap b{padding:3px 6px;background:var(--ink);color:#fff;border-radius:3px}
+.legend{font-size:13px;display:flex;gap:20px;flex-wrap:wrap}.dot{width:.76em;height:.76em;display:inline-block;margin-right:.4em}#story a{margin:6px 12px 6px 0;display:inline-block}
+.note strong{color:var(--ink)}.ghost{opacity:.88}.code{font-family:monospace}footer{margin-top:40px;border-top:1px solid var(--line);padding-top:15px}
+@media(max-width:830px){.lead,.pair{grid-template-columns:1fr}main{padding:20px 16px}.chart{gap:6px}.metric{min-width:40%;padding:13px}.stamp{min-height:auto}#detail{padding:15px}td,th{padding:8px 9px}.lead{padding:24px 0}.bar{height:90px}.column span{font-size:12px}.column b{font-size:14px}}
+</style>
+</head><body><main>
+<header><div><i class="brand"></i><b>SKULGYM</b>　/　普通模式研究记录</div><div id="time"></div></header>
+<nav><a href="#progress">章节进度</a><a href="#archive">逐局核验</a><a href="#tracking">首章复测</a><a href="#predict">学习与规则</a><a href="#bounds">证据边界</a></nav>
+<div class="lead"><div><div class="eyebrow">NORMAL MODE　/　CONTINUOUS RUNS</div>
+<h1 id="title"></h1><p id="intro"></p><div class="note">普通模式，初始小骨，零天赋，100 HP 空背包。使用实时遥测、神经网络和规则控制。每局从原生入口开始，不读档续局，不修改正式存档。</div></div>
+<div class="stamp"><div class="note">最近封存批次</div><h3 id="current"></h3><div id="why"></div><div id="story"></div></div></div>
+<div id="totals" class="row"></div>
+<section id="progress"><div class="row"><h2>01　走到了哪里</h2><select id="sample" aria-label="样本范围"><option value="all">所有完整试验组</option><option value="old">重复开发起点</option><option value="new">新开发起点</option><option value="formal">独立验收组</option></select></div>
+<div class="note" id="denom"></div>
+<div id="chart" class="chart"></div><div class="legend"><span><i class="dot" style="background:#8bb0bf"></i>实际取得角色控制</span><span><i class="dot" style="background:#23745e"></i>独立核验通过</span></div>
+<div class="scroll" id="groups"></div>
+<p class="note">进入数字以第一帧获得有效方向输入回执为准。通过需另有首领结算和通行证据。各代开发记录采用不同控制器，合计不代表冻结策略的独立胜率。原有存疑记录按首份审计保留，补充解释可在逐局记录中查看。</p>
+</section>
+<section id="archive"><h2>02　回到任意一局</h2>
+<div class="options"><label>批次 <select id="batch"><option value="">全部</option></select></label><label>结果 <select id="result"><option value="">全部</option></select></label><small>点选下表的局号，查看收支、事件与录像。</small></div>
+<div id="registry" class="scroll"></div>
+<div id="detail" aria-live="polite"></div>
+</section>
+<section id="tracking"><h2>03　第一章跨层寻路复测</h2>
+<p>原始第一章验收集有三个起点因跨层路线中断。保留其旧结果，另列后续每一次匹配复测，包括未能重返问题位置的试次。中途进展与整局结果分别统计。</p>
+<div id="known" class="scroll"></div>
+<p class="note">控制器依据当前地形感知、已见平台、跳跃条件和现场威胁选择去向，房型编号与种子仅用于这里的回顾。不同版本在单个起点分别通过，不能合并成同一策略的成功率。</p>
+</section>
+<section id="predict"><h2>04　哪些判断由模型做出</h2>
+<div class="pair"><div><h3>实机接触预测</h3><p id="model"></p><div id="metrics" class="scroll"></div>
+<p class="note">命中标签包括真实接触后伤害、护盾吸收和回避。连续观测可关联同一次接触，不能把多个标签视为独立对局。未知来源和无接触预警不计入有身份的接触标签，实际扣血仍入账。</p></div>
+<div><h3>动作仲裁与资源选择</h3><p>底层运动和普攻沿用已有策略。飞跃会用已测重力和位移比较多种二段跳与冲刺选择。网络给出短时预警，最终是否跳跃或冲刺还取决于落点、冷却和已确认的回避状态。首领动作规划依赖实测动画阶段和实时相对位置。</p>
+<p>商店预算试验中，留出样本的模拟余额上升，正生存余量比例没有提高。实机仍保留低血量优先购买治疗的保护。自动搜索、规则、神经网络各自的贡献还需在独立起点做控制实验。</p>
+<a href="cast/castfit01/curve.csv">训练曲线</a>　<a href="cast/castfit01/results.json">留出指标</a>　<a href="market/sweep01/summary.json">预算搜索</a></div></div></section>
+<section id="bounds"><h2>05　证据与限度</h2>
+<p>实机 MP4 直接来自游戏渲染，几何回放按传感器读数重建。遮蔽试验用存档中的真实观测重算控制器，检查输入是否一致，不计作新的游戏局次。空背包开局后可以正常拾取、买卖和治疗。累计扣血、生命恢复、护盾消耗分开核算。</p>
+<p>死亡、超时和程序异常保留原标签。对新动作的时序拟合必须另用后续轨迹测试。成功的关底计数、生命耗尽或地图切换单独都不能证明通关。第一次完整通过后需要冻结控制器，在全新开局上独立复验。</p>
+<div class="options"><a href="DEVELOPMENT.md">实验记录和失败定位</a><a href="../docs/普通模式实机录像.md">录像复核</a><a href="../calibration/normal/proof.py">判断代码</a><a href="TASK.md">任务约束</a><a href="../STATUS.md">首章已验收基线</a></div>
+</section><footer id="foot"></footer></main>
+<script>
+const db=/* CAMPAIGN */;
+const $=id=>document.getElementById(id);
+const fmt=x=>x==null?'—':Number(x).toLocaleString('zh-CN',{maximumFractionDigits:2});
+const pct=x=>fmt(x*100)+'%';
+const clean=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const A=(f,t)=>f?'<a href="'+clean(f)+'">'+clean(t)+'</a>':'';
+const group=n=>db.groups.find(g=>g.batch===n);
+const label=q=>q.batch+' / '+String(q.i).padStart(2,'0');
+const status=k=>({dead:'阵亡',technical:'技术异常',mid_timeout:'冒险者场景超时',combat_timeout:'作战或导航超时',boss_timeout:'关底超时',ending_candidate:'出现结局信号',special_timeout:'交互超时',shop_timeout:'商店超时',transition_timeout:'换房超时'})[k]||k;
+const names=['一','二','三','四','五'],nums=[1,2,3,4,5];
+const sum=(rows,key)=>rows.reduce((x,r)=>x+(Number(r[key])||0),0);
+function table(h,rows){return '<table><thead><tr>'+h.map(k=>'<th>'+k+'</th>').join('')+'</tr></thead><tbody>'+rows.map(x=>'<tr>'+x.map(y=>'<td>'+y+'</td>').join('')+'</tr>').join('')+'</tbody></table>'}
+const metric=(a,b)=>'<div class="metric"><small>'+a+'</small><b>'+b+'</b></div>';
+const final=db.groups.at(-1),wins=db.runs.filter(r=>r.cleared),peak=Math.max(...db.runs.map(r=>nums.reduce((x,k)=>r['controlled'+k]?k:x,0))),deep=db.runs.filter(r=>r['controlled'+peak]).sort((a,b)=>b.rooms-a.rooms||b.frames-a.frames)[0];
+$('time').textContent='截至 '+db.at.replace('T',' ').slice(0,19)+'　北京时间';
+$('title').textContent=wins.length?'普通模式已出现完整通关':'最远取得第'+names[peak-1]+'章控制';
+$('intro').textContent=wins.length?'完整胜利需逐项核验。下表区分开发重开与冻结后的独立测试。':'当前尚未验证普通模式完整胜利。最远到达的记录为 '+label(deep)+'，覆盖 '+deep.rooms+' 个房间，末段为 '+status(deep.status)+'。';
+$('current').textContent=final.batch+'　·　'+final.attempts+' 局';
+$('why').textContent=final.description;
+$('story').innerHTML=A(final.metrics,'原始核算')+A(final.registration,'开局登记')+A(db.evidence.video,'录屏试验');
+$('totals').innerHTML=metric('登记尝试',fmt(db.runs.length))+metric('不同开局种子',fmt(new Set(db.runs.map(q=>q.seed)).size))+metric('客户端输入帧',fmt(sum(db.runs,'frames')))+metric('核验全通',fmt(wins.length));
+function cohort(){
+ let mode=$('sample').value;
+ const rr=db.runs.filter(r=>mode==='all'||(mode==='formal'?r.panel==='chapter-eval':r.panel!=='chapter-eval'&&(mode==='new'?!r.previous:r.previous)));
+ $('denom').textContent=rr.length?'当前范围包括 '+rr.length+' 局，含 '+rr.filter(q=>q.status==='technical').length+' 个技术异常。':'该样本组暂无封存数据。';
+ $('chart').innerHTML=nums.map(k=>{const reach=sum(rr,'controlled'+k),cleared=sum(rr,'passed'+k);
+ return '<div class="column"><div class="bar"><i style="height:'+100*reach/Math.max(1,rr.length)+'%"></i><em style="height:'+100*cleared/Math.max(1,rr.length)+'%"></em></div><b>第'+names[k-1]+'章</b><span>进入 '+reach+'　通过 '+cleared+'</span></div>'}).join('');
+ let rows=[];for(let g of db.groups){const z=rr.filter(r=>r.batch===g.batch);if(!z.length)continue;
+ rows.push([A(g.registration,g.batch),z.length,z.length-sum(z,'previous'),...nums.map(k=>sum(z,'controlled'+k)),z.filter(q=>q.status==='dead').length,z.filter(q=>q.status.endsWith('timeout')).length,z.filter(q=>q.status==='technical').length,sum(z,'cleared')])}
+ $('groups').innerHTML=table(['批次','尝试','新种子','进一章','进二章','进三章','进四章','进五章','死亡','超时','异常','全通'],rows)
+}
+function detail(r){
+ let g=group(r.batch),f=r.files;
+ let h='<div class="row"><h3>'+label(r)+'　'+(r.cleared?'通关':clean(status(r.status)))+'</h3><span>种子 '+r.seed+' · '+fmt(r.frames)+' 帧</span></div>';
+ h+='<div>'+A(f.player,'视频与曲线')+A(f.recording,f.video_verified?'已核验 MP4':'原始 MP4')+A(f.geometry,'遥测几何回放')+A(f.policy_check,'控制器复算')+A(f.check,'视频核验')+A(f.raw,'原始帧')+A(g.metrics,'审计')+g.later.map(v=>A(v,'补充复核')).join('')+'</div>';
+ if(r.issues)h+='<p class="pill">原始审计标记 '+r.issues+' 项，详见对应批次记录。</p>';
+ if(r.mistake)h+='<p>'+clean(r.mistake)+'</p>';
+ h+='<div class="scroll">'+table(['章','房间数','初始 HP','扣血','恢复','护盾吸收','末态 HP','换章后 HP','余额差'],r.stages.map(s=>[s.chapter,s.rooms,...['before','loss','heal','shield','end_hp','next_hp','net_balance'].map(k=>fmt(s[k]))]))+'</div>';
+ if(r.combat.length)h+='<div class="scroll">'+table(['关键交战','进房帧','扣血','恢复','护盾抵消','击杀回执','离房'],r.combat.map(b=>[(b.kind==='mid'?'冒险者':'关底')+' · '+b.index,f.player?A(f.player+'#tick='+b.start,fmt(b.start)):f.geometry?A(f.geometry+'&tick='+b.start,fmt(b.start)):fmt(b.start),fmt(b.loss),fmt(b.heal),fmt(b.shield),b.kills,b.out?'已证实':'未证实']))+'</div>';
+ h+='<p class="note">实际支付 '+fmt(r.spent)+' 金币。末次观测装备为 '+clean(r.remaining.join('、')||'空')+'。</p><div class="clip">SHA256　'+clean(r.data)+'</div>';
+ $('detail').innerHTML=h;
+ for(let tr of $('registry').querySelectorAll('tr'))tr.setAttribute('aria-selected',String(tr.querySelector('button')?.dataset.key===label(r)))
+}
+function registry(){
+ let rr=db.runs.filter(q=>(!$('batch').value||q.batch===$('batch').value)&&(!$('result').value||q.status===$('result').value)).slice().reverse();
+ let t=table(['局号','进入记录','分组','结束状态','房间数','累计扣血','恢复','末态 HP','帧数'],rr.map(r=>['<button data-key="'+label(r)+'">'+label(r)+'</button>','<div class="rail">'+nums.map(k=>'<span title="第'+k+'章" class="'+(r['passed'+k]?'yes':r['boss'+k]?'boss':r['controlled'+k]?'attempt':'')+'"></span>').join('')+'</div>',r.panel==='chapter-eval'?'验收':r.previous?'重复开发':'新开发',r.cleared?'<b class="good">通过</b>':clean(status(r.status)),r.rooms,fmt(r.lost),fmt(r.healed),fmt(r.final),fmt(r.frames)]));
+ $('registry').innerHTML=t;
+ let buttons=$('registry').querySelectorAll('button');buttons.forEach((el,j)=>el.onclick=()=>detail(rr[j]));
+ if(rr.length)detail(rr[0]);else $('detail').textContent='该筛选条件下没有局次。'
+}
+const known=[];for(const [seed,items]of Object.entries(db.hard))for(const q of items){
+ known.push([seed,label(q),q.room??'未重返',fmt(q.frames),fmt(q.end),q.out?'<span class="good">离房</span>':q.room?'<span class="pill">未通过</span>':'未暴露'])}
+$('known').innerHTML=table(['历史种子','批次 / 局号','场景序号','停留帧数','最后 HP','结果'],known);
+let m=db.candidate.calibration;
+$('metrics').innerHTML=table(['窗口','正例','警报','准确命中','精确率','召回率'],m.hold.map(v=>[v.ticks+' 帧',v.trained.positive,v.trained.alerts,v.trained.tp,pct(v.trained.precision),pct(v.trained.recall)]));
+$('model').textContent='用 '+fmt(m.train)+' 条观测训练，另用 '+fmt(m.dev)+' 条选模、'+fmt(m.test)+' 条留出检查。按原始开局种子划分。该留出组没有未见动作组合的正例。训练速度约 '+fmt(Math.round(m.throughput))+' 条观测/秒。';
+for(let g of db.groups)$('batch').append(new Option(g.batch,g.batch));
+for(let k of new Set(db.runs.map(r=>r.status)))$('result').append(new Option(status(k),k));
+$('batch').onchange=$('result').onchange=registry;$('sample').onchange=cohort;
+$('foot').textContent='封存批次 '+db.groups.map(g=>g.batch).join('、')+'。录屏检查试次单列，不进入整体通关分母。';
+cohort();registry()
+</script></body></html>

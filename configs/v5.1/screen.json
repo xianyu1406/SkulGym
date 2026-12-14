@@ -1,0 +1,27 @@
+{
+  "n": 46921,
+  "prequalified": 34873,
+  "robust": 32144,
+  "seeds": [
+    91232,
+    91233,
+    91234,
+    91235,
+    91236,
+    91237
+  ],
+  "group_counts": {
+    "mix": 2741,
+    "turn": 5154,
+    "crossfire": 6410,
+    "wide": 3682,
+    "wounded": 923,
+    "cluster": 2977,
+    "cooldown": 6189,
+    "offset": 905,
+    "late": 1357,
+    "pinch": 1572,
+    "critical": 234
+  },
+  "conditions": "Full player HP, both hp >= 4, no right wall, six development rolls, -1 to +2 tick shift. No policy inference."
+}

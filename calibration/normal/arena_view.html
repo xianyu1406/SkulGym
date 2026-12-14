@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SkulGym｜冒险者战复核</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5f2;color:#132e39;font:15px/1.7 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}main{max-width:1220px;margin:auto;padding:28px}h1,h2,p{margin:0 0 10px}h1{font-size:clamp(26px,4.4vw,44px);line-height:1.2}small,.hint{color:#516773;font-size:13px}.row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}header{border-top:5px solid #154b57;padding:18px 0 20px}select,button{font:inherit;color:#163444;background:white;border:1px solid #bbc9c7;border-radius:6px;padding:7px 12px;cursor:pointer}button:hover{background:#edf6f1}
+section,.kpis div{background:white;border:1px solid #dae0de;border-radius:12px;padding:18px;margin:0 0 15px}h2{font-size:18px}.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}.kpis strong{display:block;font-size:clamp(19px,2.6vw,29px);color:#076559}.kpis small{display:block}.kpis div{padding:12px 16px}.wrap{overflow-x:auto}table{width:100%;white-space:nowrap;border-collapse:collapse}th,td{text-align:right;padding:10px 8px;border-bottom:1px solid #e3e8e5}th{font-size:13px;color:#425969}th:first-child,td:first-child{text-align:left}svg{display:block;width:100%;font-family:inherit}#scrub{width:100%;accent-color:#006851;margin:14px 0 10px}#stamp{font-weight:600;color:#154b57}#readout{min-height:46px}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}#readout span{margin-right:20px}#jumps{display:flex;gap:8px;flex-wrap:wrap}code{overflow-wrap:anywhere;font-size:12px}.warn{color:#a3451c}
+@media(max-width:800px){main{padding:14px}.kpis{grid-template-columns:repeat(2,1fr);gap:8px}.kpis div{margin-bottom:4px}section{margin-top:12px;padding:12px}.plot{min-width:610px}}
+</style></head><body>
+<main><header><div class="row"><small>SKULGYM　/　NORMAL　/　实机遥测</small><select id="trial" aria-label="选择冒险者遭遇"></select></div>
+<h1>每次出手，敌人的血量变了多少</h1><p id="caption"></p></header>
+<div class="kpis" id="kpis"></div>
+<section><div class="row"><h2>敌人剩余生命比例</h2><span id="stamp"></span></div>
+<div class="wrap"><svg id="plot" class="plot" viewBox="0 0 1000 283" role="img" aria-label="三名或多名对手随时间变化的生命比例和大额回血"></svg></div>
+<label class="hint" for="scrub">拖动指针查看采样时刻，浅橙色竖线标出大幅生命回升。</label><input type="range" id="scrub" value="0" min="0" max="1" aria-label="当前记录采样">
+<div id="readout"></div>
+<div id="jumps"></div></section>
+<section><h2>按实体核对</h2><div class="wrap"><table><thead><tr><th>观察特征</th><th>初始 HP</th><th>下降</th><th>回升</th><th>剩余 HP</th><th>可归因输出</th><th>选作主目标</th><th>死亡帧</th></tr></thead><tbody id="actors"></tbody></table></div>
+<p class="hint">每个实例按真实记录独立累计。入场属性初始化不计入回复。高额回血只表明该时刻发生生命上升，特征名不代表已确认的治疗来源。受击归因按事件流单独核算，可能与帧末生命差存在差异。</p></section>
+<section><h2>按时间核查</h2><p id="detail"></p>
+<p class="hint">时刻以同一局第一章自然入口为起点。曲线通常每 10 帧采样，保留承伤、大额生命上升和击杀采样点。角色 HP 与动作标签是观测值。轨迹文件保存每个输入帧，本页不读取客户端。</p>
+<small>原始轨迹 SHA-256</small><br><code id="hash"></code></section>
+</main>
+<script>
+const trials=__DATA__,el=id=>document.getElementById(id), colors=['#006b5d','#aa4625','#4960a7','#844095','#74394b'];
+const fmt=v=>Number(v).toLocaleString('zh-CN',{maximumFractionDigits:2});
+let q,pts,scale;
+function update(){
+ let row=pts[+el('scrub').value],x=scale(row[0]);el('cursor').setAttribute('x1',x);el('cursor').setAttribute('x2',x);
+ el('stamp').textContent='第 '+fmt(row[0])+' 帧　角色 '+fmt(row[1])+' HP';
+ el('readout').innerHTML=q.foes.map((f,i)=>'<span style="color:'+colors[i]+'">'+(i==row[2]?'● ':'○ ')+f.role+'　'+(row[3+i]==null?'—':fmt(row[3+i]))+' HP</span>').join('')
+}
+function refresh(){
+ q=trials[+el('trial').value];pts=q.steps;const total=k=>q.foes.reduce((a,b)=>a+b[k],0);
+ el('caption').textContent='开发实测　'+q.name+' / '+q.i+'　起点 '+q.seed+'　'+q.chapter+'　场景序号 '+q.room+'　'+(q.exited?'已离场':'未离场')+'　全局状态 '+q.end;
+ const entries=[['角色损失',q.loss],['角色生命正增量',q.heal],['敌方生命下降',total('debit')],['敌方生命回升',total('increase')],['敌方净损失',total('first')-total('hp')]];
+ el('kpis').innerHTML=entries.map(([k,v])=>'<div><small>'+k+'</small><strong>'+fmt(v)+'</strong></div>').join('');
+ let start=pts[0][0],end=pts[pts.length-1][0];scale=t=>55+920*(t-start)/Math.max(1,end-start);
+ let svg='';
+ for(let j=0;j<=4;j++){let y=16+56*j;svg+='<path stroke="#d9e1e0" d="M55 '+y+'H975"/><text x="46" y="'+(y+5)+'" text-anchor="end" font-size="14" fill="#5b7276">'+(100-25*j)+'%</text>'}
+ for(let j=0;j<=5;j++){let t=start+(end-start)*j/5;svg+='<text x="'+scale(t)+'" y="270" text-anchor="middle" font-size="14" fill="#5b7276">'+Math.round(t)+'</text>'}
+ for(const [t,list] of q.spikes){let x=scale(t);svg+='<path d="M'+x+' 16V240" stroke="#eeae63" stroke-width="'+(list.length>1?5:1)+'" opacity=".7"/>'}
+ q.foes.forEach((f,i)=>{let data=pts.filter(r=>r[3+i]!=null).map(r=>scale(r[0]).toFixed(1)+','+(16+224*(1-Math.min(1,Math.max(0,r[3+i]/f.cap)))).toFixed(1)).join(' ');svg+='<polyline points="'+data+'" stroke="'+colors[i]+'" stroke-width="2.4" stroke-linejoin="round" fill="none"/>'});
+ el('plot').innerHTML=svg+'<line id="cursor" y1="9" y2="245" stroke="#0e2931" stroke-width="1.4" stroke-dasharray="5 4"/>';
+ el('scrub').max=pts.length-1;el('scrub').value=pts.length-1;
+ el('actors').innerHTML=q.foes.map((a,j)=>'<tr><td><i class="dot" style="background:'+colors[j]+'"></i>'+a.role+'</td>'+[a.first,a.debit,a.increase,a.hp,a.credited,a.pressure,a.kill].map(v=>'<td>'+(v==null?'—':fmt(v))+'</td>').join('')+'</tr>').join('');
+ let jumps=q.spikes.map(([t,v])=>[t,v.reduce((s,c)=>s+c[1],0)]).sort((a,b)=>b[1]-a[1]).slice(0,5);
+ el('jumps').innerHTML='';
+ for(const [t,value] of jumps){let button=document.createElement('button');button.textContent='第 '+fmt(t)+' 帧　+'+fmt(value);button.onclick=()=>{el('scrub').value=pts.findIndex(row=>row[0]===t);update()};el('jumps').append(button)}
+ el('detail').textContent='本场 '+fmt(q.duration)+' 帧，角色生命从 '+fmt(q.start_hp)+' 变为 '+fmt(q.end_hp)+'，记录到 '+fmt(q.toggles)+' 次主目标变化。主目标统计包括存活目标数量变化带来的切换。';
+ el('hash').textContent=q.hash;update()
+}
+trials.forEach((v,i)=>el('trial').add(new Option(v.name+' / '+v.i+' · '+v.chapter+' · '+v.room,i)));
+el('trial').onchange=refresh;el('scrub').oninput=update;refresh();
+</script></body></html>

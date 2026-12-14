@@ -1,0 +1,106 @@
+{
+ "version": 2,
+ "source": "timings/heavy02 plus historical pulse01. Estimates from closed developmental runs. Rates are game ticks. No scene features. Additional windows calibrated from n13d/2 public animations and native completion receipts. One developmental episode, unverified transfer.",
+ "actors": {
+  "DarkGolem": {
+   "Attack1(Ready)": {
+    "type": "rush",
+    "duration": 41,
+    "width": 3.37,
+    "v": 0.174,
+    "vertical": 3.05
+   },
+   "Attack1": {
+    "type": "rush",
+    "width": 3.37,
+    "v": 0.174,
+    "vertical": 3.05
+   },
+   "Attack2(Ready)": {
+    "type": "ripple",
+    "duration": 59,
+    "rate": 72
+   },
+   "Attack2": {
+    "type": "ripple",
+    "rate": 72
+   },
+   "Attack3(Ready)": {
+    "type": "first",
+    "duration": 52,
+    "extent": 4.3,
+    "vertical": 2.12
+   },
+   "Attack3": {
+    "type": "follow",
+    "near": 67,
+    "remote": 61
+   }
+  },
+  "DarkOgre": {
+   "Attack": {
+    "type": "series",
+    "rate": 189.6,
+    "windows": [
+     [
+      50,
+      2.29,
+      1.14
+     ],
+     [
+      79,
+      2.12,
+      1.24
+     ],
+     [
+      132,
+      2.3,
+      1.64
+     ]
+    ]
+   }
+  },
+  "Unspecified": {
+   "Stamping_Jump": {
+    "type": "stomp",
+    "rate": 180,
+    "arrival": 41,
+    "speed": 0.31,
+    "radius": 2.6
+   },
+   "Earthquake2_Ready": {
+    "type": "quake",
+    "duration": 48,
+    "trigger": 50,
+    "radius": 4.35,
+    "vertical": 0.69
+   },
+   "Tackle_Ready": {
+    "type": "charge",
+    "duration": 42,
+    "advance": 24,
+    "speed": 0.3,
+    "radius": 1.58
+   },
+   "Tackle": {
+    "type": "charge",
+    "advance": 24,
+    "speed": 0.3,
+    "radius": 1.58
+   }
+  }
+ },
+ "ripple": {
+  "start": [
+   9,
+   21,
+   33,
+   45,
+   58,
+   70
+  ],
+  "stride": 2,
+  "extent": 1.63,
+  "vertical": 2.12
+ }
+}

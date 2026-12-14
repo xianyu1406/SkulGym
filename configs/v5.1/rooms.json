@@ -1,0 +1,398 @@
+[
+  {
+    "name": "probe654",
+    "seed": 654,
+    "scene": "combat",
+    "split": "scene_only",
+    "rep": 1,
+    "keys": [
+      0,
+      0
+    ]
+  },
+  {
+    "name": "probe743",
+    "seed": 743,
+    "scene": "combat",
+    "split": "scene_only",
+    "rep": 1,
+    "keys": [
+      0,
+      0
+    ]
+  },
+  {
+    "name": "probe832",
+    "seed": 832,
+    "scene": "combat",
+    "split": "scene_only",
+    "rep": 1,
+    "keys": [
+      0,
+      0
+    ]
+  },
+  {
+    "name": "probe921",
+    "seed": 921,
+    "scene": "combat",
+    "split": "scene_only",
+    "rep": 1,
+    "keys": [
+      0,
+      0
+    ]
+  },
+  {
+    "name": "probe1010",
+    "seed": 1010,
+    "scene": "combat",
+    "split": "scene_only",
+    "rep": 1,
+    "keys": [
+      0,
+      0
+    ]
+  },
+  {
+    "name": "probe1099",
+    "seed": 1099,
+    "scene": "combat",
+    "split": "scene_only",
+    "rep": 1,
+    "keys": [
+      0,
+      0
+    ]
+  },
+  {
+    "name": "probe1188",
+    "seed": 1188,
+    "scene": "combat",
+    "split": "scene_only",
+    "rep": 1,
+    "keys": [
+      0,
+      0
+    ]
+  },
+  {
+    "name": "probe668",
+    "seed": 668,
+    "scene": "combat",
+    "split": "scene_only",
+    "rep": 1,
+    "keys": [
+      0,
+      0
+    ]
+  },
+  {
+    "name": "probe757",
+    "seed": 757,
+    "scene": "combat",
+    "split": "scene_only",
+    "rep": 1,
+    "keys": [
+      0,
+      0
+    ]
+  },
+  {
+    "name": "probe846",
+    "seed": 846,
+    "scene": "combat",
+    "split": "scene_only",
+    "rep": 1,
+    "keys": [
+      0,
+      0
+    ]
+  },
+  {
+    "name": "probe935",
+    "seed": 935,
+    "scene": "combat",
+    "split": "scene_only",
+    "rep": 1,
+    "keys": [
+      0,
+      0
+    ]
+  },
+  {
+    "name": "probe1024",
+    "seed": 1024,
+    "scene": "combat",
+    "split": "scene_only",
+    "rep": 1,
+    "keys": [
+      0,
+      0
+    ]
+  },
+  {
+    "name": "probe1113",
+    "seed": 1113,
+    "scene": "combat",
+    "split": "scene_only",
+    "rep": 1,
+    "keys": [
+      0,
+      0
+    ]
+  },
+  {
+    "name": "probe1202",
+    "seed": 1202,
+    "scene": "combat",
+    "split": "scene_only",
+    "rep": 1,
+    "keys": [
+      0,
+      0
+    ]
+  },
+  {
+    "name": "probe1291",
+    "seed": 1291,
+    "scene": "combat",
+    "split": "scene_only",
+    "rep": 1,
+    "keys": [
+      0,
+      0
+    ]
+  },
+  {
+    "name": "probe1380",
+    "seed": 1380,
+    "scene": "combat",
+    "split": "scene_only",
+    "rep": 1,
+    "keys": [
+      0,
+      0
+    ]
+  },
+  {
+    "name": "probe1277",
+    "seed": 1277,
+    "scene": "combat",
+    "split": "scene_only",
+    "rep": 1,
+    "keys": [
+      0,
+      0
+    ]
+  },
+  {
+    "name": "probe1366",
+    "seed": 1366,
+    "scene": "combat",
+    "split": "scene_only",
+    "rep": 1,
+    "keys": [
+      0,
+      0
+    ]
+  },
+  {
+    "name": "probe640",
+    "seed": 640,
+    "scene": "combat",
+    "split": "scene_only",
+    "rep": 1,
+    "keys": [
+      0,
+      0
+    ]
+  },
+  {
+    "name": "probe729",
+    "seed": 729,
+    "scene": "combat",
+    "split": "scene_only",
+    "rep": 1,
+    "keys": [
+      0,
+      0
+    ]
+  },
+  {
+    "name": "probe818",
+    "seed": 818,
+    "scene": "combat",
+    "split": "scene_only",
+    "rep": 1,
+    "keys": [
+      0,
+      0
+    ]
+  },
+  {
+    "name": "probe907",
+    "seed": 907,
+    "scene": "combat",
+    "split": "scene_only",
+    "rep": 1,
+    "keys": [
+      0,
+      0
+    ]
+  },
+  {
+    "name": "probe996",
+    "seed": 996,
+    "scene": "combat",
+    "split": "scene_only",
+    "rep": 1,
+    "keys": [
+      0,
+      0
+    ]
+  },
+  {
+    "name": "probe1085",
+    "seed": 1085,
+    "scene": "combat",
+    "split": "scene_only",
+    "rep": 1,
+    "keys": [
+      0,
+      0
+    ]
+  },
+  {
+    "name": "probe1174",
+    "seed": 1174,
+    "scene": "combat",
+    "split": "scene_only",
+    "rep": 1,
+    "keys": [
+      0,
+      0
+    ]
+  },
+  {
+    "name": "probe1263",
+    "seed": 1263,
+    "scene": "combat",
+    "split": "scene_only",
+    "rep": 1,
+    "keys": [
+      0,
+      0
+    ]
+  },
+  {
+    "name": "probe17",
+    "seed": 17,
+    "scene": "combat",
+    "split": "scene_only",
+    "rep": 1,
+    "keys": [
+      0,
+      0
+    ]
+  },
+  {
+    "name": "probe771",
+    "seed": 771,
+    "scene": "combat",
+    "split": "scene_only",
+    "rep": 1,
+    "keys": [
+      0,
+      0
+    ]
+  },
+  {
+    "name": "probe708",
+    "seed": 708,
+    "scene": "combat",
+    "split": "scene_only",
+    "rep": 1,
+    "keys": [
+      0,
+      0
+    ]
+  },
+  {
+    "name": "probe694",
+    "seed": 694,
+    "scene": "combat",
+    "split": "scene_only",
+    "rep": 1,
+    "keys": [
+      0,
+      0
+    ]
+  },
+  {
+    "name": "probe797",
+    "seed": 797,
+    "scene": "combat",
+    "split": "scene_only",
+    "rep": 1,
+    "keys": [
+      0,
+      0
+    ]
+  },
+  {
+    "name": "probe783",
+    "seed": 783,
+    "scene": "combat",
+    "split": "scene_only",
+    "rep": 1,
+    "keys": [
+      0,
+      0
+    ]
+  },
+  {
+    "name": "probe872",
+    "seed": 872,
+    "scene": "combat",
+    "split": "scene_only",
+    "rep": 1,
+    "keys": [
+      0,
+      0
+    ]
+  },
+  {
+    "name": "probe961",
+    "seed": 961,
+    "scene": "combat",
+    "split": "scene_only",
+    "rep": 1,
+    "keys": [
+      0,
+      0
+    ]
+  },
+  {
+    "name": "probe1050",
+    "seed": 1050,
+    "scene": "combat",
+    "split": "scene_only",
+    "rep": 1,
+    "keys": [
+      0,
+      0
+    ]
+  },
+  {
+    "name": "probe1139",
+    "seed": 1139,
+    "scene": "combat",
+    "split": "scene_only",
+    "rep": 1,
+    "keys": [
+      0,
+      0
+    ]
+  }
+]

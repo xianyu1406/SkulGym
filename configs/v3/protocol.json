@@ -1,0 +1,21 @@
+{
+  "version": "combat-3",
+  "date": "2026-12-12",
+  "sampling": "InControl gate to gate, 60 Hz, frame_skip=1; never shift timestamps",
+  "split": "Fit and validation use disjoint full sequences (including spacing and start distance). Blind inputs separate after freeze, no refit. Repeats remain together.",
+  "matching": "One-to-one same actor, kind and target class, nearest unused within 2 physical frames. Exact events and no-response separately. No alignment offsets.",
+  "gates": {
+    "motion_axis": 0.002,
+    "timing_max": 2,
+    "classification": "no false positives or misses in subgroup",
+    "hp": "exact deterministic or report range for stochastic",
+    "unobserved": "unknown, no credit",
+    "blind": "separate seed and schedules, no reuse"
+  },
+  "n": {
+    "turn": "24 (2 signs * 3 tap/interval settings * 2 followups * 2 repeats)",
+    "timing": "at least 20 fit and 8 validation, including ground, air, chains, skills and cancels",
+    "contact": "at least 12 natural melee traces, 6 ranged searches, and 6 measured hit / whiff distances",
+    "blind": "at least 14 new sequences over both scenes. No claim for uncovered strata."
+  }
+}

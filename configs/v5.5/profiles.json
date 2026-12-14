@@ -1,0 +1,16 @@
+{
+ "ForestKeeper/Attack_Melee": {
+  "n": 3,
+  "period": 120,
+  "progress": 0.558333158493042,
+  "dx": 1.95,
+  "dy": 1.25
+ },
+ "RootEnt/Attack": {
+  "n": 5,
+  "period": 162,
+  "progress": 0.3765431046485901,
+  "dx": 8.546,
+  "dy": 3.5
+ }
+}

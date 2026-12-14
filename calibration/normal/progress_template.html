@@ -1,0 +1,39 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SkulGym · 逐局实机证据</title><style>
+:root{--ink:#163044;--muted:#526976;--fine:#d8e4e5;--teal:#006f61}
+*{box-sizing:border-box}body{margin:0;background:#f2f6f5;color:var(--ink);font:15px/1.75 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:1440px;margin:0 auto;padding:36px 30px}small,.dim{color:var(--muted)}h1,h2,h3{line-height:1.28;margin:0 0 16px}h1{font-size:clamp(25px,3.4vw,46px);letter-spacing:-.03em}
+header{border-bottom:2px solid var(--ink);padding-bottom:15px;display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap}
+header div{color:var(--teal);font-weight:700;letter-spacing:.09em}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin:22px 0}
+.metrics article,section{background:white;border:1px solid var(--fine);border-radius:12px;padding:20px}
+.metrics strong{display:block;font-size:30px;color:var(--teal);font-variant-numeric:tabular-nums}
+section{margin:18px 0}p{margin:8px 0}a{color:var(--teal);text-underline-offset:4px}
+table{width:100%;border-collapse:collapse;font-size:13px;white-space:nowrap;line-height:1.55;font-variant-numeric:tabular-nums}th,td{padding:9px 10px;text-align:right;border-bottom:1px solid #e2ebed}
+td:first-child,th:first-child{text-align:left;position:sticky;left:0;background:white}tr:hover td{background:#edf6f1}th,th:first-child{background:#eaf1f2;color:#254e60}
+tr[data-state="technical"] td{color:#864415;background:#fff7ed}
+.scroller{overflow-x:auto;margin:17px 0}.tag{font-family:ui-monospace,monospace;color:var(--teal)}
+nav{display:flex;flex-wrap:wrap;gap:16px;margin:15px 0 0}select{padding:5px;border-radius:6px;border:1px solid #a8bcbe;background:#fff;color:var(--ink)}
+aside{padding:12px 18px;background:#e6f1ed;border-left:4px solid #008774;border-radius:4px}
+@media(max-width:700px){main{padding:19px 12px}section{padding:14px}}@media print{main{padding:0}.scroller{overflow:visible}table{font-size:8px}th,td{padding:3px}section{break-inside:avoid}}
+</style></head><body><main><header><div>SKULGYM　/　NORMAL</div><small>复核快照 {{date}}</small></header>
+<div style="padding-top:32px"><h1>初始小骨普通模式 · 逐局实机记录</h1><p>从第一章自然开局，零天赋、非新手、初始 100 HP、空背包。目标是同一局击败最终首领，角色存活且收到原生胜利事件。已完成的批次保留首次失败与技术中断。</p></div>
+<div class="metrics">
+<article>已分配<strong>{{count}}</strong></article><article>正式通关<strong>{{wins}}</strong></article>
+<article>第三章接战<strong>{{arrivals}}</strong></article><article>接战起点数<strong>{{reached}}</strong></article>
+<article>阵亡<strong>{{dead}}</strong></article><article>技术异常<strong>{{technical}}</strong></article>
+</div>
+<aside>统计同时包含历史基线和开发复测。同一个起点的再测不扩大独立起点数。每个标签为开发组的试次仅用于诊断。游戏输入与引擎回执保存在原始流中，续研版本采用无图像运行。</aside>
+<section><h2>双姐妹战与战后接管</h2>
+<p>各列为同一局从起点开始的引擎帧。首名死亡、觉醒、最终死亡、开箱、离场及第三章有效攻击依次核查。战后超时仍保留双阶段击杀记录。通过列须同时满足前后阶段回执与无待复核异常。</p>
+<div class="scroller"><table><thead><tr><th>组 / 序</th><th>首名死亡</th><th>觉醒出现</th><th>觉醒死亡</th><th>开箱</th><th>离场</th><th>换章</th><th>可控</th><th>新章命中</th><th>扣血</th><th>正增量</th><th>护盾吸收</th><th>通过</th></tr></thead><tbody>{{sisters}}</tbody></table></div>
+<p class="dim">数字缺失表示没有相应证据。耗血统计覆盖整间首领场景，包含战后领奖期间的生命变化。</p></section>
+<section><h2>所有已登记试次</h2>
+<label>仅筛选表格显示 <select id="filter"><option value="">全部</option><option value="dead">阵亡</option><option value="timeout">超时</option><option value="technical">技术异常</option><option value="ending_candidate">候选结局</option></select></label>
+<div class="scroller"><table><thead><tr><th>审计文件</th><th>起点</th><th>登记前</th><th>接触模型</th><th>终止原因</th><th>末章</th><th>场景</th><th>帧数</th><th>生命损失</th><th>生命正增量</th><th>护盾吸收</th><th>余血</th><th>初审异常</th><th>当前异常</th></tr></thead><tbody id="attempts">{{timeline}}</tbody></table></div>
+<p>技术异常计入分母，若保留了有效前缀，则显示到中断时的读数。生命正增量包括治疗、结算及上限改变时的同步调整。非技术试次当前异常合计 {{hazards}} 项。所有有记录的帧数共 {{frames}}。</p>
+<nav><a href="attempts.csv">逐局数据</a><a href="chapters.csv">章节账目</a><a href="two_forms.csv">分阶段终结证据</a><a href="inventory.csv">交易与过门</a><a href="index.json">来源指纹</a><a href="../../CONTINUE-N11.md">技术记录</a></nav>
+</section>
+<section><h2>怎样判读结果</h2><p>接触模型只预测未来 4、10、22 帧内是否与已观察到的敌人发生接触。旧模型及候选模型均以原始训练权重封存。战斗仍使用冻结的低层网络、动作仲裁、地形图、界面规则与局部运动搜索。</p>
+<p>配对起点会因实际帧时序、行动反馈和装备差异产生不同战局。独立起点结果与复测需分别报告。每个完整通关候选都须通过五章连续性、各首领终结与原生结局检查，随后再冻结复测。</p></section>
+</main><script>const f=document.querySelector('#filter');f.onchange=()=>document.querySelectorAll('#attempts tr').forEach(row=>row.hidden=!row.dataset.state.includes(f.value))</script></body></html>

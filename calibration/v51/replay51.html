@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SkulGym 5.1 · 自主选敌回放</title>
+<style>
+:root{color-scheme:dark;--bg:#09131f;--paper:#111f30;--ink:#eff6ff;--mint:#5adebd;--line:#2c4058;--muted:#a0b6ca;--orange:#ffc481;--blue:#80bfff}
+body{margin:0 auto;max-width:1150px;background:var(--bg);color:var(--ink);font:15px/1.6 "Microsoft YaHei",sans-serif;padding:25px 4vw 55px}
+header,section,.row,.control,.filters{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+header,.row{justify-content:space-between}h1{margin:4px 0;font-size:29px}h2{margin:0;font-size:18px}
+a{color:var(--blue);text-decoration:none}p,small,footer{color:var(--muted)}p{margin:3px 0 15px}
+.top{font:bold 13px Consolas;letter-spacing:2px;color:var(--mint)}select,button{border:1px solid #31475e;background:#18293f;color:var(--ink);border-radius:8px;font:inherit;padding:7px 11px;max-width:100%;cursor:pointer}
+button:hover,select:hover{border-color:var(--mint)}#sample{flex:1;min-width:270px}
+#examples{margin:12px 0}#cards{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:16px 0 12px}
+article,.card{background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:14px 17px}.card b{display:block;font-size:19px}#clock{color:var(--mint);font:16px Consolas}
+canvas{width:100%;display:block;margin:6px 0}#seek{flex:1;accent-color:var(--mint);min-width:120px}#play{background:var(--mint);color:#0a2030;font-weight:bold}
+#context{margin:15px 0;font-size:14px}#branch{border-left:3px solid var(--mint);padding:8px 13px;background:#0c1929;color:#c5d6e8;margin:13px 0}
+#events{margin-top:8px}#events button{font-size:13px;padding:5px 9px}#events .focus{border-color:#fff;background:#263e52}
+footer{border-top:1px solid var(--line);padding-top:13px;margin-top:20px;font-size:13px}
+@media(max-width:750px){body{padding:16px 2.5%}#cards{grid-template-columns:repeat(2,1fr)}article,.card{padding:8px}select,button{font-size:13px;padding:6px 8px}h1{font-size:23px}}
+</style>
+<header><div><div class="top">SKULGYM　/　05.1　 +　 TARGET SELECTION</div><h1>先打谁，何时换目标？</h1></div><div><a href="overview.svg">真机总览</a>　<a href="learning.svg">训练曲线</a>　<a href="interventions.csv">切换对照</a></div></header>
+<p>实体 A、B 使用固定颜色。白框标出优先目标。每次决策都能看到双方得分、选择事件和低层实际按键。</p>
+<div class="filters"><select id="group" aria-label="实验组"><option value="">全部实验</option><option value="blind">主盲测</option><option value="pressure">独立压力组</option><option value="handover">接战专项</option><option value="lead">提前接管</option><option value="idle">无防御对照</option></select><select id="arm" aria-label="策略"></select><select id="type" aria-label="事件"><option value="">全部事件</option><option value="active">有主动切换</option><option value="forced">有死亡切换</option><option value="hurt">发生承伤</option><option value="multi">一击多目标</option><option value="invalid">准备异常</option></select><select id="sample" aria-label="逐局回放"></select></div>
+<section id="examples"></section><div id="cards"></div>
+<article><div class="row"><h2 id="title"></h2><span id="clock"></span></div>
+<canvas id="chart" width="2080" height="908" aria-label="真机和模拟器双轨决策对照"></canvas>
+<div class="control"><button id="play">播放</button><button id="prev">−1</button><button id="next">+1</button><input type="range" min="0" value="0" id="seek" aria-label="当前帧"><select id="rate" aria-label="播放速度"><option value=".1">0.1×</option><option value=".25" selected>0.25×</option><option value=".5">0.5×</option><option value="1">1×</option><option value="2">2×</option></select></div>
+<div id="context"></div><div id="branch"></div>
+<div class="row"><strong>真机事件与模拟干预</strong><small>点击事件跳转　空格播放　左右键逐帧</small></div>
+<section id="events"></section></article>
+<footer>横轴是真实记录中的场景坐标，A、B 按出生实体绑定，纵向分层只为看清重叠。真机与模拟器分别实时或独立闭环，随机过程和目标排序可能不同。帧 F1 对应第 0 帧观测发出的第一条指令。分数按实体显示，只在当前策略的两个选项之间可比。按键对照是同一观测下两个优先级各自会触发的按键。模拟干预只改变当前一次选择，其后仍由同一策略闭环决策。双杀不等于整房清空。</footer>
+<script>
+"use strict";
+const data=__TAPES__,arms=__ARMS__,examples=__CASES__;
+const $=i=>document.getElementById(i),c=$("chart").getContext("2d");
+const colors=["#57dfbb","#ffc481","#80bfff"],ink="#f0f6ff",red="#ff9396",muted="#9fb3cc";
+const actions=["空","左","右","跳","左跳","右跳","冲刺","左冲","右冲","攻击","左攻","右攻"];
+let selected,at=0,running=false,epoch=0;
+function label(s,x,y,k=ink,n=15){c.fillStyle=k;c.font=n+"px Microsoft YaHei, sans-serif";c.fillText(s,x,y)}
+function box(x,y,w,h,k){c.fillStyle=k;c.fillRect(x,y,w,h)}
+function dot(x,y,r,k){c.beginPath();c.fillStyle=k;c.arc(x,y,r,0,2*Math.PI);c.fill()}
+function line(x,y,u,v,k,w=1){c.beginPath();c.strokeStyle=k;c.lineWidth=w;c.moveTo(x,y);c.lineTo(u,v);c.stroke()}
+const pos=x=>223+(Math.min(8,Math.max(-1.8,x))+1.8)*79;
+function lane(q,y,title){
+ const timeline=q.f,n=timeline.length-1,j=Math.min(at,n),r=timeline[j];
+ const [cmd,x,hp,face,safe,cd,target,loss,kill,mode,a,b]=r;
+ let order=q.d[Math.floor(Math.max(j-1,0)/4)];
+ if(!n)order=null;
+ label(title+"   /   "+n+" 帧",6,y+20,ink,17);
+ const tag=at>n?"回合结束":!n?"未接管":!j?"接管状态":actions[cmd]+"  ·  "+(mode||"待机")+"   ·   冷却 "+cd+" 帧"+(safe?"  /  回避有效":"");
+ label(tag,214,y+20,safe?colors[0]:muted);
+ if(order){
+  const [t,old,chosen,score0,score1,keep,swap,active,available]=order;
+  const event=t===0?"开局选择":active?"主动切换":available?"保持目标":"单一可用";
+  const text=event+" "+(active?"AB"[old]+" → ":"")+"AB"[chosen];
+  label(text,573,y+20,active?colors[0]:ink,16);
+  label(at>n?"":loss?"受伤 −"+loss:kill?"死亡结算":a[4]&&b[4]?"同时命中":"",897,y+20,loss?red:colors[0],16);
+  label("F"+(t+1)+" 决策",7,y+52,muted,14);
+  label("A "+score0.toFixed(3),113,y+52,colors[1]);
+  label("B "+score1.toFixed(3),223,y+52,colors[2]);
+  const note=!available?"仅保留现有优先级":("保持 "+actions[keep]+"　/　换序 "+actions[swap]+(keep===swap?"　·　按键不变":"　·　按键有别"));
+  label(note,350,y+52,muted,14);
+  label("决策键  "+actions[chosen===old?keep:swap],835,y+52,ink,14)
+ }
+ for(let u=-1;u<8;u++){line(pos(u),y+66,pos(u),y+177,"#2a4159");label(u,pos(u)-3,y+192,muted,11)}
+ const actors=[[x,hp,face,0,loss,0],a,b];
+ for(let k=0;k<3;k++){
+  const [z,h,f,wind,damage,missing]=actors[k],cy=y+81+40*k,color=colors[k];
+  if(k===target+1&&h>0&&!missing){c.lineWidth=1.4;c.strokeStyle=ink;c.strokeRect(3,cy-17,185,34)}
+  label(["玩家","树精 A","树精 B"][k],12,cy+5,color,15);
+  label(missing?"暂时缺失":h+" HP",100,cy+5,muted,14);
+  box(100,cy+10,73,3,"#364d68");box(100,cy+10,73*h/(k?41:100),3,color);
+  line(203,cy,1013,cy,"#2a4159");
+  if(!h||missing)continue;
+  for(let u=1;u<=8;u++){let p=timeline[Math.max(0,j-u)];c.globalAlpha=.5-.05*u;dot(pos(k?p[9+k][0]:p[1]),cy,3,color)}c.globalAlpha=1;
+  let px=pos(z);dot(px,cy,9,color);line(px,cy,px+f*16,cy,color,3);
+  if(!k&&safe){c.strokeStyle=color;c.beginPath();c.arc(px,cy,14,0,2*Math.PI);c.stroke()}
+  label(damage?"−"+damage+" HP":wind?"前摇 "+wind+"/45":z.toFixed(2),px+(px>850?-100:22),cy+5,wind||damage?red:color,14)
+ }
+}
+function draw(){
+ let r=selected;$("seek").value=at;$("clock").textContent="F "+at+" / "+r.end+"　·　对齐 F "+(at-r.lead);
+ c.setTransform(2,0,0,2,0,0);c.clearRect(0,0,1040,454);
+ lane(r.real,0,"真机");line(4,206,1034,206,"#32485f");lane(r.sim,215,"模拟");
+ const dx=994/Math.max(r.end,1);line(20,433,1014,433,"#364d65",4);
+ for(const [j,note]of r.ev)dot(20+dx*j,433,note.includes("切换")?6:3,note.includes("受伤")?red:note.includes("切换")?ink:colors[0]);
+ line(20+dx*at,420,20+dx*at,447,ink,2);
+ for(const b of $("events").children)b.classList.toggle("focus",+b.dataset.tick===at);
+ const detail=r.test.find(o=>o[0]===at);
+ $("branch").textContent=detail?detail[1]:r.summary;
+}
+function stop(){epoch++;running=false;$("play").textContent="播放"}
+function seek(n){stop();at=Math.max(0,Math.min(+n,selected.end));draw()}
+function button(id,title,fn){const b=document.createElement("button");b.textContent=title;b.onclick=fn;$(id).append(b);return b}
+function option(id,v,text){const o=document.createElement("option");o.value=v;o.textContent=text;$(id).append(o)}
+function load(){
+ const r=selected=data[+$("sample").value];r.end=Math.max(r.real.f.length,r.sim.f.length)-1;$("seek").max=r.end;
+ $("title").textContent=r.title;$("context").textContent=r.note+"　";const link=document.createElement("a");link.href=r.file;link.textContent="真机原始数据 ↗";$("context").append(link);
+ $("cards").replaceChildren();
+ for(const [key,val]of r.cards){let cell=document.createElement("div"),k=document.createElement("small"),v=document.createElement("b");cell.className="card";k.textContent=key;v.textContent=val;cell.append(k,v);$("cards").append(cell)}
+ $("events").replaceChildren();
+ for(const [j,msg] of r.ev){const b=button("events",j+"  "+msg,()=>seek(j));b.dataset.tick=j;if(msg.includes("受伤"))b.style.color=red;else if(msg.includes("主动"))b.style.color=colors[0]}
+ for(const [j]of r.test){const b=button("events","模拟 F"+j+" 干预",()=>seek(j));b.dataset.tick=j;b.style.color=colors[2]}
+ seek(r.focus)
+}
+function filter(pick){
+ let q=data.filter(r=>(!$("group").value||r.group===$("group").value)&&(!$("arm").value||r.arm===$("arm").value)&&(!$("type").value||r.tags.includes($("type").value)));
+ if(!q.length){$("type").value="";$("arm").value="";filter();return}
+ $("sample").replaceChildren();for(const r of q)option("sample",r.i,r.title);
+ $("sample").value=q.some(r=>r.i===pick)?pick:q[0].i;load()
+}
+function play(){
+ if(running){stop();return}
+ if(at>=selected.end)at=0;
+ running=true;$("play").textContent="暂停";let id=++epoch,old=performance.now(),carry=0;
+ function next(ts){if(!running||epoch!==id)return;carry+=Math.min(ts-old,150)*.06*(+$("rate").value);old=ts;let n=Math.floor(carry);carry-=n;at=Math.min(at+n,selected.end);draw();if(at>=selected.end)stop();else requestAnimationFrame(next)}
+ requestAnimationFrame(next)
+}
+$("seek").oninput=e=>seek(e.target.value);$("prev").onclick=()=>seek(at-1);$("next").onclick=()=>seek(at+1);$("play").onclick=play;
+$("sample").onchange=load;$("group").onchange=$("arm").onchange=$("type").onchange=()=>filter();
+window.addEventListener("keydown",e=>{if(["INPUT","SELECT"].includes(e.target.tagName)||![" ","ArrowLeft","ArrowRight"].includes(e.key))return;e.preventDefault();if(e.key===" ")play();else seek(at+(e.key==="ArrowLeft"?-1:1))});
+option("arm","","全部策略");for(const [key,value]of Object.entries(arms))option("arm",key,value);
+for(const [index,caption]of examples)button("examples",caption,()=>{$("group").value=$("arm").value=$("type").value="";filter(index)});
+filter(examples[0][0]);
+</script></html>

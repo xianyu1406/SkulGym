@@ -1,0 +1,14 @@
+[package]
+name="skul_mob"
+version="0.5.2"
+edition="2024"
+
+[dependencies]
+rayon="1.12.0"
+
+[lib]
+crate-type=["cdylib"]
+
+[profile.release]
+codegen-units=1
+lto="thin"

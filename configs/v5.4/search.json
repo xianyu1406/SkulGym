@@ -1,0 +1,15 @@
+{
+ "registered": "2026-12-13T16:47:21.898332+08:00",
+ "seeds": [
+  5411,
+  5457,
+  5491
+ ],
+ "budget": 10,
+ "population": 24,
+ "starts": 32,
+ "draws": 2,
+ "validation": 192,
+ "test": 270,
+ "rules": "Each candidate shares the same initial snapshot and RNG, both algorithms and all seeds. Rotate independent train banks every generation. Lexicographic completion, clean, loss, p95 and worst damage, then p95 time and joint costs. No target-specific reward."
+}

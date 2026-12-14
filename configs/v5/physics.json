@@ -1,0 +1,29 @@
+{
+  "left": 3335,
+  "right": 12770,
+  "activate": 250,
+  "alert": 3600,
+  "wake_wait": 33,
+  "stun": 18,
+  "reach": 1510,
+  "wind": 45,
+  "period": 106,
+  "speed": 53,
+  "push_a": 450,
+  "push_b": 650,
+  "center_offset": -67,
+  "speed2": 57,
+  "evasion": 13,
+  "damage_spread": 1,
+  "curve": [
+    298,
+    232,
+    174,
+    125,
+    83,
+    51,
+    26,
+    10,
+    1
+  ]
+}

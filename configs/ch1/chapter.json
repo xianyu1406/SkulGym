@@ -1,0 +1,34 @@
+{
+ "budgets": {
+  "entrance": 2900,
+  "shop": 3600,
+  "unknown": 3400,
+  "combat": 6200,
+  "mid": 9500,
+  "special": 4800,
+  "reward": 3000,
+  "boss": 24000,
+  "transition": 1950,
+  "receipt": 450,
+  "full": 125000,
+  "chapter_transition": 3600
+ },
+ "description": "Initial data-gathering budget only. Before formal ten, separately measured and locked.",
+ "mid": [],
+ "boss": [
+  "Yggdrasil"
+ ],
+ "boss_spec": {
+  "shared_refill": true,
+  "phases": [
+   [
+    "Yggdrasil"
+   ],
+   [
+    "Yggdrasil"
+   ]
+  ],
+  "evidence": "One actor. Two health pools. Phase I reaches 1 HP, then restored to full, final attributable depletion and kill event plus engine counter."
+ },
+ "identify_mid": true
+}

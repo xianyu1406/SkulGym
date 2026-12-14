@@ -1,0 +1,27 @@
+{
+ "date": "2026-12-13T20:23:17.385366+08:00",
+ "version": "5.6",
+ "dev": [
+  "18",
+  "34",
+  "09",
+  "21"
+ ],
+ "regression": [
+  "02",
+  "10",
+  "16",
+  "17",
+  "25",
+  "27"
+ ],
+ "holdout": [
+  "12",
+  "33",
+  "31",
+  "03",
+  "07",
+  "19"
+ ],
+ "design": "First four-condition run. Freeze blind family allocation prior to control optimization. No training on blind data. Preserve technical trials and every scheduling record."
+}

@@ -1,0 +1,42 @@
+{
+ "candidate": "B",
+ "ranks": {
+  "A": [
+   0,
+   -4,
+   -5,
+   0.0,
+   -321.0,
+   -30400
+  ],
+  "B": [
+   1,
+   -4,
+   0,
+   85.0,
+   -307.0,
+   -30613
+  ],
+  "C": [
+   0,
+   -4,
+   -5,
+   0.0,
+   -277.0,
+   -30400
+  ],
+  "D": [
+   0,
+   -4,
+   -2,
+   0.0,
+   -368.0,
+   -30400
+  ]
+ },
+ "eligible": "BCD; ties resolved in that order",
+ "panels": [
+  "dev"
+ ],
+ "tie_time": "Non-completions charged full room budget"
+}

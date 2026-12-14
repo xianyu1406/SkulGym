@@ -1,0 +1,15 @@
+{
+ "version": "5.5",
+ "arms": [
+  "near",
+  "budget",
+  "student"
+ ],
+ "control": "Shared frozen V5 network, causal defence, navigation, reward and door arbitration. near uses live closest. Primary comparison differs in selection only.",
+ "task": "Natural first available control. No prefix. Wave Empty and zero readback, enabled reward or live gate. Gate must show popup, the command must be received, new room index and usable map, 10 consecutive ready frames and observed directional response in new room. Every assignment retained.",
+ "split": "K original 16/17 regression and 25 development plus two disjoint seeds per type, no_hold and neural_hold ablation only on original seeds. S four excluded families, five survey seeds each. T ten new starts from first room. Enter T only after S finishes. If S has any family below 3/5 for near, T is exploratory.",
+ "reward": "Separate open, drop observed, interaction, confirmed inventory delta and retention. Positive gold delta required for coin reward. Optional healing separate. Unknown and unclaimed kept.",
+ "budget": "3800 ticks per room; pending gate transition may finish after the decision deadline. 460 transition limit, 200 response limit. Failure on death, stuck, terminal, timeout, technical. No retake or initial rejection replacement.",
+ "criteria": "Rank by single-room confirmed exits over all assignments, then confirmed rewards, survival, no stalled segment of 480 frames, total loss, exit HP, and time. No screening by grades. HP objectives 70,85 at 100 initial HP; report actual exit mean and survival-weighted exit HP, plus all-terminal HP.",
+ "decisions": "No room, seed, path label or hidden time inputs. Environment stream includes live sensor fields. No manual changes between rooms. Transition resources checked for HP/Gear/Gold/CD."
+}

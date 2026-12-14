@@ -1,0 +1,64 @@
+{
+ "budgets": {
+  "entrance": 2900,
+  "shop": 4700,
+  "unknown": 3400,
+  "combat": 9500,
+  "mid": 16000,
+  "special": 7200,
+  "reward": 4800,
+  "boss": 42000,
+  "transition": 1950,
+  "receipt": 1500,
+  "full": 650000,
+  "chapter_transition": 4800
+ },
+ "description": "Normal only, unchanged first chapter controller as initial baseline; prior limits preserved in the reference project.",
+ "mid": [],
+ "boss": [
+  "Yggdrasil",
+  "LeianaShortHair",
+  "LeianaLongHair",
+  "Chimera",
+  "Chimaera"
+ ],
+ "boss_spec": {
+  "shared_refill": true,
+  "phases": [
+   [
+    "Yggdrasil"
+   ],
+   [
+    "Yggdrasil"
+   ]
+  ],
+  "evidence": "One actor. Two health pools. Phase I reaches 1 HP, then restored to full, final attributable depletion and kill event plus engine counter."
+ },
+ "identify_mid": true,
+ "allowed": [
+  "Chapter1",
+  "Chapter2",
+  "Chapter3",
+  "Chapter4",
+  "Chapter5"
+ ],
+ "first_budget": {
+  "entrance": 2900,
+  "shop": 3600,
+  "unknown": 3400,
+  "combat": 6200,
+  "mid": 9500,
+  "special": 4800,
+  "reward": 3000,
+  "boss": 24000,
+  "transition": 1950,
+  "receipt": 450,
+  "full": 125000,
+  "chapter_transition": 3600
+ },
+ "wide_targets": [
+  "Yggdrasil",
+  "Chimera",
+  "Chimaera"
+ ]
+}

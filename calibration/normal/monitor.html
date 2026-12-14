@@ -1,0 +1,133 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SkulGym · 第一章实测轨迹</title><style>
+*{box-sizing:border-box}body{margin:0;background:#0d1723;color:#e4edf4;font:15px/1.6 "Microsoft YaHei",system-ui,sans-serif}main{max-width:1560px;margin:auto;padding:22px 34px}header,section,.line,.controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between;margin-bottom:16px}h1{font-size:22px;line-height:1.5;margin:0}h1 span{display:block;color:#80d7bf;font-size:11px;font-weight:700;letter-spacing:.23em}h2{font-size:14px;margin:0;color:#a5bfd0}.grid{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:18px}article,aside{background:#142334;border:1px solid #23374b;border-radius:12px;overflow:hidden}article{align-self:start}aside{padding:18px}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:16px 19px;gap:14px}.metric{font-size:12px;color:#95afc5}.metric b{display:block;color:#fff;font-size:21px}canvas{background:#0f1e2c;width:100%;display:block}#chart{height:78px;cursor:pointer}select,button{background:#1c3348;color:#effaff;border:1px solid #345068;border-radius:6px;padding:7px 11px;font:inherit;cursor:pointer}select{max-width:100%}button:hover,select:hover{border-color:#7dd4bc}button.active{background:#8bdabf;color:#091b23;font-weight:700}#track{flex:1;min-width:90px;accent-color:#79dec4}input[type=range]{cursor:pointer;width:100%}small,footer{font-size:12px;color:#a2b7c8}footer{margin-top:16px;overflow-wrap:anywhere}.scale{padding:8px 18px 16px}.controls{margin-top:12px}.line{justify-content:space-between;border-bottom:1px solid #253b50;padding:6px 0;font-size:13px;min-height:31px}.line b{font-weight:500;color:#90e5ce;max-width:70%;text-align:right;overflow-wrap:anywhere}#events{overflow:auto;max-height:320px;margin-top:10px;scrollbar-color:#325677 #142334}#events button{display:flex;gap:12px;align-items:center;text-align:left;width:100%;padding:5px 8px;font-size:12px;background:none;color:#d6e6f3;border:0;border-bottom:1px solid #263c50}#events button:hover,#events button.on{background:#263c50}#events b{font-weight:500;min-width:50px;color:#90e5ce}.legend{display:flex;flex-wrap:wrap;gap:14px;padding:12px 20px;color:#b3c9d9;font-size:12px}.legend span::before{content:'';display:inline-block;width:9px;height:9px;background:var(--ink);border-radius:2px;margin-right:7px}#result{color:#91e1ca;font-variant-numeric:tabular-nums}.red{color:#ff9b90}#clock{font-size:14px}.controls input[type="number"]{width:92px;border-radius:5px;background:#142334;border:1px solid #345068;color:white;padding:6px;font:inherit}#warning{color:#ffb1a6}#stage{color:#85dbc1;font-weight:700}#stageBox{display:flex;justify-content:space-between;margin:0 18px 8px;gap:14px}body{font-variant-numeric:tabular-nums}
+@media(max-width:1050px){.grid{grid-template-columns:1fr}main{padding:14px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.metric b{font-size:16px}#events{max-height:230px}#stageBox{flex-wrap:wrap}}</style></head>
+<body><main><header><h1><span>SKULGYM　/　NORMAL RUN</span>真机轨迹复核</h1><section><select id="run" aria-label="试次"></select><strong id="result"></strong></section></header>
+<div id="warning" role="alert"></div><div class="grid"><article>
+<div class="metrics"><div class="metric">生命与上限<b id="hp"></b></div><div class="metric">累计扣血 / 恢复<b id="loss"></b></div><div class="metric">护盾 / 已吸收<b id="shield"></b></div><div class="metric">金币 / 装备件数<b id="bag"></b></div></div>
+<div id="stageBox"><span id="stage"></span><select id="mark" style="font-size:13px;max-width:95%;padding:5px 10px" aria-label="房间和关键帧"></select><span id="clock"></span></div>
+<canvas id="view" width="1260" height="665"></canvas>
+<div class="legend"><span style="--ink:#7fe2c3">玩家与轨迹</span><span style="--ink:#fa8a80">敌人</span><span style="--ink:#eacab4">当前目标与实测外框</span><span style="--ink:#82adff">可交互物</span><span style="--ink:#ffe189">投射物</span><span style="--ink:#b3a4ee">选中落点</span></div>
+<canvas id="chart" width="1260" height="78" aria-label="生命曲线"></canvas>
+<div class="scale"><div class="controls"><button id="back">−1</button><button id="play" class="active">播放</button><button id="step">+1</button><select id="speed" aria-label="速度"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option><option value="20">20×</option></select><input type="range" id="track" min="0" step="1" value="0"><input type="number" aria-label="跳到指定帧" id="jump" min="0" value="0"></div><small>空格播放与暂停　← → 逐帧　点击生命曲线或右侧事件可跳转。图形按遥测数据重建。</small></div>
+</article><aside><h2>逐帧信息</h2><div id="summary"></div><h2 style="margin-top:20px;display:flex;justify-content:space-between;align-items:center">事件索引 <select id="kind" style="font-size:12px" aria-label="事件筛选"></select></h2><div id="events"></div></aside></div>
+<footer id="hash"></footer></main>
+<script>
+/* EVIDENCE */
+const $=id=>document.getElementById(id),view=$('view'),c=view.getContext('2d'),chart=$('chart').getContext('2d');
+const color=['#7fe2c3','#fa8a80','#eacab4','#82adff','#ffe189','#b3a4ee','#688ba3','#aabcca'];
+const buttons='左 右 上 下 跳跃 冲刺 普攻 投掷 回收 切换 精华 交互 确认 取消 背包 UI1 UI2 UI3'.split(' ');
+let data,meta,frame=0,playing=false,start=0,when=0,generation=0,pending=false,lastEvent=-1,fitted=[],marks=[],ticker=0,points=[];
+const val=x=>x===null||x===undefined?'—':String(x);
+const startFrom=typeof location!=='undefined'?new URLSearchParams(location.hash.slice(1)):null;
+let initialTime=Number(startFrom?.get('tick')||0);
+function show(id,text){$(id).textContent=text}
+function rect(x,y,w,h,col){c.fillStyle=col;c.fillRect(x,y,w,h)}
+function line(x,y,a,b,clr,w=2){c.strokeStyle=clr;c.lineWidth=w;c.beginPath();c.moveTo(x,y);c.lineTo(a,b);c.stroke()}
+function dot(u,v,r,col){c.fillStyle=col;c.beginPath();c.arc(u,v,r,0,Math.PI*2);c.fill()}
+function txt(s,x,y,col='#d8e6ef',h=16){c.fillStyle=col;c.font=h+'px Microsoft YaHei, sans-serif';c.fillText(s,x,y)}
+function summary(fields){
+ if(points.length!==fields.length){$('summary').replaceChildren();points=fields.map(([label])=>{let a=document.createElement('div');a.className='line';a.textContent=label;let b=document.createElement('b');a.append(b);$('summary').append(a);return b})}
+ fields.forEach(([_,v],i)=>{points[i].textContent=val(v)})
+}
+function setPlay(on){playing=on;start=frame;when=performance.now();show('play',on?'暂停':'播放');if(on)requestAnimationFrame(stepTime)}
+function stepTime(ts){if(!playing)return;let n=start+Math.floor((ts-when)*.06*Number($('speed').value));if(n>frame)seek(n);if(frame>=meta.ticks)setPlay(false);else requestAnimationFrame(stepTime)}
+function seek(index){
+ if(!data)return;
+ frame=Math.min(meta.ticks,Math.max(0,Math.round(index)||0));$('track').value=$('jump').value=frame;
+ const row=data.trajectory[frame],s=row[0],a=row[1],d=data.decisions[row[2]]||{},x=s[0],y=s[1],w=34,unit=1260/w;
+ const X=v=>630+(v-x)*unit,Y=v=>352-(v-y)*unit;
+ show('hp',s[2]+' / '+val(a[3]));show('loss',row[4]+' / +'+row[5]);show('shield',a[2]+' / '+row[6]);show('bag',s[3]+' / '+s[4].length);show('clock','第 '+frame.toLocaleString()+' / '+meta.ticks.toLocaleString()+' 帧');show('stage',a[1]+'　'+s[12]+'　房间 '+a[0]);
+ c.clearRect(0,0,1260,665);
+ for(let i=Math.floor(x-17);i<=x+17;i++){line(X(i),0,X(i),665,'#192d40',1);if(i%4===0)txt(i,X(i)+3,646,'#7690a5',14)}
+ for(let i=Math.floor(y-9);i<=y+10;i++){line(0,Y(i),1260,Y(i),'#192d40',1);if(i%2===0)txt(i,12,Y(i)-4,'#7690a5',14)}
+ // Draw only previously observed surface returns and recent real footsteps.
+ for(let j=Math.max(0,frame-144);j<=frame;j++){
+  const rr=data.trajectory[j],p=rr[0];
+  if(rr[1][0]!==a[0])continue;
+  if(p[8])rect(X(p[0])-4,Y(p[1])+1,8,2,'#4c8298');
+  if(j%12===0||frame-j<5||j%12===1&&data.trajectory[j-1][11].length===0){
+    let u=rr[11];c.globalAlpha=frame-j<5?.95:.36;
+    for(let i=0;i<u.length;i+=3){let theta=u[i]*Math.PI/48,rad=u[i+1]/1000,k=u[i+2],xx=X(p[0]+rad*Math.cos(theta)),yy=Y(p[1]+rr[1][12]*.5+rad*Math.sin(theta));
+    rect(xx-(k?4:1.5),yy-(k?1:4),k?8:3,k?3:8,Math.abs(k)===2?'#66b0e5':k===1?'#90acbc':'#7194ac')}
+    c.globalAlpha=1;
+  }
+  if(j&&j%2===0&&j>frame-90&&!rr[12]){let prev=data.trajectory[j-1][0];line(X(prev[0]),Y(prev[1])-.3*unit,X(p[0]),Y(p[1])-.3*unit,'#367e7a',3)}
+ }
+ for(const [kind,u,v,on,live,popup,gear]of s[14]){
+  if(Math.abs(u-x)>18)continue;
+  let xx=X(u),yy=Y(v);rect(xx-9,yy-27,18,27,on&&live?color[3]:'#4f6f89');
+  txt(kind+(popup?' · 可交互':''),xx-15,yy-36,color[3],15)
+ }
+ let actorIndex=-1;
+ for(const [id,u,v,hp,k,f,clip] of s[13]){
+   actorIndex++;
+   let bbox=(row[13]||[]).slice(4*actorIndex,4*actorIndex+4);
+   if(bbox.length===4 && bbox[2]>bbox[0] && bbox[3]>bbox[1]){
+     c.strokeStyle=d.slot===id?'#ffe2aa':'#cd7e80';c.lineWidth=1.65;
+     c.strokeRect(X(bbox[0]),Y(bbox[3]),(bbox[2]-bbox[0])*unit,(bbox[3]-bbox[1])*unit);
+   }
+   let xx=X(u),yy=Y(v),target=d.slot===id;
+   if(xx>1300||xx<-40||yy<-30||yy>730)continue;
+   rect(xx-11,yy-29,22,29,color[1]);line(xx,yy-20,xx+f*16,yy-20,'#492942',4);
+   if(target){c.strokeStyle=color[2];c.lineWidth=3;c.strokeRect(xx-17,yy-36,34,40)}
+   txt(k+' '+Math.round(hp),xx-27,yy-44,target?color[2]:color[1],15);
+   if(clip)txt(clip,xx-27,yy+20,color[7],13)
+ }
+ for(const o of s[15])dot(X(o[0]),Y(o[1]),5,color[4]);
+ const aim=d.aim;
+ if(aim&&aim.length>=2){let xx=X(aim[0]),yy=Y(aim[1]);line(xx-11,yy,xx+11,yy,color[5],3);line(xx,yy-11,xx,yy+11,color[5],3)}
+ if(d.route)for(let k=0;k<d.route.length;k++){let r=d.route[k];dot(X(r[1]),Y(r[2]),5,color[5]);txt(k+1,X(r[1])+7,Y(r[2])-10,color[5])}
+ if(s[9])dot(630,334,29,'#496cb2');
+ rect(620,320,20,32,color[0]);line(630,331,630+16*s[5],331,'#0c5552',4);
+ txt(s[7]||'Skul',610,303,color[0],18);
+ txt('x '+x.toFixed(2)+'   y '+y.toFixed(2)+'   vy '+a[4].toFixed(2),20,29);
+ txt(a[8]?'控制受限':(s[8]?'接地':'腾空')+(s[9]?'  回避':''),20,56,color[3]);
+ if(row[9])txt('−'+row[9]+' HP',664,321,color[1],24);
+ if(row[8])txt('输出 '+row[8],664,348,color[4],20);
+ let words=buttons.filter((_,i)=>(s[17]&(1<<i))!==0).join(' ');
+ summary([['任务',d.task],['移动',d.nav],['实发回执',words||'中立'],['决策 / 逐帧码',val(d.code)+' / '+val(row[3])],['动作',s[7]||'自由'],['防御',d.defense],['空中策略',d.flight?((d.flight.learned?'学习':'规则')+' · '+d.flight.choice):'—'],['敌人数 / 空波',s[11]+' / '+(s[10]?'是':'否')],['冲刺冷却',s[6]+' 帧'],['致死溢出',row[7]],['生命差额',row[10]],['装备',s[4].join(' · ')||'无'],['首领计数',a[7]],['骨粉',(row[14]||[])[0]],['精华',(row[14]||[])[1]||'无'],['客户端帧',a[11]]]);
+ chart.clearRect(0,0,1260,78);chart.drawImage(fitted,0,0);chart.fillStyle='#fff';chart.fillRect(frame/Math.max(1,meta.ticks)*1259,0,2,78);
+ let j=-1;for(let k=0;k<marks.length&&marks[k].at<=frame;k++)j=k;
+ if(lastEvent!==j){if(lastEvent>=0)marks[lastEvent].el.className='';if(j>=0)marks[j].el.className='on';lastEvent=j}
+}
+function filter(){
+ marks=[];$('events').replaceChildren();lastEvent=-1;
+ for(const [at,k,v]of data.events){if($('kind').value!=='all'&&k!==$('kind').value)continue;
+ let el=document.createElement('button'),b=document.createElement('b');b.textContent=at;el.append(b, k+'　'+v);el.onclick=()=>{setPlay(false);seek(at)};$('events').append(el);marks.push({el,at})}
+}
+async function load(){
+ const i=Number($('run').value),request=++generation;
+ setPlay(false);show('warning','正在解压逐帧记录…');data=null;
+ const packet=Uint8Array.from(atob(payloads[i]),b=>b.charCodeAt(0)),pipe=new Blob([packet]).stream().pipeThrough(new DecompressionStream('gzip'));
+ const body=JSON.parse(await new Response(pipe).text());if(request!==generation)return;
+ data=body;meta=runs[i];$('jump').max=$('track').max=meta.ticks;
+ show('hash','原始记录 SHA256　'+meta.digest+'　｜　自然种子 '+meta.seed+'　｜　位置与动作来自遥测，事件帧为输入后的物理帧。');
+ show('result',meta.status+'　·　终态 '+meta.hp+' HP');show('warning','');
+ fitted=document.createElement('canvas');fitted.width=1260;fitted.height=78;
+ let gc=fitted.getContext('2d');gc.strokeStyle=color[0];gc.lineWidth=2;gc.beginPath();
+ const peak=data.trajectory.reduce((a,b)=>Math.max(a,b[0][2]),100);let room;
+ for(let t=0;t<=meta.ticks;t++){
+   let r=data.trajectory[t],xx=t*1259/Math.max(1,meta.ticks),yy=73-r[0][2]/peak*67;
+   gc.lineTo(xx,yy);if(t&&room!==r[1][0]){gc.fillStyle=color[3];gc.fillRect(xx,0,2,78)}
+   if(r[9]){gc.fillStyle=color[1];gc.fillRect(xx,65,2,9)}room=r[1][0]
+ }
+ gc.stroke();$('kind').replaceChildren(new Option('全部','all'));for(const k of new Set(data.events.map(e=>e[1])))$('kind').append(new Option(k,k));$('kind').value='all';
+ $('mark').replaceChildren(new Option('按房间和事件定位',''));
+ for(const [t,label] of (meta.waypoints||[]))$('mark').append(new Option(label+' · '+Number(t).toLocaleString(),String(t)));
+ $('mark').value='';filter();seek(initialTime);initialTime=0;
+}
+$('mark').onchange=()=>{if($('mark').value!==''){setPlay(false);seek(Number($('mark').value))}};
+$('run').onchange=()=>load().catch(e=>show('warning',String(e)));
+$('kind').onchange=()=>{filter();seek(frame)};
+$('play').onclick=()=>{if(frame===meta.ticks)seek(0);setPlay(!playing)};
+$('back').onclick=()=>{setPlay(false);seek(frame-1)};$('step').onclick=()=>{setPlay(false);seek(frame+1)};
+$('speed').onchange=()=>{if(playing){when=performance.now();start=frame}};
+for(const id of ['track','jump'])$(id).oninput=()=>{setPlay(false);seek(Number($(id).value))};
+$('chart').onclick=e=>{setPlay(false);seek(meta.ticks*e.offsetX/$('chart').clientWidth)};
+document.addEventListener('keydown',e=>{if(['INPUT','SELECT','BUTTON'].includes(e.target.tagName))return;if(e.key===' '||e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();$(e.key===' '?'play':e.key==='ArrowLeft'?'back':'step').onclick()}});
+runs.forEach((v,i)=>$('run').append(new Option(v.batch+' #'+String(v.index).padStart(3,'0')+' · '+v.arm+' · '+v.start+' · '+v.status,i)));
+const selectedRun=Number(startFrom?.get('run')||0);
+$('run').value=Number.isInteger(selectedRun)&&selectedRun>=0&&selectedRun<runs.length?selectedRun:0;
+$('run').onchange();
+</script></body></html>

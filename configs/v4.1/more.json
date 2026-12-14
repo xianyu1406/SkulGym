@@ -1,0 +1,222 @@
+[
+  {
+    "name": "room326",
+    "keys": [
+      0
+    ],
+    "scene": "combat",
+    "rep": 1,
+    "split": "scene_only",
+    "seed": 326
+  },
+  {
+    "name": "room415",
+    "keys": [
+      0
+    ],
+    "scene": "combat",
+    "rep": 1,
+    "split": "scene_only",
+    "seed": 415
+  },
+  {
+    "name": "room476",
+    "keys": [
+      0
+    ],
+    "scene": "combat",
+    "rep": 1,
+    "split": "scene_only",
+    "seed": 476
+  },
+  {
+    "name": "room462",
+    "keys": [
+      0
+    ],
+    "scene": "combat",
+    "rep": 1,
+    "split": "scene_only",
+    "seed": 462
+  },
+  {
+    "name": "room373",
+    "keys": [
+      0
+    ],
+    "scene": "combat",
+    "rep": 1,
+    "split": "scene_only",
+    "seed": 373
+  },
+  {
+    "name": "room73",
+    "keys": [
+      0
+    ],
+    "scene": "combat",
+    "rep": 1,
+    "split": "scene_only",
+    "seed": 73
+  },
+  {
+    "name": "room30",
+    "keys": [
+      0
+    ],
+    "scene": "combat",
+    "rep": 1,
+    "split": "scene_only",
+    "seed": 30
+  },
+  {
+    "name": "room31",
+    "keys": [
+      0
+    ],
+    "scene": "combat",
+    "rep": 1,
+    "split": "scene_only",
+    "seed": 31
+  },
+  {
+    "name": "room104",
+    "keys": [
+      0
+    ],
+    "scene": "combat",
+    "rep": 1,
+    "split": "scene_only",
+    "seed": 104
+  },
+  {
+    "name": "room120",
+    "keys": [
+      0
+    ],
+    "scene": "combat",
+    "rep": 1,
+    "split": "scene_only",
+    "seed": 120
+  },
+  {
+    "name": "room162",
+    "keys": [
+      0
+    ],
+    "scene": "combat",
+    "rep": 1,
+    "split": "scene_only",
+    "seed": 162
+  },
+  {
+    "name": "room179",
+    "keys": [
+      0
+    ],
+    "scene": "combat",
+    "rep": 1,
+    "split": "scene_only",
+    "seed": 179
+  },
+  {
+    "name": "room209",
+    "keys": [
+      0
+    ],
+    "scene": "combat",
+    "rep": 1,
+    "split": "scene_only",
+    "seed": 209
+  },
+  {
+    "name": "room251",
+    "keys": [
+      0
+    ],
+    "scene": "combat",
+    "rep": 1,
+    "split": "scene_only",
+    "seed": 251
+  },
+  {
+    "name": "room298",
+    "keys": [
+      0
+    ],
+    "scene": "combat",
+    "rep": 1,
+    "split": "scene_only",
+    "seed": 298
+  },
+  {
+    "name": "room340",
+    "keys": [
+      0
+    ],
+    "scene": "combat",
+    "rep": 1,
+    "split": "scene_only",
+    "seed": 340
+  },
+  {
+    "name": "room429",
+    "keys": [
+      0
+    ],
+    "scene": "combat",
+    "rep": 1,
+    "split": "scene_only",
+    "seed": 429
+  },
+  {
+    "name": "room551",
+    "keys": [
+      0
+    ],
+    "scene": "combat",
+    "rep": 1,
+    "split": "scene_only",
+    "seed": 551
+  },
+  {
+    "name": "room565",
+    "keys": [
+      0
+    ],
+    "scene": "combat",
+    "rep": 1,
+    "split": "scene_only",
+    "seed": 565
+  },
+  {
+    "name": "room46",
+    "keys": [
+      0
+    ],
+    "scene": "combat",
+    "rep": 1,
+    "split": "scene_only",
+    "seed": 46
+  },
+  {
+    "name": "room60",
+    "keys": [
+      0
+    ],
+    "scene": "combat",
+    "rep": 1,
+    "split": "scene_only",
+    "seed": 60
+  },
+  {
+    "name": "room135",
+    "keys": [
+      0
+    ],
+    "scene": "combat",
+    "rep": 1,
+    "split": "scene_only",
+    "seed": 135
+  }
+]

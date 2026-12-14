@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SkulGym 5.0 · 双目标逐帧实验台</title>
+<style>
+:root{color-scheme:dark;--bg:#0a1220;--panel:#121f32;--line:#2b4056;--text:#eef4fa;--muted:#a3b7c9;--mint:#5ce3c6;--a:#ffbd76;--b:#78baff}
+body{max-width:1120px;margin:0 auto;padding:27px 4vw 45px;background:var(--bg);color:var(--text);font:15px/1.6 'Microsoft YaHei',sans-serif}
+a{color:var(--b);text-decoration:none}h1{margin:5px 0 3px;font-size:29px}.k,.label{color:var(--mint);font:700 13px Consolas;letter-spacing:1.8px}
+.top,.tools,.row,.ticks{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.top,.row{justify-content:space-between}.tools{margin-top:14px}
+small,p,footer{color:var(--muted)}p{margin:4px 0 12px}button,select{border:1px solid var(--line);border-radius:8px;background:#172840;color:var(--text);font:inherit;padding:7px 11px;cursor:pointer;max-width:100%}button:hover,select:hover{border-color:var(--mint)}
+select#ep{flex:1;min-width:250px}.main{background:var(--mint);color:#0b1621;font-weight:700}#summary{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:17px 0 12px}
+.box,article{padding:13px 16px;border-radius:13px;background:var(--panel);border:1px solid var(--line)}.box strong{display:block;font-size:20px;margin-top:3px}
+#t{flex:1;accent-color:var(--mint);min-width:120px}canvas{width:100%;display:block;margin:8px 0}#clock{font:16px Consolas;color:var(--mint)}#name{font-size:18px}
+#world{padding:10px 13px;background:#0f1a2a;border-radius:7px;font-size:14px;color:#c1d4e7}#events{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}#events button{font-size:13px;padding:4px 8px}#events .selected{border-color:var(--mint);color:var(--mint)}
+#id{font:14px/1.65 Consolas,'Microsoft YaHei';margin:14px 0}footer{margin-top:19px;padding-top:11px;border-top:1px solid var(--line);font-size:13px}.hint{color:var(--muted);font-size:13px}
+@media(max-width:780px){#summary{grid-template-columns:repeat(2,1fr)}button,select{font-size:13px}article{padding:8px}.box strong{font-size:17px}h1{font-size:23px}}
+</style></head><body>
+<div class="top"><div><div class="k">SKULGYM / V5.0　 +　TRANSFER LAB</div><h1>两只树精之间的连续作战</h1></div><div><a href="overview.svg">总览</a>　<a href="learning.svg">训练曲线</a>　<a href="episodes.csv">逐局记录</a></div></div>
+<p>颜色固定跟随出生实体。白色框表示本帧结算后的优先目标，切换由死亡事件触发。每 4 帧才重新决策。</p>
+<div class="tools"><select id="split" aria-label="实验"><option value="">全部实验</option><option value="first">首次盲测</option><option value="legacy">提前接管配对</option><option value="final">候选独立盲测</option></select><select id="policy" aria-label="策略"><option value="">全部策略</option><option value="frozen">V4.1 冻结</option><option value="guard">主动防御规则</option><option value="candidate">V5 候选</option></select><select id="route" aria-label="路径"><option value="">全部路径</option><option value="switch">规则切换</option><option value="other_first">非优先先死</option><option value="same_tick">同帧双杀</option><option value="hurt">所有带伤局</option></select><select id="ep" aria-label="回合"></select></div>
+<div class="tools" id="cases"></div><div id="summary"></div>
+<article><div class="row"><strong id="name"></strong><span id="clock"></span></div>
+<canvas id="view" width="2080" height="814" aria-label="真机与闭环模拟器逐帧位置、生命、冲刺冷却及优先目标"></canvas>
+<div class="ticks"><button class="main" id="play">播放</button><button id="prev">−1</button><button id="next">+1</button><input id="t" type="range" min="0" aria-label="计分帧"><select id="speed" aria-label="播放速度"><option value=".1">0.1×</option><option value=".25" selected>0.25×</option><option value=".5">0.5×</option><option value="1">1×</option><option value="2">2×</option></select></div>
+<p id="id"></p><div id="world"></div>
+<div class="row" style="margin-top:14px"><strong>真机事件</strong><span class="hint">点击事件定位　空格暂停　方向键逐帧</span></div>
+<div id="events"></div></article>
+<footer>回放来自逐帧状态记录，不含游戏画面。三行只表示水平位置，纵向分层用于区别实体。上方是真机，下方是独立闭环模拟。每条轨迹在终局后停留在末帧。起点、绑定和重复编号配对，随机流可能不同。提前 16 帧组按世界帧 −16 开始，期间任何承伤都计入战绩。双目标死亡与波次结束、出口状态、清房证据分别记录。</footer>
+<script>
+"use strict";
+const records=__DATA__,examples=__EXAMPLES__;
+const $=x=>document.getElementById(x);
+const g=$("view").getContext("2d");
+const palette=["#55e3be","#ffbc75","#7db8ff"],ink="#eef4fa",grey="#a3b7c9",red="#ff9290";
+const buttons=["空","左","右","跳","左跳","右跳","冲刺","左冲","右冲","普攻","左攻","右攻"];
+function paint(s,x,y,c=ink,size=15){g.fillStyle=c;g.font=size+"px Microsoft YaHei, sans-serif";g.fillText(s,x,y)}
+function box(x,y,w,h,c){g.fillStyle=c;g.fillRect(x,y,w,h)}
+function line(x,y,u,v,c,w=1){g.strokeStyle=c;g.lineWidth=w;g.beginPath();g.moveTo(x,y);g.lineTo(u,v);g.stroke()}
+function dot(x,y,r,c){g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,6.284);g.fill()}
+const px=x=>218+(Math.min(7.9,Math.max(-1.8,x))+1.8)*78;
+let selected,t=0,playing=false,stamp=0,acc=0,version=0;
+function lane(arr,y,label){
+ const tick=Math.min(t,arr.length-1), f=arr[tick], [command,hp,x,dir,mode,safe,cd,target,one,two,loss,mask,cast,ex]=f;
+ const status=t>tick?"已结束":("输入 "+buttons[command]+"　"+(mode||"待机")+"　"+(safe?"回避有效":"")+"　冷却 "+cd+" 帧");
+ paint(label+"   /   "+(arr.length-1)+" 帧",9,y+20,ink,17);paint(status,210,y+20,safe?palette[0]:grey,15);
+ const alert=loss?"受伤 −"+loss+" HP":mask===3?"同帧双杀":mask?"树精死亡":cast?"敌方出招":"";
+ paint(alert,850,y+20,loss?red:palette[0],16);
+ for(let i=-1;i<8;i++){const a=px(i);line(a,y+36,a,y+155,"#294058");paint(i,a-4,y+170,grey,12)}
+ const actors=[[x,hp,dir,0,0,0,0],one,two];
+ for(let i=0;i<3;i++){
+  const [pos,health,face,wind,hit,cancel,missing]=actors[i],cy=y+54+i*41,c=palette[i];
+  line(209,cy,1007,cy,"#2e455e");
+  if(i===target+1&&health>0){g.strokeStyle=ink;g.lineWidth=1.5;g.strokeRect(3,cy-17,186,34)}
+  paint(["玩家","树精 A","树精 B"][i],13,cy+5,c,15);paint(missing?"暂时缺失":health+" HP",97,cy+5,ink,14);
+  box(96,cy+10,78,3,"#385166");box(96,cy+10,78*health/(i?41:100),3,c);
+  if(!health||missing)continue;
+  for(let k=1;k<9;k++){
+   const prev=arr[Math.max(0,tick-k)];const old=i?prev[7+i][0]:prev[2];
+   g.globalAlpha=.5-k*.05;dot(px(old),cy,3.5,c)
+  }
+  g.globalAlpha=1;
+  const p=px(pos);dot(p,cy,9,c);line(p,cy,p+face*17,cy,c,3);
+  if(!i&&safe){g.strokeStyle=c;g.beginPath();g.arc(p,cy,14,0,6.284);g.stroke()}
+  const txt=cancel?"打断":hit?"扣血 "+hit:wind?"前摇 "+wind+" / 45":pos.toFixed(2);
+  paint(txt,p+(p>850?-133:24),cy+5,wind?red:c,14)
+ }
+ if(label==="真机"){
+  $("world").textContent="传感器敌人 "+ex[0]+" 个　·　波次"+(ex[1]?"已结束":"未结束")+"　·　出口"+(ex[2]===null?"未知":ex[2]?"可用":"未启用")+"　·　"+(ex[3]?"已确认清房":"未确认清房")
+ }
+}
+function draw(){
+ let r=selected;
+ $("t").value=t;$("clock").textContent="F "+t+" / "+r.end+"　·　对齐 F "+(t-r.lead);
+ g.setTransform(2,0,0,2,0,0);g.clearRect(0,0,1040,407);
+ lane(r.live,0,"真机");line(6,185,1030,185,"#3c5168");lane(r.sim,194,"模拟");
+ let width=1000/r.end;
+ line(15,389,1015,389,"#344c66",4);
+ for(const [k,s] of r.ev)dot(15+width*k,389,s.includes("死亡")?6:3,s.includes("受伤")?red:s.includes("切换")?ink:palette[0]);
+ line(15+width*t,377,15+width*t,403,ink,2);
+ for(const b of $("events").children)b.classList.toggle("selected",+b.dataset.at===t)
+}
+function stop(){playing=false;version++;$("play").textContent="播放"}
+function jump(n){stop();t=Math.max(0,Math.min(+n,selected.end));draw()}
+function add(where,label,fn){const b=document.createElement("button");b.textContent=label;b.onclick=fn;$(where).append(b);return b}
+function load(){
+ const r=selected=records[+$("ep").value];r.end=Math.max(r.live.length,r.sim.length)-1;
+ $("t").max=r.end;$("name").textContent=r.title;
+ $("summary").replaceChildren();
+ for(const [k,v] of r.cards){let c=document.createElement("div");c.className="box";let a=document.createElement("small"),b=document.createElement("strong");a.textContent=k;b.textContent=v;c.append(a,b);$("summary").append(c)}
+ $("id").textContent=r.note+"　";const link=document.createElement("a");link.textContent="原始记录 ↗";link.href=r.file;$("id").append(link);
+ $("events").replaceChildren();for(const [f,msg] of r.ev){const b=add("events",f+"  "+msg,()=>jump(f));b.dataset.at=f;if(msg.includes("受伤"))b.style.color=red;if(msg.includes("切换"))b.style.color=palette[0]}
+ jump(r.focus)
+}
+function filter(id){
+ const items=records.filter(r=>(!$("split").value||r.split===$("split").value)&&(!$("policy").value||r.p===$("policy").value)&&(!$("route").value||r.route===$("route").value||($("route").value==="hurt"&&r.loss)));
+ if(!items.length){$("route").value="";$("policy").value="";filter();return}
+ $("ep").replaceChildren();for(const r of items){const opt=document.createElement("option");opt.textContent=r.title;opt.value=r.i;$("ep").append(opt)}
+ $("ep").value=items.some(x=>x.i===id)?id:items[0].i;load()
+}
+function play(){
+ if(playing){stop();return}
+ if(t>=selected.end)t=0;stamp=performance.now();acc=0;playing=true;$("play").textContent="暂停";let v=++version;
+ function step(ts){
+  if(!playing||v!==version)return;
+  acc+=Math.min(ts-stamp,150)*.06*(+$("speed").value);stamp=ts;
+  const n=Math.floor(acc);acc-=n;t=Math.min(t+n,selected.end);draw();if(t>=selected.end)stop();else requestAnimationFrame(step)
+ }
+ requestAnimationFrame(step)
+}
+$("policy").onchange=$("route").onchange=$("split").onchange=()=>filter();
+$("ep").onchange=load;$("play").onclick=play;$("t").oninput=e=>jump(e.target.value);$("prev").onclick=()=>jump(t-1);$("next").onclick=()=>jump(t+1);
+window.addEventListener("keydown",e=>{if(["INPUT","SELECT"].includes(e.target.tagName)||![" ","ArrowLeft","ArrowRight"].includes(e.key))return;e.preventDefault();if(e.key===" ")play();else jump(t+(e.key==="ArrowRight"?1:-1))});
+for(const [idx,title] of examples)add("cases",title,()=>{$("split").value=$("route").value=$("policy").value="";filter(idx)});
+filter(examples[0][0]);
+</script></body></html>

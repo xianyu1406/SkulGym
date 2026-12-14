@@ -1,0 +1,171 @@
+{
+ "version": "5.4",
+ "profiles": {
+  "BlossomEnt": {
+   "prior": 0.55,
+   "motion": null,
+   "action": null,
+   "reach_estimate": null,
+   "cycle_estimate": null,
+   "hp": 46.0,
+   "half": 0.7000000476837158,
+   "records": 6,
+   "source": "V54 probe, motion and observed ability edges. FK additionally V53 fits.",
+   "measured_attacks": {},
+   "confidence": "unknown",
+   "elite": null,
+   "summon": null,
+   "heals": null,
+   "control": null
+  },
+  "CarleonArcher": {
+   "prior": 0.98,
+   "motion": "walking",
+   "action": "projectile",
+   "reach_estimate": 7.1,
+   "cycle_estimate": 121,
+   "hp": 21.0,
+   "half": 0.5342998504638672,
+   "records": 8,
+   "source": "V54 probe, motion and observed ability edges. FK additionally V53 fits.",
+   "measured_attacks": {
+    "fire/Attack": {
+     "n": 4,
+     "delay": 60.0
+    }
+   },
+   "confidence": "limited",
+   "elite": null,
+   "summon": null,
+   "heals": null,
+   "control": null
+  },
+  "CarleonManAtArms": {
+   "prior": 0.55,
+   "motion": null,
+   "action": null,
+   "reach_estimate": null,
+   "cycle_estimate": null,
+   "hp": 121.0,
+   "half": 1.0,
+   "records": 4,
+   "source": "V54 probe, motion and observed ability edges. FK additionally V53 fits.",
+   "measured_attacks": {},
+   "confidence": "unknown",
+   "elite": null,
+   "summon": null,
+   "heals": null,
+   "control": null
+  },
+  "CarleonRecruit": {
+   "prior": 0.47,
+   "motion": "walking",
+   "action": "contact",
+   "reach_estimate": 1.6,
+   "cycle_estimate": 88,
+   "hp": 31.0,
+   "half": 0.4267101287841797,
+   "records": 34,
+   "source": "V54 probe, motion and observed ability edges. FK additionally V53 fits.",
+   "measured_attacks": {
+    "cast/Attack": {
+     "n": 9,
+     "delay": 45.0
+    }
+   },
+   "confidence": "limited",
+   "elite": null,
+   "summon": null,
+   "heals": null,
+   "control": null
+  },
+  "Ent": {
+   "prior": 0.38,
+   "motion": "walking",
+   "action": "contact",
+   "reach_estimate": 1.6,
+   "cycle_estimate": 106,
+   "hp": 41.0,
+   "half": 0.75,
+   "records": 38,
+   "source": "V54 probe, motion and observed ability edges. FK additionally V53 fits.",
+   "measured_attacks": {
+    "cast/Attack": {
+     "n": 11,
+     "delay": 45.0
+    }
+   },
+   "confidence": "limited",
+   "elite": null,
+   "summon": null,
+   "heals": null,
+   "control": null
+  },
+  "FlameWizard": {
+   "prior": 0.55,
+   "motion": null,
+   "action": null,
+   "reach_estimate": null,
+   "cycle_estimate": null,
+   "hp": 25.0,
+   "half": 0.75,
+   "records": 1,
+   "source": "V54 probe, motion and observed ability edges. FK additionally V53 fits.",
+   "measured_attacks": {},
+   "confidence": "unknown",
+   "elite": null,
+   "summon": null,
+   "heals": null,
+   "control": null
+  },
+  "ForestKeeper": {
+   "prior": 0.91,
+   "motion": "stationary",
+   "action": "projectile",
+   "reach_estimate": 7.275,
+   "cycle_estimate": 220,
+   "hp": 152.0,
+   "half": 1.3999996185302734,
+   "records": 11,
+   "source": "V54 probe, motion and observed ability edges. FK additionally V53 fits.",
+   "measured_attacks": {
+    "fire/Attack_Range": {
+     "n": 5,
+     "delay": 96.0
+    }
+   },
+   "confidence": "limited",
+   "elite": null,
+   "summon": null,
+   "heals": null,
+   "control": null
+  },
+  "RootEnt": {
+   "prior": 0.55,
+   "motion": null,
+   "action": null,
+   "reach_estimate": null,
+   "cycle_estimate": null,
+   "hp": 46.0,
+   "half": 0.75,
+   "records": 7,
+   "source": "V54 probe, motion and observed ability edges. FK additionally V53 fits.",
+   "measured_attacks": {
+    "cast/Attack": {
+     "n": 4,
+     "delay": 60.0
+    }
+   },
+   "confidence": "limited",
+   "elite": null,
+   "summon": null,
+   "heals": null,
+   "control": null
+  }
+ },
+ "unknown": {
+  "prior": 0.5,
+  "risk": 0.5,
+  "confidence": 0
+ }
+}

@@ -1,0 +1,166 @@
+{
+ "profiles": {
+  "GoldManeWizard/AttackA": [
+   {
+    "rate": 222.0,
+    "first": 192,
+    "last": 192,
+    "radius": 2.03,
+    "height": 0.87,
+    "n": 11,
+    "cost": 9.0,
+    "positional": false
+   }
+  ],
+  "DarkOgre/Attack": [
+   {
+    "rate": 189.6,
+    "first": 50,
+    "last": 50,
+    "radius": 1.97,
+    "height": 0.87,
+    "n": 8,
+    "cost": 10.0,
+    "positional": false
+   },
+   {
+    "rate": 189.6,
+    "first": 79,
+    "last": 79,
+    "radius": 1.24,
+    "height": 0.87,
+    "n": 2,
+    "cost": 9.5,
+    "positional": false
+   },
+   {
+    "rate": 189.6,
+    "first": 132,
+    "last": 132,
+    "radius": 2.03,
+    "height": 1.47,
+    "n": 5,
+    "cost": 15.0,
+    "positional": true
+   }
+  ],
+  "ChiefMaid/Attack": [
+   {
+    "rate": 90.0,
+    "first": 80,
+    "last": 81,
+    "radius": 8.13,
+    "height": 0.87,
+    "n": 8,
+    "cost": 9.0,
+    "positional": true
+   }
+  ],
+  "BroomMaid/Attack": [
+   {
+    "rate": 96.0,
+    "first": 45,
+    "last": 45,
+    "radius": 1.66,
+    "height": 0.87,
+    "n": 13,
+    "cost": 8.5,
+    "positional": true
+   }
+  ],
+  "FlameWizard/Attack": [
+   {
+    "rate": 180.0,
+    "first": 90,
+    "last": 90,
+    "radius": 1.44,
+    "height": 1.39,
+    "n": 9,
+    "cost": 5.0,
+    "positional": false
+   },
+   {
+    "rate": 180.0,
+    "first": 132,
+    "last": 132,
+    "radius": 1.59,
+    "height": 1.31,
+    "n": 9,
+    "cost": 5.0,
+    "positional": false
+   },
+   {
+    "rate": 180.0,
+    "first": 174,
+    "last": 174,
+    "radius": 1.39,
+    "height": 1.4,
+    "n": 4,
+    "cost": 5.0,
+    "positional": false
+   }
+  ],
+  "GoldManeKnight/Attack": [
+   {
+    "rate": 87.0,
+    "first": 45,
+    "last": 48,
+    "radius": 2.18,
+    "height": 0.87,
+    "n": 17,
+    "cost": 7.0,
+    "positional": false
+   }
+  ],
+  "GoldManeSpearMan/Attack2": [
+   {
+    "rate": 93.0,
+    "first": 38,
+    "last": 38,
+    "radius": 3.65,
+    "height": 2.06,
+    "n": 4,
+    "cost": 12.0,
+    "positional": true
+   }
+  ],
+  "ForestKeeper/Attack_Range": [
+   {
+    "rate": 150.0,
+    "first": 96,
+    "last": 96,
+    "radius": 0.92,
+    "height": 0.87,
+    "n": 14,
+    "cost": 8.0,
+    "positional": true
+   }
+  ],
+  "CarleonArcher/Attack": [
+   {
+    "rate": 120.0,
+    "first": 60,
+    "last": 60,
+    "radius": 2.41,
+    "height": 0.87,
+    "n": 23,
+    "cost": 8.0,
+    "positional": false
+   }
+  ],
+  "GoldManeArcher/Attack": [
+   {
+    "rate": 120.0,
+    "first": 60,
+    "last": 66,
+    "radius": 2.77,
+    "height": 0.87,
+    "n": 7,
+    "cost": 7.0,
+    "positional": false
+   }
+  ]
+ },
+ "origin": "48834b80458965d2ad68de8fb0fb7caf4232b867440ef2bed73ddebc00d7182a",
+ "method": "direct actor contact clusters, support >= 2 recordings, 4 instances or >= 2 within a supported clip. Legacy windows unchanged."
+}

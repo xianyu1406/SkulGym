@@ -1,0 +1,103 @@
+{
+ "start": "development and Gate I use the V5.6 combat entry only. Chapter protocol uses normal entry.",
+ "live": "ordinary Skul, 100 HP, normal, novice off, no traits or equipment, existing passive telemetry. Never use a map, seed, planned inputs or future.",
+ "splits": {
+  "dev": [
+   "18",
+   "31",
+   "34",
+   "09",
+   "21",
+   "33",
+   "07"
+  ],
+  "regression": [
+   "02",
+   "10",
+   "16",
+   "17",
+   "25",
+   "27"
+  ],
+  "candidates": [
+   [
+    "03",
+    "04",
+    "19"
+   ],
+   [
+    "08",
+    "14",
+    "26"
+   ],
+   [
+    "05",
+    "20",
+    "32"
+   ],
+   [
+    "00",
+    "24",
+    "29"
+   ],
+   [
+    "01",
+    "13",
+    "28"
+   ]
+  ]
+ },
+ "verification": "All assigned rows incl. technical and early loss. No redraw. Compare same seed and first-frame signatures. Track actual HP loss, recovery, cap gain, shields, overkill, unaccounted, 480 ticks with no progress.",
+ "progress": "New hostile, attributable damage, new grounded region, reward or transition; report repeated patrol separately. Safety means touchdown with next 90 ticks and further progress. Truncated evidence unknown unless verified legal early exit.",
+ "room": "No remaining active enemies, wave end, actual exit, confirmed key with prompt, alive on new room, 10 controllable ticks and same direction motion after an input. Chain requires attributable second room damage and natural resource continuity.",
+ "limits": {
+  "room": 3800,
+  "transition": 460,
+  "recovery": 200,
+  "control": 10,
+  "stall": 480
+ },
+ "primary": {
+  "historical": {
+   "required": 5,
+   "n": 6,
+   "death_limit": 0
+  },
+  "fall": {
+   "n": 9,
+   "required": 4,
+   "per_map": 1,
+   "families": [
+    "18",
+    "31",
+    "34"
+   ]
+  },
+  "lower": {
+   "n": 9,
+   "required": 4,
+   "per_map": 1,
+   "families": [
+    "09",
+    "21",
+    "33"
+   ]
+  },
+  "untrained": {
+   "n": 15,
+   "required": 9,
+   "per_map": 2,
+   "groups": 3
+  },
+  "pair": {
+   "n": 10,
+   "layouts": 3,
+   "required": 5,
+   "success_layouts": 2
+  }
+ },
+ "paired": "Frozen A and exactly one challenger. No fewer successes on untrained single and two-room sets, no more deaths on two-room set. Show manual stress 07 separately.",
+ "choose": "Use only registered development data. Prefer candidates covering all 6 challenges, then balanced exits, all exits, fewer deaths, fewer long stalls, more fail-zero HP, less loss, lower latency. No winner on blind data.",
+ "stop": "Complete each registered sample regardless of outcome. No training on sealed evaluation. On failure retain the original results and keep unrelated holdouts independent. Two unsuccessful revisions on one hypothesis trigger diagnosis and change of method.",
+ "chapter": "First full run before final validation. Freeze weights, policy, options, budgets and all ten unscreened chapter seeds in advance. Require >=3/10 and >=2 distinct routes after verified tree encounter and entry with control. Stop immediately after control proof."
+}

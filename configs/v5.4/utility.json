@@ -1,0 +1,54 @@
+{
+ "version": "5.4",
+ "interval": 4,
+ "weights": [
+  1.2,
+  2,
+  1.2,
+  0.8,
+  0.6,
+  1,
+  0.7,
+  1.5,
+  0.4
+ ],
+ "scales": {
+  "arrival": 66,
+  "lethal": 148,
+  "hazard": 64,
+  "walking": 0.08333333333333333,
+  "entry": 12,
+  "base_hit": 6.8,
+  "interval": 21,
+  "turn": 4,
+  "dash_saving": 17,
+  "unknown_risk": 0.5,
+  "cap_risk": 1
+ },
+ "hysteresis": 0.055,
+ "minimum_hold": 3,
+ "priors": [
+  0.47,
+  0.98,
+  0.91
+ ],
+ "patience": 12,
+ "danger_override": 0.72,
+ "mode_fields": [
+  "type",
+  "threat",
+  "cancel",
+  "finish",
+  "multi",
+  "path",
+  "kill",
+  "risk",
+  "switch",
+  "eta_scale",
+  "hysteresis",
+  "minimum_hold",
+  "CarleonRecruit",
+  "CarleonArcher",
+  "ForestKeeper"
+ ]
+}

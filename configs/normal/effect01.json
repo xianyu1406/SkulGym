@@ -1,0 +1,12 @@
+{
+ "method": "Effective extra item damage / observed basic attack damage; min 80 exact links and 200 paid normal attacks in 3 dev episodes and 2 seeds. No zero from unlabeled items.",
+ "evidence": "7b6a1050d582a8f5bbe632ab5ae3c8fc8bd8924f39edaaa1fc322c98a6c00ee0",
+ "named": {
+  "Afterimage": {
+   "ratio": 0.3126218765607781,
+   "per_hit": 4.237350042996832,
+   "hits": 1699,
+   "episodes": 6
+  }
+ }
+}

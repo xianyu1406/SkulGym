@@ -1,0 +1,24 @@
+{
+  "programs": 83798,
+  "eligible": 24864,
+  "robust": 23659,
+  "screen_seeds": [
+    951484,
+    674845,
+    815232,
+    715287,
+    348195,
+    178245,
+    548257,
+    345882
+  ],
+  "partitions": {
+    "tight": 550,
+    "early": 550,
+    "cross": 550,
+    "late": 314,
+    "escape": 550,
+    "handover": 550
+  },
+  "method": "legal player inputs; no policy used. 12-tick passive continuation under development seeds estimates survivor-warning opportunity only."
+}

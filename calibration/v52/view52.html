@@ -1,0 +1,73 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>SkulGym 5.2 · 三敌接战回放</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0a121f;color:#e1ecf7;font-family:"Microsoft YaHei UI",system-ui;font-size:14px}
+main{max-width:1260px;margin:auto;padding:20px}header,.row,.tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{justify-content:space-between}h1{font-size:24px;letter-spacing:1px;margin:6px 0 12px}b,.green{color:#62e6c3}
+small{font-size:13px;color:#9fb3ca}.sheet{background:#111f30;border:1px solid #2a3b50;padding:12px;border-radius:12px;margin:12px 0}
+button,select{border:1px solid #38516c;border-radius:6px;background:#162a40;color:#ebf3ff;font:inherit;padding:7px 11px;max-width:100%}
+button:hover,select:hover{border-color:#62e6c3;cursor:pointer}button#play{background:#64e2c4;color:#112237;font-weight:bold;min-width:85px}
+input[type=range]{accent-color:#64e2c4;flex:1;min-width:150px}#sample{flex:1;min-width:200px}canvas{display:block;width:100%;background:#111f30;border-radius:12px}
+#events{display:flex;gap:7px;flex-wrap:wrap;max-height:115px;overflow:auto}#events button{font-size:12px}main>p{color:#a8b9ca;line-height:1.8}label{color:#acbfd3}
+</style><main><header><div><b>SKULGYM / 5.2</b><h1>三敌接战逐帧复核</h1></div><small id="count"></small></header>
+<div class="row">
+<select id="phase"><option value="">全部实验</option><option value="exam">独立验收</option><option value="timing">提前接管</option></select>
+<select id="arm"><option value="">全部策略</option><option>near</option><option>nearest_live</option><option>urgent</option><option>all</option><option>masked</option></select>
+<select id="tag"><option value="">全部轨迹</option><option value="strict">三方同时覆盖</option><option value="all_cast">三只均出招</option><option value="third_contact">第三只实际接触</option><option value="third_hurt">第三只造成伤害</option><option value="four_plus">至少四只同时前摇</option><option value="first_other">非优先先死</option><option value="loss">受伤</option><option value="external_hit">外来损伤</option><option value="invalid">无效接管</option></select>
+<select id="sample"></select></div>
+<div class="sheet"><div id="meta"></div></div><canvas id="arena" width="1180" height="560"></canvas>
+<div class="sheet"><div class="tools"><button id="play">播放</button><button id="prev">−1 帧</button><button id="next">+1 帧</button>
+<select id="speed"><option value=".25">¼ ×</option><option value="1" selected>1 ×</option><option value="2">2 ×</option><option value="4">4 ×</option></select>
+<input type="range" min="0" value="0" id="time" aria-label="物理帧"><b id="clock"></b></div></div>
+<div id="events"></div>
+<p>A、B、C 为出生时绑定的三只目标，D 起为额外同层树精。金色菱形为当前目标，蓝点为压缩观测副目标。橙色表示前摇，红色区间为前摇覆盖玩家，绿色圆环为回避。横轴为相对出生位置，两面板按同一物理帧播放。真机与模拟分别闭环推理。失去观测后不绘制该对象，死亡需以事件为准。仅展示几何数据。</p>
+</main><script>
+const data=/*DATA*/;
+const $=id=>document.getElementById(id),ctx=$('arena').getContext('2d'),names=['停','左','右','','','','冲刺','左冲','右冲','普攻','左攻','右攻'];
+const statusNames={clean:'无伤三杀',damaged:'带伤三杀',technical:'技术失败',invalid:'接管不合格',binding:'绑定异常',dead:'死亡',timeout:'超时',room_change:'房间切换'};
+let chosen,at=0,run=false,start=0,base=0;
+const text=(s,x,y,c='#d6e5f4',size=15)=>{ctx.fillStyle=c;ctx.font=size+'px "Microsoft YaHei UI",sans-serif';ctx.fillText(s,x,y)};
+function box(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(x,y,w,h)}
+function draw(rows,title,y){
+box(0,y,1180,277,'#112135');text(title,20,y+29,'#65e4c4',17);
+if(!rows.length||at>=rows.length){text(rows.length?'本侧记录已结束':'无可用观测',200,y+29);return}
+let f=rows[at],room=chosen.room.startsWith('06'),scale=room?45:26,origin=room?397:41;
+const X=x=>origin+x*scale, py=y+222;
+text('HP '+f[1]+'    x '+f[0].toFixed(2)+'    冲刺冷却 '+f[3]+'    '+names[f[5]]+'    动作 '+f[6],174,y+29);
+box(14,py,781,2,'#53708b');
+for(let k=room?-8:0;k<=(room?8:28);k+=2){box(X(k),y+50,1,py-y-50,'#20364d');text(k,X(k)-6,py+20,'#859db4',12)}
+let n=0;
+f[12].forEach((a,i)=>{
+const h=y+49+i*27,id=String.fromCharCode(65+i),color=i<3?'#a2c9ff':'#9ba6bc';
+if(!a){text(id+'    —',827,h,color);return}
+let [x,hp,face,age,line,hit]=a,wind=age>0&&age<=45,col=line?'#ff7f76':wind?'#ffc571':color;
+if(line&&i<3)n++;
+if(wind){let u=x-.067*-1;box(X(u+(face>0?-.6:-1.7)),y+53+i*16,scale*2.3,6,line?'#c94550':'#a58050')}
+let cx=X(x);box(cx-7,py-27-i*5,14,26+i*5,hit?'#fff':col);
+text(id,cx-6,py-38-i*15,col,14);text(face>0?'›':'‹',cx-4,py-6,'#0b2137',18);
+text((i==f[7]?'◆ ':i==f[8]?'● ':'   ')+id,804,h,i==f[7]?'#ffd876':col,15);
+box(852,h-9,76,7,'#29415d');box(852,h-9,76*hp/41,7,col);
+text(hp,934,h,col);text((face>0?'→ ':'← ')+x.toFixed(2),976,h,col,14);
+text(f[9].includes(i)?'出招':wind?'前摇 '+age:age>45?'恢复':hit?'受击':'',1062,h,col,14);
+});
+let x=X(f[0]);box(x-6,py-39,12,39,'#59dfbd');text(f[2]>0?'P →':'← P',x-12,py-50,'#63efd0',16);
+if(f[4]){ctx.beginPath();ctx.arc(x,py-19,24,0,Math.PI*2);ctx.strokeStyle='#65f1c8';ctx.stroke()}
+if(f[13])box(X(f[0]+(f[2]>0?-1.486:-1.955)),py-19,scale*3.441,4,'#b9ffe0');
+text('当前方向覆盖 '+n+'/3     '+(f[10]?'受伤 −'+f[10]+' HP   ':'')+f[14].join(' ')+' '+(f[15].length?'额外出招 '+f[15].join(' '):''),20,y+266,f[10]?'#ff887f':n==3?'#ffca6c':'#a6bed6',14);
+}
+function seek(n){at=Math.min(+$('time').max,Math.max(0,n));$('time').value=at;$('clock').textContent=at+' / '+$('time').max+' 帧';ctx.clearRect(0,0,1180,560);if(chosen){draw(chosen.live,'真机',0);draw(chosen.sim,'独立模拟',282)}}
+function stop(){run=false;$('play').textContent='播放'}
+function load(){stop();chosen=data[+$('sample').value];$('events').replaceChildren();$('time').max=Math.max(1,chosen.live.length,chosen.sim.length)-1;
+$('meta').textContent=chosen.room+'　'+chosen.name+'　重复 '+chosen.rep+'　提前 '+chosen.lead+' 帧　'+statusNames[chosen.status]+'　准备损失 '+(chosen.prefix??'未记录')+' HP';
+for(const [i,z]of chosen.events){const b=document.createElement('button');b.textContent=i+' · '+z;b.onclick=()=>{stop();seek(i)};$('events').append(b)}
+seek(chosen.initial)}
+function filter(){let options=[];data.forEach((r,k)=>{if($('phase').value&&r.phase!==$('phase').value||$('arm').value&&r.arm!==$('arm').value||$('tag').value&&!r.tags.includes($('tag').value))return;options.push(new Option((r.phase=='exam'?'验收':'时机')+' #'+r.id+' · '+r.name+' · '+r.arm+' · '+statusNames[r.status],k))});
+$('count').textContent=options.length+' / '+data.length+' 局';$('sample').replaceChildren(...options);
+if(options.length){$('sample').value=options[0].value;load()}else{stop();chosen=null;$('meta').textContent='无匹配回合';$('events').replaceChildren();seek(0)}}
+function loop(t){if(!run)return;seek(base+Math.floor((t-start)*.06*+$('speed').value));if(at>=+$('time').max)stop();else requestAnimationFrame(loop)}
+for(let k of ['phase','arm','tag'])$(k).onchange=filter;
+$('sample').onchange=load;$('time').oninput=()=>{stop();seek(+$('time').value)};
+for(let [k,d]of [['prev',-1],['next',1]])$(k).onclick=()=>{stop();seek(at+d)};
+$('play').onclick=()=>{if(run)return stop();if(!chosen)return;run=true;base=at>=+$('time').max?0:at;start=performance.now();$('play').textContent='暂停';requestAnimationFrame(loop)};
+$('speed').onchange=()=>{start=performance.now();base=at};filter();
+</script></html>

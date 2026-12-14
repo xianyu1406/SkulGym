@@ -1,0 +1,43 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>SkulGym V5.3 · 冲刺取消专项</title>
+<style>
+body{background:#0b1626;color:#e7eef5;font:15px/1.7 "Microsoft YaHei",system-ui}main{max-width:1160px;margin:36px auto;padding:0 18px}b{color:#74e3bd}p{color:#a4bdd0}canvas{width:100%;display:block;margin:22px auto;background:#102439;border-radius:12px}select,button{background:#142e44;color:white;font:inherit;border:1px solid #365873;border-radius:6px;padding:5px 10px;max-width:100%}input{flex:1;accent-color:#74e3bd}.bar{display:flex;gap:12px;flex-wrap:wrap;align-items:center}h1{font-size:25px;margin-top:4px}</style>
+<main><b>SKULGYM / V5.3　　FOLLOW-UP</b><h1>推迟取消冲刺能否躲过来弹？</h1>
+<div class="bar"><select id="pick"></select><span id="difference"></span></div>
+<canvas id="cv" width="1160" height="556"></canvas>
+<div class="bar"><button id="go">播放</button><button id="prev">−1</button><button id="next">+1</button><button id="risk">首次风险</button><input id="range" aria-label="物理帧" type="range" min="0"><b id="time"></b></div>
+<p>两侧都是真实游戏，准备动作和重复号相同，随机行为可能不同。金色为可见投射物，虚线为 12 帧外推，绿色圆环表示回避，红条表示承伤。下方小时间轴标出普攻取消风险、回避与接触。本页只比较玩家与投射物，完整近战轨迹见原始记录。</p></main>
+<script>
+const data=/*TRIALS*/;
+let index=0,current=0,max=0,run=false,begin=0,anchor=0;
+const $=x=>document.getElementById(x),g=$('cv').getContext('2d'),green='#66e3ba',red='#fe7971',gold='#ffbe67';
+function label(t,x,y,c='#e6eff9',size=16){g.font=size+'px Microsoft YaHei,sans-serif';g.fillStyle=c;g.fillText(String(t),x,y)}
+function rect(x,y,w,h,c){g.fillStyle=c;g.fillRect(x,y,w,h)}
+function ring(x,y,r,c,solid){g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.strokeStyle=c;g.fillStyle=c;if(solid)g.fill();else g.stroke()}
+function panel(x,title,rows){
+ label(title,x+16,35,green,19);let r=rows[current];if(!r){label('轨迹已结束',x+18,73);return}
+ label('HP '+r[1]+'    '+(r[3]||'移动或等待')+'    键 '+r[4]+'    风险 '+(r[7]||'—'),x+16,73)
+ const X=v=>x+288+v*23,Y=v=>335-v*48;
+ g.save();g.beginPath();g.rect(x+8,90,554,307);g.clip();rect(x+10,335,550,2,'#537392')
+ for(let v=-10;v<=10;v+=2)label(v,X(v)-7,358,'#809fb8',13);
+ rect(X(r[0]) -6,Y(.85),12,41,green);
+ if(r[2])ring(X(r[0]),314,27,green,false)
+ for(let a of r[11]){let [u,v,dx,dy]=a;ring(X(u),Y(v),6,gold,true);g.setLineDash([6,4]);g.strokeStyle=gold;g.beginPath();g.moveTo(X(u),Y(v));g.lineTo(X(u+12*dx),Y(v+12*dy));g.stroke();g.setLineDash([])}
+ g.restore()
+ label(r[6]?'推迟普攻':r[5]?'当前窗口存在取消风险':'',x+16,112,gold)
+ if(r[8])label('受到 '+r[8]+' HP 伤害',x+16,145,red,20)
+ if(r[10])label('接触时处于回避',x+16,145,green,20)
+ for(let k=0;k<3;k++){
+ let y=412+k*32;label(['风险','回避','接触'][k],x+15,y+6,'#b3c7d8',14);rect(x+72,y-5,467,9,'#1f3b51')
+ rows.forEach((f,i)=>{if(f[[5,2,9][k]])rect(x+72+467*i/(max+1),y-5,3,9,f[8]?red:k==0?gold:green)})
+ }
+ rect(x+72+467*current/(max+1),394,1.5,98,'#fafafa');label('总帧数 '+rows.length+'    累计损失 '+rows.reduce((z,f)=>z+f[8],0)+' HP',x+16,529);
+}
+function draw(i){current=Math.min(max,Math.max(0,i));$('time').textContent=(current+1)+' / '+(max+1);$('range').value=current;g.clearRect(0,0,1160,556);rect(579,15,2,525,'#304e68');const q=data[index];panel(0,'原始 · '+q.arm+'　#'+q.base,q.left);panel(582,'延迟取消 · '+q.arm+'_hold　#'+q.candidate,q.right)}
+function stop(){run=false;$('go').textContent='播放'}
+function load(){stop();index=+$('pick').value;const q=data[index];max=Math.max(q.left.length,q.right.length)-1;$('range').max=max;$('difference').textContent='修正后减少损失 '+q.saved+' HP，节省 '+q.speed+' 帧';draw(q.focus)}
+function loop(t){if(!run)return;draw(anchor+Math.floor((t-begin)*.018));if(current<max)requestAnimationFrame(loop);else stop()}
+data.forEach((q,i)=>$('pick').append(new Option(q.name+' · '+q.rep+' · '+q.arm+(q.exposed?' · 有取消风险':''),i)));
+$('pick').onchange=load;$('go').onclick=()=>{if(run)return stop();anchor=current===max?0:current;begin=performance.now();run=true;$('go').textContent='暂停';requestAnimationFrame(loop)};
+$('range').oninput=()=>{stop();draw(+$('range').value)};$('prev').onclick=()=>{stop();draw(current-1)};$('next').onclick=()=>{stop();draw(current+1)};$('risk').onclick=()=>{stop();draw(data[index].focus)};
+$('pick').value=0;load();
+</script></html>

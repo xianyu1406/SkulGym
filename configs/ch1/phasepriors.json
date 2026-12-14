@@ -1,0 +1,118 @@
+{
+ "source": "bafeef4c52ff2365609a9ad8cfc2132f5650c49469a7ddaefa9d440a8ddbd160",
+ "fit": [
+  "probe01",
+  "probe02",
+  "park01",
+  "park02",
+  "cast01"
+ ],
+ "held": "dev01",
+ "profiles": {
+  "CarleonManAtArms/Tackle": [
+   {
+    "rate": 150,
+    "first": 60,
+    "last": 65,
+    "n": 18,
+    "radius": 2.096,
+    "height": 0.72,
+    "cost": 9.416666666666666,
+    "positional": false
+   },
+   {
+    "rate": 150,
+    "first": 67,
+    "last": 70,
+    "n": 4,
+    "radius": 2.169,
+    "height": 1.579,
+    "cost": 8.666666666666666,
+    "positional": false
+   }
+  ],
+  "BlossomEnt/Attack": [
+   {
+    "rate": 96,
+    "first": 11,
+    "last": 11,
+    "n": 22,
+    "radius": 2.874,
+    "height": 0.878,
+    "cost": 4.954545454545454,
+    "positional": true
+   },
+   {
+    "rate": 96,
+    "first": 36,
+    "last": 42,
+    "n": 11,
+    "radius": 2.575,
+    "height": 1.775,
+    "cost": 4.8,
+    "positional": true
+   }
+  ],
+  "RootEnt/Attack": [
+   {
+    "rate": 162,
+    "first": 60,
+    "last": 60,
+    "n": 17,
+    "radius": 3.3,
+    "height": 2.45,
+    "cost": 7.125,
+    "positional": false
+   }
+  ],
+  "Ent/Attack": [
+   {
+    "rate": 105,
+    "first": 45,
+    "last": 45,
+    "n": 8,
+    "radius": 0.891,
+    "height": 2.223,
+    "cost": 7.142857142857143,
+    "positional": false
+   }
+  ],
+  "CarleonManAtArms/Attack": [
+   {
+    "rate": 150,
+    "first": 60,
+    "last": 60,
+    "n": 11,
+    "radius": 2.358,
+    "height": 0.72,
+    "cost": 12.333333333333334,
+    "positional": false
+   }
+  ],
+  "ForestKeeper/Attack_Melee": [
+   {
+    "rate": 120,
+    "first": 66,
+    "last": 66,
+    "n": 6,
+    "radius": 1.909,
+    "height": 0.72,
+    "cost": 12.0,
+    "positional": false
+   }
+  ],
+  "CarleonRecruit/Attack": [
+   {
+    "rate": 87,
+    "first": 45,
+    "last": 45,
+    "n": 8,
+    "radius": 1.7069999999999999,
+    "height": 0.72,
+    "cost": 5.0,
+    "positional": false
+   }
+  ]
+ },
+ "note": "Exploratory timing, spatial_only events are not attributed. No changes to metrics or historical controller."
+}

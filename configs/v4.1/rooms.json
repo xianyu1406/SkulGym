@@ -1,0 +1,74 @@
+[
+  {
+    "name": "room490",
+    "keys": [
+      0,
+      0,
+      0
+    ],
+    "scene": "combat",
+    "rep": 1,
+    "split": "scene_only",
+    "seed": 490
+  },
+  {
+    "name": "room504",
+    "keys": [
+      0,
+      0,
+      0
+    ],
+    "scene": "combat",
+    "rep": 1,
+    "split": "scene_only",
+    "seed": 504
+  },
+  {
+    "name": "room579",
+    "keys": [
+      0,
+      0,
+      0
+    ],
+    "scene": "combat",
+    "rep": 1,
+    "split": "scene_only",
+    "seed": 579
+  },
+  {
+    "name": "room593",
+    "keys": [
+      0,
+      0,
+      0
+    ],
+    "scene": "combat",
+    "rep": 1,
+    "split": "scene_only",
+    "seed": 593
+  },
+  {
+    "name": "room668",
+    "keys": [
+      0,
+      0,
+      0
+    ],
+    "scene": "combat",
+    "rep": 1,
+    "split": "scene_only",
+    "seed": 668
+  },
+  {
+    "name": "room682",
+    "keys": [
+      0,
+      0,
+      0
+    ],
+    "scene": "combat",
+    "rep": 1,
+    "split": "scene_only",
+    "seed": 682
+  }
+]

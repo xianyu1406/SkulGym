@@ -1,0 +1,19 @@
+{
+ "reserve": false,
+ "ledge": true,
+ "terrace": true,
+ "air_limits": true,
+ "note": "Post-final01 aerial geometry and delayed task transfer. All ten former blind starts receive a fresh developmental match; none can ever return to formal evaluation.",
+ "approach": true,
+ "foothold": true,
+ "market": true,
+ "descent": true,
+ "front": true,
+ "vent": true,
+ "stride": false,
+ "ascent": true,
+ "preserve_route": true,
+ "hazard_exit": true,
+ "lip": true,
+ "pit": true
+}

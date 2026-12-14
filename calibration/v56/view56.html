@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>SkulGym 5.6　风险与路线</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0a1523;color:#e1efff;font:14px/1.7 "Microsoft YaHei",sans-serif}main{max-width:1540px;margin:auto;padding:20px}header,.controls,.bar{display:flex;align-items:center;gap:9px;flex-wrap:wrap}header{justify-content:space-between}h1{font-size:24px;letter-spacing:.05em;margin:0}strong,small{color:#5ddbc1;letter-spacing:.08em}.muted{color:#92aec7}.box{border:1px solid #2a3d51;border-radius:12px;background:#102133;padding:14px 18px}button,select{color:#daeffe;cursor:pointer;background:#163044;border:1px solid #30546b;border-radius:8px;padding:7px 10px;font:inherit}button:hover{border-color:#61d4bd}#go{background:#218574;color:white;width:74px}#trial{max-width:100%;flex:1;min-width:230px}#time{flex:1;accent-color:#65d5bc;min-width:140px}.controls{margin:13px 0}.bar{margin:10px 0 16px}canvas{background:#0e2033;width:100%;border-radius:12px}#layout{display:grid;grid-template-columns:1fr 290px;gap:12px}#layout>div{min-width:0}#right{max-height:610px;display:flex;flex-direction:column;gap:8px}#events{overflow:auto;display:grid;align-content:start;gap:4px}#events button{text-align:left;font-size:13px;padding:4px 8px}#summary{margin:10px 0;color:#efce8b}.scroll{overflow:auto;max-height:270px}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{padding:6px 12px;text-align:left;white-space:nowrap;font-size:13px}tr:nth-child(even){background:#132a40}th{color:#a3c3dd}#decision,#health{font-variant-numeric:tabular-nums}#health{color:#a7ddf1;margin:4px 0 10px}#eventnote{color:#ffa598}@media(max-width:900px){main{padding:10px}#layout{display:block}#right{max-height:180px}#events{display:flex;flex-wrap:wrap}h1{font-size:20px}}
+</style>
+<main>
+<header><div><small>SKULGYM　 /　 5.6　　ROOM TELEMETRY</small><h1>下落预警与跨层路线</h1></div><span id="count"></span></header>
+<div class="controls"><select id="phase"><option value="">全部批次</option></select><select id="mode"><option value="">全部策略</option></select>
+<select id="kind"><option value="">全部事件</option><option value="risk">下落预警</option><option value="redirect">避险改键</option><option value="repeat">同源再次受伤</option><option value="ledger">账本修正</option><option value="equip">装备入包</option><option value="gold">金币到账</option><option value="wave">新波次</option><option value="route">改道</option><option value="safety">防御中断</option><option value="stuck">无进展</option><option value="failure">失败</option><option value="two">两房尝试</option></select><select id="trial"></select></div>
+<div id="summary"></div>
+<div id="layout"><div>
+<canvas id="plot" width="1240" height="514"></canvas>
+<div class="bar"><button id="go">播放</button><button id="back">−1</button><button id="step">+1</button><select id="speed"><option value=".25">¼×</option><option value=".5">½×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option></select><input id="time" type="range" min="0" value="0"><span id="frame"></span></div>
+<div id="health"></div><div id="decision" class="box"></div>
+</div>
+<div id="right" class="box"><strong>事件跳转</strong><div id="eventnote"></div><div id="events"></div></div>
+</div>
+<div id="risk" class="box"></div><div id="edges" class="muted"></div><div class="scroll"><table><thead><tr><th>目标 / 实例</th><th>策略分数</th><th>距离代价</th><th>预计到达帧</th><th>路线风险</th><th>资格</th></tr></thead><tbody id="ranking"></tbody></table></div>
+<p class="muted">金色为当前目标，青蓝为玩家，红色为威胁，浅绿色为奖励与门。红色点只标示本房既往受伤位置，不代表危险区边缘。预警按决策时记录回放。虚线表示局部估计路线及可见射线，横线为过去实际站立位置，补充组彩色点为每四帧采样的表面。画面由采集状态重建。轨迹仅用于复核。按键用 ← 和 → 逐帧切换，空格播放或暂停。事件帧的输入取自该观察之后的下一次操作。</p>
+</main><script>
+const packets=[/*PAYLOAD*/],list=/*LIST*/;
+const $=x=>document.getElementById(x),ctx=$('plot').getContext('2d');
+const keys=['中性','左','右','跳','左跳','右跳','冲','左冲','右冲','普攻','左攻','右攻'];
+const cmd=z=>keys[z]||({96:'下穿',97:'下',98:'交互'})[z]||'—';
+const tasks={wave:'等待增援',fight:'战斗',explore:'寻找奖励',reward:'领奖',gear:'拾取',opening:'等待掉落',confirm_gold:'核对收款',exit:'过门',waiting:'观察',control_probe:'移动回执',transition:'过场',occluded:'感知缺失'};
+const events={risk:'下落预警',redirect:'避险改键',repeat:'重复受伤',shield:'消耗护盾',excess:'致死溢出',edge:'边反馈',descent:'探索下降口',character_change:'原角色约束失效',quiet:'波次清零',between:'暂空',reward:'奖励就绪',gate:'出口就绪',engaged:'接敌',spawn:'敌人出现',offer:'可领奖',loss:'受伤',healing:'治疗',gear_visible:'掉落出现',select:'选择装备',gear_input:'尝试拾取',gold:'金币到账',obtained:'入包',exit_input:'过门输入',reward_input:'奖励输入',load:'新房加载',restored:'交还控制',failure:'失败',respond:'移键生效',stall:'无进展起点',defend:'防御接管',resume:'任务恢复',kills:'击杀',blocked_edge:'封锁路线',no_gain:'落地无进展',land:'中转落地'};
+let active=null,entry=null,token=0,frame=0,playing=false,baseTime=0,start=0,lastDraw=0;
+function stop(){playing=false;$('go').textContent='播放'}
+function line(a,b,c,d,color,dash=false,w=1.6){ctx.beginPath();ctx.lineWidth=w;ctx.setLineDash(dash?[5,5]:[]);ctx.strokeStyle=color;ctx.moveTo(a,b);ctx.lineTo(c,d);ctx.stroke()}
+function text(s,x,y,color='#ccdeee',n=15){ctx.fillStyle=color;ctx.font=n+'px Microsoft YaHei';ctx.fillText(s,x,y)}
+function rect(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(x,y,w,h)}
+function paint(t){
+ let [s,l,h,j,k,dealt,foe,a]=active.data[t],d=active.d[j]||{};
+ const hints=(d.risk||[]).map(w=>'来源 '+w.uid+' · '+w.eta+' 帧 · 支撑面 '+w.floor+' · 风险估计 '+w.expected);
+ $('risk').textContent='生命上限 '+(a[6]||'—')+'　实扣 '+l+'　实际恢复 '+h+'　护盾余额 '+a[0]+'　累计吸收 '+a[1]+'　致死溢出 '+a[2]+'　引擎累计 '+a[3]+'　竖直速度 '+a[4]+'　'+(hints.join(' / ')||'无下落预警')+'　'+(d.risk_vote||'')+'　'+(d.pre_risk_key!=null?cmd(d.pre_risk_key)+' → '+cmd(d.code):'');
+ $('edges').textContent=(d.routes||[]).map(q=>(q.move==='drop'?'下穿':q.direction<0?'左探':'右探')+' 可行分 '+q.feasibility+' · 风险 '+q.risk+' · '+q.eta+' 帧 · 不确定度 '+q.uncertainty).join('　/　')+(d.edge_result?'   实际落脚 '+d.edge_result.landed.map(x=>x.toFixed(2)).join(', ')+' 失败 '+d.edge_result.failures+' 触顶 '+Number(d.edge_result.head):'');
+ let [x,y,hp,gold,items,face,cd,clip,ground,evade,cleared,count,room,enemies,objects,orbs,rays,held]=s;
+ ctx.clearRect(0,0,1240,514);
+ let span=[x,...enemies.map(q=>q[1]),...objects.map(q=>q[1])];
+ let lo=Math.min(...span,x-7)-2,hi=Math.max(...span,x+7)+2;
+ let scale=Math.min(41,1150/(hi-lo)),X=z=>620+(z-(lo+hi)/2)*scale,Y=z=>274-(z-y*.40)*24;
+ for(let i=Math.ceil(lo);i<=hi;i++)if(i%2===0){line(X(i),42,X(i),474,'#162f45');text(i,X(i)-9,501,'#708fa9',13)}
+ for(let i=-12;i<=15;i++)if(i%2===0&&Y(i)>48&&Y(i)<470){line(20,Y(i),1210,Y(i),'#1a3448');text(i,14,Y(i),'#718ea7',13)}
+ for(let i=Math.max(0,t-520);i<=t;i+=3){let p=active.data[i][0];if(p[12]===room&&p[8])rect(X(p[0])-5,Y(p[1])+2,10,3,'#5c798e')}
+ let probe=s,profile=probe[18]||[];
+ for(let index=1;!profile.length&&index<4&&index<=t;index++){let z=active.data[t-index][0];if(z[12]!==room)break;probe=z;profile=z[18]||[]}
+ for(let i=0;i<profile.length;i+=3){
+  const a=profile[i]*Math.PI/48,distance=profile[i+1]/1000,normal=profile[i+2];
+  const hue=normal===0?'#b39278':normal===-1?'#ae796c':normal===1?'#5c9baa':'#76b4a6';
+  rect(X(probe[0]+Math.cos(a)*distance)-2,Y(probe[1]+.43+Math.sin(a)*distance)-2,4,4,hue)
+ }
+ for(let i=0;i<rays.length;i++){
+  let a=Math.PI*i/8;if(rays[i]<16)line(X(x),Y(y+.43),X(x+Math.cos(a)*rays[i]),Y(y+.43+Math.sin(a)*rays[i]),'#33576b',true);
+ }
+ for(let mark of a[5]){rect(X(mark[0])-4,Y(mark[1])-4,8,8,'#ff9683')}
+ for(let q of d.risk||[]){
+ line(X(q.x)-24,Y(q.floor),X(q.x)+24,Y(q.floor),'#ff9178',true,2);
+ text('预计 '+q.eta+'f',X(q.x)-24,Y(q.floor)+26,'#ff9683',14)}
+ let last=[x,y];for(let q of (d.path||[])){line(X(last[0]),Y(last[1]),X(q[0]),Y(q[1]),'#eec25e',true,2);last=q}
+ if(d.aim)rect(X(d.aim[0])-6,Y(d.aim[1])-6,12,12,'#f5b653');
+ if(d.goal)line(X(x),Y(y),X(d.goal[0]),Y(d.goal[1]),'#7bdab2',true,2);
+ for(let [kind,u,v,on,can,popup,item] of objects){
+  const c=on&&can?'#8ee5bd':'#75869c';rect(X(u)-6,Y(v)-16,12,16,c);text((popup?'◆ ':'')+(item||kind),X(u)-28,Y(v)+18,c,13)
+ }
+ let i=0;
+ for(let [uid,u,v,life,name,f,mode,age]of enemies){
+  const c=uid===d.slot?'#f8c56d':uid===d.other?'#adacff':'#ef8386';
+  const a=X(u),b=Y(v);rect(a-9,b-24,18,24,c);line(a,b-12,a+f*18,b-12,c,false,2);
+  let label=name+' '+life;text(label,Math.max(10,Math.min(1115,a-label.length*3.7)),b-36-19*(i++%3),c,14);
+  if(mode&&mode.startsWith('Attack'))rect(a-13,b-31,26*Math.min(age,1),4,'#ff6657');
+ }
+ for(let [u,v,vx,vy]of orbs){rect(X(u)-4,Y(v)-4,8,8,'#ff8097');line(X(u),Y(v),X(u+12*vx),Y(v+12*vy),'#f990a1',true)}
+ rect(X(x)-8,Y(y)-24,16,24,evade?'#c9f6fc':'#4ecdc5');line(X(x),Y(y)-15,X(x)+face*20,Y(y)-15,'#6de2d4',false,3);
+ text((s[19]||'玩家')+'  '+hp+' HP',X(x)-34,Y(y)-54,'#81ecdf',16);
+ rect(0,0,1240,42,'#10273a');text(room+'    敌人 '+count+'   清零标记 '+cleared+'    '+(clip||'移动')+'    冲刺冷却 '+cd+'    回避 '+evade+'    实收掩码 '+held,20,27);
+ text('HP '+hp+'   金币 '+gold+'   累计损失 '+l+'   治疗 '+h,866,27,'#f6cd84');
+ $('frame').textContent=t+' / '+entry.n;
+ $('health').textContent='背包  '+(items.join('、')||'空')+'　最近伤害来源  '+(foe||'—')+'　当帧输出  '+dealt+'　实发  '+cmd(k);
+ $('decision').textContent='阶段  '+(tasks[d.task]||'开局')+'　动作  '+(d.nav||'—')+'　原网络  '+cmd(d.low)+'　候选  '+cmd(d.base)+'　仲裁  '+cmd(d.code)+'　防御  '+(d.defense||'—')+'　预计接触  '+(d.eta||'—')+'　恢复  '+(d.return_from||'—')+'　路线  '+(d.method||'—')+'　敌波  '+(d.wave||0)+'　最近清零  '+(d.zero??'—');
+ $('ranking').replaceChildren();
+ for(let [id,name,val,gap,eta,risk,valid]of d.candidates||[]){
+  let tr=document.createElement('tr');
+  for(let z of [(d.slot===id?'★ ':'')+name+'  '+id,val,gap,eta,risk,valid?'可选':'暂缓']){let td=document.createElement('td');td.textContent=z;tr.append(td)}
+  $('ranking').append(tr)
+ }
+}
+function seek(t){if(!active)return;frame=Math.max(0,Math.min(entry.n,Math.round(t)));$('time').value=frame;paint(frame)}
+function reset(){stop();baseTime=performance.now();start=frame}
+async function load(){
+ let ticket=++token;stop();active=null;
+ const n=Number($('trial').value);entry=list[n];
+ let bytes=Uint8Array.from(atob(packets[n]),c=>c.charCodeAt(0));
+ let v=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).json();
+ if(ticket!==token)return;active=v;
+ $('time').max=entry.n;$('eventnote').textContent=v.err||'';$('events').replaceChildren();
+ for(let [t,kind,value] of v.e){let b=document.createElement('button');b.textContent=t+'  '+(events[kind]||kind);b.title=value;b.onclick=()=>{stop();seek(t);$('eventnote').textContent=b.textContent+'  '+value};$('events').append(b)}
+ $('summary').textContent=active.summary.map(s=>s.room+'　'+(Number(s.success)?'已换房':s.result)+'　承伤 '+s.loss+'　治疗 '+s.heal+'　奖励 '+(s.gear||s.reward_grade)+'　最长无进展 '+s.longest_gap+' 帧').join('    /    ');
+ seek(0)
+}
+async function filter(){
+ const ids=list.flatMap((v,i)=>(!$('phase').value||$('phase').value===v.phase)&&(!$('mode').value||$('mode').value===v.arm)&&(!$('kind').value||v.tags.includes($('kind').value))?[i]:[]);
+ $('trial').replaceChildren();$('count').textContent=ids.length+' / '+list.length+' 局';
+ for(let i of ids){let v=list[i];$('trial').append(new Option(v.phase+' #'+String(v.id).padStart(3,'0')+' · '+v.room+' · '+v.arm+' · '+v.status+' · '+v.hp+' HP · '+v.seed,i))}
+ if(ids.length){$('trial').value=ids[0];await load()}else{stop();token++;active=null;$('events').replaceChildren();$('ranking').replaceChildren();$('summary').textContent='没有匹配记录';$('health').textContent=$('decision').textContent=$('eventnote').textContent='';$('risk').textContent=$('edges').textContent='';ctx.clearRect(0,0,1240,514)}
+}
+function play(t){if(!playing)return;seek(start+Math.floor((t-baseTime)*.06*Number($('speed').value)));if(frame>=entry.n)stop();else requestAnimationFrame(play)}
+$('go').onclick=()=>{if(playing)return stop();if(!active)return;start=frame>=entry.n?0:frame;playing=true;$('go').textContent='暂停';baseTime=performance.now();requestAnimationFrame(play)};
+$('back').onclick=()=>{stop();seek(frame-1)};$('step').onclick=()=>{stop();seek(frame+1)};$('time').oninput=()=>{stop();seek($('time').value)};
+$('speed').onchange=()=>{start=frame;baseTime=performance.now()};
+for(let [id,key]of [['phase','phase'],['mode','arm']])for(let v of new Set(list.map(t=>t[key])))$(id).append(new Option(v,v));
+for(let id of ['phase','mode','kind'])$(id).onchange=filter;
+$('trial').onchange=load;
+document.onkeydown=e=>{if(['INPUT','BUTTON','SELECT'].includes(e.target?.tagName))return;if(e.key===' '){e.preventDefault();$('go').onclick()}else if(e.key==='ArrowLeft')$('back').onclick();else if(e.key==='ArrowRight')$('step').onclick()};
+filter();
+</script></html>

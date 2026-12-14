@@ -1,0 +1,11 @@
+{
+ "pick": {
+  "seed": 5733,
+  "validation": 0.8238041400909424,
+  "elapsed": 4.236721799999941,
+  "sha": "dfcaabfca36f809ad1179441a712f9cb996a34c06640222ea623b77f845fef35",
+  "selected": 95
+ },
+ "single": 14,
+ "threshold": 0.52
+}

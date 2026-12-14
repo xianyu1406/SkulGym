@@ -1,0 +1,26 @@
+{
+  "locked": "2026-12-12T21:43:53.116638+08:00",
+  "room": "05(Clone)",
+  "mode": "normal",
+  "duration": 360,
+  "repeat": 4,
+  "reps": 2,
+  "policies": [
+    "agent",
+    "model",
+    "ppo4",
+    "guard"
+  ],
+  "order_seed": 726411,
+  "sim_seeds": [
+    86731,
+    95291
+  ],
+  "near_far": "after preparation by current distance, ID tie-breaker",
+  "contract": "all assigned trials; zero loss, actual target death+settlement; B1 requires initial actor and instance",
+  "primary": "clean, kills, low harm, initial counter, cost. No chain incentive in free-fight score.",
+  "pairing": "condition + binding + repetition; summarize clustered by physical opening",
+  "cost": "frames + 12*whiff + 2*dash requests + surplus attacks + actual dashes + 500*no kill + 500*not clean + 20*loss",
+  "timing": "60 Hz. Prep damage or missing targets are invalid and retained. Unsolvable rows retained.",
+  "groups": "free/turn/early/ready/double/cold/cold-late fixed at nominal physics, plus observed onset cohort"
+}

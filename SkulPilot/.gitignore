@@ -25,3 +25,4 @@ __pycache__/
 # Curated replay features for offline calibration only.
 !/learning/fixtures/*.tsv.gz
 !/learning/fixtures/*.jsonl.gz
+!/learning/fixtures/impact_data.json.gz

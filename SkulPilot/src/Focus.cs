@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 namespace SkulGym {
     public sealed partial class State {
-        public int focusTarget,restorationEvents;
+        public int focusTarget,restorationEvents,contactChecks,contactMoves,contactRecoveries;
         public string focusEvidence;
         public float supportConfidence;
     }

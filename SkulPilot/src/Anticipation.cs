@@ -132,6 +132,7 @@ namespace SkulGym {
     internal static partial class Pilot {
         static Anticipation timing=new Anticipation();
         static int Cover(State s){
+            if(!Components.Clock||!Components.Dodge)return -1;
             if(s.expectedStrike<.45f||s.invulnerability||s.evasion||s.impactOffset>9.6f)return -1;
             int a=Array.IndexOf(s.enemyIds,s.forecastActor);
             if(a<0)return -1;

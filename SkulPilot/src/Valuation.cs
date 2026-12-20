@@ -65,13 +65,18 @@ namespace SkulGym {
             }
             return score+Performance.Value(n);
         }
+        // A zero revival counter alone does not establish that the witch talent exists.
+        static float SpareLife(State s){
+            if(s.revives>0)return 0;
+            return s.traits!=null&&s.traits.Length==12?s.traits[7]*.30f:.6f;
+        }
         static float Pair(State s,string a,string ar,string sa,string b,string br,string sb){
             float v=SkullValue(a,ar,sa,s),u=SkullValue(b,br,sb,s);
             float value=Math.Max(v,u)+.55f*Math.Min(v,u)+.62f*Evidence.Partners(a,ar,b,br);
             if(String.IsNullOrEmpty(b))return value;
             if(!String.IsNullOrEmpty(a)&&a==b)value-=14;
             value+=11*(1-Math.Abs(Magic(a)-Magic(b)));
-            if(Any(a,"Shield Glacial BombSkul")||Any(b,"Shield Glacial BombSkul"))value+=s.revives>0?22:13;
+            if(Any(a,"Shield Glacial BombSkul")||Any(b,"Shield Glacial BombSkul"))value+=22-15*SpareLife(s);
             if(Has(a,"Ghoul")||Has(b,"Ghoul"))value+=15;
             return value;
         }
@@ -109,6 +114,7 @@ namespace SkulGym {
             internal int[] count=new int[37];
             internal int len;
             internal float baseScore;internal float[] affinity;
+            BuildValue.Context effects;
             internal int chapter;
             internal Kit(State state,bool live=true,int sample=-1){
                 s=state;chapter=Chapter(s);string both=s.skull+" "+s.nextSkull;
@@ -125,6 +131,7 @@ namespace SkulGym {
                     pieces[j]=new Piece(f,0,m,s,sample);len++;
                     count[pieces[j].a]++;count[pieces[j].b]++;
                 }
+                if(live&&sample<0)effects=ItemStats.Context(s,pieces,m);
                 affinity=Evidence.Affinities(s);
                 baseScore=Score();
             }
@@ -173,9 +180,9 @@ namespace SkulGym {
                 float sum=0;
                 float retained=1;
                 foreach(var a in pieces)if(a!=null){sum+=a.direct;retained=Math.Min(retained,a.sustained);}
-                sum+=Consequences.Utility(retained,s.revives==0);
+                sum+=Consequences.UtilityAmount(retained,SpareLife(s));
                 for(int j=1;j<count.Length;j++)sum+=KeyValue(j,count[j]);
-                return sum+Evidence.Score(this);
+                return sum+Evidence.Score(this)+(effects==null?0:effects.Delta(pieces));
             }
             internal float EvidenceDelta(Piece option,int slot){
                 if(slot<0||!Evidence.active)return 0;

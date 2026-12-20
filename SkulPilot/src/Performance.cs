@@ -23,7 +23,7 @@ namespace SkulGym {
             if(!observations.TryGetValue(name,out s)){s=new Sample();observations.Add(name,s);}
             return s;
         }
-        internal static void Clear(){observations.Clear();frame=-1;phys=magic=other=0;}
+        internal static void Clear(){ChannelHistory.Reset();observations.Clear();frame=-1;phys=magic=other=0;}
         internal static void Hit(Character target,Damage d,double value){
             if(!(value>0)||value>200000||target==null||target.type==Character.Type.Player||target.type==Character.Type.PlayerMinion||target.type==Character.Type.Dummy)return;
             var actor=d.attacker.character;
@@ -32,6 +32,7 @@ namespace SkulGym {
             if(!weapon)return;
             var a=Find(weapon.name);if(a==null)return;
             double amount=Math.Min(value,Math.Max(target.health.maximumHealth,1));
+            ChannelHistory.Hit(d,amount);
             if(d.attribute==Damage.Attribute.Physical){a.physical+=amount;phys+=amount;}
             else if(d.attribute==Damage.Attribute.Magic){a.magic+=amount;magic+=amount;}
             else {a.rest+=amount;other+=amount;}

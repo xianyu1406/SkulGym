@@ -16,12 +16,12 @@ from series import new_seeds
 NPCS=('狐狸','食人魔','德鲁伊','死亡骑士')
 def title(x):return '普通' if x<0 else '魔镜 '+str(x)
 def roster_text(bits):return '、'.join(s for j,s in enumerate(NPCS) if bits&(1<<j)) or '无'
-def summary(wallet,target,collection,goals,blocked,ending,rescue=True):
+def summary(wallet,target,collection,goals,blocked,ending,rescue=True,mythology='auto'):
     highest=cleared_prefix(wallet)
-    pool=collection_summary(wallet,goals if collection=='targets' else [],blocked)
+    pool=collection_summary(wallet,goals if collection=='targets' else [],blocked,mythology if collection=='collect'else'off')
     found=wallet.get('rescued',0)
     need_rescue=rescue and found!=15
-    need_collect=collection in ('collect','targets') and bool(pool['missing'])
+    need_collect=collection in ('collect','targets') and bool(pool['missing'] or pool.get('pack_missing'))
     passed=highest>target
     endings=wallet.get('endings',{}).get(str(target),{})
     optional=ending!='mirror'
@@ -95,7 +95,7 @@ def play(args,settings=None,rescue=True):
     steps=restore(profile,start);goals=choices(args.goals,roster()) if args.goals else []
     bans=[v.strip()for v in args.exclude.split(',')if v.strip()]
     if args.unlocks=='targets'and not goals:raise ValueError('须指定要逐步收集的装备')
-    def status():return summary(start,target,args.unlocks,goals,bans,args.ending,rescue)
+    def status():return summary(start,target,args.unlocks,goals,bans,args.ending,rescue,getattr(args,'mythology','auto'))
     path=WORK/'expeditions'/(profile+'.json');path.parent.mkdir(exist_ok=True,parents=True)
     def save():
         dump(path,dict(version=1,profile=profile,updated=time_str(),requested=target,ending=args.ending,gear_policy=args.unlocks,steps=steps,
@@ -129,7 +129,7 @@ def play(args,settings=None,rescue=True):
         steps.append(step);start=read_wallet(profile)
         if start.get('previous')!=tag:raise ValueError('独立档案未指向本次结算')
         save();c=status();p=c['pool']
-        print(f'结算  {tag}  {step["outcome"]}  天赋支出 {step["price"]}  余额 {start["darkQuartz"]}  解救 {roster_text(c["rescued"])}  收集 {p["owned"]}/{p["eligible"]}',flush=True)
+        print(f'结算  {tag}  {step["outcome"]}  天赋支出 {step["price"]}  余额 {start["darkQuartz"]}  解救 {roster_text(c["rescued"])}  收集 {p["all_owned"]}/{p["all_eligible"]}',flush=True)
     return read(path)
 def main():
     first=argparse.ArgumentParser(add_help=False)

@@ -26,7 +26,7 @@ namespace SkulGym {
             var v=s.triggers;
             if(v!=null)for(int i=0;i<v.Length;i+=6){
                 int a=(int)v[i];float delay=v[i+1];
-                if(delay< -1 || delay>7)continue;
+                if(delay< -1 || delay>(Components.Clock?7:0))continue;
                 float left=v[i+2],bot=v[i+3],right=v[i+4],top=v[i+5];
                 float expand=right-left<.09f?1.55f:.17f;
                 float reach=top-bot<.1f?1.35f:.15f;
@@ -45,7 +45,7 @@ namespace SkulGym {
                 if(Math.Abs(ax)>6||Math.Abs(ay)>6)continue;
                 float r=Math.Max(.13f,Math.Min(v[i+4]*.75f,.97f));
                 if(v[i+5]<=0&&Math.Abs(v[i+2])+Math.Abs(v[i+3])<.1f)continue;
-                for(int k=0;k<=6&&k<best;k++){
+                for(int k=0;k<=(Components.Clock?6:0)&&k<best;k++){
                     // Projectile.speed is world displacement per physics tick, not units/second.
                     float px=ax+v[i+2]*k-s.vx*k/60f,py=ay+v[i+3]*k-s.vy*k/60f;
                     if(Math.Abs(px)<=w+r+.06f&&py>=-r&&py<=h+r){best=k;source=ax;break;}
@@ -58,9 +58,9 @@ namespace SkulGym {
         static readonly BlockedRoute approach=new BlockedRoute();
         static int Enemy(State s){
             approach.Update(s.frame,s.room,s.kills,s.damage,s.footX,s.footY,s.halfWidth,s.wallLeft,s.wallRight,priorKey);
-            opponents.Observe(s);timing.See(s);int selected=-1;
+            opponents.Observe(s);if(Components.Clock){timing.See(s);Components.timing++;}int selected=-1;
             float best=float.MaxValue;
-            bool open=false,rewarded=false;
+            bool open=false,rewarded=false,prize=RewardVisible(s);
             for(int j=0;j<s.objectCount;j++){
                 if(Usable(s,j)>0 && ExitOnMap(s,j))open=true;
                 if(s.cleared && (s.objectNames[j].StartsWith("AdventurerGearReward/")||s.objectNames[j].StartsWith("BossChest/")))rewarded=true;
@@ -70,8 +70,8 @@ namespace SkulGym {
                 int type=(int)s.enemies[k+7];
                 float hp=s.enemies[k+4];string name=s.enemyNames[i];
                 if((s.enemies[k+8]<.025f && s.enemies[k+9]<.025f&&!Broad(s,i))||hp<.01f||type==5||type==7||name=="Unspecified" && s.enemies[k+5]<=1)continue;
-                if((s.cleared||open)&&type!=3&&type!=2 && !s.combat)continue;
-                if(type==2 && s.cleared && (rewarded || open || t-idle>300 && !s.combat))continue;
+                if((open||prize||s.cleared&&!s.combat)&&type!=3&&type!=2){pickupTime.ignored++;continue;}
+                if(type==2 && s.cleared && (rewarded || open || t-idle>300 && !s.combat) && !Defeatable(s,i))continue;
                 float ex=BodyX(s,i),ey=BodyY(s,i);
                 float width=Broad(s,i)?s.hitboxes[4*i+2]-s.hitboxes[4*i]:s.enemies[k+8];
                 float height=Broad(s,i)?s.hitboxes[4*i+3]-s.hitboxes[4*i+1]:s.enemies[k+9];
@@ -123,9 +123,18 @@ namespace SkulGym {
             float vertical=Math.Max(0,Math.Max(dy,-dy-h));
             int dir=Dir(dx,.035f);
             bool boss=(int)s.enemies[k+7]==3,gh=Has(s.skull,"Ghoul"),power=s.category=="Power",baseSkul=s.skull=="Skul";
-            bool near=gap<=(gh?2.18f:power?1.88f:1.16f) && dy<s.bodyHeight+.45f && dy+h>-.65f;
+            float radius=gh?2.18f:power?1.88f:1.16f;
+            bool near=gap<=radius && dy<s.bodyHeight+.45f && dy+h>-.65f;
             bool face=dir==0||dir==(s.facing>0?R:L);
             bool attacking=s.actionType=="BasicAttack"||s.actionType=="JumpAttack"||s.actionType=="Skill";
+            float hp=s.enemies[k+4]+(s.enemyShields==null?0:s.enemyShields[i]);
+            estimatedContact.Observe(t,s.room,s.enemyIds[i],s.skull,hp,dx,dy,s.halfWidth,
+                !guarding&&hp>0&&s.enemies[k+12]==0,attacking,(priorKey&(Attack|SkillA|SkillB))!=0);
+            bool trustworthy=!near||estimatedContact.Keep(gap,dy,s.bodyHeight,h,radius,face);
+            if(!trustworthy)near=false;
+            if(!guarding&&!boss){
+                int extended=verticalRange.Move(s,i);if(extended>=0)return extended;
+            }
             if(!guarding&&!boss && (int)s.enemies[k+7]!=2){
                 int overhead=FromBelow(s,i,dx,dy);if(overhead>=0)return overhead;
                 int step=TryStep(s,i,dx,dy);
@@ -135,16 +144,16 @@ namespace SkulGym {
                 int way=nav.Go(s,ex,ey);Why="ride "+nav.note;return way;
             }
             float source,delay;
-            bool danger=Danger(s,out source,out delay);
+            bool danger=Danger(s,out source,out delay)&&Components.Dodge;
             bool shelter=s.hasEssence && Has(s.essence,"Slime");
-            if(shelter&&s.essenceCd<.001f&&!s.invulnerability&&!s.evasion&&!s.dashReady&&
+            if(Components.Dodge&&shelter&&s.essenceCd<.001f&&!s.invulnerability&&!s.evasion&&!s.dashReady&&
                 (danger||s.expectedStrike>.6f) && t-lastCall>25 && (s.shield<6||s.hp<s.maxHp*.4f)){
                 lastCall=t;Why="protect with essence";return Ess;
             }
             int cover=Cover(s);if(cover>=0)return cover;
-            if(Risk.model!=null && !s.invulnerability && !s.evasion){
-                float predicted=Hazard(s);riskCount++;
-                if(useEscape && (!boss || name!="Yggdrasil") && s.orbSizes!=null && (s.projectileCount>0 || s.sweeps!=null || s.triggers.Length>0 || t-lastJump<21)){
+            if((Risk.model!=null||!Components.Neural) && !s.invulnerability && !s.evasion){
+                float predicted=Risk.model==null?0:Hazard(s);riskCount++;
+                if(Components.Dodge && useEscape && (!boss || name!="Yggdrasil") && s.orbSizes!=null && (s.projectileCount>0 || s.sweeps!=null || s.triggers.Length>0 || t-lastJump<21)){
                     float delayCost=Math.Min(8f,Math.Max(0,t-idle-160)/85f)*Math.Min(1,vertical/5f+Math.Max(0,gap-6)/6f);
                     float bearing=delayCost>0?nav.NextDirection(s,ex,ey):dx;
                     int safe=escapes.Pick(s,nav,bearing,predicted,delayCost);
@@ -156,7 +165,7 @@ namespace SkulGym {
                         return safe;
                     }
                 }
-                if(predicted>=.085f && !danger && (gap<6||s.projectileCount>0) && vertical<4.5f){
+                if(Components.Dodge&&predicted>=.085f && !danger && (gap<6||s.projectileCount>0) && vertical<4.5f){
                     s.leftRisk=Hazard(s,-1.75f);s.rightRisk=Hazard(s,1.75f);
                     int escape=s.leftRisk<s.rightRisk?L:R;
                     if(s.wallRight)escape=L;
@@ -171,7 +180,7 @@ namespace SkulGym {
             }
             if(guarding)return RemoveWard(s,i,dx,dy,w,h);
             if(name=="Yggdrasil")return Tree(s,i,dir,dx,dy,gap,danger,source);
-            if(name=="EntApocalypse"&&Has(s.enemyMotionClips[i],"Loop")&&gap<4.6f&&vertical<2.2f){
+            if(Components.Dodge&&name=="EntApocalypse"&&Has(s.enemyMotionClips[i],"Loop")&&gap<4.6f&&vertical<2.2f){
                 if(s.dashReady&&!s.evasion&&t-lastDodge>18){
                     lastDodge=t;Why="pass rotating branches";return dir|Dash;
                 }
@@ -191,6 +200,9 @@ namespace SkulGym {
                 Why="dodge "+name;
                 lastDodge=t;return Dash|side;
             }
+            if(!trustworthy && !face && dir!=0){
+                Why="reacquire attack direction";lastTurn=t;return dir;
+            }
             int counter=Counter(s,i,near,face,dir,gap,vertical,danger);
             if(counter>=0)return counter;
             if(!shelter&&s.hasEssence&&s.essenceCd<.001f&&gap<5.8f&&vertical<2.4f&&t-lastCall>24&&CommitEssence(s)){
@@ -203,7 +215,7 @@ namespace SkulGym {
                 Why="face "+name;lastTurn=t;return dir;
             }
             int skill=0;
-            if(t-lastCast>11 && (!attacking||s.motionTime>.65f) && !s.invulnerability){
+            if(trustworthy && t-lastCast>11 && (!attacking||s.motionTime>.65f) && !s.invulnerability){
                 if(baseSkul){
                     if(s.skill1Ready && !s.hasLooseHead && vertical<1.12f && gap<8.4f && face && dy<1.13f)skill=SkillA;
                     else if(s.skill2Ready && s.hasLooseHead&&Math.Abs(s.looseX-ex)<1.35f+w && Math.Abs(s.looseY-ey)<1.32f && vertical<1.2f)skill=SkillB;
@@ -215,7 +227,7 @@ namespace SkulGym {
                 lastCast=t;Why="cast "+(skill==SkillA?s.skill1:s.skill2);
                 return skill;
             }
-            if(Has(s.skull,"Alchemist")&&vertical<.82f && dy<1.46f && gap<opponents.AttackRange(s,i,8.4f) && t-hitAt<155 && s.grounded){
+            if(Has(s.skull,"Alchemist")&&vertical<.82f && dy<1.46f && gap<opponents.AttackRange(s,i,8.4f)*estimatedContact.Scale() && t-hitAt<155 && s.grounded){
                 Why="ranged "+name;
                 if(s.actionType=="Skill"&&s.motionTime<.77f)return 0;
                 if(s.grounded&&s.repeatedBasic){

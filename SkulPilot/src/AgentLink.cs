@@ -49,8 +49,8 @@ namespace SkulGym {
             instance=this;
             try {
                 patches=new Harmony("local.skulgym.bridge");
-                Hook(typeof(SteamSaveSystem),"Save","Block");
-                Hook(typeof(SteamPlatform),"SaveDataToFile","Block");
+                Hook(typeof(SteamSaveSystem),"Save","AllowPrivateExport");
+                Hook(typeof(SteamPlatform),"SaveDataToFile","ProtectPlatform");
                 Hook(typeof(SteamPlatform),"SetAchievement","Block");
                 Hook(typeof(SteamSaveSystem),"Load","NewProfile");
                 Hook(typeof(GameData.Progress),"SetRescued","OnRescue",true);
@@ -72,7 +72,7 @@ namespace SkulGym {
                 Hook(typeof(UI.EndingGameResult),"Show","Won");
                 // After the game's onDie revival checks, suppress queued result/return-to-castle work.
                 Hook(typeof(Characters.Player.HandlePlayerDeath),"OnPlayerDied","Died");
-                Hook(typeof(Characters.Player.PlayerCameraController),"OnDie","Block");
+                if(!NativeSlot.Enabled)Hook(typeof(Characters.Player.PlayerCameraController),"OnDie","Block");
                 Application.runInBackground=true;
                 AudioListener.volume=0;
                 channel=new Channel(port);
@@ -100,14 +100,16 @@ namespace SkulGym {
                 if(disposable!=null)disposable.Dispose();
             }
         }
-        static void SeedLeaving(){if(boot)Setup.SeedCastle();}
+        static void SeedLeaving(){if(boot && !NativeSlot.Enabled)Setup.SeedCastle();}
         static bool GameDelta(ChronometerBase __instance,ref float __result){
             if(!boot || Time.captureFramerate!=60)return true;
             __result=__instance.timeScale/60f;
             return false;
         }
-        static bool NewProfile(ref SaveFileModel __result) {
-            __result=new SaveFileModel();
+        static bool AllowPrivateExport(SteamSaveSystem __instance){return NativeSlot.Approve(__instance);}
+        static bool ProtectPlatform(SteamPlatform __instance){NativeSlot.Synchronize(__instance);return false;}
+        static bool NewProfile(SteamSaveSystem __instance,ref SaveFileModel __result) {
+            __result=NativeSlot.Enabled?NativeSlot.Open(__instance):new SaveFileModel();
             isolated=true;
             return false;
         }
@@ -120,9 +122,34 @@ namespace SkulGym {
             __result=TitleFade();
             return false;
         }
+        static bool resuming,terminalUI;
+        static int terminalSteps,terminalStart,terminalSubmits;
+        static bool IsHome(){
+            if(Level==null||Level.currentChapter==null)return false;
+            var kind=Level.currentChapter.type;
+            return kind==Chapter.Type.Castle || kind==Chapter.Type.HardmodeCastle;
+        }
+        static void Settle(){
+            // The original ending and death screens own persistent progression.
+            // Only emit ordinary Submit input until the game loads the castle.
+            terminalSteps++;
+            mask=0;
+            if(IsHome() && Level.player!=null && Time.frameCount>lastMapFrame+20 &&
+               room>terminalStart && !GameData.Save.instance.hasSave){
+                terminalUI=false;Reply();return;
+            }
+            if(terminalSteps>=command.frames){Reply();return;}
+            if(!IsHome()&&terminalSteps%12==2){
+                var credits=UnityEngine.Object.FindObjectOfType<EndingCredit.CreditRoll>();
+                mask=(credits!=null&&credits.isActiveAndEnabled&&credits.active)?1<<13:1<<12;
+                terminalSubmits++;
+            }
+        }
         static bool TitleReady(){
             if(!isolated) {instance.Logger.LogError("No private save model");Application.Quit();return false;}
-            Profile.LoadGears();boot=true;
+            if(NativeSlot.Enabled && (resuming||terminalUI))return true;
+            if(!NativeSlot.Enabled)Profile.LoadGears();
+            boot=true;
             QualitySettings.vSyncCount=0;
             Application.targetFrameRate=60;
             AudioListener.volume=0;
@@ -133,6 +160,8 @@ namespace SkulGym {
         static void Entered(){
             if(startNextFrame || draining)return;
             room++;
+            if(NativeSlot.Enabled && !terminalUI)
+                requestedLevel=GameData.HardmodeProgress.hardmode?GameData.HardmodeProgress.hardmodeLevel:-1;
             lastMapFrame=Time.frameCount;
             loads++;
             loading=false;
@@ -149,7 +178,7 @@ namespace SkulGym {
             }
             if(ReadCredit())outcome="victory";
         }
-        static bool Died(){outcome="death";return false;}
+        static bool Died(){outcome="death";return NativeSlot.Enabled;}
         internal static int Index(PlayerAction a) {
             var m=KeyMapper.Map;
             if(m==null)return -1;
@@ -210,6 +239,10 @@ namespace SkulGym {
                 ready=boot, isolated=isolated};
             if(command!=null && command.op=="status"){r.caps=caps;r.names=names;}
             string raw=JsonUtility.ToJson(r);
+            if(err==null&&command!=null&&command.op=="settle")
+                raw=raw.Substring(0,raw.Length-1)+",\"home\":"+(!terminalUI?"true":"false")+",\"presses\":"+terminalSubmits+",\"scene\":\""+(Level.currentChapter==null?"":Level.currentChapter.type.ToString())+"\"}";
+            if(err==null && command!=null && (command.op=="inspect"||command.op=="export"))
+                raw=raw.Substring(0,raw.Length-1)+",\"campaign\":"+JsonUtility.ToJson(NativeSlot.Observe())+"}";
             if(state){
                 // A batch reply and the next automatic decision can observe
                 // the very same tick. Only the latter consumes callback events.
@@ -232,7 +265,27 @@ namespace SkulGym {
                 return;
             }
             if(!boot || !isolated){Reply("Game not ready");return;}
+            if(command.op=="inspect" || command.op=="export"){
+                if(!NativeSlot.Enabled){Reply("Not a private native session");return;}
+                if(command.op=="export"){
+                    if(outcome!="" && (terminalUI || GameData.Save.instance.hasSave || !IsHome())){Reply("Result screen is not settled");return;}
+                    NativeSlot.Export();
+                }
+                Reply();return;
+            }
+            if(command.op=="resume"){
+                if(!NativeSlot.Enabled||controlled||loads!=0||loading){Reply("Cannot resume");return;}
+                var view=NativeSlot.Observe();
+                Profile.configuring=null;Profile.NativeGears(view);
+                ActiveAttacks.Reset();Pilot.Reset();WinOrigin="";Rescues.Start();
+                requestedLevel=view.mirrorMode?view.selectedMirror:-1;initialWins=view.mirrorWins;victoryFrame=-1;
+                Wake();controlled=false;mask=remaining=episodeFrame=room=0;outcome="";
+                started=DateTime.UtcNow;loading=true;Time.captureFramerate=60;Application.targetFrameRate=-1;
+                try{resuming=true;Level.LoadGame();}finally{resuming=false;}
+                return;
+            }
             if(command.op=="reset") {
+                if(NativeSlot.Enabled){Reply("Reset forbidden on native saves");return;}
                 Setup.Validate(command,caps);Profile.configuring=command;
                 ActiveAttacks.Reset();Pilot.Reset();WinOrigin="";
                 requestedLevel=command.difficulty;initialWins=command.wins;victoryFrame=-1;
@@ -249,6 +302,11 @@ namespace SkulGym {
                 return;
             }
             if(!controlled){Reply("Call reset first");return;}
+            if(command.op=="settle"){
+                if(!NativeSlot.Enabled||outcome==""||command.frames<1||command.frames>1200){Reply("No native result screen");return;}
+                if(!terminalUI){terminalStart=room;terminalUI=true;terminalSubmits=0;}
+                terminalSteps=0;Wake();mask=0;return;
+            }
             if(command.op=="observe"){Reply(null,true);return;}
             if(command.op!="step" && command.op!="auto"){Reply("Unknown operation");return;}
             if(outcome!=""){Reply("Episode finished, call reset");return;}
@@ -267,7 +325,11 @@ namespace SkulGym {
             Pilot.Record(s,mask);
         }
         static void Tick(){
-            if(active!=null && command.op=="reset") {
+            if(active!=null&&command.op=="settle"){
+                Settle();
+                if(active!=null)return;
+            }
+            if(active!=null && (command.op=="reset" || command.op=="resume")) {
                 if(draining){
                     if(pendingLoads!=0) {
                         if((DateTime.UtcNow-started).TotalSeconds>15){
@@ -306,7 +368,9 @@ namespace SkulGym {
                 if(command.skipStory && PlayerInput.blocked.value){Reply("Opening sequence still owns input");return;}
                 Application.targetFrameRate=command.fps==0?-1:command.fps;
                 names=Setup.Names();
-                Setup.Check(command,Level);Profile.configuring=null;Rescues.Start();
+                if(command.op=="reset")Setup.Check(command,Level);
+                else requestedLevel=GameData.HardmodeProgress.hardmode?GameData.HardmodeProgress.hardmodeLevel:-1;
+                Profile.configuring=null;Rescues.Start();
                 controlled=true;
                 Reply(null,true);
             } else if(active!=null && (command.op=="step" || command.op=="auto")){
@@ -355,7 +419,7 @@ namespace SkulGym {
             if(quitting){if(--closeIn==0)Application.Quit();return;}
             if(!boot)SafeTick();
             // Some loading screens temporarily stop InControl.
-            else if(Time.frameCount>lastFrame+3 && (!controlled || loading)) GateFrame();
+            else if(Time.frameCount>lastFrame+3 && (!controlled || loading || terminalUI)) GateFrame();
         }
         void OnApplicationQuit(){if(channel!=null)channel.Close();Pilot.Close();}
     }

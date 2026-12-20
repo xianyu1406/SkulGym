@@ -11,7 +11,15 @@ namespace UnityEngine {
     }
 }
 namespace SkulGym {
-    internal static class ItemStats {public static float Value(State s,string name,float share){return 0;}}
+    // These older snapshots have neither live combat channel counts nor a
+    // stat container. Match the game's missing-observation path (no delta).
+    internal static class BuildValue {
+        internal class Context {internal float Delta(Pilot.Piece[] p){throw new InvalidOperationException("No live context in archive");}}
+    }
+    internal static class ItemStats {
+        public static float Value(State s,string name,float share){return 0;}
+        public static BuildValue.Context Context(State s,Pilot.Piece[] p,float share){return null;}
+    }
     internal static class Performance {
         public static float Value(string name){return 0;}
         public static float Share(string a,string b,float prior){return prior;}

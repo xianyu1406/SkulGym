@@ -85,6 +85,7 @@ namespace SkulGym {
                     var b=map.bounds;
                     s.bounds=new float[]{b.min.x,b.min.y,b.max.x,b.max.y};
                     s.cleared=map.waveContainer!=null && map.waveContainer.state==EnemyWaveContainer.State.Empty;
+                    s.claimableReward=map.mapReward!=null&&map.mapReward.hasReward&&map.mapReward.activated;
                 }
             }
             Rescues.Read(s);
@@ -99,6 +100,8 @@ namespace SkulGym {
                 if(skull!=null)s.skull=skull.name;
                 ReadPlayer(s,player);
                 World(s,player,consume);
+                if(chapter!=null&&chapter.map!=null)SceneGoals.Read(s,chapter.map);
+                SceneSurvey.Read(s);
             }
             return s;
         }

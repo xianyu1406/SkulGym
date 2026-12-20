@@ -215,8 +215,10 @@ namespace SkulGym {
                 s.objectIds=new int[objects.Length];s.interactionModes=new string[objects.Length];s.pressHints=new string[objects.Length];s.pressKeys=new int[objects.Length];
                 s.discardQuote=new int[objects.Length];s.canSalvage=new bool[objects.Length];s.stock=new string[objects.Length];s.prices=new int[objects.Length];
                 s.currency=new string[objects.Length];s.mapKinds=new string[objects.Length];
+                if(s.chapter=="Castle"||s.chapter=="HardmodeCastle")s.castleRoles=new string[objects.Length];
                 for(int i=0;i<objects.Length;i++){
-                    var a=objects[i];s.objectIds[i]=a.GetInstanceID();s.interactionModes[i]=a.interactionType.ToString();if(a is Runnables.PressInteractionInvoker)ObstacleScan.Prompt(s,i,a);
+                    var a=objects[i];if(s.castleRoles!=null)s.castleRoles[i]=Pilot.CastleRole(a);
+                    s.objectIds[i]=a.GetInstanceID();s.interactionModes[i]=a.interactionType.ToString();if(a is Runnables.PressInteractionInvoker)ObstacleScan.Prompt(s,i,a);
                     var g=a as DroppedGear;
                     if(g!=null && g.gear!=null && g.activated){
                         s.canSalvage[i]=g.gear.destructible;
@@ -231,6 +233,7 @@ namespace SkulGym {
                     if(a is Gate && a.activated){var art=gateType.GetValue(a);if(art!=null)s.mapKinds[i]=art.GetType().GetProperty("type").GetValue(art,null).ToString();}
                     if(a.activated)MarketSensor.Read(s,a,i);
                 }
+                Expansion.Observe(s,objects);
                 Cues(s,enemies);
                 Terrain(s,p);
                 Menu(s);

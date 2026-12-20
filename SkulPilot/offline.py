@@ -1,7 +1,7 @@
 """Run local reproducibility checks without loading a game or archived binaries."""
 from __future__ import annotations
 from pathlib import Path
-import hashlib,sys,tempfile,subprocess,os,json,gzip,collections
+import hashlib,sys,tempfile,subprocess,os,json,gzip,collections,struct
 from pilot.sandbox import ROOT,WORK
 M=ROOT/'models';L=ROOT/'learning';C=ROOT/'src';F=L/'fixtures'
 
@@ -14,6 +14,9 @@ def checked(command):
     return proc.stdout.decode('utf8','replace').strip()
 
 def main():
+    for test in ('test_mission.py','test_objectives.py','test_campaign.py','test_desk.py','test_controls.py'):
+        checked([sys.executable,'-B',ROOT/'tests'/test])
+    print('任意进度规划、科技边界、装备目标和重复挑战检查通过。',flush=True)
     checked([sys.executable,'-B',ROOT/'tests/test_core.py'])
     checked([sys.executable,'-B',ROOT/'tests/check_career.py'])
     print('从零成长的虚拟结算、个人装备池和解锁清单通过复核。',flush=True)
@@ -28,8 +31,28 @@ def main():
             exe=root/(name+'.exe')
             checked([csc,'/nologo','/warn:0','/optimize+','/codepage:65001','/reference:System.Web.Extensions.dll','/main:SkulGym.'+main_type,'/out:'+str(exe),*files])
             return exe
+        new=build('evidence','WindowCheck',C/'ImpactForecast.cs',C/'EffectMath.cs',L/'WindowCheck.cs')
+        inp=root/'impact.bin'
+        fixtures=json.loads(gzip.decompress((F/'impact_data.json.gz').read_bytes()))
+        buf=b''.join(struct.pack('<85f',*q)for q in fixtures)
+        if hashlib.sha256(buf).hexdigest()!='925db85fa43a6ff71d3e2e3d4560abfa5b2829bbff758b2de99a5861d1cc077c':
+            raise ValueError('时序模型测试向量不一致')
+        inp.write_bytes(buf)
+        print('首次受伤时间与加算乘算',checked([new,M/'impact_time.json',inp]),flush=True)
+        opt=build('objectives','BudgetChecks',C/'CollectionValue.cs',L/'BudgetChecks.cs')
+        print('永久装备的目标与预算排序',checked([opt]),flush=True)
+        slot=build('transport','InventoryChecks',C/'InventoryRoute.cs',C/'SlimeSlot.cs',L/'InventoryChecks.cs')
+        source=gzip.decompress((F/'slots.tsv.gz').read_bytes())
+        if hashlib.sha256(source).hexdigest()!='4f3161405eea6693d43eeeb72f3117a13736dbf005ab64d93585918fe89ef90c':
+            raise ValueError('槽位证据不一致')
+        (root/'slots.tsv').write_bytes(source)
+        print('换位前缀与复制落点',checked([slot,root/'slots.tsv']),flush=True)
+        contact=build('contact','ContactEstimateCheck',C/'ContactEstimate.cs',L/'ContactEstimateCheck.cs')
+        print('相对位置和连续无效攻击',checked([contact]),flush=True)
+        if '--quick'in sys.argv:
+            print('快速检查通过。未执行旧版大规模离线重放。')
+            return
         model=build('arc','ArcCheck',C/'TransitModel.cs',L/'ArcCheck.cs')
-        import gzip
         sample=root/'landing.tsv'
         sample.write_bytes(gzip.decompress((F/'landing.tsv.gz').read_bytes()))
         print('跨地形模型推理比对',checked([model,M/'traverse.json',sample]),flush=True)
@@ -49,7 +72,7 @@ def main():
                 raise ValueError('交替决策实验数量不符')
             print(f"交替决策实验 {role_scores['cases']} 个状态，{role_scores['searches']} 种冷却和规划步长，最大分差 {role_scores['maxError']:.6g}。",flush=True)
         if 'travel.jsonl' in wanted:
-            travel=build('travel','Trial',C/'Navigation.cs',C/'Trajectory.cs',C/'Effort.cs',C/'Travel.cs',L/'TravelCheck.cs',C/'ArcShape.cs',C/'TransitModel.cs')
+            travel=build('travel','Trial',L/'OfflineMetrics.cs',C/'Navigation.cs',C/'Trajectory.cs',C/'Effort.cs',C/'Travel.cs',L/'TravelCheck.cs',C/'ArcShape.cs',C/'TransitModel.cs')
             rows=checked([travel,root/'travel.jsonl']).splitlines()
             summary=collections.Counter()
             for row in rows:
@@ -58,7 +81,7 @@ def main():
             if len(rows)!=check['travel.jsonl']['lines'] or summary!=json.loads((ROOT/'研究/证据/可选绕路模拟.json').read_bytes()):
                 raise ValueError('可选绕路重放与记录不符')
             print(f"可选绕路静态重放 {len(rows)} 组。采用平台路径后到达出口 {summary['2/ok/0']} 组。",flush=True)
-        risk=build('single','RiskCheck',C/'Risk.cs',L/'RiskCheck.cs')
+        risk=build('single','RiskCheck',L/'OfflineMetrics.cs',C/'Risk.cs',L/'RiskCheck.cs')
         print('单帧风险模型',checked([risk,M/'risk.json',M/'risk-fixture.json',root/'risk.jsonl']),flush=True)
         forecast=build('timeline','ForecastCheck',C/'ForecastNet.cs',L/'ForecastCheck.cs')
         print('时序风险模型',checked([forecast,M/'forecast.json',root/'forecast.jsonl']),flush=True)

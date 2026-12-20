@@ -63,6 +63,9 @@ def scan(folder,info=None,*,check_files=True):
             need(sum(by_name.get(n,0) for n in (entry['tech'] or []))==req['techMask'],'tech_readback')
     before=read(folder/'start.json')
     need(entry['darkQuartz']==before['darkQuartz'] and set(entry.get('unlocked') or [])==set(before['unlocked']),'wallet_start')
+    if info.get('carry_wins'):
+        need(info.get('carry_wins')==plan.get('carry_wins') and 'development'in before,'career_wins_binding')
+        if dm>=0:need(req['wins']==max(req['clearedThrough']+1,before.get('mirror_wins',0)) and entry.get('wins')==req['wins'],'career_win_count')
     if 'career' in info or 'development'in before:
         from pilot.career import review_opening
         need(review_opening(info,before) and all(info.get(k)==plan.get(k) for k in ('before_profile','career','collection','target_gear')),'career_opening')
@@ -73,6 +76,8 @@ def scan(folder,info=None,*,check_files=True):
     need(plan.get('ending','mirror')==info.get('ending','mirror'),'ending_binding')
     history=before.get('rescued',0);saved=history;rescue_events=[];available_castle=0
     social='rescued'in entry or bool(history)
+    enabled=sorted(set(entry.get('availablePacks')or [])) if info.get('mythology')=='auto' else []
+    if enabled:need(plan.get('mythology')=='auto' and info.get('unlocks')=='collect','pack_scope')
     if social:need(type(history)is int and 0<=history<=15 and entry.get('rescued')==history and entry.get('freedHere')==0,'rescue_entry')
     chapters=[];rooms=[];deaths=[];counts=[];skulls=set();tech_changes=[]
     observed=0;matches=0;held_samples=0;last_frame=-1;last_room=None;bosses=[]
@@ -185,6 +190,7 @@ def scan(folder,info=None,*,check_files=True):
         chapters=chapters,native=native,rooms=rooms,kill_events=deaths,counter=counts,skulls=sorted(skulls),
         observations=observed,readback=matches,held_samples=held_samples,frames=frames,violations=violations,warnings=warnings,
         principal_bosses=bosses,credit_event=credited,mirror_credit=mirror_credit,mode_complete=mode_complete,
+        carry_wins=info.get('carry_wins',False),available_packs=enabled,received_packs=sorted((bought-set(before.get('unlocked',[])))&set(enabled)),
         tracking_collection=track,permanent_quotes=sorted(seen_offers),permanent_paid=sum(payments.values()),
         quest=facts,goal_met=facts['goal_met'],
         rescue_valid=social and not any(x.startswith('rescue_')for x in violations),rescued=saved,rescue_events=rescue_events,castle_services=available_castle,

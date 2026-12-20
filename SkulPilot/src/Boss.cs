@@ -75,13 +75,14 @@ namespace SkulGym {
                 float u=fs[j+4],v=fs[j+5];
                 if(fs[j+6]==0&&v>-.13f&&Math.Abs(u)<.18f)continue;
                 if(v>.12f&&Math.Abs(u)<.04f)continue;
-                for(int k=1;k<=6;k++){
+                for(int k=Components.Clock?1:0;k<=(Components.Clock?6:0);k++){
                     if(fs[j]+k*u>px+w+.14f||fs[j+2]+k*u<px-w-.14f||fs[j+1]+k*v>py+h+.08f||fs[j+3]+k*v<py-.22f)continue;
                     if(Math.Abs(u)>.07f)side=u>0?L:R;
                     else side=px<.5f*(fs[j]+fs[j+2])?L:R;
                     return true;
                 }
             }
+            if(!Components.Clock)return false;
             float width=s.enemyBoxes[i*4+2]-s.enemyBoxes[i*4];
             float offset=ax-pivot;
             if(Math.Abs(offset)<.85f&&vy<-.11f&&ay-py<1.85f&&width<4.1f&&Math.Abs(px-ax)<3.28f)return true;
@@ -93,7 +94,7 @@ namespace SkulGym {
         }
         static int Tree(State s,int i,int dir,float dx,float dy,float gap,bool danger,float source){
             int side;
-            bool impact=TreeRisk(s,i,out side);
+            bool impact=TreeRisk(s,i,out side)&&Components.Dodge;
             if(danger&&!impact)side=source>0?R:L;
             if(s.evasion||s.actionType=="Dash"&&t-lastDodge<=13){Why="tree safe";return 0;}
             if((danger||impact)&&t-lastDodge>13&&!s.invulnerability){

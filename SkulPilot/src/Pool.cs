@@ -39,6 +39,10 @@ namespace SkulGym {
             public string[] names,target;
             public int[] visits;
             public int reserve,rounds,average,remaining;
+            public bool fromState,collectionOnly;
+            public int eligible;
+            public float preference;
+            public string[] required;
         }
 #pragma warning restore 0649
         static CollectionPlan acquisitionPlan;
@@ -50,6 +54,10 @@ namespace SkulGym {
             if(acquisitionPlan==null||acquisitionPlan.names==null||acquisitionPlan.visits==null||acquisitionPlan.visits.Length!=acquisitionPlan.names.Length||
                acquisitionPlan.target==null || acquisitionPlan.reserve<0||acquisitionPlan.average<0||acquisitionPlan.rounds<0||acquisitionPlan.remaining<0)
                 throw new InvalidDataException("Collection history");
+            var p=acquisitionPlan;
+            if(p.fromState&&(p.required==null||p.eligible<p.required.Length||p.required.Length!=p.remaining||
+                p.preference<=0||p.rounds!=0||p.names.Length!=0||p.visits.Length!=0||p.average!=0))
+                throw new InvalidDataException("State based objectives");
         }
         static bool Accumulating(){return acquisitionPlan!=null&&(acquisitionPlan.policy=="collect"||acquisitionPlan.policy=="targets");}
         static bool InScope(string name){
@@ -180,7 +188,9 @@ namespace SkulGym {
             if(Array.IndexOf(s.unlocked,data[0]+"|"+data[1])>=0){offer.reason="already unlocked";return false;}
             Roster(s.unlocked);
             if(Accumulating()){
-                if(offer.price<=0||s.darkQuartz<offer.price+Math.Max(20,acquisitionPlan.reserve)){offer.reason="reserve progression";return false;}
+                if(acquisitionPlan.fromState&&Array.IndexOf(acquisitionPlan.required,data[0]+"|"+data[1])<0){offer.reason="outside legal target set";return false;}
+                int held=acquisitionPlan.fromState?acquisitionPlan.reserve:Math.Max(20,acquisitionPlan.reserve);
+                if(offer.price<=0||s.darkQuartz-held<offer.price){offer.reason="reserve progression";return false;}
                 return true;
             }
             PoolVerdict r;

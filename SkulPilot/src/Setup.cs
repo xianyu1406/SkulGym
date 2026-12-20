@@ -16,7 +16,7 @@ namespace SkulGym {
                 w.통뼈_비용.Length,w.골절상면역_비용.Length,w.육중한뼈대_비용.Length,w.재조립_비용.Length,
                 w.영혼가속_비용.Length,w.선조의의지_비용.Length,w.날카로운정신_비용.Length,w.고대연금술_비용.Length };
         }
-        static WitchBonus.Bonus[] Applied() {
+        internal static WitchBonus.Bonus[] Applied() {
             var w=WitchBonus.instance;
             return w.skull.list.Concat(w.body.list).Concat(w.soul.list).ToArray();
         }

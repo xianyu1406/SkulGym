@@ -81,6 +81,7 @@ namespace SkulGym {
                 x=s.footX;head=s.skull;launch=s.facing>0?1:-1;
                 began=s.frame;observed=false;return side|Dash;
             }
+            public int Instant(State s,int keys){return (keys&Dash)!=0?Begin(s,keys&3):keys;}
             public int Resolve(State s,int keys){
                 if(s.frame<=waitUntil){
                     waitUntil=-1;

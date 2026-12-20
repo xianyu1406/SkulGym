@@ -9,7 +9,7 @@ namespace SkulGym {
         public int[] dimensions;
         public float[] w0,b0,w1,b1,w2,b2;
         [NonSerialized] float[] h0=new float[32],h1=new float[16];
-        public float Forward(float[] x){
+        public float Forward(float[] x){Components.risk++;
             if(h0==null){h0=new float[32];h1=new float[16];}
             for(int i=0,k=0;i<32;i++){
                 float u=b0[i];for(int j=0;j<32;j++)u+=x[j]*w0[k++];
@@ -58,6 +58,7 @@ namespace SkulGym {
                 if(miss<future){future=miss;eta=time;}
                 closing=Math.Max(closing,(d-miss)/5);
             }
+            if(!Components.Clock){future=closest;eta=16;closing=0;}
             v[6]=Sat(1-closest/6);v[7]=Sat(1-future/3);v[8]=Sat(1-eta/16);v[9]=Sat(count/5f);v[10]=Sat(closing);
             var e=s.enemies;var b=s.enemyBoxes;
             float density=0,near=0,advance=0,phase=0,strike=0,target=0,rush=0,rx=0,ry=0,boss=0,speed=0,ranged=0,height=0,swing=0,crowd=0,frozen=0;

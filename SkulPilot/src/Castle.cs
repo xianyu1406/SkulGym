@@ -18,7 +18,9 @@ namespace SkulGym {
             if(s.chapter!="HardmodeCastle" && s.chapter!="Castle")return;
             s.darkQuartz=GameData.Currency.darkQuartz.balance;
             s.displayIcons=new string[objects.Length];
+            if(NativeSlot.Enabled)s.deviceNames=new string[objects.Length];
             for(int i=0;i<objects.Length;i++){
+                if(NativeSlot.Enabled)s.deviceNames[i]=Technology.Device(objects[i]);
                 var obj=objects[i] as ManufacturingMachineInteractive;
                 if(obj==null) continue;
                 var center=Display.GetValue(obj) as SpriteRenderer;

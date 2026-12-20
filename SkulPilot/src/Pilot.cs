@@ -23,16 +23,22 @@ namespace SkulGym {
         static string prevInventory,prevMap;
         static readonly string folder=Environment.GetEnvironmentVariable("PILOT_LOG");
         internal static void Reset(){
-            contact.Reset();cluesPath.Clear();collection.Reset();riskCount=learnedActions=0;escapes.Reset();recovery.Reset();steering.Reset();Performance.Clear();Exchange.Clear();Consequences.Clear();LoadPool();LoadRewards();FutureRanks.Load(Environment.GetEnvironmentVariable("PILOT_PROGRESS"));OpeningEvidence.Load();
+            Components.Clear();ResetDevices();estimatedContact.Reset();darkAt=kingAt=-1;LearnPlan();
+            verticalRange.Init();contact.Reset();cluesPath.Clear();collection.Reset();riskCount=learnedActions=0;escapes.Reset();recovery.Reset();steering.Reset();Performance.Clear();Exchange.Clear();Consequences.Clear();LoadPool();LoadRewards();FutureRanks.Load(Environment.GetEnvironmentVariable("PILOT_PROGRESS"));OpeningEvidence.Load();
             Walk.forecast=null;
             string traceModel=Environment.GetEnvironmentVariable("PILOT_TRANSIT");
-            if(!String.IsNullOrEmpty(traceModel)){
+            if(Components.Neural&&!String.IsNullOrEmpty(traceModel)){
                 Walk.forecast=JsonUtility.FromJson<TransitModel>(File.ReadAllText(traceModel));
                 Walk.forecast.Check();
             }
+            string approachModel=Environment.GetEnvironmentVariable("PILOT_STRESS");
+            projections=null;
+            if(!String.IsNullOrEmpty(approachModel)){
+                projections=JsonUtility.FromJson<PressureBudget>(File.ReadAllText(approachModel));projections.Check();
+            }
             string model=Environment.GetEnvironmentVariable("PILOT_RISK");
             Residual.Load(Environment.GetEnvironmentVariable("PILOT_ADAPT"));
-            timeline.Start(Environment.GetEnvironmentVariable("PILOT_ADAPT"));
+            timeline.Start(Components.Neural&&Components.Clock?Environment.GetEnvironmentVariable("PILOT_ADAPT"):null);
             recentHits.Begin(Environment.GetEnvironmentVariable("PILOT_ADAPT"));
             timing.Begin(Environment.GetEnvironmentVariable("PILOT_ANTICIPATION"));
             rhythm.Load(Environment.GetEnvironmentVariable("PILOT_ANTICIPATION"));
@@ -40,14 +46,15 @@ namespace SkulGym {
             Evidence.Start(Environment.GetEnvironmentVariable("PILOT_LOADOUT"));
             skills.Load(Environment.GetEnvironmentVariable("PILOT_LOADOUT"));
             outlook.Load(Environment.GetEnvironmentVariable("PILOT_MARKET"));
-            Risk.model=null;Risk.enabled=Environment.GetEnvironmentVariable("RISK_USE")=="yes";
-            if(!String.IsNullOrEmpty(model)){
+            Risk.model=null;Risk.enabled=Components.Neural&&Environment.GetEnvironmentVariable("RISK_USE")=="yes";
+            if(Components.Neural&&!String.IsNullOrEmpty(model)){
                 Risk.model=JsonUtility.FromJson<RiskNetwork>(File.ReadAllText(model));
                 if(Risk.model==null || !Risk.model.Ready())throw new InvalidDataException("Risk model mismatch");
             }
             End=false;Why="";Close();prevRoom=-1;prevMap="";prevInventory="";}
         internal static void Flush(){if(experience!=null)experience.Flush();if(trace!=null)trace.Flush();if(tape!=null)tape.Flush();}
-        internal static void Report(State s){ReportSales(s);s.obstructionTrials=contact.trials;s.alignedAgain=contact.changes;s.obstructionResponses=contact.responses;s.riskChecks=riskCount;s.riskInputs=learnedActions;s.pathsTested=nav.proposals;s.pathsChosen=nav.plans;s.pathsLanded=nav.touchdowns;s.defensePlans=escapes.plans;s.defenseMoves=escapes.moves;s.anticipationActions=timing.actions;s.conservedActions=recovery.conserved;s.observedLocks=recovery.count;s.meals=confirmedMeals;s.counters=openings;s.refunds=returned;s.rhythmDodges=rhythm.dodges;s.steerRequests=steering.requests;s.steerSuccess=steering.completed;s.dashSamples=steering.samples;s.fieldPlans=fields.plans;s.fieldFrames=fields.frames;s.impactPlans=volley.plans;s.impactSteps=volley.steps;s.observedWaves=Persistence.observed;s.extendedWaves=Persistence.extended;s.sequencePredictions=timeline.count;s.skillWindows=skills.windows;s.skillChoices=skills.chosen;s.priorityChanges=skills.changed;s.repeatedContacts=recentHits.repeats;s.repositions=recentHits.moves;}
+        static readonly ContactEstimate estimatedContact=new ContactEstimate();
+        internal static void Report(State s){Components.Report(s);s.contactChecks=estimatedContact.trials;s.contactMoves=estimatedContact.shifts;s.contactRecoveries=estimatedContact.recovered;s.machinesRequested=devicePressed;s.machinesConfirmed=deviceDone;s.darkDefeatFrame=darkAt;s.emperorDefeatFrame=kingAt;s.optionalEngagements=pickupTime.optional;s.fieldUses=pickupTime.uses;s.rewardWaits=pickupTime.waits;s.skippedPursuits=pickupTime.ignored;timeline.TimingReport(s);ReportSales(s);verticalRange.Report(s);s.obstructionTrials=contact.trials;s.alignedAgain=contact.changes;s.obstructionResponses=contact.responses;s.riskChecks=riskCount;s.riskInputs=learnedActions;s.pathsTested=nav.proposals;s.pathsChosen=nav.plans;s.pathsLanded=nav.touchdowns;s.defensePlans=escapes.plans;s.defenseMoves=escapes.moves;s.anticipationActions=timing.actions;s.conservedActions=recovery.conserved;s.observedLocks=recovery.count;s.meals=confirmedMeals;s.counters=openings;s.refunds=returned;s.rhythmDodges=rhythm.dodges;s.steerRequests=steering.requests;s.steerSuccess=steering.completed;s.dashSamples=steering.samples;s.fieldPlans=fields.plans;s.fieldFrames=fields.frames;s.impactPlans=volley.plans;s.impactSteps=volley.steps;s.observedWaves=Persistence.observed;s.extendedWaves=Persistence.extended;s.sequencePredictions=timeline.count;s.guardOpportunities=timeline.Evaluated();s.guardChoices=timeline.Attempted();s.guardResponses=timeline.Responded();s.skillWindows=skills.windows;s.skillChoices=skills.chosen;s.priorityChanges=skills.changed;s.repeatedContacts=recentHits.repeats;s.repositions=recentHits.moves;}
         internal static void Close(){TelegraphLog.Close();if(motionLog!=null){motionLog.Dispose();motionLog=null;}if(experience!=null){experience.Dispose();experience=null;}if(trace!=null)trace.Dispose();if(tape!=null)tape.Dispose();trace=null;tape=null;}
         internal static void Record(State s,int key){
             if(String.IsNullOrEmpty(folder))return;

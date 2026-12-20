@@ -149,7 +149,7 @@ namespace SkulGym {
             if(forecast==null||!search||actor==null||actor.bodyHeight<.15f)return 0;
             if(candidate.predictedAt==revision)return candidate.predictedTravel;
             float miss,unused,delay;
-            forecast.Predict(Arc(actor,candidate,walkSpeed),out miss,out unused,out delay);
+            Components.placement++;forecast.Predict(Arc(actor,candidate,walkSpeed),out miss,out unused,out delay);
             float estimate=delay*2.75f;
             float retry=Math.Min(2.4f,miss/Math.Max(.25f,1-miss));
             candidate.predictedTravel=.47f*estimate*(1+retry);

@@ -25,6 +25,10 @@ namespace SkulGym {
         }
         static HashSet<string> acquired=new HashSet<string>();
         static string[] table=new string[0],available=new string[0];
+        internal static void NativeGears(CampaignView view){
+            acquired.Clear();foreach(string key in view.unlocked)acquired.Add(key);
+            available=view.tech;
+        }
         internal static void LoadGears(){
             var dir=Environment.GetEnvironmentVariable("PILOT_LOG");
             if(String.IsNullOrEmpty(dir))return;
@@ -93,8 +97,12 @@ namespace SkulGym {
                 int level=(int)hpLevel.GetValue(obj);
                 float[] stats=change.GetValue(obj) as float[];
                 s.stock[i]="Tech|"+obj.name+"|"+level+"|"+(int)hpMax.GetValue(obj);
-                if(stats!=null&&level>=0&&level<stats.Length)s.stock[i]+="|"+stats[level].ToString("G5",System.Globalization.CultureInfo.InvariantCulture);
+                if(stats!=null&&level>=0&&level<stats.Length){
+                    s.stock[i]+="|"+stats[level].ToString("G5",System.Globalization.CultureInfo.InvariantCulture);
+                    if(level+1<stats.Length)s.stock[i]+="|"+stats[level+1].ToString("G5",System.Globalization.CultureInfo.InvariantCulture);
+                }
             }
+            VisibleOffer.Observe(s,obj,i);
             FieldService.Read(s,obj,i);
             var extra=obj as Level.DroppedPurchasableReward;
             if(extra!=null){s.prices[i]=extra.price;s.currency[i]=extra.priceCurrency.ToString();}

@@ -45,7 +45,7 @@ namespace SkulGym {
             if(!face && gap<4.9f && s.grounded){
                 Why="face for recovery";return direction;
             }
-            if(s.category=="Power" && s.dashReady && t-lastDodge>=10 && face && s.grounded &&
+            if(Components.Dodge&&s.category=="Power" && s.dashReady && t-lastDodge>=10 && face && s.grounded &&
                 (gap>1.85f&&gap<4.55f || gap<2f&&danger)){
                 lastDodge=t;Why="counter on approach";return direction|Dash;
             }

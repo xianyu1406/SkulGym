@@ -46,9 +46,9 @@ namespace SkulGym {
         }
         // Approximate the usable health after a long room and one potential
         // regeneration. Account for the increased maximum separately in ItemStats.
-        public static float Utility(float fraction,bool extraLife){
+        public static float Utility(float fraction,bool extraLife){return UtilityAmount(fraction,extraLife?.60f:0);}
+        public static float UtilityAmount(float fraction,float reserve){
             if(fraction>=1)return 0;
-            float reserve=extraLife?.60f:0;
             float fractionAfter=(fraction+Math.Min(fraction,reserve))/(1+reserve);
             return (float)(126*Math.Log(Math.Max(.15f,fractionAfter)));
         }

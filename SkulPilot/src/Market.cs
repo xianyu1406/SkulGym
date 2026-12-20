@@ -7,6 +7,45 @@ namespace SkulGym {
         static int glyphId,startGlyph,lastGlyph;
         static readonly HashSet<int> fixedGlyphs=new HashSet<int>();
 
+        sealed class PendingTrade {
+            public int room,tick,amount,price,slot,visits;
+            public string owned,acquired;
+        }
+        static PendingTrade requestedBack;
+        static void RecordReturn(State s,Bid bid){
+            if(bid==null||!Accumulating()||bid.price<=0||bid.replace<0||!bid.action.StartsWith("unlock ")||
+               !bid.offer.StartsWith("Item|")||bid.marginal>=0)return;
+            var existing=s.slots[bid.replace];
+            if(String.IsNullOrEmpty(existing))return;
+            string id=existing.Split('|')[0];
+            requestedBack=new PendingTrade{room=s.room,tick=s.frame,slot=bid.replace,price=bid.price,amount=s.darkQuartz,
+                owned=existing,acquired=bid.offer.Split('|')[1],visits=s.slots.Count(x=>x==existing)};
+        }
+        static void RestoreSet(State s,Kit kit){
+            var a=requestedBack;
+            if(a==null||!Accumulating())return;
+            if(a.room!=s.room||a.tick>s.frame||s.frame-a.tick>950){requestedBack=null;return;}
+            if(s.darkQuartz>a.amount-a.price||Array.IndexOf(s.unlocked,"Item|"+a.acquired)<0)return;
+            if(s.slots.Count(x=>x==a.owned)>=a.visits){requestedBack=null;return;}
+            for(int i=0;i<s.objectCount;i++){
+                if(Usable(s,i)==0||s.prices[i]!=0||s.stock[i]!="Item|"+a.owned)continue;
+                var id=s.objectIds[i];var piece=new Piece(s.stock[i].Split('|'),1,kit.m,s);
+                int any;float best=kit.Gain(piece,out any);
+                if(best<-.01f){requestedBack=null;return;}
+                int back=Array.FindIndex(s.slots,x=>x!=null&&x.StartsWith(a.acquired+"|"));
+                if(back<0)back=any;
+                if(back<0||s.items.Length<9)back=-1;
+                // Re-evaluate the exact return against any new synergies.
+                if(back>=0){
+                    var old=kit.Set(back,piece);float gain=kit.Score()-kit.baseScore;kit.Set(back,old);
+                    if(gain<-.005f){back=any;if(best<1){requestedBack=null;return;}}
+                }
+                offers[id]=new Bid{id=id,index=i,kind="DroppedGear",offer=s.stock[i],action="Item "+piece.name,
+                   replace=back,price=0,currency="Gold",reason="restore after unlock",value=800,marginal=best,
+                   extra="recovered drop after "+a.acquired};
+                skip.Remove(id);return;
+            }
+        }
         static bool CollectionChoice(State s,Kit kit,Bid offer,string[] data){
             PoolVerdict v;
             if(!decisions.TryGetValue(offer.offer,out v))decisions[offer.offer]=v=AssessPool(data);
@@ -27,15 +66,32 @@ namespace SkulGym {
                 offer.marginal=(String.IsNullOrEmpty(s.nextSkull)?second:Math.Max(replace,second))-now;
             }else {offer.reason="unknown permanent offer";return false;}
             bool sacrifice=(data[0]=="Item"?kit.len>=9:data[0]=="Weapon"?!String.IsNullOrEmpty(s.nextSkull):s.hasEssence);
-            if(sacrifice && offer.marginal<0){offer.reason="keep run intact";return false;}
+            bool reversible=false;
+            if(sacrifice && offer.marginal<0){
+                // A reshuffle is eligible only in a safe shop, for purchases meant for
+                // the collection. No assumptions about the return of a weapon or essence.
+                if(data[0]=="Item" && offer.replace>=0 && !s.combat && Has(s.map,"BlackMarket") && s.hp>.44f*s.maxHp){
+                    float expected=0.82000f*(.6f+.4f*Math.Min(1,s.hp/Math.Max(1,s.maxHp)));
+                    float paidRisk=-offer.marginal*(1-expected);
+                    reversible=acquisitionPlan.fromState||paidRisk<5.5f+Math.Min(16,acquisitionPlan.rounds*.46f);
+                }
+                if(!reversible&&!acquisitionPlan.fromState){offer.reason="keep run intact";return false;}
+            }
             int past=Array.IndexOf(acquisitionPlan.names,data[0]+"|"+data[1]);
             int n=past<0?0:acquisitionPlan.visits[past];
             string why;
-            float value=Priority(offer.marginal,(float)v.lower,(float)v.advantage,(float)v.coverage,offer.price,s.darkQuartz,acquisitionPlan.reserve,
+            float value;
+            var rule=acquisitionPlan;
+            if(rule.fromState){
+                int left=rule.required.Count(x=>Array.IndexOf(s.unlocked,x)<0);
+                value=CollectionValue.Rank(offer.marginal,(float)v.lower,(float)v.advantage,(float)v.coverage,v.contexts>=12,
+                    offer.price,s.darkQuartz,rule.reserve,left,rule.eligible,rule.policy=="targets",rule.collectionOnly,
+                    rule.preference,s.hp/Math.Max(1,s.maxHp),reversible,out why);
+            }else value=Priority(reversible?offer.marginal*.28f:offer.marginal,(float)v.lower,(float)v.advantage,(float)v.coverage,offer.price,s.darkQuartz,acquisitionPlan.reserve,
                                 acquisitionPlan.rounds,n,acquisitionPlan.remaining,acquisitionPlan.average,acquisitionPlan.policy=="targets",v.contexts>=12,out why);
             offer.extra=(v.rest??"")+" / "+why;
             if(value<=0){offer.reason="wait for better terms";return false;}
-            offer.action="unlock "+data[1];offer.reason="planned collection";
+            offer.action="unlock "+data[1];offer.reason=reversible?"temporary exchange":"planned collection";
             offer.value=121+Math.Min(70,value);
             return true;
         }
@@ -60,6 +116,9 @@ namespace SkulGym {
         static void PriceChoices(State s){
             int sig=s.gold*17+s.darkQuartz*153+s.items.Length*47+s.bones*121+s.objectCount;
             for(int i=0;i<s.objectCount;i++)if(Usable(s,i)>0)sig^=s.objectIds[i]*73;
+            if(copyJob!=null){
+                for(int j=0;j<s.slots.Length;j++)sig=unchecked(sig*31+(s.slots[j]??"").GetHashCode());
+            }
             if(t-refreshed<24&&offerHash==sig)return;
             refreshed=t;offerHash=sig;offers.Clear();
             var kit=new Kit(s);Evolutions sequence=null;var fixedKeys=new HashSet<string>();
@@ -197,25 +256,17 @@ namespace SkulGym {
                         b.marginal=plan.gain;b.extra="steps "+plan.first+"+"+plan.second+" / cost "+plan.spent;
                     }
                 }else if(kind=="HealthAuxiliaryEquipment"){
-                    string[] f=stock.Split('|');
-                    if(sequence==null)sequence=new Evolutions(s);
-                    int hold=sequence.Reserve(s.bones,close>=5);
-                    if(f.Length>=4&&cost>0&&Int32.Parse(f[2])<Int32.Parse(f[3])){
-                        b.action="bone "+f[1];b.reason="preserve next awakening";
-                        int level=Int32.Parse(f[2]);float gain=0;
-                        if(f.Length>4)float.TryParse(f[4],System.Globalization.NumberStyles.Float,System.Globalization.CultureInfo.InvariantCulture,out gain);
-                        float rate=1f/(1+.21f*level);
-                        if(Has(f[1],"Health"))rate*=305/Math.Max(140,s.maxHp)*(s.revives>0?1.35f:1);
-                        else if(Has(f[1],"Damage"))rate*=1.22f;
-                        else rate*=.86f;
-                        b.marginal=rate*15/cost;
-                        b.extra="reserve "+hold+" of "+s.bones+" / level "+level+" / displayed "+gain;
-                        if(s.bones>=cost+hold){
-                            b.reason="spare fragments";b.value=72+24*b.marginal;
-                        }
-                    }
-                }else if(kind=="PurchasablePotion"){
-                    b.reason="potion";b.action="potion";if(s.hp<s.maxHp-.2f&&balance>=cost)b.value=cost>0?119:298;
+                    EstimateBlessing(s,b,ref sequence);
+                }else if(kind=="PurchasableCurrency"){
+                    EstimateWallet(s,b,ref sequence);
+                }else if(kind=="PurchasablePotion"||kind=="Potion"||kind=="DroppedPotion"){
+                    int healing=0;string[] words=stock.Split('|');
+                    if(words.Length==2&&words[0]=="Heal")Int32.TryParse(words[1],out healing);
+                    float useful=Math.Min(Math.Max(0,s.maxHp-s.hp),healing>0?healing:s.maxHp*.20f);
+                    float loss=cost>0?cost*StockOutlook.GoldValue(s,s.gold-cost):0;
+                    b.action="potion";b.marginal=104*useful/Math.Max(1,s.hp+s.shield)-loss;
+                    b.reason=useful==0?"at full health":"recover missing health";
+                    if(useful>0&&cost>=0&&(!quartz||cost==0)&&balance>=cost&&b.marginal>0)b.value=cost>0?119+Math.Min(b.marginal,65):298;
                 }else if(kind=="AbilityBuffDisplay"){
                     b.action="food";b.reason="healing";
                     if(cost<=s.gold && proportion<(close>=5?.98f:.84f))b.value=proportion<.55f?370:proportion<.71f?210:99;
@@ -263,6 +314,7 @@ namespace SkulGym {
                 offers[id]=b;
             }
             BudgetBasket(s,kit,shopping,fixedKeys);
+            RestoreSet(s,kit);PriceLiquidation(s);CoordinateCopy(s,kit);
         }
         static int Glyph(State s,int i,Bid b){
             int id=s.objectIds[i];

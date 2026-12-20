@@ -25,7 +25,8 @@ namespace SkulGym {
         static int Pulse(int button,int delay){return t%delay==0&&((priorKey&button)==0)?button:0;}
         static readonly bool stopAfterDark=Environment.GetEnvironmentVariable("PILOT_DARK_ONLY")=="yes";
         static int PlanCore(State s){
-            if(stopAfterDark && s.difficulty>=0 && Chapter(s)==6 && s.hiddenSeen && s.hiddenDoor && s.hp>0 && s.hiddenClear>=s.difficulty){
+            Encounter(s);ReadDevices(s);
+            if(stopAfterDark && darkAt>=0 && s.difficulty>=0 && Chapter(s)==6 && s.hiddenSeen && s.hiddenDoor && s.hp>0 && s.hiddenClear>=s.difficulty){
                 End=true;Why="dark objective confirmed";return 0;
             }
             t=s.frame;
@@ -37,7 +38,7 @@ namespace SkulGym {
                 zone=s.room;zoneName=s.map;ch=s.chapter;birth=idle=t;
                 lastOut=s.damage;moveStale=0;lastUse=t-40;heldUse=0;
                 castleLast=t-60;castleLock=castleSelected=0;skullWheel=new Rotation();itemWheel=new Rotation();
-                NewFight();NewMarket();highWater=t;lastHealthEvent=t;roomClass=0;lowObjective=float.MaxValue;
+                NewFight();NewMarket();NewOptions();highWater=t;lastHealthEvent=t;roomClass=0;lowObjective=float.MaxValue;
                 if(t==0){portalRoom=-1;portalUntil=0;priorKey=0;nav=new Walk();eatingUntil=-1;lastMeal=-500;grey=previousHeal=0;confirmedMeals=0;startedGrey=0;}
             }
             if(s.damage>lastOut+.1f){idle=t;lastOut=s.damage;}
@@ -59,18 +60,22 @@ namespace SkulGym {
             if(s.frame<3||String.IsNullOrEmpty(s.map)||String.IsNullOrEmpty(s.skull)||!s.hasCollider||s.hp<=0){
                 Why="loading";return Pulse(OK,11);
             }
-            nav.Refresh(s);nav.PriceContact(s,s.hp,s.maxHp);SnapshotStats(s);
+            nav.Refresh(s);nav.PriceContact(s,s.hp,s.maxHp);SnapshotStats(s);pickupTime.Observe(s);
             if(portalRoom==s.room && t<portalUntil){
                 if(s.blocked||s.dialogue||s.dt<=0){portalUntil=Math.Max(portalUntil,t+760);}
                 Why="wait for transition";
                 if(s.blocked||s.dialogue)return Pulse(OK,10);
                 return 0;
             }
+            int mastery=Study(s);if(mastery>=0)return mastery;
             if(s.dialogue||s.blocked||s.dt<=0){
                 Why="dialog "+s.dialogueName;
                 return Menu(s);
             }
-            if(Has(s.chapter,"Castle"))return CastlePlan(s);
+            if(Has(s.chapter,"Castle") && (!NativeSlot.Enabled||Has(s.map,"DemonCastle"))){
+                int selected=NavigateGoal(s);if(selected>=0)return selected;
+                return CastlePlan(s);
+            }
             if(s.transformed && !s.nativeJump && s.invulnerability){
                 // Some defensive transformations replace the jump controls. Preserve a safe
                 // take-off point and wait for normal movement before traversing a gap.
@@ -85,10 +90,12 @@ namespace SkulGym {
             }
             if(t<heldUse){Why="dismantle";return Use;}
             if(t<eatingUntil){Why="consume flesh";return Down;}
+            int shrine=Mythology(s);if(shrine>=0)return shrine;
             int extra=cluesPath.Step(s);if(extra>=0)return extra;
             int choice=Enemy(s);
             if(choice<0){
                 int free=ReleasePrompt(s);if(free>=0)return free;
+                int obstruction=ClearBarrier(s);if(obstruction>=0)return obstruction;
             }
             if(choice<0&&s.rescueNearby!=0){
                 int action=Liberate(s);if(action>=0)return action;
@@ -97,22 +104,23 @@ namespace SkulGym {
                 int escapeSurface=nav.SafeLanding(s,choice>=0?BodyX(s,choice):s.footX);
                 if(escapeSurface>=0){s.policyAction=Why="leave harmful surface";return escapeSurface;}
             }
-            rhythm.See(s);
-            int leave=fields.Avoid(s);if(leave>=0)return leave;
-            if(useEscape && roomClass>=2){
+            if(Components.Clock)rhythm.See(s);
+            int leave=Components.Dodge&&Components.Clock?fields.Avoid(s):-1;if(leave>=0)return leave;
+            if(Components.Dodge && Components.Clock && useEscape && roomClass>=2){
                 int multiple=volley.Plan(s,choice);if(multiple>=0)return multiple;
             }
-            int anticipate=FromHistory(s);if(anticipate>=0)return anticipate;
+            int anticipate=Components.Dodge&&Components.Clock?FromHistory(s):-1;if(anticipate>=0)return anticipate;
             if(CanConvert(s)){
                 lastMeal=t;eatingUntil=t+7;Why="recover "+s.recoverable.ToString("F0");return Down|Attack;
             }
-            int relocate=recentHits.Exit(s,choice);if(relocate>=0)return relocate;
+            int relocate=Components.Dodge&&Components.Clock?recentHits.Exit(s,choice):-1;if(relocate>=0)return relocate;
+            int visit=Divert(s,choice);if(visit>=0)return visit;
             if(choice>=0)return Gather(s,Fight(s,choice));
             if((!s.cleared||s.combat) && s.enemyCount>0 && roomClass>=2){
                 // A vanished collision box is not proof of safety during a staged attack.
                 int cover=Cover(s);if(cover>=0)return cover;
                 float source,delay;
-                if(!s.evasion&&!s.invulnerability && s.dashReady && t-lastDodge>=10 && Danger(s,out source,out delay)){
+                if(Components.Dodge&&!s.evasion&&!s.invulnerability && s.dashReady && t-lastDodge>=10 && Danger(s,out source,out delay)){
                     lastDodge=t;Why="dodge while repositioning";return Dash|(source>0?R:L);
                 }
                 if(t-idle<75){Why="watch phase";return 0;}
@@ -137,9 +145,12 @@ namespace SkulGym {
         }
         internal static int Plan(State s){
             WatchHealth(s);ObservePressure(s);recovery.Observe(s);steering.Observe(s);timeline.Observe(s);skills.Watch(s);recentHits.See(s);
-            int key=PlanCore(s);
+            int previousDodge=lastDodge;int key=PlanCore(s);
             if(!End)key=Clearance(s,key);
-            if(!End)key=steering.Resolve(s,recovery.Pick(s,key));
+            if(!End&&Components.Dodge){
+                if(Components.Clock)key=steering.Resolve(s,timeline.Retime(s,timeline.Protect(s,recovery.Pick(s,key)),previousDodge));
+                else key=steering.Instant(s,key);
+            }
             if(!s.blocked&&!s.dialogue&&s.grounded&&(s.wallLeft||s.wallRight)&&(key&(L|R))!=0&&(key&~(L|R|Jump))==0&&s.enemyCount>0){
                 int way=(key&R)!=0?1:-1;
                 if(way==1?s.wallRight:s.wallLeft){
@@ -148,6 +159,7 @@ namespace SkulGym {
                 }
             }
             key=AuthorizeSpending(s,FinishPassage(s,key));if(!End)key=ProbeContact(s,key);
+            Components.Watch(s,key,lastDodge==t&&s.enemyCount>0&&!s.cleared);
             skills.Record(s,key);
             priorKey=key;
             return key;
@@ -223,6 +235,7 @@ namespace SkulGym {
                     return 0;
                 }
             }
+            int device=VisitDevice(s);if(device>=0)return device;
             Why="leave castle";
             return R|Pulse(OK,11);
         }

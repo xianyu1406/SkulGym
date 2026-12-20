@@ -13,7 +13,7 @@ namespace SkulGym {
         static int altarFrame=-5000,altarRoom=-1;
         static int optionalGateRoom=-1,optionalGateAt=-1;
         static readonly bool extraChapter=Environment.GetEnvironmentVariable("PILOT_ENDING")=="emperor";
-        static void NewMarket(){travelEvidence.Begin();contact.Clear();obstacle=0;inspectId=0;lockedSince=contactSince=-1;fireUsed=false;ClearShop();NewShelf();focusFailures.Clear();attempts.Clear();skip.Clear();waitLoot=rolls=toward=startedToward=0;popup="";uiStart=t;seenGate=-1;selectedSlot=-1;}
+        static void NewMarket(){NewReplica();travelEvidence.Begin();contact.Clear();obstacle=0;inspectId=0;lockedSince=contactSince=-1;fireUsed=false;ClearShop();NewShelf();focusFailures.Clear();attempts.Clear();skip.Clear();waitLoot=rolls=toward=startedToward=0;popup="";uiStart=t;seenGate=-1;selectedSlot=-1;}
         static string Starter(State s){
             if(style=="alchemy")return "Alchemist";
             if(style=="pike")return "Skeleton_Spear";
@@ -56,7 +56,11 @@ namespace SkulGym {
             }
             if(t-previousTravel>5){toward=0;moveStale=0;}
             previousTravel=t;
-            PriceChoices(s);Bid bid=null;int target=-1;float best=-9999;
+            CopyReadback(s);PriceChoices(s);
+            if(copyJob!=null&&copyJob.depth>0&&t-copyJob.changed<135&&!offers.Values.Any(x=>x.value>=800)){
+                Why="wait displaced equipment";return 0;
+            }
+            Bid bid=null;int target=-1;float best=-9999;
             bool open=false;float exitDistance=1e5f;bool trader=false;
             string action="";bool dismantle=false;
             for(int i=0;i<s.objectCount;i++){
@@ -86,6 +90,7 @@ namespace SkulGym {
                     v=propose.value;tag=propose.action;destroy=propose.discard;
                     if(tag.StartsWith("service ") && attempts.TryGetValue(id,out n)&&n>=1)continue;
                 }
+                else if(kind=="InteractionInvoker" && Has(nm,"/Gate/") && s.cleared){v=28;tag="route transition";}
                 else if(kind=="InteractionInvoker" && Has(nm,"Watch Fire") && s.quartz>0 && !fireUsed){
                     v=218;tag="ability shop";
                 }
@@ -156,6 +161,7 @@ namespace SkulGym {
                 }
                 return nav.Go(s,x,s.footY);
             }
+            if(WithholdDeparture(s,action,s.objects[target*6+5]!=0||s.objectNames[target].StartsWith("BossGate/")||s.objectNames[target].StartsWith("Elevator/")))return 0;
             float tx=X(s,target),ty=Y(s,target);
             int selected=s.objectIds[target];
             if(bid!=null)LogChoice(s,action,false);
@@ -208,6 +214,7 @@ namespace SkulGym {
                     if(bid!=null){
                         if(dismantle && bid.price==0 && bid.offer!=null && bid.offer.StartsWith("Item|") && s.discardQuote!=null)
                             collection.Begin(s.frame,s.room,s.gold,s.discardQuote[target]);
+                        RecordReturn(s,bid);TrackCopy(s,bid);
                         selectedSlot=bid.replace;
                         LogChoice(s,action,true);
                         if(bid.kind=="CollectorReroll"){rolls++;skip[selected]=t+110;}

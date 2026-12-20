@@ -34,6 +34,7 @@ namespace SkulGym {
         public float Evaluate(State s,float prior,float[] v,float x=0,float y=0){
             if(cue==null)cue=new float[8];Cues(s,cue,x,y);
             var w=coefficients;prior=Math.Min(.99999f,Math.Max(.00001f,prior));
+            if(!Components.Clock)cue[0]=cue[1]=0;
             double z=w[0]+w[1]*Math.Log(prior/(1-prior));
             for(int i=0;i<8;i++)z+=w[i+2]*cue[i];
             z+=w[10]*v[0]+w[11]*v[4];

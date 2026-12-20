@@ -10,6 +10,10 @@ namespace SkulGym {
     // current player's denominators. No item database or hypothetical equips are required.
     internal static class ItemStats {
         static Dictionary<string,Stat.Value[]> seen=new Dictionary<string,Stat.Value[]>();
+        internal static Stat.Value[] Rows(string id){Stat.Value[] row;return id!=null&&seen.TryGetValue(id,out row)?row:null;}
+        internal static BuildValue.Context Context(State s,Pilot.Piece[] pieces,float magic){
+            return current==s&&baseline!=null?new BuildValue.Context(baseline,pieces,magic):null;
+        }
         static int room=-1;
         static Stat baseline;
         static State current;
@@ -33,7 +37,7 @@ namespace SkulGym {
         // A partial derivative of log effective health / damage, with saturation relative
         // to the player's current stat. Elemental and timed procs are handled by evidence.
         static double Sensitivity(Stat.Kind k,float m,State s){
-            if(k==Stat.Kind.Health)return (s.revives>0 || s.maxHp<200)?126:94;
+            if(k==Stat.Kind.Health)return s.maxHp<200?126:126-53.3333*Pilot.Surplus(s);
             if(k==Stat.Kind.TakingDamage)return -147;
             if(k==Stat.Kind.TakingMagicDamage || k==Stat.Kind.TakingPhysicalDamage)return -61;
             if(k==Stat.Kind.TakingHealAmount)return 65;
@@ -59,6 +63,7 @@ namespace SkulGym {
             foreach(var v in rows){
                 if(v==null||v.kindIndex<0||v.kindIndex>=Stat.Kind.count)continue;
                 var k=Stat.Kind.values[v.kindIndex];
+                if(BuildValue.IsCore(k))continue;
                 double w=Sensitivity(k,magic,s);if(w==0)continue;
                 double amount=v.value;
                 if(Double.IsNaN(amount)||Double.IsInfinity(amount))continue;

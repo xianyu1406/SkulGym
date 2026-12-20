@@ -38,6 +38,11 @@ namespace SkulGym {
             public float hold,replaceActive,replacePartner;
             public int support;
         }
+        internal static int Draw(bool magnet,int chapter,int stage,int path,int horizon,int index){
+            if(estimates==null||chapter<1||chapter>4||stage<0||index<0||index>=12||horizon<0||horizon>1)return -1;
+            int k=(((magnet?8:0)+(chapter-1)*2+Math.Min(1,stage))*2+(path>=4||stage>=2?1:0))*2+horizon;
+            return estimates.seeds_by_bin[k]>0?estimates.draw[k*12+index]:-1;
+        }
         internal static Evaluation Project(bool magnet,int chapter,int stage,int path,int bones,int a,int b,int offered,bool canDismantle){
             var result=new Evaluation();
             if(estimates==null||chapter<1||chapter>4||stage<0||bones<0)return result;

@@ -20,6 +20,7 @@ namespace SkulGym {
         public void Reset(){hold=token=0;last=lastBurst=-1000;plans=moves=0;room=-1;}
         void Add(float x,float y,float dx,float dy,float w,float h,float harm,int start,int end,float[] geometry=null,int index=0){
             if(count>=danger.Length || Math.Abs(x)>w+6+Math.Abs(dx)*N || Math.Abs(y)>h+6+Math.Abs(dy)*N)return;
+            if(!Components.Clock){dx=dy=0;start=1;end=1;}
             danger[count++]=new Hazard{x=x,y=y,dx=dx,dy=dy,w=w,h=h,harm=harm,start=Math.Max(1,start),end=Math.Min(N,end),shape=geometry,id=index};
         }
         void Build(State s){
@@ -36,7 +37,7 @@ namespace SkulGym {
             a=s.triggers;
             if(a!=null)for(int k=0;k<a.Length;k+=6){
                 int i=(int)a[k]*13;float delay=a[k+1];
-                if(delay<-.9f||delay>N)continue;
+                if(delay<-.9f||delay>(Components.Clock?N:0))continue;
                 float w=.5f*(a[k+4]-a[k+2]),h=.5f*(a[k+5]-a[k+3]);
                 string kind=s.triggerKinds[k/6];
                 int start=(int)Math.Max(1,delay);

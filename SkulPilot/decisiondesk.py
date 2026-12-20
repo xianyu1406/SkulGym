@@ -12,6 +12,11 @@ STATES=('已发出','所有记录','仅计划','未获确认')
 CURRENCY={'Gold':'金币','Bone':'骨粉','DarkQuartz':'魔石','HeartQuartz':'心脏魔石'}
 CHECK={'yes':'已回读','unconfirmed':'未确认','unscored':'未判定','':'未确认'}
 REASONS={
+    'planned collection':'按计划购入','temporary exchange':'临时换装以入池','outside collection plan':'不在本档清单内',
+    'wait for better terms':'这次先暂缓','restore after unlock':'解锁后换回原装备','reserve progression':'预留成长开支',
+    'earned castle ally':'已解救的伙伴','available through owned expansion':'已拥有的扩展',
+    'avoid bundle':'暂缓整组','compare complete bundle':'比较整组掉落与换头收益','defer level':'保留升级资源',
+    'claim displayed item':'领取当前物品','save limited claim':'保留领取次数','scarce claim plan':'重新比较领取机会',
     'opening estimate':'开局估值','combined item value':'开局组合收益','equipment delta':'整套换装差值',
     'reserve food':'保留补血费','healing':'补充生命','fund awakening':'换成觉醒资源','insufficient':'余额不足',
     'protect future pool':'保护后续掉落池','reach inscription breakpoint':'补齐刻印等级','compare skull pairs':'比较两种换头方案',
@@ -62,17 +67,28 @@ def classes(q):
     out={'全部'}
     if word in ('pair','start'):out.add('开局搭配')
     if unit(bid)=='Gold' and bid.get('price',0)>0:out.add('金币交易')
-    if any(b.get('currency')=='DarkQuartz' and b.get('price',0)>0 and (b.get('offer')or '').startswith('Item|') for b in bids):out.add('永久解锁')
+    if word=='unlock'or any((b.get('kind')=='MythologyAlter' or b.get('currency')=='DarkQuartz' and b.get('price',0)>0 and (b.get('offer')or '').startswith(('Item|','Weapon|','Quintessence|')))for b in bids):out.add('永久解锁')
     if word in ('Weapon','awaken','bones','bone','Grave','pair','DeterminedGrave'):out.add('头骨和觉醒')
     if word in ('Item','Quintessence','salvage','start','unlock'):out.add('装备与精华')
     if word in ('glyph','enhance','inscription') or ' + glyph ' in str(bid.get('extra','')):out.add('刻印')
     if word in ('dark','ability'):out.add('黑暗技能')
     if word in ('bones','salvage'):out.add('分解')
-    if word in ('service','gate','story','return','continue','altar'):out.add('路线与服务')
+    if word in ('service','visit','receive','gate','story','return','continue','altar','select','rack'):out.add('路线与服务')
     return out
 def notes(b,cn):
     extra=b.get('extra')or ''
     text=b.get('reason','')
+    if 'priority='in extra:
+        val=dict(re.findall(r'([a-z_]+)=([+\-0-9.]+)',extra))
+        if all(k in val for k in ('live','future','wait','expense','seen','priority','reserve','deferred')):
+            return [f"当局换装贡献 {val['live']}，后续掉落池贡献 {val['future']}。此前在 {val['seen']} 局见过这件装备。",
+                    f"再次等待的代价 {val['wait']}，延期修正 {val['deferred']}，支出代价 {val['expense']}。支付后至少保留 {val['reserve']} 魔石。",
+                    f"综合优先度 {val['priority']}。还要比较实际价格、同场候选和换掉原装备的风险。分数不能直接换算成通关率。"]
+    if b.get('kind')=='MythologyAlter':
+        bundle=[row.split('|')[1]for row in str(b.get('offer')or'').split('\t')if row.count('|')>=4]
+        return ['祭坛按整组判断。领取头骨会把配套的四件装备同时加入掉落池。','　·　'.join(map(cn,bundle))]
+    if extra.startswith('replay delta '):
+        return ['历史消耗序列估算的续航边际值为 '+extra.split(' / ')[0].split(' ')[-1]+'，另计输出、技能槽和升阶费用。','　·　'.join(extra.split(' / ')[1:])]
     if extra.startswith('n='):
         vals=dict(re.findall(r'([a-z_]+)=([+\-0-9.]+)',extra))
         try:

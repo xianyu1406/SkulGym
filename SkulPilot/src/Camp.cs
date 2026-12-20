@@ -12,11 +12,44 @@ namespace SkulGym {
             public Ref ability;
             public Selectable button;
             public int level;
-            public float value;
+            public float value,measured;
         }
         sealed class Allocation {
             public float gain;
             public int[] steps;
+        }
+        static PressureBudget projections;
+        internal static float Surplus(State s){return SpareLife(s);}
+        static float CompareSustain(State s,Ref r,int level,float inherited,out float gain){
+            gain=0;
+            if(projections==null)return inherited;
+            string text;
+            try{text=r.GetDescription(r.maxLevel,"#fff","#777");}catch{return inherited;}
+            var now=PressureBudget.Read(text,level);var option=PressureBudget.Read(text,level+1);
+            if(!option.Present())return inherited;
+            float recovery=1;
+            if(s.upgrades!=null)foreach(var item in s.upgrades){
+                var kv=item.Split('/');int n;
+                if(kv.Length>=2&&kv[0]=="Piety"&&Int32.TryParse(kv[1],out n))recovery+=.10f*n;
+            }
+            float absorb=s.traits==null||s.traits.Length<8?1:Math.Max(.68f,.50f*(s.traits[3]+s.traits[6]));
+            float reserve=SpareLife(s);
+            bool heal=s.slots!=null&&s.slots.Count(x=>Has(x,"|Revenge|"))>=2;
+            var view=new PressureBudget.View{stage=Math.Min(5,Math.Max(2,Chapter(s)+1)),
+                difficulty=s.difficulty,maximum=s.maxHp,life=s.hp,shield=s.shield,reserve=reserve,
+                multiplier=1+.10f*(2-absorb),refund=heal?.68f*recovery:.12f,priorRecovery=recovery};
+            gain=projections.Additional(view,now,option);
+            // Price a permanent slot against the measured marginal value of the
+            // health-capacity alternative. Old priors remain active for offense.
+            var unit=new PressureBudget.Effect{life=.20f};
+            float baseGain=projections.Additional(view,new PressureBudget.Effect(),unit);
+            float relative=(float)Math.Log(1+gain/Math.Max(.06f,baseGain))/(float)Math.Log(2);
+            float insurance=1-reserve/.60f;
+            float weight=92+32*insurance;
+            float value=weight*Math.Min(1.3f,relative);
+            if(option.finish>0)value=inherited+(23+24*insurance)*Math.Min(1,option.finish/.10f)*(.75f+.25f*relative);
+            if(option.life>0)value=inherited+(weight-109)*Math.Min(1,relative);
+            return Math.Max(inherited,value);
         }
         static void InspectPower(State s,Ref r,Selectable button,List<Investment> menu,List<string> labels){
             if(r==null||!IsMenu(button))return;
@@ -26,7 +59,8 @@ namespace SkulGym {
             if(level>=r.maxLevel || r.type.ToString()=="Cursed" || r.price<=0 || r.prices==null || level>=r.prices.Length)return;
             if(level==0&&s.upgrades!=null && s.upgrades.Length>=4)return;
             int misses;if(bought.TryGetValue(r.name,out misses)&&misses>=3)return;
-            float prior=PowerScore(s,title,level,r.price);
+            float measured;
+            float prior=CompareSustain(s,r,level,PowerScore(s,title,level,r.price),out measured);
             if(prior<1)return;
             if(Has(r.name,"Piety")){
                 bool sustain=false;
@@ -37,9 +71,9 @@ namespace SkulGym {
                 if(!sustain && s.slots!=null)sustain=s.slots.Count(x=>Has(x,"|Revenge|"))>=2;
                 prior+=sustain?4:-14;
             }
-            if(Has(r.name,"SuperBaby")&&s.revives>=1)prior+=11;
+
             if(menu.Any(v=>v.ability.name==r.name))return;
-            menu.Add(new Investment{ability=r,button=button,level=level,value=prior});
+            menu.Add(new Investment{ability=r,button=button,level=level,value=prior,measured=measured});
         }
         // Jointly allocate heart quartz across new slots and upgrades. Refit after every verified payment.
         // States track remaining slots and total price. Only the first action of the best bundle is executed.
@@ -97,7 +131,7 @@ namespace SkulGym {
                 offers[i+1]=new Bid{kind="DarkPower",id=i+1,price=p.ability.price,currency="HeartQuartz",
                     value=p.value+(i==next?50:0),action="dark power "+p.ability.name,offer=p.ability.name,
                     marginal=p.value,reason=best.steps[i]>0?"planned allocation":"defer level",
-                    extra="L"+p.level+" -> "+(p.level+best.steps[i])+" / "+spend+" of "+budget+" / "+String.Join(", ",bundle.ToArray())};
+                    extra="replay delta "+p.measured.ToString("F3",System.Globalization.CultureInfo.InvariantCulture)+" / L"+p.level+" -> "+(p.level+best.steps[i])+" / "+spend+" of "+budget+" / "+String.Join(", ",bundle.ToArray())};
             }
             refreshed=-200;
             return menu[next];

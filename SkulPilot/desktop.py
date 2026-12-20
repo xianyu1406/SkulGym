@@ -12,7 +12,7 @@ from pilot.sandbox import ROOT,WORK,SOURCE
 from pilot.client import running
 from journey import level,load_run
 from pilot.goals import LABELS,route
-from pilot.career import roster,cleared_prefix,opening,empty
+from pilot.career import roster,cleared_prefix,opening,empty,packs,collection_summary
 POLICIES={'curated':'策略精选','collect':'逐步全收集','targets':'指定清单','hold':'暂停新解锁'}
 
 BG='#10151e';PANEL='#18212e';FIELD='#202d3d';FG='#edf1ef';MUTED='#a8b5c3'
@@ -46,6 +46,13 @@ def caption(tag):
     if tag.startswith(('pair ','start ')):
         label,keys=tag.split(' ',1)
         return CAPTIONS[label]+' · '+' + '.join(cn(k.strip()) for k in keys.split('+'))
+    if tag.startswith('visit '):return '拜访 · '+cn(tag.split(' ',1)[1]) if tag!='visit expansion'else'进入已拥有的神话扩展'
+    if tag.startswith('receive '):
+        val=tag.split(' ',1)[1]
+        return '领取 · '+cn(val.split('|')[1] if '|' in val else val.split(' ')[-1])
+    if tag.startswith(('select altar ','evaluate altar ')):return '比较祭坛 · '+cn(tag.split(' ')[-1])
+    if tag=='return from altar':return '从祭坛回到主线'
+    if tag=='rack refresh':return '刷新幸运测定仪'
     if tag.startswith('dark power '):return '黑暗技能 · '+cn(tag[11:])
     if tag.startswith('bone '):return '骨粉强化 · '+cn(tag[5:])
     x=tag.split(' ',1)
@@ -117,6 +124,8 @@ class App:
         header=panel(root,BG);header.pack(fill='x',padx=23,pady=(13,10))
         label(header,'SkulPilot',MINT,20,True).pack(side='left')
         label(header,'   /   小骨单机研究台',MUTED,11).pack(side='left',pady=(7,0))
+        self.native_desk=None
+        button(header,'原生存档 · 自主游玩',self.native,True).pack(side='right',padx=(14,0))
         label(header,fg=GOLD,size=10,textvariable=self.status).pack(side='right')
         body=panel(root,BG);body.pack(fill='both',expand=True,padx=23,pady=(2,8))
         sidebar=panel(body,width=248);sidebar.pack(side='left',fill='y',padx=(0,14));sidebar.pack_propagate(False)
@@ -149,6 +158,43 @@ class App:
         label(footer,'STEAM   20492693   /   LOCAL',MUTED,9).pack(side='right')
         self.update_tech();self.show_wallet();self.begin_changed();self.select('出发设置')
         root.protocol('WM_DELETE_WINDOW',self.quit);root.after(350,self.tick)
+    def addons(self):
+        entries,groups=packs()
+        pop=tk.Toplevel(self.root);pop.title('神话祭坛 · 组合与档案');pop.configure(bg=BG);pop.geometry('810x530')
+        pop.minsize(766,504);pop.transient(self.root)
+        try:account=read_wallet(self.profile.get())
+        except (ValueError,OSError):account={}
+        have=set(account.get('unlocked',[]));available=set(account.get('availablePacks',[]))
+        top=panel(pop,BG);top.pack(fill='x',padx=22,pady=(17,6))
+        label(top,'神话祭坛',MINT,16,True).pack(side='left')
+        label(top,'    独立档  /  '+self.profile.get()[:24],MUTED,10).pack(side='left')
+        label(top,'已入池 '+str(len(have&set(entries)))+' / '+str(len(entries)),GOLD,10,True).pack(side='right')
+        note='游戏已确认该档可用的扩展范围。' if available else '尚无授权回读。运行时由游戏判断是否拥有扩展。'
+        label(pop,note+'只有逐步全收集模式会尝试祭坛。',MUTED,10,wraplength=731,justify='left').pack(fill='x',padx=22,pady=(0,10))
+        skip={x.casefold() for x in self.exclusions()};toggles={}
+        for k,values in groups.items():
+            card=panel(pop);card.pack(fill='x',padx=22,pady=3)
+            v=tk.BooleanVar(value=not any(name.split('|')[-1].casefold()in skip for name in values))
+            toggles[k]=v
+            box=panel(card);box.pack(side='left',fill='y',padx=8,pady=7)
+            check(box,'允许',v).pack(side='left')
+            stripe=panel(card);stripe.pack(side='left',fill='both',expand=True,pady=5)
+            label(stripe,entries[k]['label']+'   '+k.split('|')[-1],FG,10,True).pack(fill='x')
+            label(stripe,'  ·  '.join(entries[x]['label']for x in values[1:]),MUTED,9,wraplength=450).pack(fill='x')
+            n=sum(q in have for q in values)
+            label(card,'已入池' if n==5 else f'已收集 {n}/5',MINT if n==5 else GOLD,10,True).pack(side='right',padx=11)
+        def apply():
+            managed={key.split('|')[-1].casefold()for key in entries}
+            keep=[n for n in self.exclusions() if n.casefold()not in managed]
+            for k,v in toggles.items():
+                if not v.get():keep.extend(ident.split('|')[-1]for ident in groups[k])
+            self.ban.set(','.join(sorted(set(keep))));self.refresh_begin();self.refresh_pool();pop.destroy()
+        bottom=panel(pop,BG);bottom.pack(fill='x',padx=22,pady=(12,8))
+        button(bottom,'保存组合',apply,True).pack(side='right')
+        button(bottom,'返回',pop.destroy).pack(side='right',padx=(8,8))
+        label(bottom,'每次解锁一个头骨和四件装备。已获得的内容会保留。',MUTED,9,wraplength=453,justify='left').pack(side='left')
+        return pop
+
     def init_begin(self,cfg):
         self.earned=tk.BooleanVar(value=bool(cfg.get('earned_mode',False)))
         self.choose_dark=tk.BooleanVar(value=bool(cfg.get('dark',False)))
@@ -176,11 +222,18 @@ class App:
         self.profile.set(tag);self.levels(CAPS);self.witch_limit.set('')
         self.gear_policy.set(POLICIES['collect']);self.count.set('12')
         self.begin_changed()
+    def make_preset(self):
+        for j in range(1,10001):
+            tag='setup'+str(j).zfill(3)
+            if not (WORK/'profiles'/(tag+'.json')).exists()and not(WORK/'expeditions'/(tag+'.json')).exists():break
+        else:raise ValueError('请指定新的档案名')
+        self.earned.set(False);self.ladder.set(False);self.carry.set(False);self.profile.set(tag)
+        self.preunlocked.clear();self.seed.set('');self.count.set('1');self.begin_changed();self.select('永久解锁')
     def create_begin(self,p):
         header=panel(p);header.pack(fill='x',padx=18,pady=(8,5))
         label(header,'出发设置',MINT,15,True).pack(side='left')
         button(header,'从零建新档',self.fresh_profile,True).pack(side='right')
-        label(header,'可恢复上次结算进度',MUTED,9).pack(side='right',padx=13)
+        button(header,'自定初始装备池',self.make_preset).pack(side='right',padx=8)
         grid=panel(p);grid.pack(fill='x',padx=15)
         for i in range(2):grid.columnconfigure(i,weight=1,uniform='launch')
         card=panel(grid,FIELD);card.grid(row=0,column=0,sticky='nsew',padx=3)
@@ -238,6 +291,7 @@ class App:
             stages=cleared_prefix(a);profile=a.get('development',{})
             bits=a.get('rescued',0)
             owned=len(set(a['unlocked'])&set(self.catalog))
+            pack_count=len(set(a['unlocked'])&set(a.get('availablePacks',[])))
             actual='、'.join(n for i,n in enumerate(('狐狸','食人魔','德鲁伊','死亡骑士'))if bits&(1<<i))or'暂无'
             next_level=-1 if e and bits!=15 else min(stages,dm)if e else dm
             title=CHOICES[dm+1];levels=[x.get()for x in self.traitVars]
@@ -245,13 +299,15 @@ class App:
             amount=sum(levels);t=sum(profile.get('levels',[]));mask=sum(1 for v in self.techVars if v.get())
             self.talent_resume.set((f'魔女天赋已购 {t} 级，上限 {amount} 级' if e else f'魔女天赋 {amount}/72 级')+
                 f'    ·    目标档科技 {mask} 项    ·    商人装备 {owned}/{len(self.catalog)}'+(f'    ·    自选池 {len(self.preunlocked)} 件'if self.preunlocked else ''))
-            self.friend_status.set(f'已解救 {bits.bit_count()}/4    ·    {actual}')
+            self.friend_status.set(f'已解救 {bits.bit_count()}/4    ·    {actual}'+(f'    ·    扩展 {pack_count}/{len(a["availablePacks"])}'if a.get('availablePacks') else ''))
+            if dm>=0 and q!='mirror'and dm<2 and not (self.carry.get() and eligible(dm,a,True)>=1):
+                self.setting_note.set('较早的魔镜进度可能还没有第六章。')
             if e and not (empty(a)or profile):
                 tip='此档已有自由开局进度。请点「从零建新档」或输入已有成长档名。'
             elif not e and profile:tip='这是实赚成长档，请切换为「从零成长」继续。'
             elif self.gear_code()=='targets'and not self.goals:tip='请先在「永久解锁」加入至少一个目标。'
             elif self.preunlocked and not empty(a):tip='自选装备池仅在创建独立新档时生效。当前已建档，将沿用实际拥有的装备。'
-            elif e:tip='首局从零出发。先救人，再逐级挑战。每局按预算购买天赋，失败也保留已核验的收获。'
+            elif e:tip='首局从零出发。先救人，再逐级挑战。用已赚魔石规划加点，也会留钱等后续高价天赋。'
             else:tip='天赋与科技独立设置。自选装备只改变初始掉落池，开局不会直接穿戴。额外首领按实际开放条件进入。'
             self.launch_alert.set(tip)
         except (ValueError,tk.TclError,KeyError,TypeError,OSError):
@@ -333,9 +389,13 @@ class App:
             self.kinds[k]={'Item':'道具','Weapon':'头骨','Quintessence':'精华'}[value['type']]
             NAMES[k]=value['label']
             self.pool_rows.setdefault(k,dict(a='',b='',seen=[],price=[],received=[]))
+        extras,_=packs()
+        NAMES.update({value['id']:value['label']for value in extras.values()})
+        NAMES.update({'Fox':'狐狸','Ogre':'食人魔','Druid':'德鲁伊','DeathKnight':'死亡骑士','WitchFruit':'魔女果实'})
         self.pool_search=tk.StringVar();self.pool_info=tk.StringVar();self.pool_detail=tk.StringVar()
         top=panel(p);top.pack(fill='x',padx=17,pady=(13,5))
-        label(top,'商人候选',FG,13,True).pack(side='left')
+        label(top,'永久装备',FG,13,True).pack(side='left')
+        button(top,'神话祭坛 · 5 组',self.addons).pack(side='left',padx=(13,0))
         ttk.Combobox(top,textvariable=self.gear_policy,values=list(POLICIES.values()),font=(F,10),state='readonly',width=19).pack(side='right',ipady=2)
         line=panel(p);line.pack(fill='x',padx=17,pady=(5,8))
         label(line,'筛选名称、ID 或铭刻',MUTED,9).pack(side='left',padx=(0,10))
@@ -401,7 +461,7 @@ class App:
             val=format(score['adjusted'],'+.1f') if score and score.get('n',20)>=12 else '—'
             view.insert('','end',iid=k,values=(text,cn(k),glyphs,cost,val),tags=(tag,))
         visible=view.get_children()
-        self.pool_info.set(f'显示 {len(visible)}/{len(self.pool_rows)}     本档 {len(self.owned)}     初始池 {len(self.preunlocked)}     目标 {len(self.goals)}     排除 {len(omitted)}')
+        self.pool_info.set(f'显示 {len(visible)}/{len(self.pool_rows)}     商人已购 {len(self.owned&set(self.kinds))}     初始池 {len(self.preunlocked)}     目标 {len(self.goals)}     排除 {len(omitted)}')
         if visible:
             choice=old[0] if old and old[0] in visible else visible[0]
             view.selection_set(choice);view.see(choice)
@@ -508,6 +568,7 @@ class App:
     def create_history(self,p):
         h=panel(p);h.pack(fill='x',padx=18,pady=12)
         label(h,'本机实战记录',FG,13,True).pack(side='left')
+        button(h,'成长战报',self.open_story).pack(side='left',padx=8)
         button(h,'刷新',self.history).pack(side='right')
         button(h,'核验证据',self.proof_desk).pack(side='right',padx=8)
         button(h,'实战研究台',self.research).pack(side='right')
@@ -607,6 +668,7 @@ class App:
             '--style',self.selected_style(),'--risk','on' if self.use_risk.get() else 'off','--count',str(count)]
         wallet=read_wallet(self.profile.get())
         if self.gear_code()=='targets':
+            if {x.casefold()for x in self.goals}&{x.casefold()for x in self.exclusions()}:raise ValueError('同一件装备既被列为目标又被排除，请调整清单。')
             if not self.goals:raise ValueError('请在永久解锁页指定至少一件目标装备')
             command.extend(['--goals',','.join(sorted(self.goals))])
         if self.earned.get():
@@ -633,8 +695,16 @@ class App:
             table={} if self.autotech.get() else self.savedTech
             command.extend(['--phase-tech',json.dumps(table,separators=(',',':'))])
         return command
+    def native(self):
+        if self.proc is not None:
+            self.notice.set('等待已开始的挑战结算后，再接管独立存档。');return
+        if self.native_desk is not None:
+            self.native_desk.window.deiconify();self.native_desk.window.lift();return
+        from campaign_desk import CampaignDesk
+        self.native_desk=CampaignDesk(self)
     def start(self):
         try:
+            if self.native_desk and self.native_desk.proc is not None:return
             if self.proc is not None:return
             if running():raise ValueError('检测到已有小骨进程。AI 没有接管该游戏。')
             name=time.strftime('play-%Y%m%d-%H%M%S');opts=self.args(name)
@@ -682,6 +752,10 @@ class App:
             if report.is_file():
                 os.startfile(report);return
         messagebox.showinfo('实战研究台','请把随包的实战研究台.html 放到 SkulPilot 文件夹内或同级目录，也可以直接用浏览器打开。',parent=self.root)
+    def open_story(self):
+        for path in (ROOT.parent/'成长实战/战报.html',ROOT/'成长实战/战报.html',ROOT/'战报.html'):
+            if path.is_file():os.startfile(path);return
+        messagebox.showinfo('成长战报','请在程序目录旁放置「成长实战」文件夹，或将战报.html 放进程序目录。此处打开的是已归档的实验报告。',parent=self.root)
     def history(self):
         self.table.delete(*self.table.get_children())
         paths=sorted((WORK/'runs').glob('*/result.json'),key=lambda p:p.stat().st_mtime,reverse=True)
@@ -689,6 +763,8 @@ class App:
             row=fetch(path,{})
             state=row.get('last') or {};dm=row.get('request',{}).get('difficulty',-1)
             status='通过核验' if row.get('cleared') else STATUS.get(row.get('status'),row.get('status',''))
+            if row.get('status')=='dark_goal'and row.get('goal_met'):status='隐藏通过'
+            if row.get('ending','mirror')!='mirror'and row.get('cleared'):status='目标达成' if row.get('goal_met')else'本体通过'
             if row.get('audited') is False:status='流程异常'
             if row.get('practice'):status='练习 · '+status
             ch=state.get('chapter','').replace('Hardmode','').replace('Chapter','第') or '—'
@@ -735,6 +811,7 @@ class App:
         dec=last_json(directory/'decisions.jsonl')
         trans={'opening estimate':'开局观测与配装','combined item value':'比较两件组合','equipment delta':'整套收益','reserve food':'预留回血费','healing':'补血','fund awakening':'保留觉醒资源','insufficient':'余额不足','protect future pool':'保护掉落池','reach inscription breakpoint':'补足铭刻','compare skull pairs':'比较头骨搭配','pair completes set':'两件联购','route':'路线选择','long horizon':'长期掉落收益','player exclusion':'已排除','defer: sparse evidence':'证据不足，暂缓','quintessence':'精华收益','save funds':'留钱','main skull evolution':'强化主力','potion':'药水'}
         trans.update({'joint equipment and inscription':'换装和铭刻联合计算','joint shelf allocation':'同时比较多件装备','value of new shelf':'刷新预期收益','conditional inscription draw':'指定铭刻的期望收益','optional service':'野外服务收益','spare fragments':'分配多余骨粉','preserve next awakening':'预留觉醒成本','allocate fragments to both skulls':'比较双方觉醒顺序','planned allocation':'预算内最优组合','defer level':'延后升级','keep run intact':'保留现有配装'})
+        trans.update({'temporary exchange':'试换后取回','planned collection':'计划收集','outside collection plan':'清单外','restore after unlock':'恢复配装','reserve progression':'留钱成长','compare complete bundle':'整组估算','wait for better terms':'等待时机','earned castle ally':'伙伴赠送'})
         for r in dec.get('bids',[])[:8]:
             price=str(r['price'])+{'Gold':' 金','Bone':' 骨','DarkQuartz':' 魔石','HeartQuartz':' 心脏'}.get(monetary_unit(r),'') if r['price'] else '—'
             reason=r.get('reason','')
@@ -746,12 +823,19 @@ class App:
         action=s.get('why','')
         explanations={'ranged':'远程输出','attack':'攻击','hunt':'接近目标','attack through floor':'隔层攻击','climb':'寻找落脚点','switch':'交替头骨','ride':'平台移动','cast':'释放技能','jump':'跳跃','evade':'躲避','anticipate':'预判闪避','evade forecast':'避开预判轨迹','return':'返回','counter':'反击回血','recover':'转化灰血','time next dodge':'等待多段攻击间隙','evade learned rhythm':'按预警闪避','dialog':'推进对话','commit':'完成当前动作','search':'寻找目标','approach':'接近位置','gate':'选择出口','use':'交互','loading':'载入关卡','dismantle':'分解','resist inward motion':'抵消吸力','vertical':'纵向接近','clear long attack':'离开持续伤害区','step':'踏上目标','face':'调整朝向','protect':'保护','wait':'等待','change for clearance':'切换体型通过低顶通道'}
         explanations.update({'resist predicted drift':'抵消持续牵引','burst against drift':'冲刺摆脱牵引','change during drift':'切换头骨躲避','shelter from drift':'使用精华躲避','time next dodge':'预留冲刺时机','dash through volley':'穿过多段攻击','wait between strikes':'等待连击间隙','step outside volley':'离开连击范围','attack exposed edge':'攻击场边目标','protect outside field':'保护落点','evade':'闪避','hold outside long attack':'远离持续攻击'})
+        explanations.update({'protect exposed action':'回避高风险动作','watch expansion':'检查神话祭坛','check contact':'核对命中','probe vertical reach':'试探垂直距离','hold':'维持操作','line up open column':'选择无遮挡起跳点','dark objective confirmed':'隐藏目标已确认','break barrier for release':'打破囚笼','probe alternate weapon':'尝试备用头骨'})
         action=explanations.get(action,explanations.get(action.split(' ')[0],action))
         self.link.set('最近选择  '+(caption(choice[1]) if len(choice)>1 else '—')+'     动作  '+action+'     风险推理  '+format(s.get('riskChecks',0),','))
+        if not result and self.proc is not None and self.follow:
+            parts=['已救 '+str(int(s.get('rescued')or 0).bit_count())+'/4','永久装备 '+str(len(s.get('unlocked')or []))]
+            if s.get('difficulty',-1)>=0:parts+=['线索 '+str(int(s.get('clues')or 0).bit_count())+'/6']
+            if s.get('hiddenClear',-1)>=0:parts+=['黑暗小骨已击败']
+            if s.get('emperorCleared'):parts+=['皇帝已击败']
+            self.notice.set('    ·    '.join(parts))
         if result:
             saf=result.get('safety',{})
             safe=all(saf.get(n) for n in ['game_exited','removed','save_unchanged'])
-            self.notice.set(directory.name+'   ·   '+('通关核验通过' if result.get('cleared') else STATUS.get(result.get('status'),'未计分'))+'   ·   '+('正式存档一致，隔离组件已清理' if safe else '请检查退出记录'))
+            self.notice.set(directory.name+'   ·   '+('隐藏首领已通过' if result.get('status')=='dark_goal' and result.get('goal_met') else '本体通过，额外路线未完成' if result.get('cleared')and result.get('ending','mirror')!='mirror'and not result.get('goal_met')else '通关核验通过' if result.get('cleared') else STATUS.get(result.get('status'),'未计分'))+'   ·   '+('正式存档一致，隔离组件已清理' if safe else '请检查退出记录'))
         self.render_map(s)
     def render_map(self,s):
         b=self.board;b.delete('all');w=b.winfo_width();h=b.winfo_height()
@@ -778,11 +862,16 @@ class App:
         spot(px,py,MINT,6);x,y=xy(px,py);b.create_line(x,y,x+13*s['facing'],y,fill=MINT,arrow='last',width=2)
         b.create_text(10,9,text='位置示意    青 · 自身    红 · 敌人    黄 · 交互    紫 · 弹道',anchor='nw',fill=MUTED,font=(F,8))
     def quit(self):
+        if self.native_desk and self.native_desk.proc is not None:
+            self.native_desk.close();self.root.after(600,self.wait_native);return
         if self.proc is not None:
             if messagebox.askyesno('安全退出','停止本次挑战，等待存档检查结束再关闭窗口？',parent=self.root):
                 self.request_stop();self.root.after(550,self.wait_close)
             return
         self.save();self.root.destroy()
+    def wait_native(self):
+        if not self.native_desk or self.native_desk.proc is None:self.quit()
+        else:self.root.after(600,self.wait_native)
     def wait_close(self):
         if self.proc is None:self.quit()
         else:self.root.after(500,self.wait_close)

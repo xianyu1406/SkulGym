@@ -15,6 +15,12 @@ namespace SkulGym {
         internal int trials,changes,responses;
         public void Clear(){objects.Clear();}
         public void Reset(){Clear();trials=changes=responses=0;}
+        public bool Exhausted(int id){
+            Memory item;return objects.TryGetValue(id,out item)&&item.visits>=118;
+        }
+        public void DifferentApproach(int id){
+            objects.Remove(id);changes++;
+        }
         public static float Quality(float x,float y,float radius,float height,float l,float b,float r,float top,int direction){
             if(!(r>l&&top>b&&height>.1f&&radius>.01f))return 0;
             if(direction>0?x>(l+r)*.5f:x<(l+r)*.5f)return 0;
@@ -60,7 +66,47 @@ namespace SkulGym {
     }
     internal static partial class Pilot {
         static readonly ContactProbe contact=new ContactProbe();
+        sealed class AttemptsAtWall {
+            internal int id,room,waitUntil,retreat,tries;
+            internal int direction;
+            internal string lastHead;
+            internal float lastHealth,origin;
+            internal void Start(State s,int actor,int dir,float hp){
+                room=s.room;id=actor;direction=dir;lastHead=s.skull;
+                lastHealth=hp;origin=s.footX;retreat=0;
+            }
+            // The transition has to be observed. An attempted switch during
+            // recovery does not count as a different weapon.
+            internal int Follow(State s){
+                if(id==0||room!=s.room||s.frame>waitUntil||s.combat||s.dialogue||s.blocked||!s.cleared||s.enemyIds==null)return -1;
+                int current=Array.IndexOf(s.enemyIds,id);
+                if(current<0||s.enemies[current*13+4]<lastHealth-.05f){
+                    contact.DifferentApproach(id);id=0;return -1;
+                }
+                float dx=EX(s,current)-s.footX;
+                if(Math.Abs(dx)>3.2f||Math.Abs(EY(s,current)-s.footY)>2.2f)return -1;
+                if(s.skull!=lastHead){
+                    contact.DifferentApproach(id);id=0;stuckDoor=t;return -1;
+                }
+                if(!s.grounded)return -1;
+                if(retreat>0&&s.frame<retreat&&Math.Abs(origin-s.footX)<1.3f){
+                    var floor=nav.Here(s.footX,s.footY,.26f);
+                    float next=s.footX+(direction==R?-1:1)*.65f;
+                    if(floor!=null&&!floor.harm&&floor.Gap(next)<.03f){Why="create reach";return direction==L?R:L;}
+                }
+                if(retreat>0){
+                    Why="test reach after spacing";
+                    if((s.facing>0?R:L)!=direction)return direction;
+                    return Pulse(Attack,6);
+                }
+                if(!s.swapReady||String.IsNullOrEmpty(s.nextSkull))return -1;
+                Why="probe alternate weapon";return Pulse(Swap,8);
+            }
+        }
+        static readonly AttemptsAtWall approachTest=new AttemptsAtWall();
         static int ProbeContact(State s,int original){
+            int follow=approachTest.Follow(s);
+            if(follow>=0 && (original & (OK|Use|Cancel|Down))==0)return follow;
             int input=original&3;
             if(input==0||input==3||(original&~(L|R|Jump))!=0 || !s.cleared || s.combat || s.enemyCount==0 ||
                s.blocked||s.dialogue||s.hp<=0||s.evasion||s.enemyBoxes==null || s.enemyIds==null ||
@@ -74,6 +120,17 @@ namespace SkulGym {
                 if(visibility>quality){candidate=i;quality=visibility;}
             }
             if(candidate<0)return original;
+            int objectId=s.enemyIds[candidate];
+            if(contact.Exhausted(objectId)&&s.grounded&&t-idle>150 && s.frame>approachTest.waitUntil){
+                if(approachTest.id!=objectId||approachTest.room!=s.room)approachTest.tries=0;
+                approachTest.Start(s,objectId,input,s.enemies[candidate*13+4]);
+                bool change=++approachTest.tries%2==1 && !String.IsNullOrEmpty(s.nextSkull)&&s.swapReady;
+                approachTest.waitUntil=s.frame+(change?32:102);
+                if(!change)approachTest.retreat=s.frame+25;
+                nav.Forget();
+                int probe=approachTest.Follow(s);
+                if(probe>=0)return probe;
+            }
             int key=contact.Try(s.frame,s.enemyIds[candidate],s.enemies[candidate*13+4],quality,input,
                 s.facing==dir,!s.hasLooseHead&&s.skill1Ready,!s.hasLooseHead&&s.skill2Ready,
                 s.actionType=="BasicAttack"||s.actionType=="Skill"||s.actionType=="JumpAttack");

@@ -285,5 +285,194 @@
   }
  },
  "source": "5b3acb1aa945300d628699ab8c364775c599feaad65db523af0ac7263c68b15e",
- "scope": "商人永久解锁范围，排除 DLC、非掉落与无需解锁的物品。"
+ "scope": "商人永久解锁范围，排除 DLC、非掉落与无需解锁的物品。",
+ "mythology": {
+  "Item|AncientHelmet": {
+   "type": "Item",
+   "id": "AncientHelmet",
+   "label": "古代头盔",
+   "grade": "Rare"
+  },
+  "Item|BattlefieldCup": {
+   "type": "Item",
+   "id": "BattlefieldCup",
+   "label": "祝捷酒杯",
+   "grade": "Legendary"
+  },
+  "Item|BeltofPower": {
+   "type": "Item",
+   "id": "BeltofPower",
+   "label": "力量腰带",
+   "grade": "Rare"
+  },
+  "Item|Bottleoflake": {
+   "type": "Item",
+   "id": "Bottleoflake",
+   "label": "瓶中湖",
+   "grade": "Rare"
+  },
+  "Item|DarkClouds": {
+   "type": "Item",
+   "id": "DarkClouds",
+   "label": "风暴云团",
+   "grade": "Legendary"
+  },
+  "Item|DestroyingHand": {
+   "type": "Item",
+   "id": "DestroyingHand",
+   "label": "毁灭者之手",
+   "grade": "Rare"
+  },
+  "Item|EvilSwordoftheEnd": {
+   "type": "Item",
+   "id": "EvilSwordoftheEnd",
+   "label": "终结魔剑",
+   "grade": "Legendary"
+  },
+  "Item|GreatBowofTruth": {
+   "type": "Item",
+   "id": "GreatBowofTruth",
+   "label": "真理巨弓",
+   "grade": "Unique"
+  },
+  "Item|HolyGrailofGlory": {
+   "type": "Item",
+   "id": "HolyGrailofGlory",
+   "label": "荣耀圣杯",
+   "grade": "Unique"
+  },
+  "Item|InfantrySpear": {
+   "type": "Item",
+   "id": "InfantrySpear",
+   "label": "步兵之矛",
+   "grade": "Rare"
+  },
+  "Item|IronArmor": {
+   "type": "Item",
+   "id": "IronArmor",
+   "label": "钢铁铠甲",
+   "grade": "Unique"
+  },
+  "Item|Loyaltygenerator": {
+   "type": "Item",
+   "id": "Loyaltygenerator",
+   "label": "忠义令",
+   "grade": "Rare"
+  },
+  "Item|MagicBoots": {
+   "type": "Item",
+   "id": "MagicBoots",
+   "label": "魔法靴",
+   "grade": "Rare"
+  },
+  "Item|ManeofRedHorse": {
+   "type": "Item",
+   "id": "ManeofRedHorse",
+   "label": "赤兔鬃",
+   "grade": "Rare"
+  },
+  "Item|OliveTreeCudgel": {
+   "type": "Item",
+   "id": "OliveTreeCudgel",
+   "label": "橄榄树棍",
+   "grade": "Legendary"
+  },
+  "Item|ShoutingHorn": {
+   "type": "Item",
+   "id": "ShoutingHorn",
+   "label": "狂嗥之角",
+   "grade": "Rare"
+  },
+  "Item|StatueofaGiant": {
+   "type": "Item",
+   "id": "StatueofaGiant",
+   "label": "巨型雕像",
+   "grade": "Rare"
+  },
+  "Item|TheArtofWar": {
+   "type": "Item",
+   "id": "TheArtofWar",
+   "label": "兵法之简",
+   "grade": "Unique"
+  },
+  "Item|UnbreakablePride": {
+   "type": "Item",
+   "id": "UnbreakablePride",
+   "label": "不屈意志",
+   "grade": "Legendary"
+  },
+  "Item|WarriorsFightingSpirit": {
+   "type": "Item",
+   "id": "WarriorsFightingSpirit",
+   "label": "战士斗魂",
+   "grade": "Unique"
+  },
+  "Weapon|GuanYu": {
+   "type": "Weapon",
+   "id": "GuanYu",
+   "label": "校尉",
+   "grade": "Rare"
+  },
+  "Weapon|Hercules": {
+   "type": "Weapon",
+   "id": "Hercules",
+   "label": "苦行者",
+   "grade": "Unique"
+  },
+  "Weapon|KingArthur": {
+   "type": "Weapon",
+   "id": "KingArthur",
+   "label": "无名之王",
+   "grade": "Legendary"
+  },
+  "Weapon|Spartan": {
+   "type": "Weapon",
+   "id": "Spartan",
+   "label": "奴隶",
+   "grade": "Common"
+  },
+  "Weapon|Thor": {
+   "type": "Weapon",
+   "id": "Thor",
+   "label": "维京人",
+   "grade": "Common"
+  }
+ },
+ "groups": {
+  "Weapon|Thor": [
+   "Weapon|Thor",
+   "Item|DarkClouds",
+   "Item|IronArmor",
+   "Item|ShoutingHorn",
+   "Item|BeltofPower"
+  ],
+  "Weapon|GuanYu": [
+   "Weapon|GuanYu",
+   "Item|BattlefieldCup",
+   "Item|TheArtofWar",
+   "Item|ManeofRedHorse",
+   "Item|Loyaltygenerator"
+  ],
+  "Weapon|KingArthur": [
+   "Weapon|KingArthur",
+   "Item|EvilSwordoftheEnd",
+   "Item|HolyGrailofGlory",
+   "Item|Bottleoflake",
+   "Item|MagicBoots"
+  ],
+  "Weapon|Spartan": [
+   "Weapon|Spartan",
+   "Item|UnbreakablePride",
+   "Item|WarriorsFightingSpirit",
+   "Item|AncientHelmet",
+   "Item|InfantrySpear"
+  ],
+  "Weapon|Hercules": [
+   "Weapon|Hercules",
+   "Item|OliveTreeCudgel",
+   "Item|GreatBowofTruth",
+   "Item|StatueofaGiant",
+   "Item|DestroyingHand"
+  ]
+ }
 }

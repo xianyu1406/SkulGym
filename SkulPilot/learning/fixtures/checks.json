@@ -1,0 +1,42 @@
+{
+ "risk.jsonl": {
+  "lines": 336,
+  "digest": "8ddf6e6eeb9dfad87cf0775ad936e4ca4bc2cd1174115dcb526e40992d371b0d"
+ },
+ "forecast.jsonl": {
+  "lines": 250,
+  "digest": "e77634f9a3b293726fefa02dc97347266976cf08fe09b89ea5721de7fdc57ece"
+ },
+ "shelves.jsonl": {
+  "lines": 1226,
+  "digest": "9c9ccc54f077473e9d1b9354a3758bc03a262fbbf0f3a07dfe66f0b4dce5691f"
+ },
+ "offers.tsv": {
+  "lines": 64,
+  "digest": "74d1fc4ac83b7c6f382c5db238148e411ca54ac325dcd10dba9b854d8c02a183"
+ },
+ "inscriptions.tsv": {
+  "lines": 37,
+  "digest": "4d4f68112beaa53b9821663cf93dddac9b0178fa1293d17147c4a551dc488354"
+ },
+ "travel.jsonl": {
+  "lines": 336,
+  "digest": "b99d4fb933f208a993fc9fdcca91bf06f233a648992607626fdcfcce55d7f7a5"
+ },
+ "rolecheck.jsonl": {
+  "lines": 624,
+  "digest": "0345c46277f529f196181adb0a965675644b4ffef090d48d3aaf3ef8b738c209"
+ },
+ "samples.jsonl": {
+  "lines": 85798,
+  "digest": "aecf88ee96471eab366eb52bde2ee167c58025485e1342c07418519f4d9c4a86"
+ },
+ "equipment.jsonl": {
+  "lines": 4051,
+  "digest": "160b2bf538844f2a618eb92cf8107110227c3c845073d14967f68f17f7320b82"
+ },
+ "rotations.jsonl": {
+  "lines": 208,
+  "digest": "c427346a5c29afbf00aa8f142b25bb34493eb5eeba8cc67aba5e066c31b6af80"
+ }
+}

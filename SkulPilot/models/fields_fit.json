@@ -1,0 +1,291 @@
+{
+ "train": [
+  "d041",
+  "d043",
+  "d046",
+  "d052",
+  "d057",
+  "d058",
+  "d059",
+  "d061",
+  "d062",
+  "d064",
+  "d065",
+  "n029",
+  "n031",
+  "n032",
+  "pp02",
+  "pp03",
+  "pp05",
+  "pp06",
+  "pp07",
+  "pp09",
+  "pp10",
+  "pp12",
+  "pp15",
+  "pp18",
+  "pp21",
+  "pp24",
+  "pp25",
+  "pp26",
+  "pp27",
+  "pp28",
+  "pp29",
+  "pp30",
+  "pp31",
+  "pp32",
+  "pp33",
+  "pp34",
+  "pp35",
+  "pp36",
+  "pp37"
+ ],
+ "seeds": [
+  136518,
+  152600,
+  174820,
+  182210,
+  184827,
+  291837,
+  352746,
+  413452,
+  639133,
+  658244,
+  1907611,
+  21457283,
+  113471976,
+  314712512,
+  424470419,
+  725864200,
+  1039644167,
+  1073931147,
+  1099836166,
+  1656899361,
+  1685783122
+ ],
+ "details": {
+  "AdventurerHero_Conversation|Explosion_Loop": {
+   "samples": 5,
+   "episodes": 2,
+   "consistency": 0.625,
+   "cost": 0.0063,
+   "longest": 12,
+   "median_hit": 0.0,
+   "mean_regen": 0.00376
+  },
+  "AdventurerHero|Explosion_Loop": {
+   "samples": 11,
+   "episodes": 3,
+   "consistency": 0.7333,
+   "cost": 0.0188,
+   "longest": 12,
+   "median_hit": 0.0,
+   "mean_regen": 0.00602
+  },
+  "AdventurerWarrior|1Shield_Ready": {
+   "samples": 44,
+   "episodes": 11,
+   "consistency": 0.5366,
+   "cost": 0.0001,
+   "longest": 53,
+   "median_hit": 0.0,
+   "mean_regen": 3e-05
+  },
+  "AdventurerWarrior|2Shield_Ready": {
+   "samples": 79,
+   "episodes": 11,
+   "consistency": 0.9634,
+   "cost": 0.0114,
+   "longest": 12,
+   "median_hit": 0.0,
+   "mean_regen": 0.00461
+  },
+  "Dark|RushA": {
+   "samples": 44,
+   "episodes": 12,
+   "consistency": 1.0,
+   "cost": 0.0085,
+   "longest": 12,
+   "median_hit": 0.0,
+   "mean_regen": 0.0
+  },
+  "Dark|RushB": {
+   "samples": 44,
+   "episodes": 12,
+   "consistency": 1.0,
+   "cost": 0.005,
+   "longest": 53,
+   "median_hit": 0.0,
+   "mean_regen": 0.0
+  },
+  "First Hero Phase 3|Headbutt_Ready": {
+   "samples": 4,
+   "episodes": 3,
+   "consistency": 1.0,
+   "cost": 0.0,
+   "longest": 12,
+   "median_hit": 0.0,
+   "mean_regen": 0.0
+  },
+  "First Hero Phase Dark (Sound)|Grab_Attack": {
+   "samples": 25,
+   "episodes": 17,
+   "consistency": 0.5952,
+   "cost": 0.1865,
+   "longest": 181,
+   "median_hit": 0.0,
+   "mean_regen": 0.07211,
+   "drag": 0.06233
+  },
+  "First Hero Phase Dark (Sound)|Grab_Grab": {
+   "samples": 11,
+   "episodes": 9,
+   "consistency": 0.3235,
+   "cost": 0.2262,
+   "longest": 63,
+   "median_hit": 0.0,
+   "mean_regen": 0.09993,
+   "drag": 0.0
+  },
+  "First Hero Phase Dark (Sound)|Grab_Grab_Loop": {
+   "samples": 12,
+   "episodes": 10,
+   "consistency": 0.3529,
+   "cost": 0.2421,
+   "longest": 81,
+   "median_hit": 0.0769,
+   "mean_regen": 0.08329,
+   "drag": 0.0
+  },
+  "First Hero Phase Dark (Sound)|Grab_Throwing": {
+   "samples": 11,
+   "episodes": 9,
+   "consistency": 0.3438,
+   "cost": 0.0089,
+   "longest": 124,
+   "median_hit": 0.0,
+   "mean_regen": 0.0
+  },
+  "First Hero Phase Dark (Sound)|Idle_Wall": {
+   "samples": 4,
+   "episodes": 3,
+   "consistency": 1.0,
+   "cost": 0.0394,
+   "longest": 30,
+   "median_hit": 0.0641,
+   "mean_regen": 0.0,
+   "drag": 0.0
+  },
+  "FirstHero (1 Phase)|Landing_Land": {
+   "samples": 237,
+   "episodes": 24,
+   "consistency": 1.0,
+   "cost": 0.0101,
+   "longest": 12,
+   "median_hit": 0.0,
+   "mean_regen": 0.0
+  },
+  "FirstHero (1 Phase)|Rush": {
+   "samples": 53,
+   "episodes": 24,
+   "consistency": 0.9815,
+   "cost": 0.2004,
+   "longest": 92,
+   "median_hit": 0.1667,
+   "mean_regen": 0.0,
+   "drag": 0.0
+  },
+  "FirstHero - 1 phase|Landing_Land": {
+   "samples": 8,
+   "episodes": 3,
+   "consistency": 1.0,
+   "cost": 0.0017,
+   "longest": 12,
+   "median_hit": 0.0,
+   "mean_regen": 0.0
+  },
+  "FirstHero - 1 phase|Rush": {
+   "samples": 3,
+   "episodes": 2,
+   "consistency": 1.0,
+   "cost": 0.0714,
+   "longest": 92,
+   "median_hit": 0.211,
+   "mean_regen": 0.0,
+   "drag": 0.0
+  },
+  "LongHair|RushA": {
+   "samples": 6,
+   "episodes": 4,
+   "consistency": 1.0,
+   "cost": 0.0013,
+   "longest": 12,
+   "median_hit": 0.0,
+   "mean_regen": 3e-05
+  },
+  "LongHair|RushB": {
+   "samples": 4,
+   "episodes": 3,
+   "consistency": 0.8,
+   "cost": 0.0,
+   "longest": 12,
+   "median_hit": 0.0,
+   "mean_regen": 2e-05
+  },
+  "LongHair|RushC": {
+   "samples": 5,
+   "episodes": 3,
+   "consistency": 1.0,
+   "cost": 0.0131,
+   "longest": 26,
+   "median_hit": 0.0,
+   "mean_regen": 2e-05
+  },
+  "ShortHair|RushA": {
+   "samples": 7,
+   "episodes": 4,
+   "consistency": 0.7778,
+   "cost": 0.0071,
+   "longest": 12,
+   "median_hit": 0.0152,
+   "mean_regen": 0.0
+  },
+  "ShortHair|RushB": {
+   "samples": 9,
+   "episodes": 6,
+   "consistency": 1.0,
+   "cost": 0.01,
+   "longest": 45,
+   "median_hit": 0.017,
+   "mean_regen": 0.0
+  },
+  "ShortHair|RushC": {
+   "samples": 9,
+   "episodes": 6,
+   "consistency": 1.0,
+   "cost": 0.0158,
+   "longest": 73,
+   "median_hit": 0.0,
+   "mean_regen": 1e-05
+  },
+  "Veteran Hero|AttackB": {
+   "samples": 35,
+   "episodes": 9,
+   "consistency": 0.6731,
+   "cost": 0.009,
+   "longest": 12,
+   "median_hit": 0.0,
+   "mean_regen": 0.0
+  },
+  "Veteran Hero|Explosion_Loop": {
+   "samples": 18,
+   "episodes": 9,
+   "consistency": 0.45,
+   "cost": 0.0845,
+   "longest": 146,
+   "median_hit": 0.1226,
+   "mean_regen": 0.0,
+   "drag": 0.0
+  }
+ }
+}

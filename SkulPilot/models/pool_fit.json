@@ -1,0 +1,1271 @@
+{
+ "real_source_runs": {
+  "d012": "57d2a97ccd4e583e23f443ec11d9d8d57d6f6ff98df731673f08a222190045b0",
+  "d013": "20d40c64f8aee52c4ae23146aafa7313bc14997739a08e33f7299235e0f5b997",
+  "d014": "dd0aa702d553c32cadf42950ab62a5c4e30c6beff24296917a9d350cc1bcf71d",
+  "d015": "297e6d574b5282c366a4d48708d6c273aa2d316138af81817a5dbd0830b3f685",
+  "d016": "13bc54713fbfcf623b167c8cb18bd44f823812a29bfc6504500bdee4ee2f7b81",
+  "d017": "5e7784627e47e81c0d0530d52af2cf86fe25c63a87bfda65d28b7475d3a40f2f",
+  "d018": "168654e9f71648d7b1c897b221b5a3816345b3d57c40032afbbc3a583250a697",
+  "d019": "7c127a815fe1fb70d9b0bb73f7bed7bc61610087e30efebfcc75f0c9beb10d8a",
+  "d020": "4ee7f7a6ea7afa279804d8310d96f7f766a8c17d90d513fb89692319bb31a124",
+  "d021": "c14073850c8f0444dc3f26ed6299f6b65417864adb3857b1e2805cba0bfbdd2a",
+  "d022": "d876968a727cc5fbe911f8b956ad4f608b7d0b9995f995f686ec38bb289e12d5",
+  "d023": "8615bb2185711bd461d9ab530cd0954b3e14651902a0a026e5bf834db0e8b029",
+  "d024": "ce1e493dec4cdded9e5f81a9008a640979cbfb2dfe305b21fb011f7b13b2b6b9",
+  "d025": "bbb11f11a50290d7f366cc3982275a635d22ad8ef060d6796b571e5c96d410d1",
+  "d026": "0be2c5ddf2fca0226881172a606b6c428e434de8cf28561ae4cb6ea777e857c1",
+  "d027": "46cbe2d94ab6e984fc76dd2a79ef166a7adfe73f5c30967bf70a8f5816ef0299",
+  "d028": "111452e234bd6915337c458e4684e27886ae0c313c95f2799ee70c06263486a0",
+  "d029": "7847a13b2d8e5e671012513c39a0fbebe8f42de78e4f3db36da0b79b4eb0e636",
+  "d031": "2af9a6d9f9f7f4d308eb3f3760bbd904f205c8ae867ca5206d5b28ffe5b16b5b",
+  "d032": "e589355c2b6d2e0b67edee2e5cf772e5c1e5584ed08797d65f295b3075d03111",
+  "d033": "41fd4c6d33a945ea830859ac4cf4b3faf6ee2caa89ccf1d819123dd8585d9052",
+  "d034": "5512284d85452a9d72bb9139d25b36ccb434e50eddd28266c0597233401ca518",
+  "d035": "d565711d402dd5a25b2ef382507e2860063b01f5218d36bc55fc228d7b8ef5fb",
+  "d036": "6c0e899a475b8cafc67bfdf67e39bfc50a2132d988a6cc702526706c50f40b4a",
+  "d037": "39eeb7c14f8189cf8fca6e475b031b3a3cfcbe5f778cb79daf0a6cb569a8cb2c",
+  "d038": "7faba0a2b2e837ee13ee425c33bb57dccdc1286c3c1c0d892129d3a3116b7857",
+  "d039": "0a7bace624aa899264737816a873b197cfc1323fff61dfa87d03f6a64b183967",
+  "d040": "7f1bd4fc4b01efb49e2ba3e0afbc473b0ad6ca5158eeda2957008e1b449094a5",
+  "d041": "01d5fcd6c5dc719b1ca9429dd70c78b488b4d4cdaa0b81bba6aabda20882356c",
+  "d042": "a5c95a1c959ff348264b4181b465efeb2c1b8a5f832ecce8814d91de1a6fb772",
+  "d043": "d75d06253084ea5e64b36b2742f5a3e73cd49374085ef22739e74990eca8ec1d",
+  "d044": "d113a380c2347337608946fb2f9c2072d219a1ca2b0cc1d970e8966a33371799",
+  "d045": "a46a4bcb72d18d46b337b15448dadf9af926c32a98477dbf10f6e0283db51ed5",
+  "d046": "e98209d4ac06bc6bbc33f366c08eda463fd68152669eef6eb3a6401032ae317c",
+  "d047": "dd61e083b80bc6125a4f2a49bdeff80a4806469ab25b0261a32b483e180e0efa",
+  "d048": "f8578320f20e8c7a80a2b079ba4d713cfc396e6fcb72c1f026a3dad54da141ce",
+  "d049": "9f91099a1e39dc16191c26e69c8b8d236508649525b57c3b784762c0fec5dc26",
+  "d050": "712fd488fb464ab820a5ad30546eb6deccfd1a7d0e1c85de5a176a77ac348540",
+  "d051": "8520f8cb221ceda8ca8f8db9123db877ee55f78a6f7881eda09801402262c790",
+  "d052": "481631d5dee1e6a4c0ea51658cf069092f9379f84bb1e0397bf5691262029c08",
+  "d053": "5507a5bbb768b6322f667273d813d02aec5f0904718e0dfbde3ba31b464bbb5a",
+  "d054": "ef06b23abb4d4e59ab1464b03e0bd10f63fb821f7bf5ac08477f17ce05f17f95",
+  "d055": "9e8c47fd976ce85e2366f94495aff9198528d2af96aa7c176da928d0f11b5255",
+  "d056": "e5a7c6aa171a40e9cb3cad0218311677ef2db8d6d7fd704c1d3b5254f0d704f6",
+  "d057": "4a66500cf5357e392ae8b84c3414b4aada63cd7feb4bd2ed08aa8b31119a9793",
+  "d058": "a4f91ccd5f414b35932020a379ebef0c6c977d33b90e2b853b219497e4723ca3",
+  "d059": "5e40f75257e0c5b8f161002e88f7894da226ca60abd731717040def28718fa2e",
+  "d060": "318d2c96320b779278f890453ce9a06dfd71030af7546458b2328875ad9ca100",
+  "d061": "d23344469b4fef7a30aca2f1613349d46e26d159aeb3777b94ff10c1ff659dbf",
+  "d062": "e78a21f39dc991848cdb3485e94579ed86bcaef58975b3173cf2f71e336dbe40",
+  "d063": "6377ff0bf562fa22a422d6d9c65316ccdfa8996b8df740536db2fd8593a7ab5e",
+  "d064": "c8661b32fad1b4a40fc473a5822f45821d02c689040e097890e481c194ee4ba0",
+  "d065": "ec4cc8ddbacc5d6ad9e070e778a25d19619c7a5444cfafdf9e5b723d36454c33",
+  "d066": "b1e4a01ead70cb7edfee302606995de568cc92fbebefb1c95ec3795db10bc1d9",
+  "d067": "dd1c5c44cfdbcfdcc577d8eb7be75791b19b932b88dd410ce1cd3ac8b6a5b61f",
+  "d068": "3a2b2541da731e86fddbdf634ffa3313e92de01483401f27ee5925252728986a",
+  "d069": "2c0b039329aa6cdce7118fcaed69072c2d73219f23c83eadb3fdb7ab843f86e2",
+  "d070": "cd684d01f929b0851708bc18d604e3d2d4b3658522a53fb1da5a0b14ca3fbb99",
+  "d071": "5125d013d675a4f718964d7f8d89eb7b78d35381d9ab76e282bd9faeaea0c823",
+  "d072": "6f2451c7071572dbce33dd406e1e000710f7fa7e4b8dc4f262715e2698510077",
+  "d073": "0524f45cd7281033f25d9f7f3ce27fe2daef8b38a2962ad04a422b5e634583e3",
+  "d074": "beb98c75487407193b9bb0c14178ad560101806e21b1863dfa9ccba06011410b",
+  "d075": "798265f7660ff9e087ad2d51ef1eafe33214bf12ea7a1e20e5bc732334b5b340",
+  "d076": "048eb550ac555492396b5e2959a4d009e57c6efe24b55d5784310b978a9a21a3",
+  "d077": "6f242d89067ed2f1e125d0f8b22d208935651d5d7187429949e8457cdbccf6ec",
+  "d078": "249febe494f5f109130049b53aebcf10bc1d203caaaa690c997cd9de533b7ebd",
+  "d079": "c269a7c0fccc0da5c60f2f663e29fd36dacbf6e401a1a85aaf3604aa4aa789fc",
+  "d080": "75abb09c11336d76847e25464f0ebd6da3d1199f322de4f53cf66fa37309cc7e",
+  "d081": "dcdac18a6134b9f4e66a2db71e0eebad9fa731abce1e362d13f5ef238399f159",
+  "d082": "098331818949be861248395a95c5487bb2b4db0d913958724de6d8ebe601c1e1",
+  "d083": "d2ca99b006d633d7f0a8936ba05028dabf996cf72c9322b1f60b901263f11c31",
+  "d084": "7941566b33eef0b871dcc767d84d939a8b1eaae1b9996c1688ad080be86f1d14",
+  "d085": "5e1eba9a7efb9c916b727036e4cd340cfa94a7fbdba8c9308e26bec481d6c021",
+  "d086": "8515140bf465ad9b1e37697d7901d040d12d3fa94b94971ac48201e83456ce94",
+  "d087": "b7757bc7af526df5abd45de577cdd155a15a1abed055a3815f126a553d0d4671",
+  "d088": "639a74f78712b00cba9a4f71a36f1081ed53cb633887a0f93cbc8853b15d920b",
+  "d089": "7b2367525249b2044fed1554cb646ea68cb69a3707dfef8ec8ae8a8d2688ce0a",
+  "d090": "fff232e4266d84b9d942b256363781f539f559e73878df5312737c19cc48a7f6",
+  "n008": "aeddaafa6c47b8c1ebb7e81679bdd0659e34086554b338292985b75d0dcacedd",
+  "n009": "8d4bd63521cd2d9fad5a59487276f0ea6e8475174c983aed31d9f198249c3b03",
+  "n010": "304079b1d17d13af0b1c1a4bd15b7a0a2da686e5c7cad3d8d0f0a84a28b23fae",
+  "n011": "fffdb74d9297603c41e13cc9dd03ed93b50a293834a42b1d505c9ec1a6535b14",
+  "n012": "9f5d77a08e9e1fa86209e7a4efd56ea007f1ea618dfe23268c69c3d03ea75671",
+  "n013": "12ad32d1449f23311c55e8519d35f591606802ea422db34daf05edde6786377b",
+  "n014": "1ce10baee24cb2105a839b4b0a55d332fac7159e8d1f4e7b93965bbc6cd699c2",
+  "n015": "1ada7770b028f13938e58b22c24db1eb16ed43696a4d33019c0a8efc14a9b5bd",
+  "n016": "4e3fd8239ea15c904937ebb55d4f43ffd11db79fe51ab5bc32baee903149124d",
+  "n017": "8edfc411af98b8139b0b417eb3d9edf435c4ad604d17ade4bb87fd47dcaa5d6f",
+  "n018": "29ca3a9f23e0d72630446ce7e5a794da255657dae0891b9b068496f74d170866",
+  "n020": "e490e1ab9fe48343b94b31600ee41768bccc8ef7a9422e92845d082ab487fdf8",
+  "n021": "08ee3523233d9079d19409880148ba8967aafb2c0b066cf64dac13baa44e3d46",
+  "n022": "e2aa9ca013afe3f5a3aef4835ed9711950c8524b6270404ef7ad076d7479f410",
+  "n023": "674e8229b8cf3171c961668622ed894a1651acde8c294aef9cc3b6d18230ea24",
+  "n024": "906949810be9e987154cd9ab7ca2e7a3802b82941bc16629220d0fc1698dd0e1",
+  "n025": "7cf87014e2a0e7f7daac5acfb589bd1f7005bbdb763124973b469afd0a5ed795",
+  "n026": "7a12e035ef4a9d23934f4297a3b3a23e281a85dbc7ee1299fbf046d151dce3d3",
+  "n027": "3ae935a13e2fd21e28a965d86f8fc26cced1fe767f6f0292a46108a690587105",
+  "n028": "77447fadebce19b28a1d8b838e7de96c6a14f5253fdcf66fa240dbaae5d40521",
+  "n029": "ecaff6faae4b1f7c1f90f06ac13d641202a56896cb5e5457b334ed461c650db3",
+  "n030": "92c348efad57f7d247183b8b2d4f9fa0576fa82d5200a3c823548f7861502a8f",
+  "n031": "354e649c4770e676571dd5fd6b03b8e110e2b7492d959cc064087b0c19b385d1",
+  "n032": "bc2c33becc050f6ae0d23d0bb5e5828fbc708d233b0bfad1b0d95249520f2fee",
+  "pairs01-01": "31bcab0e1ad3ef8b5625736120abc8d9f7f3dff908f5698d753aa469ac631501",
+  "pairs01-02": "4b0463972b42d6c42d7949ed162d1a7fc6fd7a016abba8ccf895f06212d0d07c",
+  "pairs01-03": "4b8c740ba3e75ed2c54c47faadc5b3a52326c81e15b8a90f1ded824d1de68bea",
+  "pairs01-04": "50c4ff56726216b00b05450b11b0987cd4eeef8503cdc33924de01183f79fe51",
+  "pairs01-05": "a23a9abb208e2539bb3b83bef6f4cda8b7caf4e3d3aa2b562ed561c4cec4d973",
+  "pairs01-06": "437823611a29f9ed1402b9b641158f9df961fb083a67e38115212b9cd9d7b1be"
+ },
+ "historical_loadouts": 611,
+ "catalog": 163,
+ "eligible": 194,
+ "tiers": {
+  "Rare": 97,
+  "Unique": 60,
+  "Common": 18,
+  "Legendary": 19
+ },
+ "contexts": 166,
+ "groups": {
+  "(0, 'hybrid')": 67,
+  "(1, 'hybrid')": 118,
+  "(2, 'hybrid')": 323,
+  "(2, 'magic')": 260,
+  "(1, 'physical')": 28,
+  "(2, 'physical')": 279,
+  "(0, 'physical')": 8,
+  "(1, 'magic')": 63,
+  "(0, 'magic')": 6,
+  "(0, 'solo')": 28,
+  "(1, 'solo')": 35,
+  "(2, 'solo')": 52
+ },
+ "sha256": "566d5dd1e8988b5bf574e38875a35b2eccfba191c74ba76467dbe8bfbd49641e",
+ "seeds": [
+  21457283,
+  58684438,
+  66851268,
+  76192548,
+  88199757,
+  144302699,
+  211897042,
+  229563335,
+  264023512,
+  275914193,
+  327028578,
+  358558625,
+  423018437,
+  424470419,
+  476222934,
+  543720193,
+  725864200,
+  799394577,
+  858924745,
+  929624316,
+  942378502,
+  943058236,
+  1039644167,
+  1073931147,
+  1099836166,
+  1113074727,
+  1139413352,
+  1263758721,
+  1338110709,
+  1410114661,
+  1412607165,
+  1545022108,
+  1585897942,
+  1597823962,
+  1639111600,
+  1656899361,
+  1685783122,
+  1773021947,
+  1825189980,
+  1868429888,
+  1870074102
+ ],
+ "samples": "by slot count and measured magic share, round-robin seeds",
+ "identity": {
+  "11thFingerOfThunderbolt": {
+   "weight": 3072,
+   "forms": 1,
+   "offers": 69
+  },
+  "AbandonedWeddingRing": {
+   "weight": 4352,
+   "forms": 1,
+   "offers": 80
+  },
+  "AbyssVirus": {
+   "weight": 3072,
+   "forms": 1,
+   "offers": 53
+  },
+  "Afterimage": {
+   "weight": 3072,
+   "forms": 1,
+   "offers": 44
+  },
+  "Aftermath": {
+   "weight": 2816,
+   "forms": 1,
+   "offers": 59
+  },
+  "AncestorsBracelet": {
+   "weight": 2816,
+   "forms": 1,
+   "offers": 49
+  },
+  "AncientCenser": {
+   "weight": 3328,
+   "forms": 1,
+   "offers": 81
+  },
+  "ApproachingDeath": {
+   "weight": 2304,
+   "forms": 1,
+   "offers": 18
+  },
+  "ArchbishopsBible": {
+   "weight": 1792,
+   "forms": 1,
+   "offers": 12
+  },
+  "ArchitectsBreastplate": {
+   "weight": 2560,
+   "forms": 1,
+   "offers": 45
+  },
+  "ArcticSteelBoots": {
+   "weight": 3072,
+   "forms": 1,
+   "offers": 61
+  },
+  "AssassinationDagger": {
+   "weight": 2816,
+   "forms": 1,
+   "offers": 61
+  },
+  "AttendantsNecklace": {
+   "weight": 3072,
+   "forms": 1,
+   "offers": 44
+  },
+  "AttendantsPauldron": {
+   "weight": 3328,
+   "forms": 1,
+   "offers": 55
+  },
+  "BasicCarleonArmor": {
+   "weight": 3840,
+   "forms": 1,
+   "offers": 93
+  },
+  "BasicCarleonBow": {
+   "weight": 4096,
+   "forms": 1,
+   "offers": 131
+  },
+  "BasicCarleonStaff": {
+   "weight": 4096,
+   "forms": 1,
+   "offers": 114
+  },
+  "BasicCarleonSword": {
+   "weight": 4096,
+   "forms": 1,
+   "offers": 94
+  },
+  "BeakOfRaptor": {
+   "weight": 3328,
+   "forms": 1,
+   "offers": 60
+  },
+  "BerserkersGlove": {
+   "weight": 3072,
+   "forms": 1,
+   "offers": 60
+  },
+  "BloodEatingSword": {
+   "weight": 2560,
+   "forms": 1,
+   "offers": 47
+  },
+  "BoneOfBrave": {
+   "weight": 2304,
+   "forms": 1,
+   "offers": 16
+  },
+  "BoneOfMana": {
+   "weight": 2560,
+   "forms": 1,
+   "offers": 34
+  },
+  "BoneOfSpeed": {
+   "weight": 2816,
+   "forms": 1,
+   "offers": 42
+  },
+  "BoneSandglass": {
+   "weight": 3072,
+   "forms": 1,
+   "offers": 51
+  },
+  "BranchesOfDestruction": {
+   "weight": 1536,
+   "forms": 1,
+   "offers": 14
+  },
+  "BrokenDagger": {
+   "weight": 4352,
+   "forms": 1,
+   "offers": 104
+  },
+  "BrokenManaEngine": {
+   "weight": 3328,
+   "forms": 1,
+   "offers": 75
+  },
+  "BurningScripture": {
+   "weight": 3072,
+   "forms": 1,
+   "offers": 63
+  },
+  "CavalryDecoration": {
+   "weight": 3328,
+   "forms": 1,
+   "offers": 61
+  },
+  "ChestOfFlames": {
+   "weight": 2816,
+   "forms": 1,
+   "offers": 43
+  },
+  "ChimerasFang": {
+   "weight": 1536,
+   "forms": 1,
+   "offers": 8
+  },
+  "ClericsCrossStaff": {
+   "weight": 2816,
+   "forms": 1,
+   "offers": 37
+  },
+  "ClericsVeil": {
+   "weight": 3328,
+   "forms": 1,
+   "offers": 48
+  },
+  "CoinOfExtinction": {
+   "weight": 1536,
+   "forms": 1,
+   "offers": 15
+  },
+  "ContaminatedCore": {
+   "weight": 1536,
+   "forms": 1,
+   "offers": 7
+  },
+  "CowardMarksmansBow": {
+   "weight": 2304,
+   "forms": 1,
+   "offers": 24
+  },
+  "CowardlyCloak": {
+   "weight": 3072,
+   "forms": 1,
+   "offers": 63
+  },
+  "CrownOfThorns": {
+   "weight": 1792,
+   "forms": 1,
+   "offers": 19
+  },
+  "CupOfLonging": {
+   "weight": 1280,
+   "forms": 1,
+   "offers": 8
+  },
+  "CursedLiveEmbers": {
+   "weight": 2048,
+   "forms": 1,
+   "offers": 22
+  },
+  "DarkPriestsRobes": {
+   "weight": 2816,
+   "forms": 1,
+   "offers": 44
+  },
+  "DeathShadowSpirit": {
+   "weight": 4096,
+   "forms": 1,
+   "offers": 126
+  },
+  "DecadenceSword": {
+   "weight": 1280,
+   "forms": 1,
+   "offers": 6
+  },
+  "DecayedHeart": {
+   "weight": 3328,
+   "forms": 1,
+   "offers": 47
+  },
+  "Deicide": {
+   "weight": 1792,
+   "forms": 1,
+   "offers": 20
+  },
+  "Desair": {
+   "weight": 1280,
+   "forms": 1,
+   "offers": 9
+  },
+  "DespairAndPain": {
+   "weight": 2304,
+   "forms": 1,
+   "offers": 26
+  },
+  "DeterminationOfKnight": {
+   "weight": 2816,
+   "forms": 1,
+   "offers": 45
+  },
+  "DimLightDarkQuartz": {
+   "weight": 2560,
+   "forms": 1,
+   "offers": 28
+  },
+  "DioriteHeadband": {
+   "weight": 2304,
+   "forms": 1,
+   "offers": 36
+  },
+  "DisposableSyringe": {
+   "weight": 3072,
+   "forms": 1,
+   "offers": 47
+  },
+  "ElderEntsGratitude_2": {
+   "weight": 1280,
+   "forms": 1,
+   "offers": 6
+  },
+  "ElderEntsGratitude": {
+   "weight": 3584,
+   "forms": 1,
+   "offers": 73
+  },
+  "ExecutionAxe": {
+   "weight": 3072,
+   "forms": 1,
+   "offers": 49
+  },
+  "FightersBelt": {
+   "weight": 3328,
+   "forms": 1,
+   "offers": 55
+  },
+  "FightersKnuckle": {
+   "weight": 3584,
+   "forms": 1,
+   "offers": 69
+  },
+  "FragmentsOfSunWagon": {
+   "weight": 3584,
+   "forms": 1,
+   "offers": 71
+  },
+  "FrostWitchsStaff": {
+   "weight": 2304,
+   "forms": 1,
+   "offers": 31
+  },
+  "GiantAxe": {
+   "weight": 3072,
+   "forms": 1,
+   "offers": 76
+  },
+  "GlacierBreaker": {
+   "weight": 1792,
+   "forms": 1,
+   "offers": 15
+  },
+  "GnomeEarthSpirit": {
+   "weight": 3328,
+   "forms": 1,
+   "offers": 52
+  },
+  "GoldenIncenseBurner": {
+   "weight": 3072,
+   "forms": 1,
+   "offers": 35
+  },
+  "GoldenManeRapier": {
+   "weight": 1792,
+   "forms": 1,
+   "offers": 11
+  },
+  "GoldenSword": {
+   "weight": 2560,
+   "forms": 1,
+   "offers": 31
+  },
+  "GoldenWand": {
+   "weight": 3328,
+   "forms": 1,
+   "offers": 47
+  },
+  "GoldenWhip": {
+   "weight": 3328,
+   "forms": 1,
+   "offers": 54
+  },
+  "GraceOfLeonia": {
+   "weight": 1280,
+   "forms": 1,
+   "offers": 7
+  },
+  "GreatHerosArmor": {
+   "weight": 2048,
+   "forms": 1,
+   "offers": 16
+  },
+  "GrowingWill": {
+   "weight": 3072,
+   "forms": 1,
+   "offers": 53
+  },
+  "GunpowderArrow": {
+   "weight": 2048,
+   "forms": 1,
+   "offers": 28
+  },
+  "GunpowderSword": {
+   "weight": 2560,
+   "forms": 1,
+   "offers": 37
+  },
+  "HandOfGlory": {
+   "weight": 768,
+   "forms": 1,
+   "offers": 1
+  },
+  "HatredStone": {
+   "weight": 4352,
+   "forms": 1,
+   "offers": 97
+  },
+  "HeartOfNaias": {
+   "weight": 3072,
+   "forms": 1,
+   "offers": 54
+  },
+  "HerosGlove": {
+   "weight": 3328,
+   "forms": 1,
+   "offers": 67
+  },
+  "HerosHolySword": {
+   "weight": 2816,
+   "forms": 1,
+   "offers": 48
+  },
+  "HextechBooster": {
+   "weight": 3072,
+   "forms": 1,
+   "offers": 46
+  },
+  "HextechCirculator": {
+   "weight": 2560,
+   "forms": 1,
+   "offers": 28
+  },
+  "HextechCogwheel": {
+   "weight": 4352,
+   "forms": 1,
+   "offers": 134
+  },
+  "HextechDagger": {
+   "weight": 2816,
+   "forms": 1,
+   "offers": 39
+  },
+  "HiddenDagger": {
+   "weight": 3072,
+   "forms": 1,
+   "offers": 49
+  },
+  "HolyFootsteps": {
+   "weight": 3328,
+   "forms": 1,
+   "offers": 54
+  },
+  "HopeCutter": {
+   "weight": 2048,
+   "forms": 1,
+   "offers": 26
+  },
+  "HowlingEgg": {
+   "weight": 1536,
+   "forms": 1,
+   "offers": 21
+  },
+  "HuntersBoot": {
+   "weight": 3328,
+   "forms": 1,
+   "offers": 62
+  },
+  "HuntersWoodenLongbow": {
+   "weight": 2560,
+   "forms": 1,
+   "offers": 35
+  },
+  "IceScalePauldron": {
+   "weight": 2816,
+   "forms": 1,
+   "offers": 54
+  },
+  "IdolOfTheForgotten": {
+   "weight": 1792,
+   "forms": 1,
+   "offers": 30
+  },
+  "InfinityBone": {
+   "weight": 2304,
+   "forms": 1,
+   "offers": 18
+  },
+  "IrresistibleSuggestion": {
+   "weight": 1536,
+   "forms": 1,
+   "offers": 10
+  },
+  "JagamonsThorn": {
+   "weight": 2816,
+   "forms": 1,
+   "offers": 35
+  },
+  "JennysChainScythe": {
+   "weight": 2816,
+   "forms": 1,
+   "offers": 40
+  },
+  "JusticeServed": {
+   "weight": 3328,
+   "forms": 1,
+   "offers": 57
+  },
+  "KendoStick": {
+   "weight": 4096,
+   "forms": 1,
+   "offers": 97
+  },
+  "LughLightSpirit": {
+   "weight": 2304,
+   "forms": 1,
+   "offers": 28
+  },
+  "LuxuryMug": {
+   "weight": 1024,
+   "forms": 1,
+   "offers": 4
+  },
+  "MadHarpoon": {
+   "weight": 1024,
+   "forms": 1,
+   "offers": 5
+  },
+  "MagesManaBracelet": {
+   "weight": 2560,
+   "forms": 1,
+   "offers": 38
+  },
+  "MagesNecklace": {
+   "weight": 2560,
+   "forms": 1,
+   "offers": 33
+  },
+  "MagicalChoker": {
+   "weight": 3072,
+   "forms": 1,
+   "offers": 57
+  },
+  "MagicalDarkTreasure": {
+   "weight": 3328,
+   "forms": 1,
+   "offers": 54
+  },
+  "ManaEater": {
+   "weight": 2304,
+   "forms": 1,
+   "offers": 30
+  },
+  "ManatechGravityGenerator": {
+   "weight": 3328,
+   "forms": 1,
+   "offers": 75
+  },
+  "ManeOfBeastKing": {
+   "weight": 2048,
+   "forms": 1,
+   "offers": 24
+  },
+  "MasterOfBrawl": {
+   "weight": 2560,
+   "forms": 1,
+   "offers": 46
+  },
+  "MasterOfDuels": {
+   "weight": 2816,
+   "forms": 1,
+   "offers": 38
+  },
+  "MedalOfCarleon": {
+   "weight": 4608,
+   "forms": 1,
+   "offers": 123
+  },
+  "MiracleGrail": {
+   "weight": 2048,
+   "forms": 1,
+   "offers": 21
+  },
+  "NetherManaSuppressor": {
+   "weight": 1792,
+   "forms": 1,
+   "offers": 11
+  },
+  "NinjaMask": {
+   "weight": 2048,
+   "forms": 1,
+   "offers": 18
+  },
+  "OldCross": {
+   "weight": 4352,
+   "forms": 1,
+   "offers": 132
+  },
+  "OldSpellBookCover": {
+   "weight": 3072,
+   "forms": 1,
+   "offers": 64
+  },
+  "PrayerBeforeMeal": {
+   "weight": 1280,
+   "forms": 1,
+   "offers": 1
+  },
+  "PrincesBox": {
+   "weight": 3072,
+   "forms": 33,
+   "offers": 53
+  },
+  "ProofOfFellowship": {
+   "weight": 2560,
+   "forms": 1,
+   "offers": 26
+  },
+  "PropheciesOfEvilEnvy": {
+   "weight": 512,
+   "forms": 1,
+   "offers": 1
+  },
+  "PropheciesOfEvilGreed": {
+   "weight": 768,
+   "forms": 1,
+   "offers": 3
+  },
+  "RageClaw": {
+   "weight": 3328,
+   "forms": 1,
+   "offers": 76
+  },
+  "RavenLordsFeather": {
+   "weight": 2304,
+   "forms": 1,
+   "offers": 24
+  },
+  "RecoveryRoot": {
+   "weight": 1792,
+   "forms": 1,
+   "offers": 7
+  },
+  "RelatableMachine": {
+   "weight": 3072,
+   "forms": 1,
+   "offers": 64
+  },
+  "ResentmentStone": {
+   "weight": 2816,
+   "forms": 1,
+   "offers": 41
+  },
+  "RevelationOfTheRedStar": {
+   "weight": 1536,
+   "forms": 1,
+   "offers": 9
+  },
+  "RingOfGust": {
+   "weight": 4096,
+   "forms": 1,
+   "offers": 85
+  },
+  "RitualDagger": {
+   "weight": 3072,
+   "forms": 1,
+   "offers": 31
+  },
+  "RitualStaff": {
+   "weight": 3072,
+   "forms": 1,
+   "offers": 37
+  },
+  "Rosary": {
+   "weight": 3072,
+   "forms": 1,
+   "offers": 62
+  },
+  "SalamanderFireSpirit": {
+   "weight": 2816,
+   "forms": 1,
+   "offers": 41
+  },
+  "ScepterOfWhispers": {
+   "weight": 1536,
+   "forms": 1,
+   "offers": 15
+  },
+  "ShardOfDarkness": {
+   "weight": 1024,
+   "forms": 1,
+   "offers": 5
+  },
+  "SoulKiller": {
+   "weight": 1280,
+   "forms": 1,
+   "offers": 9
+  },
+  "SphereOfSniper": {
+   "weight": 3072,
+   "forms": 1,
+   "offers": 51
+  },
+  "SphinxsEye": {
+   "weight": 2816,
+   "forms": 1,
+   "offers": 62
+  },
+  "SpiritsBlessing": {
+   "weight": 2816,
+   "forms": 1,
+   "offers": 43
+  },
+  "StoneMask": {
+   "weight": 2816,
+   "forms": 1,
+   "offers": 33
+  },
+  "StoneOfPlague": {
+   "weight": 2560,
+   "forms": 1,
+   "offers": 27
+  },
+  "SwordOfChaos": {
+   "weight": 1536,
+   "forms": 1,
+   "offers": 11
+  },
+  "SylphidWindSpirit": {
+   "weight": 3072,
+   "forms": 1,
+   "offers": 49
+  },
+  "SylphidsWing": {
+   "weight": 2560,
+   "forms": 1,
+   "offers": 29
+  },
+  "SymbolOfDeath": {
+   "weight": 1536,
+   "forms": 1,
+   "offers": 18
+  },
+  "SymbolOfToughness": {
+   "weight": 3072,
+   "forms": 1,
+   "offers": 53
+  },
+  "TheChosenHerosCirclet": {
+   "weight": 768,
+   "forms": 1,
+   "offers": 9
+  },
+  "TheChosenWarriorsArmor": {
+   "weight": 1024,
+   "forms": 1,
+   "offers": 6
+  },
+  "TheRing": {
+   "weight": 2304,
+   "forms": 1,
+   "offers": 21
+  },
+  "TheThirteenthBone": {
+   "weight": 1280,
+   "forms": 1,
+   "offers": 11
+  },
+  "ThiefsBlackIronDaggers": {
+   "weight": 2304,
+   "forms": 1,
+   "offers": 25
+  },
+  "ThiefsWarmer": {
+   "weight": 3072,
+   "forms": 1,
+   "offers": 53
+  },
+  "ThornBoot": {
+   "weight": 2816,
+   "forms": 1,
+   "offers": 33
+  },
+  "ThornPauldron": {
+   "weight": 3072,
+   "forms": 1,
+   "offers": 50
+  },
+  "TimeofSage": {
+   "weight": 3328,
+   "forms": 1,
+   "offers": 80
+  },
+  "ToxicPendant": {
+   "weight": 4352,
+   "forms": 1,
+   "offers": 127
+  },
+  "UnconsciousRapidSword": {
+   "weight": 3328,
+   "forms": 1,
+   "offers": 72
+  },
+  "UndineWaterSpirit": {
+   "weight": 2816,
+   "forms": 1,
+   "offers": 33
+  },
+  "UnknownSeed": {
+   "weight": 3072,
+   "forms": 1,
+   "offers": 51
+  },
+  "VampiresTooth": {
+   "weight": 3072,
+   "forms": 1,
+   "offers": 63
+  },
+  "VictoryBaton": {
+   "weight": 2560,
+   "forms": 1,
+   "offers": 33
+  },
+  "WarriorsIronMace": {
+   "weight": 2816,
+   "forms": 1,
+   "offers": 56
+  },
+  "WarriorsPauldrons": {
+   "weight": 3072,
+   "forms": 1,
+   "offers": 42
+  },
+  "WindMail": {
+   "weight": 3072,
+   "forms": 1,
+   "offers": 73
+  },
+  "WingArmor": {
+   "weight": 2304,
+   "forms": 1,
+   "offers": 26
+  },
+  "WoodStatue": {
+   "weight": 2560,
+   "forms": 1,
+   "offers": 37
+  },
+  "AccelerationSword": {
+   "weight": 3072,
+   "forms": 1,
+   "offers": 0
+  },
+  "BoneOfMadness": {
+   "weight": 3072,
+   "forms": 1,
+   "offers": 0
+  },
+  "CharredNeedle": {
+   "weight": 2304,
+   "forms": 1,
+   "offers": 0
+  },
+  "CloneStamp": {
+   "weight": 2304,
+   "forms": 3,
+   "offers": 0
+  },
+  "CretanBull": {
+   "weight": 2304,
+   "forms": 1,
+   "offers": 0
+  },
+  "FatalSword": {
+   "weight": 2304,
+   "forms": 1,
+   "offers": 0
+  },
+  "ForbiddenSword": {
+   "weight": 2304,
+   "forms": 1,
+   "offers": 0
+  },
+  "FrostGiantsLeather": {
+   "weight": 2304,
+   "forms": 1,
+   "offers": 0
+  },
+  "Glowstone": {
+   "weight": 3072,
+   "forms": 1,
+   "offers": 0
+  },
+  "HealthScreeningsMachine": {
+   "weight": 3072,
+   "forms": 1,
+   "offers": 0
+  },
+  "HextechStaff": {
+   "weight": 2304,
+   "forms": 1,
+   "offers": 0
+  },
+  "InitiateStone": {
+   "weight": 2304,
+   "forms": 1,
+   "offers": 0
+  },
+  "InnerFlame": {
+   "weight": 3072,
+   "forms": 1,
+   "offers": 0
+  },
+  "InnerMalice": {
+   "weight": 3072,
+   "forms": 1,
+   "offers": 0
+  },
+  "InvisibleKnife": {
+   "weight": 3072,
+   "forms": 1,
+   "offers": 0
+  },
+  "ManaGauntlet": {
+   "weight": 2304,
+   "forms": 1,
+   "offers": 0
+  },
+  "MedalBox": {
+   "weight": 2304,
+   "forms": 1,
+   "offers": 0
+  },
+  "MithrilArmor": {
+   "weight": 2304,
+   "forms": 1,
+   "offers": 0
+  },
+  "MultidimensionalPrism": {
+   "weight": 2048,
+   "forms": 1,
+   "offers": 0
+  },
+  "MysteriousApparatus": {
+   "weight": 3072,
+   "forms": 1,
+   "offers": 0
+  },
+  "OffensiveWheel": {
+   "weight": 3072,
+   "forms": 1,
+   "offers": 0
+  },
+  "RingOfMoon": {
+   "weight": 3072,
+   "forms": 1,
+   "offers": 0
+  },
+  "StigmaLeg": {
+   "weight": 2304,
+   "forms": 1,
+   "offers": 0
+  },
+  "SwordOfSun": {
+   "weight": 3072,
+   "forms": 1,
+   "offers": 0
+  },
+  "TransmittedScabbard": {
+   "weight": 3072,
+   "forms": 1,
+   "offers": 0
+  },
+  "VoodooDoll": {
+   "weight": 2048,
+   "forms": 1,
+   "offers": 0
+  },
+  "WitchesBrew": {
+   "weight": 2304,
+   "forms": 1,
+   "offers": 0
+  }
+ },
+ "locked": [
+  "AccelerationSword",
+  "BoneOfMadness",
+  "CharredNeedle",
+  "CloneStamp",
+  "CretanBull",
+  "FatalSword",
+  "ForbiddenSword",
+  "FrostGiantsLeather",
+  "Glowstone",
+  "HandOfGlory",
+  "HealthScreeningsMachine",
+  "HextechStaff",
+  "InitiateStone",
+  "InnerFlame",
+  "InnerMalice",
+  "InvisibleKnife",
+  "LuxuryMug",
+  "ManaGauntlet",
+  "MedalBox",
+  "MithrilArmor",
+  "MultidimensionalPrism",
+  "MysteriousApparatus",
+  "OffensiveWheel",
+  "PrayerBeforeMeal",
+  "RecoveryRoot",
+  "RingOfMoon",
+  "StigmaLeg",
+  "SwordOfSun",
+  "TransmittedScabbard",
+  "VoodooDoll",
+  "WitchesBrew"
+ ],
+ "adjustments": [
+  {
+   "item": "PrincesBox",
+   "tier": "Rare",
+   "relative_count": 0.015282583621683967,
+   "prior": 0.20582120582120583,
+   "forms": 33,
+   "corrected": 0.015463917525773196
+  }
+ ],
+ "observed_items": 162,
+ "conditional_items": 31,
+ "pricing": {
+  "inputs": 1511,
+  "seeds": [
+   21457283,
+   58684438,
+   66851268,
+   76192548,
+   144302699,
+   211897042,
+   229563335,
+   264023512,
+   275914193,
+   327028578,
+   358558625,
+   423018437,
+   424470419,
+   476222934,
+   543720193,
+   725864200,
+   799394577,
+   858924745,
+   929624316,
+   942378502,
+   1039644167,
+   1073931147,
+   1099836166,
+   1113074727,
+   1139413352,
+   1263758721,
+   1338110709,
+   1410114661,
+   1545022108,
+   1585897942,
+   1597823962,
+   1656899361,
+   1685783122,
+   1773021947,
+   1825189980,
+   1868429888,
+   1870074102
+  ],
+  "items": 47,
+  "episodes": 57,
+  "tests": {
+   "unseen_seed": {
+    "count": 1511,
+    "folds": 37,
+    "omitted": {
+     "mae": 9.22966568921474,
+     "rmse": 12.576453264800143,
+     "bias": -9.22966568921474
+    },
+    "constant": {
+     "mae": 5.6475567266232956,
+     "rmse": 8.551598066277563,
+     "bias": -0.01564804056901204
+    },
+    "proxy": {
+     "mae": 1.5093952147688603,
+     "rmse": 2.392089282564926,
+     "bias": 0.4797419473980295
+    },
+    "calibrated": {
+     "mae": 1.056062642496723,
+     "rmse": 1.7517634884251496,
+     "bias": 0.04803768321727077
+    }
+   },
+   "unseen_item": {
+    "count": 1511,
+    "folds": 47,
+    "omitted": {
+     "mae": 9.22966568921474,
+     "rmse": 12.576453264800143,
+     "bias": -9.22966568921474
+    },
+    "constant": {
+     "mae": 5.738937543500382,
+     "rmse": 8.65830025985149,
+     "bias": 0.02378070951286259
+    },
+    "proxy": {
+     "mae": 1.5093952147688603,
+     "rmse": 2.392089282564926,
+     "bias": 0.4797419473980295
+    },
+    "calibrated": {
+     "mae": 1.0480210722620449,
+     "rmse": 1.6839283723684724,
+     "bias": 0.0636724844307812
+    }
+   }
+  },
+  "covered": 57,
+  "matched": 125,
+  "contexts": 166,
+  "source": "1f35159bd15988b506aa771670af21b180b05ab671663513585f4cb1e8775da6"
+ }
+}

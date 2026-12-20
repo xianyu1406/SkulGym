@@ -1,0 +1,26 @@
+{
+ "teams": [
+  "skeleton_shield|skul",
+  "ghoul|skeleton_shield",
+  "ghoul|glacialskull",
+  "alchemist|skeleton_shield",
+  "bombskul|glacialskull",
+  "alchemist|glacialskull"
+ ],
+ "adjust": [
+  -0.4015,
+  -6.2527,
+  -0.4334,
+  -7.0607,
+  -0.4515,
+  8.1611
+ ],
+ "support": [
+  0.12838,
+  0.97226,
+  0.13907,
+  8.0832,
+  0.63558,
+  11.19744
+ ]
+}

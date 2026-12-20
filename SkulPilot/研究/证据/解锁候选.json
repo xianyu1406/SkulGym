@@ -1,0 +1,1792 @@
+{
+ "BoneOfMadness": {
+  "a": "Bone",
+  "b": "Brawl",
+  "grade": "Rare",
+  "seen": [
+   "d019",
+   "d021",
+   "d023",
+   "d024",
+   "d028",
+   "d032",
+   "d041",
+   "d047",
+   "d052",
+   "d057",
+   "d059",
+   "d061",
+   "d062",
+   "d083",
+   "dmfinal02-05",
+   "dmfinal02-07",
+   "dmfinal02-08",
+   "n008",
+   "n009",
+   "n010",
+   "n011",
+   "n012",
+   "n013",
+   "n014",
+   "n015",
+   "n016",
+   "n018",
+   "n020",
+   "n021",
+   "n023",
+   "n024",
+   "n025",
+   "path04-001"
+  ],
+  "price": [
+   300,
+   360,
+   375,
+   405,
+   420,
+   435
+  ],
+  "variants": [
+   "Bone|Brawl"
+  ],
+  "received": [],
+  "latest": {
+   "run": "dmfinal02-08",
+   "tick": 207503,
+   "samples": 166,
+   "tier": 96,
+   "delta": -7.22,
+   "adjusted": -8.4,
+   "positive": 0.0,
+   "reason": "protect future pool"
+  },
+  "name": "狂乱骨头",
+  "retained": 1.0,
+  "roll": 0,
+  "projection": {
+   "n": 166,
+   "tier": 96,
+   "adjusted": -8.4047935,
+   "expected": -7.2201687,
+   "positive": 0,
+   "alternative": -17.3622957,
+   "approved": []
+  }
+ },
+ "RecoveryRoot": {
+  "a": "Revenge",
+  "b": "Mutation",
+  "grade": "Common",
+  "seen": [
+   "n010",
+   "path02-002"
+  ],
+  "price": [
+   130,
+   150
+  ],
+  "variants": [
+   "Revenge|Mutation"
+  ],
+  "received": [
+   [
+    "n010",
+    150113,
+    130
+   ],
+   [
+    "path02-002",
+    24237,
+    150
+   ]
+  ],
+  "latest": {
+   "run": "path02-002",
+   "tick": 24237,
+   "samples": 54,
+   "tier": 16,
+   "delta": 84.73,
+   "adjusted": 62.75,
+   "positive": 0.98,
+   "reason": "long horizon"
+  },
+  "name": "元气恢复之根",
+  "retained": 1.0,
+  "roll": 0,
+  "projection": {
+   "n": 54,
+   "tier": 16,
+   "adjusted": 58.114132,
+   "expected": 79.9327992,
+   "positive": 0.9814815,
+   "alternative": 105.3355874,
+   "approved": [
+    130,
+    150
+   ]
+  }
+ },
+ "PrayerBeforeMeal": {
+  "a": "Relic",
+  "b": "ManaCycle",
+  "grade": "Common",
+  "seen": [
+   "d058",
+   "d072",
+   "d074",
+   "d076",
+   "d077",
+   "d082",
+   "d083",
+   "d085",
+   "d090",
+   "dmfinal01-01",
+   "dmfinal01-03",
+   "dmfinal01-06",
+   "dmfinal02-03",
+   "n011",
+   "n012",
+   "n013",
+   "n014",
+   "n015",
+   "n018",
+   "n020",
+   "n021",
+   "n023",
+   "n024",
+   "n025",
+   "path01-001",
+   "study3-data-01",
+   "study3-data-03",
+   "study3-time-01",
+   "study3-time-03",
+   "study3auto-data-01",
+   "study3auto-data-03",
+   "study3auto-time-01",
+   "study3auto-time-03"
+  ],
+  "price": [
+   130,
+   135,
+   140,
+   145,
+   150
+  ],
+  "variants": [
+   "Relic|ManaCycle"
+  ],
+  "received": [],
+  "latest": {
+   "run": "dmfinal02-03",
+   "tick": 44377,
+   "samples": 166,
+   "tier": 17,
+   "delta": 1.77,
+   "adjusted": -3.07,
+   "positive": 0.39,
+   "reason": "protect future pool"
+  },
+  "name": "饭前祈祷文",
+  "retained": 1.0,
+  "roll": 0,
+  "projection": {
+   "n": 166,
+   "tier": 16,
+   "adjusted": -1.9158881,
+   "expected": 2.8874219,
+   "positive": 0.4156627,
+   "alternative": 8.7013643,
+   "approved": []
+  }
+ },
+ "Glowstone": {
+  "a": "Treasure",
+  "b": "ManaCycle",
+  "grade": "Rare",
+  "seen": [
+   "d029",
+   "d034",
+   "d039",
+   "d040",
+   "d043",
+   "d046",
+   "d062",
+   "d066",
+   "d068",
+   "d073",
+   "d089",
+   "dmfinal01-02",
+   "dmfinal01-05",
+   "n027",
+   "n029",
+   "n031",
+   "path02-002",
+   "study3-data-02",
+   "study3-time-02",
+   "study3auto-data-02",
+   "study3auto-time-02"
+  ],
+  "price": [
+   330,
+   360,
+   375,
+   390,
+   405,
+   420
+  ],
+  "variants": [
+   "Treasure|ManaCycle"
+  ],
+  "received": [],
+  "latest": {
+   "run": "study3auto-time-02",
+   "tick": 98394,
+   "samples": 166,
+   "tier": 96,
+   "delta": -2.27,
+   "adjusted": -5.4,
+   "positive": 0.25,
+   "reason": "protect future pool"
+  },
+  "name": "发光石",
+  "retained": 1.0,
+  "roll": 0,
+  "projection": {
+   "n": 166,
+   "tier": 96,
+   "adjusted": -5.4025917,
+   "expected": -2.270983,
+   "positive": 0.246988,
+   "alternative": -2.2099726,
+   "approved": []
+  }
+ },
+ "StigmaLeg": {
+  "a": "Duel",
+  "b": "Chase",
+  "grade": "Unique",
+  "seen": [
+   "d028",
+   "d032",
+   "d041",
+   "d047",
+   "d052",
+   "d057",
+   "d059",
+   "d061",
+   "d070",
+   "dmfinal01-04"
+  ],
+  "price": [
+   1320,
+   1440,
+   1560,
+   1680
+  ],
+  "variants": [
+   "Duel|Chase"
+  ],
+  "received": [],
+  "latest": {
+   "run": "dmfinal01-04",
+   "tick": 274875,
+   "samples": 108,
+   "tier": 33,
+   "delta": -5.27,
+   "adjusted": -6.28,
+   "positive": 0.06,
+   "reason": "protect future pool"
+  },
+  "name": "烙印假肢",
+  "retained": 1.0,
+  "roll": 0,
+  "projection": {
+   "n": 166,
+   "tier": 59,
+   "adjusted": -5.6000146,
+   "expected": -4.2727176,
+   "positive": 0.0481928,
+   "alternative": -4.9042785,
+   "approved": []
+  }
+ },
+ "SwordOfSun": {
+  "a": "Arms",
+  "b": "SunAndMoon",
+  "grade": "Rare",
+  "seen": [
+   "d033",
+   "d039",
+   "d062",
+   "d068",
+   "d077",
+   "d089",
+   "d090",
+   "dmfinal01-05",
+   "dmfinal01-06",
+   "n020",
+   "n021",
+   "n023",
+   "n024",
+   "n025"
+  ],
+  "price": [
+   360,
+   375,
+   390,
+   405,
+   420
+  ],
+  "variants": [
+   "Arms|SunAndMoon"
+  ],
+  "received": [],
+  "latest": {
+   "run": "dmfinal01-06",
+   "tick": 194676,
+   "samples": 108,
+   "tier": 66,
+   "delta": -5.16,
+   "adjusted": -6.94,
+   "positive": 0.13,
+   "reason": "protect future pool"
+  },
+  "name": "太阳之剑",
+  "retained": 1.0,
+  "roll": 0,
+  "projection": {
+   "n": 166,
+   "tier": 96,
+   "adjusted": -6.6896514,
+   "expected": -4.5929685,
+   "positive": 0.1385542,
+   "alternative": -6.6712494,
+   "approved": []
+  }
+ },
+ "TransmittedScabbard": {
+  "a": "Relic",
+  "b": "ManaCycle",
+  "grade": "Rare",
+  "seen": [
+   "d034",
+   "d040",
+   "d043",
+   "d046",
+   "d063",
+   "d078",
+   "dmfinal02-06",
+   "dmfinal02-09",
+   "n030",
+   "n032",
+   "path01-002",
+   "path01-003",
+   "path04-002"
+  ],
+  "price": [
+   300,
+   330,
+   390,
+   405
+  ],
+  "variants": [
+   "Relic|ManaCycle"
+  ],
+  "received": [],
+  "latest": {
+   "run": "dmfinal02-09",
+   "tick": 146281,
+   "samples": 166,
+   "tier": 96,
+   "delta": -1.26,
+   "adjusted": -5.03,
+   "positive": 0.27,
+   "reason": "protect future pool"
+  },
+  "name": "流传的剑鞘",
+  "retained": 1.0,
+  "roll": 0,
+  "projection": {
+   "n": 166,
+   "tier": 96,
+   "adjusted": -5.0342262,
+   "expected": -1.2558511,
+   "positive": 0.2650602,
+   "alternative": -1.1403211,
+   "approved": []
+  }
+ },
+ "InvisibleKnife": {
+  "a": "HiddenBlade",
+  "b": "Misfortune",
+  "grade": "Rare",
+  "seen": [
+   "d032",
+   "d034",
+   "d039",
+   "d041",
+   "d043",
+   "d046",
+   "d052",
+   "d057",
+   "d059",
+   "d061",
+   "d081",
+   "d090",
+   "dmfinal01-02",
+   "dmfinal01-04",
+   "dmfinal01-07",
+   "dmfinal02-07",
+   "path02-002"
+  ],
+  "price": [
+   360,
+   390,
+   420,
+   435
+  ],
+  "variants": [
+   "HiddenBlade|Misfortune"
+  ],
+  "received": [],
+  "latest": {
+   "run": "dmfinal02-07",
+   "tick": 112800,
+   "samples": 166,
+   "tier": 96,
+   "delta": -7.39,
+   "adjusted": -8.54,
+   "positive": 0.0,
+   "reason": "protect future pool"
+  },
+  "name": "无形之剑",
+  "retained": 1.0,
+  "roll": 0,
+  "projection": {
+   "n": 166,
+   "tier": 96,
+   "adjusted": -8.5370127,
+   "expected": -7.3879235,
+   "positive": 0,
+   "alternative": -15.7517971,
+   "approved": []
+  }
+ },
+ "ForbiddenSword": {
+  "a": "Arms",
+  "b": "Rapidity",
+  "grade": "Unique",
+  "seen": [
+   "d034",
+   "d043",
+   "d046",
+   "d078",
+   "study2-control-01",
+   "study2-data-01",
+   "study2-full-01",
+   "study2-time-01"
+  ],
+  "price": [
+   1440,
+   1500
+  ],
+  "variants": [
+   "Arms|Rapidity"
+  ],
+  "received": [],
+  "latest": {
+   "run": "study2-full-01",
+   "tick": 200115,
+   "samples": 166,
+   "tier": 60,
+   "delta": -1.4,
+   "adjusted": -3.72,
+   "positive": 0.24,
+   "reason": "protect future pool"
+  },
+  "name": "被封印的剑",
+  "retained": 1.0,
+  "roll": 0,
+  "projection": {
+   "n": 166,
+   "tier": 59,
+   "adjusted": -3.0160823,
+   "expected": -0.4100988,
+   "positive": 0.246988,
+   "alternative": 4.9339889,
+   "approved": []
+  }
+ },
+ "MysteriousApparatus": {
+  "a": "Heirloom",
+  "b": "Rapidity",
+  "grade": "Rare",
+  "seen": [
+   "d042",
+   "d053",
+   "d054",
+   "d063",
+   "d071",
+   "d078",
+   "dmfinal01-01",
+   "dmfinal02-02",
+   "dmfinal02-10",
+   "n026",
+   "n030",
+   "n032",
+   "path01-002"
+  ],
+  "price": [
+   360,
+   375,
+   390,
+   405,
+   420,
+   435
+  ],
+  "variants": [
+   "Heirloom|Rapidity"
+  ],
+  "received": [],
+  "latest": {
+   "run": "dmfinal02-10",
+   "tick": 212527,
+   "samples": 166,
+   "tier": 96,
+   "delta": -5.05,
+   "adjusted": -6.84,
+   "positive": 0.14,
+   "reason": "protect future pool"
+  },
+  "name": "神秘仪器",
+  "retained": 1.0,
+  "roll": 0,
+  "projection": {
+   "n": 166,
+   "tier": 96,
+   "adjusted": -6.8432445,
+   "expected": -5.0494153,
+   "positive": 0.1385542,
+   "alternative": -8.0183039,
+   "approved": []
+  }
+ },
+ "HealthScreeningsMachine": {
+  "a": "Manatech",
+  "b": "Strike",
+  "grade": "Rare",
+  "seen": [
+   "d049",
+   "d075",
+   "d084",
+   "dmfinal01-02",
+   "dmfinal02-03",
+   "n028",
+   "path01-002",
+   "study2-control-01",
+   "study2-data-01",
+   "study2-full-01",
+   "study2-time-01"
+  ],
+  "price": [
+   360,
+   375,
+   390,
+   405,
+   420,
+   435
+  ],
+  "variants": [
+   "Manatech|Strike"
+  ],
+  "received": [],
+  "latest": {
+   "run": "dmfinal02-03",
+   "tick": 139014,
+   "samples": 166,
+   "tier": 96,
+   "delta": -7.37,
+   "adjusted": -8.52,
+   "positive": 0.0,
+   "reason": "protect future pool"
+  },
+  "name": "体检设备",
+  "retained": 1.0,
+  "roll": 0,
+  "projection": {
+   "n": 166,
+   "tier": 96,
+   "adjusted": -8.5188613,
+   "expected": -7.3709267,
+   "positive": 0,
+   "alternative": -16.4894984,
+   "approved": []
+  }
+ },
+ "OffensiveWheel": {
+  "a": "Antique",
+  "b": "ManaCycle",
+  "grade": "Rare",
+  "seen": [
+   "d051",
+   "d056",
+   "d060",
+   "d066",
+   "d074",
+   "d081",
+   "dmfinal02-02",
+   "path01-003",
+   "path04-002",
+   "study3-time-03"
+  ],
+  "price": [
+   360,
+   375,
+   405,
+   420,
+   450
+  ],
+  "variants": [
+   "Antique|ManaCycle"
+  ],
+  "received": [],
+  "latest": {
+   "run": "dmfinal02-02",
+   "tick": 26147,
+   "samples": 166,
+   "tier": 96,
+   "delta": 5.36,
+   "adjusted": 1.65,
+   "positive": 0.61,
+   "reason": "protect future pool"
+  },
+  "name": "攻击型车轮",
+  "retained": 1.0,
+  "roll": 0,
+  "projection": {
+   "n": 166,
+   "tier": 96,
+   "adjusted": 1.6479078,
+   "expected": 5.3642795,
+   "positive": 0.6144578,
+   "alternative": 12.9657435,
+   "approved": []
+  }
+ },
+ "InnerMalice": {
+  "a": "Mutation",
+  "b": "Poisoning",
+  "grade": "Rare",
+  "seen": [
+   "d051",
+   "d060",
+   "d067",
+   "d080",
+   "d081",
+   "d087",
+   "dmfinal01-08",
+   "dmfinal01-10",
+   "path04-001",
+   "study3-data-02",
+   "study3auto-data-02",
+   "study3auto-time-02"
+  ],
+  "price": [
+   300,
+   360,
+   375,
+   390,
+   405,
+   420
+  ],
+  "variants": [
+   "Mutation|Poisoning"
+  ],
+  "received": [],
+  "latest": {
+   "run": "study3auto-time-02",
+   "tick": 275636,
+   "samples": 166,
+   "tier": 96,
+   "delta": -6.18,
+   "adjusted": -7.25,
+   "positive": 0.03,
+   "reason": "protect future pool"
+  },
+  "name": "内心之恨",
+  "retained": 1.0,
+  "roll": 0,
+  "projection": {
+   "n": 166,
+   "tier": 96,
+   "adjusted": -7.247495,
+   "expected": -6.1808341,
+   "positive": 0.0301205,
+   "alternative": -10.5894087,
+   "approved": []
+  }
+ },
+ "MithrilArmor": {
+  "a": "Masterpiece",
+  "b": "Chase",
+  "grade": "Unique",
+  "seen": [
+   "d051",
+   "d060",
+   "d080",
+   "dmfinal01-10"
+  ],
+  "price": [
+   1320,
+   1500,
+   1560,
+   1800
+  ],
+  "variants": [
+   "Masterpiece|Chase"
+  ],
+  "received": [],
+  "latest": {
+   "run": "dmfinal01-10",
+   "tick": 311834,
+   "samples": 108,
+   "tier": 33,
+   "delta": -5.23,
+   "adjusted": -6.24,
+   "positive": 0.02,
+   "reason": "protect future pool"
+  },
+  "name": "秘银护具",
+  "retained": 1.0,
+  "roll": 0,
+  "projection": {
+   "n": 166,
+   "tier": 59,
+   "adjusted": -5.5618113,
+   "expected": -4.1752441,
+   "positive": 0.0421687,
+   "alternative": -3.3653918,
+   "approved": []
+  }
+ },
+ "HextechStaff": {
+  "a": "Manatech",
+  "b": "Misfortune",
+  "grade": "Unique",
+  "seen": [
+   "d066",
+   "d067",
+   "dmfinal02-02",
+   "n026",
+   "n030",
+   "n032",
+   "study3-data-03",
+   "study3-time-03",
+   "study3auto-data-03",
+   "study3auto-time-03"
+  ],
+  "price": [
+   1200,
+   1320,
+   1560,
+   1740
+  ],
+  "variants": [
+   "Manatech|Misfortune"
+  ],
+  "received": [],
+  "latest": {
+   "run": "dmfinal02-02",
+   "tick": 288102,
+   "samples": 166,
+   "tier": 59,
+   "delta": -4.66,
+   "adjusted": -5.35,
+   "positive": 0.01,
+   "reason": "protect future pool"
+  },
+  "name": "魔工学法杖",
+  "retained": 1.0,
+  "roll": 0,
+  "projection": {
+   "n": 166,
+   "tier": 59,
+   "adjusted": -5.3452064,
+   "expected": -4.6592575,
+   "positive": 0.0060241,
+   "alternative": -4.3113636,
+   "approved": []
+  }
+ },
+ "RingOfMoon": {
+  "a": "Artifact",
+  "b": "SunAndMoon",
+  "grade": "Rare",
+  "seen": [
+   "d066",
+   "d067",
+   "d073",
+   "d079",
+   "dmfinal02-05",
+   "dmfinal02-07",
+   "n026",
+   "n030",
+   "n032",
+   "study3-data-01",
+   "study3-time-01",
+   "study3auto-data-01",
+   "study3auto-time-01"
+  ],
+  "price": [
+   360,
+   375,
+   390,
+   405,
+   420,
+   435
+  ],
+  "variants": [
+   "Artifact|SunAndMoon"
+  ],
+  "received": [],
+  "latest": {
+   "run": "dmfinal02-07",
+   "tick": 236952,
+   "samples": 166,
+   "tier": 96,
+   "delta": -6.02,
+   "adjusted": -7.29,
+   "positive": 0.02,
+   "reason": "protect future pool"
+  },
+  "name": "月之戒",
+  "retained": 1.0,
+  "roll": 0,
+  "projection": {
+   "n": 166,
+   "tier": 96,
+   "adjusted": -7.2935497,
+   "expected": -6.021603,
+   "positive": 0.0240964,
+   "alternative": -9.6251312,
+   "approved": []
+  }
+ },
+ "WitchesBrew": {
+  "a": "Heritage",
+  "b": "Mutation",
+  "grade": "Unique",
+  "seen": [
+   "d074",
+   "d089",
+   "dmfinal01-02",
+   "dmfinal02-07",
+   "dmfinal02-08",
+   "n027",
+   "n029",
+   "n031",
+   "path02-002"
+  ],
+  "price": [
+   1200,
+   1320,
+   1560
+  ],
+  "variants": [
+   "Heritage|Mutation"
+  ],
+  "received": [],
+  "latest": {
+   "run": "dmfinal02-08",
+   "tick": 294801,
+   "samples": 166,
+   "tier": 59,
+   "delta": 1.54,
+   "adjusted": -0.75,
+   "positive": 0.48,
+   "reason": "protect future pool"
+  },
+  "name": "魔女秘药",
+  "retained": 1.0,
+  "roll": 0,
+  "projection": {
+   "n": 166,
+   "tier": 59,
+   "adjusted": -0.7538455,
+   "expected": 1.5405537,
+   "positive": 0.4819277,
+   "alternative": 8.0703807,
+   "approved": []
+  }
+ },
+ "LuxuryMug": {
+  "a": "Antique",
+  "b": "Heirloom",
+  "grade": "Rare",
+  "seen": [
+   "d067",
+   "d075",
+   "d084",
+   "d089",
+   "dmfinal01-10",
+   "n027",
+   "n029",
+   "n031",
+   "study2-control-01",
+   "study2-data-01",
+   "study2-full-01",
+   "study2-time-01",
+   "study3-data-01",
+   "study3-time-01",
+   "study3auto-data-01",
+   "study3auto-time-01"
+  ],
+  "price": [
+   300,
+   360,
+   375,
+   390,
+   435
+  ],
+  "variants": [
+   "Antique|Heirloom"
+  ],
+  "received": [
+   [
+    "d067",
+    44889,
+    435
+   ]
+  ],
+  "latest": {
+   "run": "study3auto-time-01",
+   "tick": 296136,
+   "samples": 164,
+   "tier": 96,
+   "delta": 3.04,
+   "adjusted": -0.67,
+   "positive": 0.55,
+   "reason": "protect future pool"
+  },
+  "name": "名贵茶杯",
+  "retained": 1.0,
+  "roll": 0,
+  "projection": {
+   "n": 164,
+   "tier": 96,
+   "adjusted": -0.6718986,
+   "expected": 3.0356805,
+   "positive": 0.5487805,
+   "alternative": 8.6268662,
+   "approved": []
+  }
+ },
+ "VoodooDoll": {
+  "a": "Artifact",
+  "b": "Revenge",
+  "grade": "Legendary",
+  "seen": [
+   "d075",
+   "d077",
+   "dmfinal01-06",
+   "n028",
+   "path02-002"
+  ],
+  "price": [
+   4320,
+   4500,
+   4680,
+   5040
+  ],
+  "variants": [
+   "Artifact|Revenge"
+  ],
+  "received": [],
+  "latest": {
+   "run": "path02-002",
+   "tick": 192788,
+   "samples": 166,
+   "tier": 19,
+   "delta": 12.62,
+   "adjusted": -4.26,
+   "positive": 0.21,
+   "reason": "protect future pool"
+  },
+  "name": "伏都玩偶",
+  "retained": 1.0,
+  "roll": 0,
+  "projection": {
+   "n": 166,
+   "tier": 19,
+   "adjusted": -7.852991,
+   "expected": 7.7430266,
+   "positive": 0.1807229,
+   "alternative": 1.5739624,
+   "approved": []
+  }
+ },
+ "HandOfGlory": {
+  "a": "Antique",
+  "b": "Duel",
+  "grade": "Unique",
+  "seen": [
+   "d058",
+   "dmfinal01-07",
+   "study2-control-02",
+   "study2-data-02",
+   "study2-full-02"
+  ],
+  "price": [
+   1320,
+   1560,
+   1620
+  ],
+  "variants": [
+   "Antique|Duel"
+  ],
+  "received": [
+   [
+    "d058",
+    179377,
+    1560
+   ],
+   [
+    "dmfinal01-07",
+    116555,
+    1620
+   ]
+  ],
+  "latest": {
+   "run": "study2-full-02",
+   "tick": 240722,
+   "samples": 165,
+   "tier": 59,
+   "delta": 27.23,
+   "adjusted": 21.74,
+   "positive": 1.0,
+   "reason": "keep run intact"
+  },
+  "name": "光荣之手",
+  "retained": 1.0,
+  "roll": 0,
+  "projection": {
+   "n": 165,
+   "tier": 59,
+   "adjusted": 20.7912268,
+   "expected": 26.3904502,
+   "positive": 0.9939394,
+   "alternative": 40.8197469,
+   "approved": [
+    1320,
+    1560,
+    1620
+   ]
+  }
+ },
+ "ManaGauntlet": {
+  "a": "Artifact",
+  "b": "Rapidity",
+  "grade": "Unique",
+  "seen": [
+   "d058",
+   "d063",
+   "d076",
+   "dmfinal02-03",
+   "dmfinal02-06"
+  ],
+  "price": [
+   1200,
+   1440,
+   1500,
+   1680
+  ],
+  "variants": [
+   "Artifact|Rapidity"
+  ],
+  "received": [],
+  "latest": {
+   "run": "dmfinal02-06",
+   "tick": 83182,
+   "samples": 166,
+   "tier": 59,
+   "delta": -2.16,
+   "adjusted": -3.91,
+   "positive": 0.25,
+   "reason": "protect future pool"
+  },
+  "name": "魔力铁手套",
+  "retained": 1.0,
+  "roll": 0,
+  "projection": {
+   "n": 166,
+   "tier": 59,
+   "adjusted": -3.9118539,
+   "expected": -2.1629409,
+   "positive": 0.246988,
+   "alternative": 0.8310383,
+   "approved": []
+  }
+ },
+ "InnerFlame": {
+  "a": "Mutation",
+  "b": "Arson",
+  "grade": "Rare",
+  "seen": [
+   "d058",
+   "d063",
+   "d071",
+   "d074",
+   "d076",
+   "d085",
+   "path04-001",
+   "study2-control-02",
+   "study2-data-02",
+   "study2-full-02"
+  ],
+  "price": [
+   330,
+   360,
+   390,
+   405,
+   435,
+   450
+  ],
+  "variants": [
+   "Mutation|Arson"
+  ],
+  "received": [],
+  "latest": {
+   "run": "path04-001",
+   "tick": 194048,
+   "samples": 166,
+   "tier": 96,
+   "delta": -6.58,
+   "adjusted": -7.59,
+   "positive": 0.0,
+   "reason": "protect future pool"
+  },
+  "name": "内心之火",
+  "retained": 1.0,
+  "roll": 0,
+  "projection": {
+   "n": 166,
+   "tier": 96,
+   "adjusted": -7.5879123,
+   "expected": -6.5781194,
+   "positive": 0,
+   "alternative": -12.7810757,
+   "approved": []
+  }
+ },
+ "CretanBull": {
+  "a": "Treasure",
+  "b": "Chase",
+  "grade": "Unique",
+  "seen": [
+   "d065"
+  ],
+  "price": [
+   1800
+  ],
+  "variants": [
+   "Treasure|Chase"
+  ],
+  "received": [],
+  "latest": {
+   "run": "d065",
+   "tick": 27107,
+   "samples": 108,
+   "tier": 33,
+   "delta": -1.98,
+   "adjusted": -4.45,
+   "positive": 0.2,
+   "reason": "protect future pool"
+  },
+  "name": "克里特公牛",
+  "retained": 1.0,
+  "roll": 0,
+  "projection": {
+   "n": 166,
+   "tier": 59,
+   "adjusted": -2.1812997,
+   "expected": 1.1943758,
+   "positive": 0.2650602,
+   "alternative": 7.3836688,
+   "approved": []
+  }
+ },
+ "InitiateStone": {
+  "a": "Heirloom",
+  "b": "Wisdom",
+  "grade": "Unique",
+  "seen": [
+   "d072",
+   "d077"
+  ],
+  "price": [
+   1320,
+   1620
+  ],
+  "variants": [
+   "Heirloom|Wisdom"
+  ],
+  "received": [],
+  "latest": {
+   "run": "d077",
+   "tick": 289039,
+   "samples": 108,
+   "tier": 33,
+   "delta": 1.22,
+   "adjusted": -2.22,
+   "positive": 0.3,
+   "reason": "protect future pool"
+  },
+  "name": "传承者之石",
+  "retained": 1.0,
+  "roll": 0,
+  "projection": {
+   "n": 166,
+   "tier": 59,
+   "adjusted": 0.4155366,
+   "expected": 4.9692445,
+   "positive": 0.439759,
+   "alternative": 13.509244,
+   "approved": []
+  }
+ },
+ "AccelerationSword": {
+  "a": "Arms",
+  "b": "Rapidity",
+  "grade": "Rare",
+  "seen": [
+   "d070",
+   "d085",
+   "dmfinal01-08",
+   "path01-003",
+   "study2-control-03",
+   "study2-data-03",
+   "study2-full-03",
+   "study2-time-03"
+  ],
+  "price": [
+   375,
+   390,
+   420
+  ],
+  "variants": [
+   "Arms|Rapidity"
+  ],
+  "received": [],
+  "latest": {
+   "run": "study2-control-03",
+   "tick": 156236,
+   "samples": 108,
+   "tier": 66,
+   "delta": -0.12,
+   "adjusted": -3.46,
+   "positive": 0.35,
+   "reason": "protect future pool"
+  },
+  "name": "加速剑",
+  "retained": 1.0,
+  "roll": 0,
+  "projection": {
+   "n": 166,
+   "tier": 96,
+   "adjusted": -5.1745891,
+   "expected": -2.682668,
+   "positive": 0.2409639,
+   "alternative": -1.0145877,
+   "approved": []
+  }
+ },
+ "FrostGiantsLeather": {
+  "a": "Heritage",
+  "b": "AbsoluteZero",
+  "grade": "Unique",
+  "seen": [
+   "d076",
+   "dmfinal01-03",
+   "dmfinal02-09",
+   "dmfinal02-10"
+  ],
+  "price": [
+   1200,
+   1320,
+   1440,
+   1560
+  ],
+  "variants": [
+   "Heritage|AbsoluteZero"
+  ],
+  "received": [],
+  "latest": {
+   "run": "dmfinal02-10",
+   "tick": 278347,
+   "samples": 166,
+   "tier": 59,
+   "delta": 3.68,
+   "adjusted": 1.28,
+   "positive": 0.62,
+   "reason": "protect future pool"
+  },
+  "name": "冰霜巨人皮",
+  "retained": 1.0,
+  "roll": 0,
+  "projection": {
+   "n": 166,
+   "tier": 59,
+   "adjusted": 1.2774715,
+   "expected": 3.6809638,
+   "positive": 0.6204819,
+   "alternative": 12.4125256,
+   "approved": []
+  }
+ },
+ "CloneStamp": {
+  "a": "Brawl",
+  "b": "Brawl",
+  "grade": "Unique",
+  "seen": [
+   "d079",
+   "d080",
+   "d085",
+   "d087",
+   "dmfinal01-04",
+   "dmfinal02-05"
+  ],
+  "price": [
+   1200,
+   1320,
+   1500,
+   1560
+  ],
+  "variants": [
+   "Brawl|Brawl",
+   "Relic|Relic",
+   "Treasure|Treasure"
+  ],
+  "received": [
+   [
+    "d085",
+    294351,
+    1200
+   ],
+   [
+    "d087",
+    299032,
+    1320
+   ],
+   [
+    "dmfinal01-04",
+    378934,
+    1200
+   ]
+  ],
+  "latest": {
+   "run": "dmfinal02-05",
+   "tick": 225167,
+   "samples": 166,
+   "tier": 59,
+   "delta": 20.54,
+   "adjusted": 13.77,
+   "positive": 0.99,
+   "reason": "keep run intact"
+  },
+  "name": "复制印章",
+  "retained": 1.0,
+  "roll": 2,
+  "projection": {
+   "n": 166,
+   "tier": 59,
+   "adjusted": 13.7688247,
+   "expected": 20.5418583,
+   "positive": 0.9939759,
+   "alternative": 34.2624612,
+   "approved": [
+    1200,
+    1320,
+    1500,
+    1560
+   ]
+  }
+ },
+ "MedalBox": {
+  "a": "Treasure",
+  "b": "Brave",
+  "grade": "Unique",
+  "seen": [
+   "d080"
+  ],
+  "price": [
+   1620
+  ],
+  "variants": [
+   "Treasure|Brave"
+  ],
+  "received": [],
+  "latest": {
+   "run": "d080",
+   "tick": 115546,
+   "samples": 108,
+   "tier": 33,
+   "delta": 6.27,
+   "adjusted": 1.93,
+   "positive": 0.65,
+   "reason": "protect future pool"
+  },
+  "name": "勋章保管箱",
+  "retained": 1.0,
+  "roll": 0,
+  "projection": {
+   "n": 166,
+   "tier": 59,
+   "adjusted": 7.1110594,
+   "expected": 14.4140674,
+   "positive": 0.6325301,
+   "alternative": 25.0124088,
+   "approved": [
+    1620
+   ]
+  }
+ },
+ "CharredNeedle": {
+  "a": "HiddenBlade",
+  "b": "Arson",
+  "grade": "Unique",
+  "seen": [
+   "d084",
+   "path02-001",
+   "study3-data-02",
+   "study3auto-data-02",
+   "study3auto-time-02"
+  ],
+  "price": [
+   1440,
+   1740
+  ],
+  "variants": [
+   "HiddenBlade|Arson"
+  ],
+  "received": [],
+  "latest": {
+   "run": "study3auto-time-02",
+   "tick": 205905,
+   "samples": 166,
+   "tier": 59,
+   "delta": -4.31,
+   "adjusted": -4.99,
+   "positive": 0.01,
+   "reason": "protect future pool"
+  },
+  "name": "熏黑的拳刃",
+  "retained": 1.0,
+  "roll": 0,
+  "projection": {
+   "n": 166,
+   "tier": 59,
+   "adjusted": -4.9945093,
+   "expected": -4.3100001,
+   "positive": 0.0060241,
+   "alternative": -2.664708,
+   "approved": []
+  }
+ },
+ "MultidimensionalPrism": {
+  "a": "Manatech",
+  "b": "Mutation",
+  "grade": "Legendary",
+  "seen": [
+   "d087"
+  ],
+  "price": [
+   4680
+  ],
+  "variants": [
+   "Manatech|Mutation"
+  ],
+  "received": [],
+  "latest": {
+   "run": "d087",
+   "tick": 163145,
+   "samples": 108,
+   "tier": 11,
+   "delta": -2.91,
+   "adjusted": -4.58,
+   "positive": 0.32,
+   "reason": "protect future pool"
+  },
+  "name": "多次元三棱镜",
+  "retained": 1.0,
+  "roll": 0,
+  "projection": {
+   "n": 166,
+   "tier": 19,
+   "adjusted": -10.9103364,
+   "expected": -10.2368435,
+   "positive": 0,
+   "alternative": -20.8229536,
+   "approved": []
+  }
+ },
+ "FatalSword": {
+  "a": "Arms",
+  "b": "Poisoning",
+  "grade": "Unique",
+  "seen": [
+   "d090",
+   "dmfinal01-02"
+  ],
+  "price": [
+   1320,
+   1620
+  ],
+  "variants": [
+   "Arms|Poisoning"
+  ],
+  "received": [],
+  "latest": {
+   "run": "dmfinal01-02",
+   "tick": 313810,
+   "samples": 108,
+   "tier": 33,
+   "delta": -1.58,
+   "adjusted": -3.65,
+   "positive": 0.3,
+   "reason": "protect future pool"
+  },
+  "name": "必杀之剑",
+  "retained": 1.0,
+  "roll": 0,
+  "projection": {
+   "n": 166,
+   "tier": 59,
+   "adjusted": -2.9243171,
+   "expected": -0.5323851,
+   "positive": 0.2228916,
+   "alternative": 5.3553412,
+   "approved": []
+  }
+ },
+ "HeartOfAscetic": {
+  "a": "Relic",
+  "b": "Revenge",
+  "grade": "Unique",
+  "seen": [
+   "dmfinal01-01"
+  ],
+  "price": [
+   1560
+  ],
+  "variants": [
+   "Relic|Revenge"
+  ],
+  "received": [
+   [
+    "dmfinal01-01",
+    163904,
+    1560
+   ]
+  ],
+  "latest": {
+   "run": "dmfinal01-01",
+   "tick": 163904,
+   "samples": 108,
+   "tier": 33,
+   "delta": 40.72,
+   "adjusted": 18.84,
+   "positive": 0.63,
+   "reason": "long horizon"
+  },
+  "name": "苦行者的心脏",
+  "retained": 0.5,
+  "roll": 0,
+  "projection": {
+   "n": 166,
+   "tier": 59,
+   "adjusted": 0.9369239,
+   "expected": 18.4603168,
+   "positive": 0.3373494,
+   "alternative": 21.4364909,
+   "approved": []
+  }
+ },
+ "VeiledMask": {
+  "a": "Duel",
+  "b": "Strike",
+  "grade": "Legendary",
+  "seen": [
+   "dmfinal01-01"
+  ],
+  "price": [
+   3960
+  ],
+  "variants": [
+   "Duel|Strike"
+  ],
+  "received": [],
+  "latest": {
+   "run": "dmfinal01-01",
+   "tick": 312848,
+   "samples": 108,
+   "tier": 11,
+   "delta": -8.99,
+   "adjusted": -9.7,
+   "positive": 0.0,
+   "reason": "protect future pool"
+  },
+  "name": "掩饰的面具",
+  "retained": 1.0,
+  "roll": 0,
+  "projection": {
+   "n": 166,
+   "tier": 19,
+   "adjusted": -11.6843852,
+   "expected": -11.1403846,
+   "positive": 0,
+   "alternative": -25.9269449,
+   "approved": []
+  }
+ },
+ "MagicalPocketWatch": {
+  "a": "Antique",
+  "b": "Mutation",
+  "grade": "Unique",
+  "seen": [
+   "dmfinal01-06",
+   "dmfinal02-01",
+   "study2-control-01",
+   "study2-data-01",
+   "study2-full-01",
+   "study2-time-01"
+  ],
+  "price": [
+   1320,
+   1440
+  ],
+  "variants": [
+   "Antique|Mutation"
+  ],
+  "received": [
+   [
+    "dmfinal02-01",
+    226263,
+    1440
+   ]
+  ],
+  "latest": {
+   "run": "dmfinal02-01",
+   "tick": 226263,
+   "samples": 166,
+   "tier": 59,
+   "delta": 14.99,
+   "adjusted": 10.05,
+   "positive": 0.75,
+   "reason": "long horizon"
+  },
+  "name": "魔法怀表",
+  "retained": 1.0,
+  "roll": 0,
+  "projection": {
+   "n": 166,
+   "tier": 59,
+   "adjusted": 10.050976,
+   "expected": 14.9858244,
+   "positive": 0.753012,
+   "alternative": 27.0015612,
+   "approved": [
+    1320,
+    1440
+   ]
+  }
+ },
+ "Aftershocks": {
+  "a": "Brawl",
+  "b": "Dizziness",
+  "grade": "Unique",
+  "seen": [
+   "study2-control-02",
+   "study2-control-03",
+   "study2-data-02",
+   "study2-data-03",
+   "study2-full-02",
+   "study2-full-03",
+   "study2-time-03"
+  ],
+  "price": [
+   1320,
+   1440
+  ],
+  "variants": [
+   "Brawl|Dizziness"
+  ],
+  "received": [],
+  "latest": {
+   "run": "study2-control-03",
+   "tick": 264290,
+   "samples": 108,
+   "tier": 33,
+   "delta": -5.02,
+   "adjusted": -6.0,
+   "positive": 0.06,
+   "reason": "protect future pool"
+  },
+  "name": "余震",
+  "retained": 1.0,
+  "roll": 0,
+  "projection": {
+   "n": 166,
+   "tier": 59,
+   "adjusted": -4.3502203,
+   "expected": -3.166575,
+   "positive": 0.1385542,
+   "alternative": -0.3845038,
+   "approved": []
+  }
+ },
+ "PotofGreed": {
+  "a": "Treasure",
+  "b": "Antique",
+  "grade": "Legendary",
+  "seen": [
+   "dmfinal02-01"
+  ],
+  "price": [
+   4680
+  ],
+  "variants": [
+   "Treasure|Antique"
+  ],
+  "received": [
+   [
+    "dmfinal02-01",
+    158344,
+    4680
+   ]
+  ],
+  "latest": {
+   "run": "dmfinal02-01",
+   "tick": 158344,
+   "samples": 166,
+   "tier": 19,
+   "delta": 29.85,
+   "adjusted": 24.28,
+   "positive": 0.98,
+   "reason": "long horizon"
+  },
+  "name": "欲望之坛",
+  "retained": 1.0,
+  "roll": 0,
+  "projection": {
+   "n": 166,
+   "tier": 19,
+   "adjusted": 24.2825616,
+   "expected": 29.8518513,
+   "positive": 0.9759036,
+   "alternative": 47.8985274,
+   "approved": [
+    4680
+   ]
+  }
+ }
+}

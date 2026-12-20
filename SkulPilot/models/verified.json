@@ -1,0 +1,18 @@
+{
+ "darkQuartz": 65690,
+ "unlocked": [
+  "Item|RecoveryRoot",
+  "Item|LuxuryMug"
+ ],
+ "previous": "d067",
+ "clears": {
+  "-1": {
+   "run": "n031",
+   "policy": "13fe8d7ed541691c5e5c02fe8bbd4b45a8c6e01c19c750912552fb67ecd89b9d"
+  },
+  "10": {
+   "run": "d067",
+   "policy": "b8d5e6c2adbd04ebeca24d5b026386e3c34858be73b53e3e6efc3b8fbf524778"
+  }
+ }
+}

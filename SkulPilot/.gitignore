@@ -1,0 +1,27 @@
+/bin/
+/local-work/
+/instance/
+/profiles/
+/runs/
+/series/
+/traces/
+*.log
+*.bin
+*.dmp
+*.exe
+*.dll
+*.pdb
+*.deflate
+*.dat
+*.zip
+*.bak
+*.f32
+*.f32.gz
+*.pyc
+__pycache__/
+.venv/
+.env
+
+# Curated replay features for offline calibration only.
+!/learning/fixtures/*.tsv.gz
+!/learning/fixtures/*.jsonl.gz

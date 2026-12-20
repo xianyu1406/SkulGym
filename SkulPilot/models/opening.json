@@ -1,0 +1,49 @@
+{
+  "version": 2,
+  "teams": [
+    "alchemist|ghoul",
+    "alchemist|glacialskull",
+    "alchemist|skeleton_shield",
+    "bombskul|glacialskull",
+    "darkpaladin|genie",
+    "darkpaladin|skeleton_shield",
+    "genie|ghoul",
+    "ghoul|glacialskull",
+    "ghoul|skeleton_shield",
+    "ghoul|skul",
+    "minotaurus|skeleton_shield",
+    "skeleton_shield|skul",
+    "skeleton_shield|werewolf"
+  ],
+  "bias": [
+    -6.9785,
+    6.383,
+    7.978,
+    -9.8509,
+    0.0,
+    -0.0,
+    -0.0,
+    -22.0,
+    -22.0,
+    -0.0,
+    0.0,
+    -0.0,
+    -0.0
+  ],
+  "uncertainty": [
+    10.5946,
+    6.7886,
+    4.1694,
+    21.9224,
+    24.1047,
+    22.1469,
+    24.1047,
+    23.6509,
+    17.0486,
+    22.7768,
+    21.0191,
+    24.1047,
+    23.5238
+  ],
+  "unseen": 33.2676
+}

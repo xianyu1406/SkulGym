@@ -1,0 +1,1042 @@
+{
+ "1-auto-0-0": {
+  "cost": 0,
+  "head": "Skeleton_Shield",
+  "next": "Skul"
+ },
+ "1-auto-0-20": {
+  "cost": 10,
+  "head": "Skeleton_Spear",
+  "next": "Skeleton_Shield"
+ },
+ "1-auto-1-0": {
+  "cost": 0,
+  "head": "Skeleton_Shield",
+  "next": "Skul"
+ },
+ "1-auto-1-20": {
+  "cost": 10,
+  "head": "Skeleton_Spear",
+  "next": "Skeleton_Shield"
+ },
+ "1-auto-2-0": {
+  "cost": 0,
+  "head": "Skeleton_Shield",
+  "next": "Skul"
+ },
+ "1-auto-2-20": {
+  "cost": 10,
+  "head": "Skeleton_Spear",
+  "next": "Skeleton_Shield"
+ },
+ "1-auto-3-0": {
+  "cost": 0,
+  "head": "Skeleton_Shield",
+  "next": "Skul"
+ },
+ "1-auto-3-20": {
+  "cost": 10,
+  "head": "Skeleton_Spear",
+  "next": "Skeleton_Shield"
+ },
+ "1-auto-4-0": {
+  "cost": 0,
+  "head": "Skeleton_Shield",
+  "next": "Skul"
+ },
+ "1-auto-4-20": {
+  "cost": 10,
+  "head": "Skeleton_Spear",
+  "next": "Skeleton_Shield"
+ },
+ "1-magic-0-0": {
+  "cost": 0,
+  "head": "Wizard",
+  "next": "Skul"
+ },
+ "1-magic-0-20": {
+  "cost": 10,
+  "head": "Wizard",
+  "next": "Skeleton_Shield"
+ },
+ "1-magic-1-0": {
+  "cost": 0,
+  "head": "Wizard",
+  "next": "Skul"
+ },
+ "1-magic-1-20": {
+  "cost": 10,
+  "head": "EntSkul",
+  "next": "Wizard"
+ },
+ "1-magic-2-0": {
+  "cost": 0,
+  "head": "Skeleton_Shield",
+  "next": "Skul"
+ },
+ "1-magic-2-20": {
+  "cost": 10,
+  "head": "Wizard",
+  "next": "Skeleton_Shield"
+ },
+ "1-magic-3-0": {
+  "cost": 0,
+  "head": "Wizard",
+  "next": "Skul"
+ },
+ "1-magic-3-20": {
+  "cost": 10,
+  "head": "EntSkul",
+  "next": "Wizard"
+ },
+ "1-magic-4-0": {
+  "cost": 0,
+  "head": "Wizard",
+  "next": "Skul"
+ },
+ "1-magic-4-20": {
+  "cost": 10,
+  "head": "EntSkul",
+  "next": "Wizard"
+ },
+ "2-auto-0-0": {
+  "cost": 0,
+  "head": "Skeleton_Shield",
+  "next": "Skul"
+ },
+ "2-auto-0-20": {
+  "cost": 10,
+  "head": "Skeleton_Spear",
+  "next": "Skeleton_Shield"
+ },
+ "2-auto-1-0": {
+  "cost": 0,
+  "head": "Skeleton_Shield",
+  "next": "Skul"
+ },
+ "2-auto-1-20": {
+  "cost": 10,
+  "head": "Skeleton_Spear",
+  "next": "Skeleton_Shield"
+ },
+ "2-auto-2-0": {
+  "cost": 0,
+  "head": "Skeleton_Shield",
+  "next": "Skul"
+ },
+ "2-auto-2-20": {
+  "cost": 10,
+  "head": "Skeleton_Spear",
+  "next": "Skeleton_Shield"
+ },
+ "2-auto-3-0": {
+  "cost": 0,
+  "head": "Skeleton_Shield",
+  "next": "Skul"
+ },
+ "2-auto-3-20": {
+  "cost": 10,
+  "head": "Skeleton_Spear",
+  "next": "Skeleton_Shield"
+ },
+ "2-auto-4-0": {
+  "cost": 0,
+  "head": "Skeleton_Shield",
+  "next": "Skul"
+ },
+ "2-auto-4-20": {
+  "cost": 10,
+  "head": "Skeleton_Spear",
+  "next": "Skeleton_Shield"
+ },
+ "2-magic-0-0": {
+  "cost": 0,
+  "head": "Wizard",
+  "next": "Skul"
+ },
+ "2-magic-0-20": {
+  "cost": 10,
+  "head": "Wizard",
+  "next": "Skeleton_Shield"
+ },
+ "2-magic-1-0": {
+  "cost": 0,
+  "head": "Wizard",
+  "next": "Skul"
+ },
+ "2-magic-1-20": {
+  "cost": 10,
+  "head": "EntSkul",
+  "next": "Wizard"
+ },
+ "2-magic-2-0": {
+  "cost": 0,
+  "head": "Skeleton_Shield",
+  "next": "Skul"
+ },
+ "2-magic-2-20": {
+  "cost": 10,
+  "head": "Wizard",
+  "next": "Skeleton_Shield"
+ },
+ "2-magic-3-0": {
+  "cost": 0,
+  "head": "Wizard",
+  "next": "Skul"
+ },
+ "2-magic-3-20": {
+  "cost": 10,
+  "head": "EntSkul",
+  "next": "Wizard"
+ },
+ "2-magic-4-0": {
+  "cost": 0,
+  "head": "Wizard",
+  "next": "Skul"
+ },
+ "2-magic-4-20": {
+  "cost": 10,
+  "head": "EntSkul",
+  "next": "Wizard"
+ },
+ "3-auto-0-0": {
+  "cost": 0,
+  "head": "Skeleton_Shield",
+  "next": "Skul"
+ },
+ "3-auto-0-20": {
+  "cost": 10,
+  "head": "Skeleton_Spear",
+  "next": "Skeleton_Shield"
+ },
+ "3-auto-1-0": {
+  "cost": 0,
+  "head": "Skeleton_Shield",
+  "next": "Skul"
+ },
+ "3-auto-1-20": {
+  "cost": 10,
+  "head": "Skeleton_Spear",
+  "next": "Skeleton_Shield"
+ },
+ "3-auto-2-0": {
+  "cost": 0,
+  "head": "Skeleton_Shield",
+  "next": "Skul"
+ },
+ "3-auto-2-20": {
+  "cost": 10,
+  "head": "Skeleton_Spear",
+  "next": "Skeleton_Shield"
+ },
+ "3-auto-3-0": {
+  "cost": 0,
+  "head": "Skeleton_Shield",
+  "next": "Skul"
+ },
+ "3-auto-3-20": {
+  "cost": 10,
+  "head": "Skeleton_Spear",
+  "next": "Skeleton_Shield"
+ },
+ "3-auto-4-0": {
+  "cost": 0,
+  "head": "Skeleton_Shield",
+  "next": "Skul"
+ },
+ "3-auto-4-20": {
+  "cost": 10,
+  "head": "Skeleton_Spear",
+  "next": "Skeleton_Shield"
+ },
+ "3-magic-0-0": {
+  "cost": 0,
+  "head": "Wizard",
+  "next": "Skul"
+ },
+ "3-magic-0-20": {
+  "cost": 10,
+  "head": "Wizard",
+  "next": "Skeleton_Shield"
+ },
+ "3-magic-1-0": {
+  "cost": 0,
+  "head": "Wizard",
+  "next": "Skul"
+ },
+ "3-magic-1-20": {
+  "cost": 10,
+  "head": "EntSkul",
+  "next": "Wizard"
+ },
+ "3-magic-2-0": {
+  "cost": 0,
+  "head": "Skeleton_Shield",
+  "next": "Skul"
+ },
+ "3-magic-2-20": {
+  "cost": 10,
+  "head": "Wizard",
+  "next": "Skeleton_Shield"
+ },
+ "3-magic-3-0": {
+  "cost": 0,
+  "head": "Wizard",
+  "next": "Skul"
+ },
+ "3-magic-3-20": {
+  "cost": 10,
+  "head": "EntSkul",
+  "next": "Wizard"
+ },
+ "3-magic-4-0": {
+  "cost": 0,
+  "head": "Wizard",
+  "next": "Skul"
+ },
+ "3-magic-4-20": {
+  "cost": 10,
+  "head": "EntSkul",
+  "next": "Wizard"
+ },
+ "4-auto-0-0": {
+  "cost": 0,
+  "head": "Skeleton_Shield",
+  "next": "Skul"
+ },
+ "4-auto-0-20": {
+  "cost": 10,
+  "head": "Skeleton_Spear",
+  "next": "Skeleton_Shield"
+ },
+ "4-auto-1-0": {
+  "cost": 0,
+  "head": "Skeleton_Shield",
+  "next": "Skul"
+ },
+ "4-auto-1-20": {
+  "cost": 10,
+  "head": "Skeleton_Spear",
+  "next": "Skeleton_Shield"
+ },
+ "4-auto-2-0": {
+  "cost": 0,
+  "head": "Skeleton_Shield",
+  "next": "Skul"
+ },
+ "4-auto-2-20": {
+  "cost": 10,
+  "head": "Skeleton_Spear",
+  "next": "Skeleton_Shield"
+ },
+ "4-auto-3-0": {
+  "cost": 0,
+  "head": "Skeleton_Shield",
+  "next": "Skul"
+ },
+ "4-auto-3-20": {
+  "cost": 10,
+  "head": "Skeleton_Spear",
+  "next": "Skeleton_Shield"
+ },
+ "4-auto-4-0": {
+  "cost": 0,
+  "head": "Skeleton_Shield",
+  "next": "Skul"
+ },
+ "4-auto-4-20": {
+  "cost": 10,
+  "head": "Skeleton_Spear",
+  "next": "Skeleton_Shield"
+ },
+ "4-magic-0-0": {
+  "cost": 0,
+  "head": "Wizard",
+  "next": "Skul"
+ },
+ "4-magic-0-20": {
+  "cost": 10,
+  "head": "Wizard",
+  "next": "Skeleton_Shield"
+ },
+ "4-magic-1-0": {
+  "cost": 0,
+  "head": "Wizard",
+  "next": "Skul"
+ },
+ "4-magic-1-20": {
+  "cost": 10,
+  "head": "EntSkul",
+  "next": "Wizard"
+ },
+ "4-magic-2-0": {
+  "cost": 0,
+  "head": "Skeleton_Shield",
+  "next": "Skul"
+ },
+ "4-magic-2-20": {
+  "cost": 10,
+  "head": "Wizard",
+  "next": "Skeleton_Shield"
+ },
+ "4-magic-3-0": {
+  "cost": 0,
+  "head": "Wizard",
+  "next": "Skul"
+ },
+ "4-magic-3-20": {
+  "cost": 10,
+  "head": "EntSkul",
+  "next": "Wizard"
+ },
+ "4-magic-4-0": {
+  "cost": 0,
+  "head": "Wizard",
+  "next": "Skul"
+ },
+ "4-magic-4-20": {
+  "cost": 10,
+  "head": "EntSkul",
+  "next": "Wizard"
+ },
+ "5-auto-0-0": {
+  "cost": 0,
+  "head": "Skeleton_Shield",
+  "next": "Skul"
+ },
+ "5-auto-0-20": {
+  "cost": 10,
+  "head": "Skeleton_Spear",
+  "next": "Skeleton_Shield"
+ },
+ "5-auto-1-0": {
+  "cost": 0,
+  "head": "Skeleton_Shield",
+  "next": "Skul"
+ },
+ "5-auto-1-20": {
+  "cost": 10,
+  "head": "Skeleton_Spear",
+  "next": "Skeleton_Shield"
+ },
+ "5-auto-2-0": {
+  "cost": 0,
+  "head": "Skeleton_Shield",
+  "next": "Skul"
+ },
+ "5-auto-2-20": {
+  "cost": 10,
+  "head": "Skeleton_Spear",
+  "next": "Skeleton_Shield"
+ },
+ "5-auto-3-0": {
+  "cost": 0,
+  "head": "Skeleton_Shield",
+  "next": "Skul"
+ },
+ "5-auto-3-20": {
+  "cost": 10,
+  "head": "Skeleton_Spear",
+  "next": "Skeleton_Shield"
+ },
+ "5-auto-4-0": {
+  "cost": 0,
+  "head": "Skeleton_Shield",
+  "next": "Skul"
+ },
+ "5-auto-4-20": {
+  "cost": 10,
+  "head": "Skeleton_Spear",
+  "next": "Skeleton_Shield"
+ },
+ "5-magic-0-0": {
+  "cost": 0,
+  "head": "Wizard",
+  "next": "Skul"
+ },
+ "5-magic-0-20": {
+  "cost": 10,
+  "head": "Wizard",
+  "next": "Skeleton_Shield"
+ },
+ "5-magic-1-0": {
+  "cost": 0,
+  "head": "Wizard",
+  "next": "Skul"
+ },
+ "5-magic-1-20": {
+  "cost": 10,
+  "head": "EntSkul",
+  "next": "Wizard"
+ },
+ "5-magic-2-0": {
+  "cost": 0,
+  "head": "Skeleton_Shield",
+  "next": "Skul"
+ },
+ "5-magic-2-20": {
+  "cost": 10,
+  "head": "Wizard",
+  "next": "Skeleton_Shield"
+ },
+ "5-magic-3-0": {
+  "cost": 0,
+  "head": "Wizard",
+  "next": "Skul"
+ },
+ "5-magic-3-20": {
+  "cost": 10,
+  "head": "EntSkul",
+  "next": "Wizard"
+ },
+ "5-magic-4-0": {
+  "cost": 0,
+  "head": "Wizard",
+  "next": "Skul"
+ },
+ "5-magic-4-20": {
+  "cost": 10,
+  "head": "EntSkul",
+  "next": "Wizard"
+ },
+ "6-auto-0-0": {
+  "cost": 0,
+  "head": "Skeleton_Shield",
+  "next": "Skul"
+ },
+ "6-auto-0-20": {
+  "cost": 10,
+  "head": "Skeleton_Spear",
+  "next": "Skeleton_Shield"
+ },
+ "6-auto-1-0": {
+  "cost": 0,
+  "head": "Skeleton_Shield",
+  "next": "Skul"
+ },
+ "6-auto-1-20": {
+  "cost": 10,
+  "head": "Skeleton_Spear",
+  "next": "Skeleton_Shield"
+ },
+ "6-auto-2-0": {
+  "cost": 0,
+  "head": "Skeleton_Shield",
+  "next": "Skul"
+ },
+ "6-auto-2-20": {
+  "cost": 10,
+  "head": "Skeleton_Spear",
+  "next": "Skeleton_Shield"
+ },
+ "6-auto-3-0": {
+  "cost": 0,
+  "head": "Skeleton_Shield",
+  "next": "Skul"
+ },
+ "6-auto-3-20": {
+  "cost": 10,
+  "head": "Skeleton_Spear",
+  "next": "Skeleton_Shield"
+ },
+ "6-auto-4-0": {
+  "cost": 0,
+  "head": "Skeleton_Shield",
+  "next": "Skul"
+ },
+ "6-auto-4-20": {
+  "cost": 10,
+  "head": "Skeleton_Spear",
+  "next": "Skeleton_Shield"
+ },
+ "6-magic-0-0": {
+  "cost": 0,
+  "head": "Wizard",
+  "next": "Skul"
+ },
+ "6-magic-0-20": {
+  "cost": 10,
+  "head": "Wizard",
+  "next": "Skeleton_Shield"
+ },
+ "6-magic-1-0": {
+  "cost": 0,
+  "head": "Wizard",
+  "next": "Skul"
+ },
+ "6-magic-1-20": {
+  "cost": 10,
+  "head": "EntSkul",
+  "next": "Wizard"
+ },
+ "6-magic-2-0": {
+  "cost": 0,
+  "head": "Skeleton_Shield",
+  "next": "Skul"
+ },
+ "6-magic-2-20": {
+  "cost": 10,
+  "head": "Wizard",
+  "next": "Skeleton_Shield"
+ },
+ "6-magic-3-0": {
+  "cost": 0,
+  "head": "Wizard",
+  "next": "Skul"
+ },
+ "6-magic-3-20": {
+  "cost": 10,
+  "head": "EntSkul",
+  "next": "Wizard"
+ },
+ "6-magic-4-0": {
+  "cost": 0,
+  "head": "Wizard",
+  "next": "Skul"
+ },
+ "6-magic-4-20": {
+  "cost": 10,
+  "head": "EntSkul",
+  "next": "Wizard"
+ },
+ "7-auto-0-0": {
+  "cost": 0,
+  "head": "Skeleton_Shield",
+  "next": "Skul"
+ },
+ "7-auto-0-20": {
+  "cost": 10,
+  "head": "Skeleton_Spear",
+  "next": "Skeleton_Shield"
+ },
+ "7-auto-1-0": {
+  "cost": 0,
+  "head": "Skeleton_Shield",
+  "next": "Skul"
+ },
+ "7-auto-1-20": {
+  "cost": 10,
+  "head": "Skeleton_Spear",
+  "next": "Skeleton_Shield"
+ },
+ "7-auto-2-0": {
+  "cost": 0,
+  "head": "Skeleton_Shield",
+  "next": "Skul"
+ },
+ "7-auto-2-20": {
+  "cost": 10,
+  "head": "Skeleton_Spear",
+  "next": "Skeleton_Shield"
+ },
+ "7-auto-3-0": {
+  "cost": 0,
+  "head": "Skeleton_Shield",
+  "next": "Skul"
+ },
+ "7-auto-3-20": {
+  "cost": 10,
+  "head": "Skeleton_Spear",
+  "next": "Skeleton_Shield"
+ },
+ "7-auto-4-0": {
+  "cost": 0,
+  "head": "Skeleton_Shield",
+  "next": "Skul"
+ },
+ "7-auto-4-20": {
+  "cost": 10,
+  "head": "Skeleton_Spear",
+  "next": "Skeleton_Shield"
+ },
+ "7-magic-0-0": {
+  "cost": 0,
+  "head": "Wizard",
+  "next": "Skul"
+ },
+ "7-magic-0-20": {
+  "cost": 10,
+  "head": "Wizard",
+  "next": "Skeleton_Shield"
+ },
+ "7-magic-1-0": {
+  "cost": 0,
+  "head": "Wizard",
+  "next": "Skul"
+ },
+ "7-magic-1-20": {
+  "cost": 10,
+  "head": "EntSkul",
+  "next": "Wizard"
+ },
+ "7-magic-2-0": {
+  "cost": 0,
+  "head": "Skeleton_Shield",
+  "next": "Skul"
+ },
+ "7-magic-2-20": {
+  "cost": 10,
+  "head": "Wizard",
+  "next": "Skeleton_Shield"
+ },
+ "7-magic-3-0": {
+  "cost": 0,
+  "head": "Wizard",
+  "next": "Skul"
+ },
+ "7-magic-3-20": {
+  "cost": 10,
+  "head": "EntSkul",
+  "next": "Wizard"
+ },
+ "7-magic-4-0": {
+  "cost": 0,
+  "head": "Wizard",
+  "next": "Skul"
+ },
+ "7-magic-4-20": {
+  "cost": 10,
+  "head": "EntSkul",
+  "next": "Wizard"
+ },
+ "8-auto-0-0": {
+  "cost": 0,
+  "head": "GlacialSkull",
+  "next": "Skul"
+ },
+ "8-auto-0-20": {
+  "cost": 10,
+  "head": "GlacialSkull",
+  "next": "Alchemist"
+ },
+ "8-auto-1-0": {
+  "cost": 0,
+  "head": "GlacialSkull",
+  "next": "Skul"
+ },
+ "8-auto-1-20": {
+  "cost": 10,
+  "head": "GlacialSkull",
+  "next": "Alchemist"
+ },
+ "8-auto-2-0": {
+  "cost": 0,
+  "head": "Ghoul",
+  "next": "Skul"
+ },
+ "8-auto-2-20": {
+  "cost": 10,
+  "head": "GlacialSkull",
+  "next": "Alchemist"
+ },
+ "8-auto-3-0": {
+  "cost": 0,
+  "head": "GlacialSkull",
+  "next": "Skul"
+ },
+ "8-auto-3-20": {
+  "cost": 10,
+  "head": "GlacialSkull",
+  "next": "Alchemist"
+ },
+ "8-auto-4-0": {
+  "cost": 0,
+  "head": "GlacialSkull",
+  "next": "Skul"
+ },
+ "8-auto-4-20": {
+  "cost": 10,
+  "head": "GlacialSkull",
+  "next": "Alchemist"
+ },
+ "8-magic-0-0": {
+  "cost": 0,
+  "head": "GlacialSkull",
+  "next": "Skul"
+ },
+ "8-magic-0-20": {
+  "cost": 10,
+  "head": "GlacialSkull",
+  "next": "Alchemist"
+ },
+ "8-magic-1-0": {
+  "cost": 0,
+  "head": "GlacialSkull",
+  "next": "Skul"
+ },
+ "8-magic-1-20": {
+  "cost": 10,
+  "head": "GlacialSkull",
+  "next": "Alchemist"
+ },
+ "8-magic-2-0": {
+  "cost": 0,
+  "head": "GlacialSkull",
+  "next": "Skul"
+ },
+ "8-magic-2-20": {
+  "cost": 10,
+  "head": "GlacialSkull",
+  "next": "Alchemist"
+ },
+ "8-magic-3-0": {
+  "cost": 0,
+  "head": "GlacialSkull",
+  "next": "Skul"
+ },
+ "8-magic-3-20": {
+  "cost": 10,
+  "head": "GlacialSkull",
+  "next": "Alchemist"
+ },
+ "8-magic-4-0": {
+  "cost": 0,
+  "head": "GlacialSkull",
+  "next": "Skul"
+ },
+ "8-magic-4-20": {
+  "cost": 10,
+  "head": "GlacialSkull",
+  "next": "Alchemist"
+ },
+ "9-auto-0-0": {
+  "cost": 0,
+  "head": "GlacialSkull",
+  "next": "Skul"
+ },
+ "9-auto-0-20": {
+  "cost": 10,
+  "head": "GlacialSkull",
+  "next": "Alchemist"
+ },
+ "9-auto-1-0": {
+  "cost": 0,
+  "head": "GlacialSkull",
+  "next": "Skul"
+ },
+ "9-auto-1-20": {
+  "cost": 10,
+  "head": "GlacialSkull",
+  "next": "Alchemist"
+ },
+ "9-auto-2-0": {
+  "cost": 0,
+  "head": "Ghoul",
+  "next": "Skul"
+ },
+ "9-auto-2-20": {
+  "cost": 10,
+  "head": "GlacialSkull",
+  "next": "Alchemist"
+ },
+ "9-auto-3-0": {
+  "cost": 0,
+  "head": "GlacialSkull",
+  "next": "Skul"
+ },
+ "9-auto-3-20": {
+  "cost": 10,
+  "head": "GlacialSkull",
+  "next": "Alchemist"
+ },
+ "9-auto-4-0": {
+  "cost": 0,
+  "head": "GlacialSkull",
+  "next": "Skul"
+ },
+ "9-auto-4-20": {
+  "cost": 10,
+  "head": "GlacialSkull",
+  "next": "Alchemist"
+ },
+ "9-magic-0-0": {
+  "cost": 0,
+  "head": "GlacialSkull",
+  "next": "Skul"
+ },
+ "9-magic-0-20": {
+  "cost": 10,
+  "head": "GlacialSkull",
+  "next": "Alchemist"
+ },
+ "9-magic-1-0": {
+  "cost": 0,
+  "head": "GlacialSkull",
+  "next": "Skul"
+ },
+ "9-magic-1-20": {
+  "cost": 10,
+  "head": "GlacialSkull",
+  "next": "Alchemist"
+ },
+ "9-magic-2-0": {
+  "cost": 0,
+  "head": "GlacialSkull",
+  "next": "Skul"
+ },
+ "9-magic-2-20": {
+  "cost": 10,
+  "head": "GlacialSkull",
+  "next": "Alchemist"
+ },
+ "9-magic-3-0": {
+  "cost": 0,
+  "head": "GlacialSkull",
+  "next": "Skul"
+ },
+ "9-magic-3-20": {
+  "cost": 10,
+  "head": "GlacialSkull",
+  "next": "Alchemist"
+ },
+ "9-magic-4-0": {
+  "cost": 0,
+  "head": "GlacialSkull",
+  "next": "Skul"
+ },
+ "9-magic-4-20": {
+  "cost": 10,
+  "head": "GlacialSkull",
+  "next": "Alchemist"
+ },
+ "10-auto-0-0": {
+  "cost": 0,
+  "head": "GlacialSkull",
+  "next": "Skul"
+ },
+ "10-auto-0-20": {
+  "cost": 10,
+  "head": "GlacialSkull",
+  "next": "Alchemist"
+ },
+ "10-auto-1-0": {
+  "cost": 0,
+  "head": "GlacialSkull",
+  "next": "Skul"
+ },
+ "10-auto-1-20": {
+  "cost": 10,
+  "head": "GlacialSkull",
+  "next": "Alchemist"
+ },
+ "10-auto-2-0": {
+  "cost": 0,
+  "head": "Ghoul",
+  "next": "Skul"
+ },
+ "10-auto-2-20": {
+  "cost": 10,
+  "head": "GlacialSkull",
+  "next": "Alchemist"
+ },
+ "10-auto-3-0": {
+  "cost": 0,
+  "head": "GlacialSkull",
+  "next": "Skul"
+ },
+ "10-auto-3-20": {
+  "cost": 10,
+  "head": "GlacialSkull",
+  "next": "Alchemist"
+ },
+ "10-auto-4-0": {
+  "cost": 0,
+  "head": "GlacialSkull",
+  "next": "Skul"
+ },
+ "10-auto-4-20": {
+  "cost": 10,
+  "head": "GlacialSkull",
+  "next": "Alchemist"
+ },
+ "10-magic-0-0": {
+  "cost": 0,
+  "head": "GlacialSkull",
+  "next": "Skul"
+ },
+ "10-magic-0-20": {
+  "cost": 10,
+  "head": "GlacialSkull",
+  "next": "Alchemist"
+ },
+ "10-magic-1-0": {
+  "cost": 0,
+  "head": "GlacialSkull",
+  "next": "Skul"
+ },
+ "10-magic-1-20": {
+  "cost": 10,
+  "head": "GlacialSkull",
+  "next": "Alchemist"
+ },
+ "10-magic-2-0": {
+  "cost": 0,
+  "head": "GlacialSkull",
+  "next": "Skul"
+ },
+ "10-magic-2-20": {
+  "cost": 10,
+  "head": "GlacialSkull",
+  "next": "Alchemist"
+ },
+ "10-magic-3-0": {
+  "cost": 0,
+  "head": "GlacialSkull",
+  "next": "Skul"
+ },
+ "10-magic-3-20": {
+  "cost": 10,
+  "head": "GlacialSkull",
+  "next": "Alchemist"
+ },
+ "10-magic-4-0": {
+  "cost": 0,
+  "head": "GlacialSkull",
+  "next": "Skul"
+ },
+ "10-magic-4-20": {
+  "cost": 10,
+  "head": "GlacialSkull",
+  "next": "Alchemist"
+ },
+ "restricted-0": {
+  "cost": 0,
+  "head": "EntSkul",
+  "next": "Skul"
+ },
+ "restricted-1": {
+  "cost": 0,
+  "head": "Wizard",
+  "next": "Skul"
+ },
+ "restricted-2": {
+  "cost": 0,
+  "head": "werewolf",
+  "next": "Skul"
+ },
+ "restricted-3": {
+  "cost": 10,
+  "head": "EntSkul",
+  "next": "werewolf"
+ },
+ "restricted-4": {
+  "cost": 10,
+  "head": "EntSkul",
+  "next": "werewolf"
+ },
+ "restricted-5": {
+  "cost": 10,
+  "head": "werewolf",
+  "next": "Skeleton_Sword"
+ },
+ "restricted-6": {
+  "cost": 10,
+  "head": "werewolf",
+  "next": "Skeleton_Spear"
+ },
+ "restricted-7": {
+  "cost": 10,
+  "head": "Minotaurus",
+  "next": "Ghoul"
+ }
+}

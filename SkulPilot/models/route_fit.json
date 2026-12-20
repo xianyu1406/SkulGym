@@ -1,0 +1,1370 @@
+{
+ "cut": 90,
+ "rows": [
+  {
+   "run": "d012",
+   "seed": 21457283,
+   "policy": "22d36725d4fb3424ff44227343c3d4ed9b53945f42f2c326a35940aac4f4f094",
+   "team": "skeleton_shield|skul",
+   "trace": "57d2a97ccd4e583e23f443ec11d9d8d57d6f6ff98df731673f08a222190045b0",
+   "outcome": "death",
+   "chapter": 1,
+   "clear": 0,
+   "utility": 0.0,
+   "started": "2026-12-19T23:10:07+08:00"
+  },
+  {
+   "run": "d013",
+   "seed": 21457283,
+   "policy": "918aa4eab0d0a7e6f693cc08bbab0b10238e973244c06939dd2b5b79d19b216f",
+   "team": "ghoul|skeleton_shield",
+   "trace": "20d40c64f8aee52c4ae23146aafa7313bc14997739a08e33f7299235e0f5b997",
+   "outcome": "death",
+   "chapter": 1,
+   "clear": 0,
+   "utility": 0.0,
+   "started": "2026-12-19T23:27:48+08:00"
+  },
+  {
+   "run": "d014",
+   "seed": 943058236,
+   "policy": "c5ec1039738be5c352dde012edae804a51310418bc95546895a9fa1f55bd46c7",
+   "team": "ghoul|skeleton_shield",
+   "trace": "dd0aa702d553c32cadf42950ab62a5c4e30c6beff24296917a9d350cc1bcf71d",
+   "outcome": "death",
+   "chapter": 1,
+   "clear": 0,
+   "utility": 0.0,
+   "started": "2026-12-19T23:30:41+08:00"
+  },
+  {
+   "run": "d015",
+   "seed": 1639111600,
+   "policy": "f8bf8f8d493ac1831c68f53376c0b9d62a078cf40ee276108d63a80359e4ab34",
+   "team": "ghoul|glacialskull",
+   "trace": "297e6d574b5282c366a4d48708d6c273aa2d316138af81817a5dbd0830b3f685",
+   "outcome": "death",
+   "chapter": 1,
+   "clear": 0,
+   "utility": 0.0,
+   "started": "2026-12-19T23:37:58+08:00"
+  },
+  {
+   "run": "d016",
+   "seed": 21457283,
+   "policy": "5e402a084d6c60f87c482830fe4a7e4d0fcd78d5bc6f145282acf1323fee23c5",
+   "team": "alchemist|skeleton_shield",
+   "trace": "13bc54713fbfcf623b167c8cb18bd44f823812a29bfc6504500bdee4ee2f7b81",
+   "outcome": "death",
+   "chapter": 1,
+   "clear": 0,
+   "utility": 0.0,
+   "started": "2026-12-19T23:39:26+08:00"
+  },
+  {
+   "run": "d017",
+   "seed": 21457283,
+   "policy": "2d69e2e05590835b1acb985fc16839a6a5a22eab721f82fdc62206ff59681dfc",
+   "team": "alchemist|skeleton_shield",
+   "trace": "5e7784627e47e81c0d0530d52af2cf86fe25c63a87bfda65d28b7475d3a40f2f",
+   "outcome": "stalled",
+   "chapter": 1,
+   "clear": 0,
+   "utility": 0.0,
+   "started": "2026-12-19T23:44:19+08:00"
+  },
+  {
+   "run": "d018",
+   "seed": 21457283,
+   "policy": "2f563365339349a92aafb2cbe16a808da9d77a9a89a04777239b2b5e97157596",
+   "team": "alchemist|skeleton_shield",
+   "trace": "168654e9f71648d7b1c897b221b5a3816345b3d57c40032afbbc3a583250a697",
+   "outcome": "stalled",
+   "chapter": 2,
+   "clear": 0,
+   "utility": 0.1,
+   "started": "2026-12-19T23:49:40+08:00"
+  },
+  {
+   "run": "d019",
+   "seed": 21457283,
+   "policy": "86f912533e1d0a7d3a4cffe16f7d88855ed1343b41a3bc221b241889c1b701d7",
+   "team": "alchemist|skeleton_shield",
+   "trace": "7c127a815fe1fb70d9b0bb73f7bed7bc61610087e30efebfcc75f0c9beb10d8a",
+   "outcome": "death",
+   "chapter": 2,
+   "clear": 0,
+   "utility": 0.1,
+   "started": "2026-12-19T23:58:54+08:00"
+  },
+  {
+   "run": "d020",
+   "seed": 21457283,
+   "policy": "827b9bb4f8dc1952461e0e6b6c0a6517af9da1e576fc916a47fd2392b6fb80b7",
+   "team": "alchemist|skeleton_shield",
+   "trace": "4ee7f7a6ea7afa279804d8310d96f7f766a8c17d90d513fb89692319bb31a124",
+   "outcome": "stalled",
+   "chapter": 1,
+   "clear": 0,
+   "utility": 0.0,
+   "started": "2026-12-20T00:10:14+08:00"
+  },
+  {
+   "run": "d021",
+   "seed": 21457283,
+   "policy": "333e68170552ca172a48471ee90ad10a1a5297b6d302632cfa2ff5a7721e568d",
+   "team": "alchemist|skeleton_shield",
+   "trace": "c14073850c8f0444dc3f26ed6299f6b65417864adb3857b1e2805cba0bfbdd2a",
+   "outcome": "stalled",
+   "chapter": 2,
+   "clear": 0,
+   "utility": 0.1,
+   "started": "2026-12-20T00:11:53+08:00"
+  },
+  {
+   "run": "d022",
+   "seed": 88199757,
+   "policy": "4519c24363657a27fd11ca1ca81c2d98d56bf8ae8c470ced48fd3d7e4141e46e",
+   "team": "alchemist|skeleton_shield",
+   "trace": "d876968a727cc5fbe911f8b956ad4f608b7d0b9995f995f686ec38bb289e12d5",
+   "outcome": "death",
+   "chapter": 1,
+   "clear": 0,
+   "utility": 0.0,
+   "started": "2026-12-20T00:41:43+08:00"
+  },
+  {
+   "run": "d023",
+   "seed": 88199757,
+   "policy": "5806da957a9dc856a7f1d4fad13ba9205a909326930afe85a915df1ce8e41ce9",
+   "team": "alchemist|skeleton_shield",
+   "trace": "8615bb2185711bd461d9ab530cd0954b3e14651902a0a026e5bf834db0e8b029",
+   "outcome": "stalled",
+   "chapter": 2,
+   "clear": 0,
+   "utility": 0.1,
+   "started": "2026-12-20T00:43:22+08:00"
+  },
+  {
+   "run": "d024",
+   "seed": 88199757,
+   "policy": "50ae8a3973fa27513eaecbee3af438c8121ddffb5b5986d05e26733a945ef84b",
+   "team": "alchemist|skeleton_shield",
+   "trace": "ce1e493dec4cdded9e5f81a9008a640979cbfb2dfe305b21fb011f7b13b2b6b9",
+   "outcome": "death",
+   "chapter": 2,
+   "clear": 0,
+   "utility": 0.1,
+   "started": "2026-12-20T00:51:17+08:00"
+  },
+  {
+   "run": "d025",
+   "seed": 21457283,
+   "policy": "37d55a03227705d549495b08c8a164330f93671cd4b366f7c77c47aed1ddfb4e",
+   "team": "alchemist|skeleton_shield",
+   "trace": "bbb11f11a50290d7f366cc3982275a635d22ad8ef060d6796b571e5c96d410d1",
+   "outcome": "stalled",
+   "chapter": 1,
+   "clear": 0,
+   "utility": 0.0,
+   "started": "2026-12-20T00:55:25+08:00"
+  },
+  {
+   "run": "d026",
+   "seed": 1685783122,
+   "policy": "37d55a03227705d549495b08c8a164330f93671cd4b366f7c77c47aed1ddfb4e",
+   "team": "alchemist|skeleton_shield",
+   "trace": "0be2c5ddf2fca0226881172a606b6c428e434de8cf28561ae4cb6ea777e857c1",
+   "outcome": "stalled",
+   "chapter": 2,
+   "clear": 0,
+   "utility": 0.1,
+   "started": "2026-12-20T00:55:37+08:00"
+  },
+  {
+   "run": "d027",
+   "seed": 1412607165,
+   "policy": "37d55a03227705d549495b08c8a164330f93671cd4b366f7c77c47aed1ddfb4e",
+   "team": "ghoul|skeleton_shield",
+   "trace": "46cbe2d94ab6e984fc76dd2a79ef166a7adfe73f5c30967bf70a8f5816ef0299",
+   "outcome": "death",
+   "chapter": 1,
+   "clear": 0,
+   "utility": 0.0,
+   "started": "2026-12-20T00:55:48+08:00"
+  },
+  {
+   "run": "d028",
+   "seed": 21457283,
+   "policy": "63a2eb4208cac87e192cb7430feb79d8ede2176ba15bb4c3f9773e7a04afa67c",
+   "team": "alchemist|skeleton_shield",
+   "trace": "111452e234bd6915337c458e4684e27886ae0c313c95f2799ee70c06263486a0",
+   "outcome": "stalled",
+   "chapter": 4,
+   "clear": 0,
+   "utility": 0.3,
+   "started": "2026-12-20T00:58:52+08:00"
+  },
+  {
+   "run": "d029",
+   "seed": 1685783122,
+   "policy": "63a2eb4208cac87e192cb7430feb79d8ede2176ba15bb4c3f9773e7a04afa67c",
+   "team": "alchemist|skeleton_shield",
+   "trace": "7847a13b2d8e5e671012513c39a0fbebe8f42de78e4f3db36da0b79b4eb0e636",
+   "outcome": "stalled",
+   "chapter": 2,
+   "clear": 0,
+   "utility": 0.1,
+   "started": "2026-12-20T00:59:06+08:00"
+  },
+  {
+   "run": "d031",
+   "seed": 1412607165,
+   "policy": "d846b14d32ad5fbe7e8f2adea5ae0db67986aba0115e57c0b9cc150ee375d0b3",
+   "team": "alchemist|skeleton_shield",
+   "trace": "2af9a6d9f9f7f4d308eb3f3760bbd904f205c8ae867ca5206d5b28ffe5b16b5b",
+   "outcome": "stalled",
+   "chapter": 1,
+   "clear": 0,
+   "utility": 0.0,
+   "started": "2026-12-20T01:04:13+08:00"
+  },
+  {
+   "run": "d032",
+   "seed": 21457283,
+   "policy": "4ee1d61f929cfb364e5cde409da637a94f6aaaad882fa931bb7abc1e73e3ffa4",
+   "team": "alchemist|skeleton_shield",
+   "trace": "e589355c2b6d2e0b67edee2e5cf772e5c1e5584ed08797d65f295b3075d03111",
+   "outcome": "death",
+   "chapter": 4,
+   "clear": 0,
+   "utility": 0.3,
+   "started": "2026-12-20T01:10:18+08:00"
+  },
+  {
+   "run": "d033",
+   "seed": 1412607165,
+   "policy": "4ee1d61f929cfb364e5cde409da637a94f6aaaad882fa931bb7abc1e73e3ffa4",
+   "team": "alchemist|skeleton_shield",
+   "trace": "41fd4c6d33a945ea830859ac4cf4b3faf6ee2caa89ccf1d819123dd8585d9052",
+   "outcome": "stalled",
+   "chapter": 2,
+   "clear": 0,
+   "utility": 0.1,
+   "started": "2026-12-20T01:10:29+08:00"
+  },
+  {
+   "run": "d034",
+   "seed": 1685783122,
+   "policy": "4ee1d61f929cfb364e5cde409da637a94f6aaaad882fa931bb7abc1e73e3ffa4",
+   "team": "alchemist|skeleton_shield",
+   "trace": "5512284d85452a9d72bb9139d25b36ccb434e50eddd28266c0597233401ca518",
+   "outcome": "stalled",
+   "chapter": 3,
+   "clear": 0,
+   "utility": 0.2,
+   "started": "2026-12-20T01:10:41+08:00"
+  },
+  {
+   "run": "d035",
+   "seed": 1545022108,
+   "policy": "24b065a2184d028f013d049d9a53ffb2e17edf65cfd1ff5f7f85b3e80168b492",
+   "team": "alchemist|skeleton_shield",
+   "trace": "d565711d402dd5a25b2ef382507e2860063b01f5218d36bc55fc228d7b8ef5fb",
+   "outcome": "death",
+   "chapter": 1,
+   "clear": 0,
+   "utility": 0.0,
+   "started": "2026-12-20T01:11:11+08:00"
+  },
+  {
+   "run": "d036",
+   "seed": 1412607165,
+   "policy": "75178bb9b64cf111375b134aba7ef30a67591dfbf6a383da49d35fbf2f853e1a",
+   "team": "alchemist|skeleton_shield",
+   "trace": "6c0e899a475b8cafc67bfdf67e39bfc50a2132d988a6cc702526706c50f40b4a",
+   "outcome": "stalled",
+   "chapter": 1,
+   "clear": 0,
+   "utility": 0.0,
+   "started": "2026-12-20T01:18:29+08:00"
+  },
+  {
+   "run": "d037",
+   "seed": 1545022108,
+   "policy": "75178bb9b64cf111375b134aba7ef30a67591dfbf6a383da49d35fbf2f853e1a",
+   "team": "alchemist|skeleton_shield",
+   "trace": "39eeb7c14f8189cf8fca6e475b031b3a3cfcbe5f778cb79daf0a6cb569a8cb2c",
+   "outcome": "stalled",
+   "chapter": 1,
+   "clear": 0,
+   "utility": 0.0,
+   "started": "2026-12-20T01:18:41+08:00"
+  },
+  {
+   "run": "d038",
+   "seed": 1545022108,
+   "policy": "facda748e61b6bde4e504954358c771aff75163080051cbf588253698311ecfe",
+   "team": "alchemist|skeleton_shield",
+   "trace": "7faba0a2b2e837ee13ee425c33bb57dccdc1286c3c1c0d892129d3a3116b7857",
+   "outcome": "death",
+   "chapter": 2,
+   "clear": 0,
+   "utility": 0.1,
+   "started": "2026-12-20T01:22:48+08:00"
+  },
+  {
+   "run": "d039",
+   "seed": 1412607165,
+   "policy": "adfb6e77e7cc8953e4b35aae809722a454b7bdb45ead966eea31eb245dc29e58",
+   "team": "alchemist|skeleton_shield",
+   "trace": "0a7bace624aa899264737816a873b197cfc1323fff61dfa87d03f6a64b183967",
+   "outcome": "death",
+   "chapter": 4,
+   "clear": 0,
+   "utility": 0.3,
+   "started": "2026-12-20T01:23:27+08:00"
+  },
+  {
+   "run": "d040",
+   "seed": 1685783122,
+   "policy": "adfb6e77e7cc8953e4b35aae809722a454b7bdb45ead966eea31eb245dc29e58",
+   "team": "alchemist|skeleton_shield",
+   "trace": "7f1bd4fc4b01efb49e2ba3e0afbc473b0ad6ca5158eeda2957008e1b449094a5",
+   "outcome": "stalled",
+   "chapter": 2,
+   "clear": 0,
+   "utility": 0.1,
+   "started": "2026-12-20T01:23:39+08:00"
+  },
+  {
+   "run": "d041",
+   "seed": 21457283,
+   "policy": "59e7c5ff86ad45fb177db7a21c13832c950b7e1e616298f3267af02c9652dcd7",
+   "team": "alchemist|skeleton_shield",
+   "trace": "01d5fcd6c5dc719b1ca9429dd70c78b488b4d4cdaa0b81bba6aabda20882356c",
+   "outcome": "stalled",
+   "chapter": 4,
+   "clear": 0,
+   "utility": 0.3,
+   "started": "2026-12-20T01:24:43+08:00"
+  },
+  {
+   "run": "d042",
+   "seed": 1545022108,
+   "policy": "ee3ad57cd269f5734627f1de3e7e7bb755d9a1edee74fb19da3db721a076b853",
+   "team": "alchemist|skeleton_shield",
+   "trace": "a5c95a1c959ff348264b4181b465efeb2c1b8a5f832ecce8814d91de1a6fb772",
+   "outcome": "stalled",
+   "chapter": 3,
+   "clear": 0,
+   "utility": 0.2,
+   "started": "2026-12-20T01:27:33+08:00"
+  },
+  {
+   "run": "d043",
+   "seed": 1685783122,
+   "policy": "37ed290f6bdefcd37ee4de06f8c72c81a626a4d65d9bd0df9be55aeb4b18be7c",
+   "team": "alchemist|skeleton_shield",
+   "trace": "d75d06253084ea5e64b36b2742f5a3e73cd49374085ef22739e74990eca8ec1d",
+   "outcome": "stalled",
+   "chapter": 4,
+   "clear": 0,
+   "utility": 0.3,
+   "started": "2026-12-20T01:30:15+08:00"
+  },
+  {
+   "run": "d044",
+   "seed": 1545022108,
+   "policy": "74289ffd0f16d3a5f21d063c26f15ae6651584f4aa8987473360d9fe9fcfbdf9",
+   "team": "alchemist|skeleton_shield",
+   "trace": "d113a380c2347337608946fb2f9c2072d219a1ca2b0cc1d970e8966a33371799",
+   "outcome": "death",
+   "chapter": 2,
+   "clear": 0,
+   "utility": 0.1,
+   "started": "2026-12-20T01:43:14+08:00"
+  },
+  {
+   "run": "d045",
+   "seed": 1585897942,
+   "policy": "74289ffd0f16d3a5f21d063c26f15ae6651584f4aa8987473360d9fe9fcfbdf9",
+   "team": "alchemist|skeleton_shield",
+   "trace": "a46a4bcb72d18d46b337b15448dadf9af926c32a98477dbf10f6e0283db51ed5",
+   "outcome": "stalled",
+   "chapter": 2,
+   "clear": 0,
+   "utility": 0.1,
+   "started": "2026-12-20T01:44:46+08:00"
+  },
+  {
+   "run": "d046",
+   "seed": 1685783122,
+   "policy": "a4b5267454950ab304bf0ecc458b70aecace06bca859d27d878e525389538676",
+   "team": "alchemist|skeleton_shield",
+   "trace": "e98209d4ac06bc6bbc33f366c08eda463fd68152669eef6eb3a6401032ae317c",
+   "outcome": "death",
+   "chapter": 4,
+   "clear": 0,
+   "utility": 0.3,
+   "started": "2026-12-20T01:46:47+08:00"
+  },
+  {
+   "run": "d047",
+   "seed": 21457283,
+   "policy": "a4b5267454950ab304bf0ecc458b70aecace06bca859d27d878e525389538676",
+   "team": "alchemist|skeleton_shield",
+   "trace": "dd61e083b80bc6125a4f2a49bdeff80a4806469ab25b0261a32b483e180e0efa",
+   "outcome": "stalled",
+   "chapter": 4,
+   "clear": 0,
+   "utility": 0.3,
+   "started": "2026-12-20T01:47:45+08:00"
+  },
+  {
+   "run": "d048",
+   "seed": 1597823962,
+   "policy": "e03f4f8973954c7e456c9ed5ec6c48440f02d20d5c18d0ad17d8186f7b831ab7",
+   "team": "alchemist|skeleton_shield",
+   "trace": "f8578320f20e8c7a80a2b079ba4d713cfc396e6fcb72c1f026a3dad54da141ce",
+   "outcome": "death",
+   "chapter": 2,
+   "clear": 0,
+   "utility": 0.1,
+   "started": "2026-12-20T01:49:50+08:00"
+  },
+  {
+   "run": "d049",
+   "seed": 1585897942,
+   "policy": "c4c01b50688e553c90bbe7161ffb7bd7de678d38eb2cedd307ab70e149c6c5c9",
+   "team": "alchemist|skeleton_shield",
+   "trace": "9f91099a1e39dc16191c26e69c8b8d236508649525b57c3b784762c0fec5dc26",
+   "outcome": "death",
+   "chapter": 4,
+   "clear": 0,
+   "utility": 0.3,
+   "started": "2026-12-20T01:53:12+08:00"
+  },
+  {
+   "run": "d050",
+   "seed": 1597823962,
+   "policy": "43aa9650491820c65b25ec8cec1fa3187e211a13e0114c6e2830ae9361df65f7",
+   "team": "alchemist|skeleton_shield",
+   "trace": "712fd488fb464ab820a5ad30546eb6deccfd1a7d0e1c85de5a176a77ac348540",
+   "outcome": "stalled",
+   "chapter": 2,
+   "clear": 0,
+   "utility": 0.1,
+   "started": "2026-12-20T01:56:03+08:00"
+  },
+  {
+   "run": "d051",
+   "seed": 799394577,
+   "policy": "738a17f5798c4a735bd34314eebbb2af2ad6c139d486803fba6aca569c0241b8",
+   "team": "alchemist|skeleton_shield",
+   "trace": "8520f8cb221ceda8ca8f8db9123db877ee55f78a6f7881eda09801402262c790",
+   "outcome": "stalled",
+   "chapter": 4,
+   "clear": 0,
+   "utility": 0.3,
+   "started": "2026-12-20T02:04:16+08:00"
+  },
+  {
+   "run": "d052",
+   "seed": 21457283,
+   "policy": "74e7eb047c172d20983fa1598e1432afbaf2952dd4cc2942808e45cd3089c21a",
+   "team": "alchemist|skeleton_shield",
+   "trace": "481631d5dee1e6a4c0ea51658cf069092f9379f84bb1e0397bf5691262029c08",
+   "outcome": "stalled",
+   "chapter": 4,
+   "clear": 0,
+   "utility": 0.3,
+   "started": "2026-12-20T02:04:47+08:00"
+  },
+  {
+   "run": "d053",
+   "seed": 1597823962,
+   "policy": "d9f1a10cad0fc6e8330644b927498914a7c2be19cd6a3090599cb7cde068567c",
+   "team": "alchemist|skeleton_shield",
+   "trace": "5507a5bbb768b6322f667273d813d02aec5f0904718e0dfbde3ba31b464bbb5a",
+   "outcome": "stalled",
+   "chapter": 3,
+   "clear": 0,
+   "utility": 0.2,
+   "started": "2026-12-20T02:06:49+08:00"
+  },
+  {
+   "run": "d054",
+   "seed": 1597823962,
+   "policy": "b7bc7a00e629fd851fa31fa917b91ee302223d7d2ff10617bbc9470f8fa153b8",
+   "team": "alchemist|skeleton_shield",
+   "trace": "ef06b23abb4d4e59ab1464b03e0bd10f63fb821f7bf5ac08477f17ce05f17f95",
+   "outcome": "stalled",
+   "chapter": 4,
+   "clear": 0,
+   "utility": 0.3,
+   "started": "2026-12-20T02:19:42+08:00"
+  },
+  {
+   "run": "d055",
+   "seed": 21457283,
+   "policy": "1f0ef86aea106a35c4d5fac1e23576c94eea7ced2691e0f194edcebfc2700d89",
+   "team": "alchemist|skeleton_shield",
+   "trace": "9e8c47fd976ce85e2366f94495aff9198528d2af96aa7c176da928d0f11b5255",
+   "outcome": "stalled",
+   "chapter": 1,
+   "clear": 0,
+   "utility": 0.0,
+   "started": "2026-12-20T02:25:03+08:00"
+  },
+  {
+   "run": "d056",
+   "seed": 799394577,
+   "policy": "ef396725e86a9cb9a7e3379cf02dd374f1affe7dbba17ada8dce5944afebb6b9",
+   "team": "alchemist|skeleton_shield",
+   "trace": "e5a7c6aa171a40e9cb3cad0218311677ef2db8d6d7fd704c1d3b5254f0d704f6",
+   "outcome": "stalled",
+   "chapter": 2,
+   "clear": 0,
+   "utility": 0.1,
+   "started": "2026-12-20T02:26:52+08:00"
+  },
+  {
+   "run": "d057",
+   "seed": 21457283,
+   "policy": "bccff1db454f72f077e99f8ce10425e1bdc1a3841982e3357b6b83e8ad0073c4",
+   "team": "alchemist|skeleton_shield",
+   "trace": "4a66500cf5357e392ae8b84c3414b4aada63cd7feb4bd2ed08aa8b31119a9793",
+   "outcome": "stalled",
+   "chapter": 4,
+   "clear": 0,
+   "utility": 0.3,
+   "started": "2026-12-20T02:28:41+08:00"
+  },
+  {
+   "run": "d058",
+   "seed": 1099836166,
+   "policy": "e8d1d28d96488d84d1e6d05feeb39200455dc257b9fec3748cb6366ba8c94951",
+   "team": "alchemist|skeleton_shield",
+   "trace": "a4f91ccd5f414b35932020a379ebef0c6c977d33b90e2b853b219497e4723ca3",
+   "outcome": "death",
+   "chapter": 4,
+   "clear": 0,
+   "utility": 0.3,
+   "started": "2026-12-20T02:46:33+08:00"
+  },
+  {
+   "run": "d059",
+   "seed": 21457283,
+   "policy": "c034012420604ce462246b302f7494820d29588523344145e1287c61a00b45ff",
+   "team": "alchemist|skeleton_shield",
+   "trace": "5e40f75257e0c5b8f161002e88f7894da226ca60abd731717040def28718fa2e",
+   "outcome": "stalled",
+   "chapter": 5,
+   "clear": 0,
+   "utility": 0.4,
+   "started": "2026-12-20T02:50:08+08:00"
+  },
+  {
+   "run": "d060",
+   "seed": 799394577,
+   "policy": "4de0a435ab75c1f9879bb7bff6ea8e88ab0e1d5301f5c557ed8cb07bc5ce385b",
+   "team": "alchemist|skeleton_shield",
+   "trace": "318d2c96320b779278f890453ce9a06dfd71030af7546458b2328875ad9ca100",
+   "outcome": "death",
+   "chapter": 4,
+   "clear": 0,
+   "utility": 0.3,
+   "started": "2026-12-20T03:02:58+08:00"
+  },
+  {
+   "run": "d061",
+   "seed": 21457283,
+   "policy": "13fe8d7ed541691c5e5c02fe8bbd4b45a8c6e01c19c750912552fb67ecd89b9d",
+   "team": "alchemist|skeleton_shield",
+   "trace": "d23344469b4fef7a30aca2f1613349d46e26d159aeb3777b94ff10c1ff659dbf",
+   "outcome": "death",
+   "chapter": 4,
+   "clear": 0,
+   "utility": 0.3,
+   "started": "2026-12-20T03:09:16+08:00"
+  },
+  {
+   "run": "d062",
+   "seed": 1039644167,
+   "policy": "5465fd2f8a08b68d81d2aa34fc3184b876c9de2bf1efde240d90d80466b032c2",
+   "team": "alchemist|skeleton_shield",
+   "trace": "e78a21f39dc991848cdb3485e94579ed86bcaef58975b3173cf2f71e336dbe40",
+   "outcome": "death",
+   "chapter": 5,
+   "clear": 0,
+   "utility": 0.48,
+   "started": "2026-12-20T03:19:28+08:00"
+  },
+  {
+   "run": "d063",
+   "seed": 1868429888,
+   "policy": "5465fd2f8a08b68d81d2aa34fc3184b876c9de2bf1efde240d90d80466b032c2",
+   "team": "alchemist|skeleton_shield",
+   "trace": "6377ff0bf562fa22a422d6d9c65316ccdfa8996b8df740536db2fd8593a7ab5e",
+   "outcome": "death",
+   "chapter": 5,
+   "clear": 0,
+   "utility": 0.48,
+   "started": "2026-12-20T03:22:56+08:00"
+  },
+  {
+   "run": "d064",
+   "seed": 725864200,
+   "policy": "5465fd2f8a08b68d81d2aa34fc3184b876c9de2bf1efde240d90d80466b032c2",
+   "team": "alchemist|skeleton_shield",
+   "trace": "c8661b32fad1b4a40fc473a5822f45821d02c689040e097890e481c194ee4ba0",
+   "outcome": "death",
+   "chapter": 2,
+   "clear": 0,
+   "utility": 0.1,
+   "started": "2026-12-20T03:23:08+08:00"
+  },
+  {
+   "run": "d065",
+   "seed": 1656899361,
+   "policy": "1f83796292cec01f185aa808b9eba5e3b4254016259614e394f58c7e3a374cfc",
+   "team": "ghoul|skeleton_shield",
+   "trace": "ec4cc8ddbacc5d6ad9e070e778a25d19619c7a5444cfafdf9e5b723d36454c33",
+   "outcome": "death",
+   "chapter": 2,
+   "clear": 0,
+   "utility": 0.1,
+   "started": "2026-12-20T03:26:04+08:00"
+  },
+  {
+   "run": "d066",
+   "seed": 423018437,
+   "policy": "b8d5e6c2adbd04ebeca24d5b026386e3c34858be73b53e3e6efc3b8fbf524778",
+   "team": "alchemist|skeleton_shield",
+   "trace": "b1e4a01ead70cb7edfee302606995de568cc92fbebefb1c95ec3795db10bc1d9",
+   "outcome": "death",
+   "chapter": 4,
+   "clear": 0,
+   "utility": 0.3,
+   "started": "2026-12-20T03:29:58+08:00"
+  },
+  {
+   "run": "d067",
+   "seed": 858924745,
+   "policy": "b8d5e6c2adbd04ebeca24d5b026386e3c34858be73b53e3e6efc3b8fbf524778",
+   "team": "alchemist|skeleton_shield",
+   "trace": "dd1c5c44cfdbcfdcc577d8eb7be75791b19b932b88dd410ce1cd3ac8b6a5b61f",
+   "outcome": "victory",
+   "chapter": 5,
+   "clear": 1,
+   "utility": 1.0,
+   "started": "2026-12-20T03:32:00+08:00"
+  },
+  {
+   "run": "d068",
+   "seed": 1039644167,
+   "policy": "c80baf7766787c928c32c3c989f832ead3a0a32eed29a8377588b0ebbc0b6167",
+   "team": "alchemist|skeleton_shield",
+   "trace": "3a2b2541da731e86fddbdf634ffa3313e92de01483401f27ee5925252728986a",
+   "outcome": "death",
+   "chapter": 4,
+   "clear": 0,
+   "utility": 0.3,
+   "started": "2026-12-20T03:36:35+08:00"
+  },
+  {
+   "run": "d069",
+   "seed": 229563335,
+   "policy": "89dd0d2824c9150fa9343d0331c9d361dc6657301cc90f2d2aee49e4aa1be315",
+   "team": "alchemist|skeleton_shield",
+   "trace": "2c0b039329aa6cdce7118fcaed69072c2d73219f23c83eadb3fdb7ab843f86e2",
+   "outcome": "death",
+   "chapter": 2,
+   "clear": 0,
+   "utility": 0.1,
+   "started": "2026-12-20T03:45:05+08:00"
+  },
+  {
+   "run": "d070",
+   "seed": 1113074727,
+   "policy": "ffae000f1bbb58e4164ef58516257150fee78bdbd83334eb91e5555898e055e2",
+   "team": "alchemist|skeleton_shield",
+   "trace": "cd684d01f929b0851708bc18d604e3d2d4b3658522a53fb1da5a0b14ca3fbb99",
+   "outcome": "death",
+   "chapter": 4,
+   "clear": 0,
+   "utility": 0.3,
+   "started": "2026-12-20T03:50:56+08:00"
+  },
+  {
+   "run": "d071",
+   "seed": 1410114661,
+   "policy": "edc6136e4337033538c21410af405dc022045e1d2c5ae10c30ad09e978d41a3d",
+   "team": "alchemist|skeleton_shield",
+   "trace": "5125d013d675a4f718964d7f8d89eb7b78d35381d9ab76e282bd9faeaea0c823",
+   "outcome": "stalled",
+   "chapter": 2,
+   "clear": 0,
+   "utility": 0.1,
+   "started": "2026-12-20T03:51:54+08:00"
+  },
+  {
+   "run": "d072",
+   "seed": 1139413352,
+   "policy": "edc6136e4337033538c21410af405dc022045e1d2c5ae10c30ad09e978d41a3d",
+   "team": "alchemist|skeleton_shield",
+   "trace": "6f2451c7071572dbce33dd406e1e000710f7fa7e4b8dc4f262715e2698510077",
+   "outcome": "death",
+   "chapter": 3,
+   "clear": 0,
+   "utility": 0.2,
+   "started": "2026-12-20T03:52:07+08:00"
+  },
+  {
+   "run": "d073",
+   "seed": 144302699,
+   "policy": "edc6136e4337033538c21410af405dc022045e1d2c5ae10c30ad09e978d41a3d",
+   "team": "bombskul|glacialskull",
+   "trace": "0524f45cd7281033f25d9f7f3ce27fe2daef8b38a2962ad04a422b5e634583e3",
+   "outcome": "death",
+   "chapter": 4,
+   "clear": 0,
+   "utility": 0.3,
+   "started": "2026-12-20T03:53:02+08:00"
+  },
+  {
+   "run": "d074",
+   "seed": 476222934,
+   "policy": "8bd463a23b065138b51470a5b9bfbfafc3d460cd3dacc315339c16149e973632",
+   "team": "alchemist|glacialskull",
+   "trace": "beb98c75487407193b9bb0c14178ad560101806e21b1863dfa9ccba06011410b",
+   "outcome": "death",
+   "chapter": 5,
+   "clear": 0,
+   "utility": 0.48,
+   "started": "2026-12-20T03:59:10+08:00"
+  },
+  {
+   "run": "d075",
+   "seed": 1263758721,
+   "policy": "34cf1d0e5af922f7f15c89a466a53e14f7cd1bfc548236846255a58ee4866ac3",
+   "team": "alchemist|glacialskull",
+   "trace": "798265f7660ff9e087ad2d51ef1eafe33214bf12ea7a1e20e5bc732334b5b340",
+   "outcome": "victory",
+   "chapter": 5,
+   "clear": 1,
+   "utility": 1.0,
+   "started": "2026-12-20T04:01:33+08:00"
+  },
+  {
+   "run": "d076",
+   "seed": 1338110709,
+   "policy": "426f3349b32d3d82578b7af2caf4d3691a1884a9cb9b8d1870f937b54c928995",
+   "team": "alchemist|glacialskull",
+   "trace": "048eb550ac555492396b5e2959a4d009e57c6efe24b55d5784310b978a9a21a3",
+   "outcome": "death",
+   "chapter": 5,
+   "clear": 0,
+   "utility": 0.48,
+   "started": "2026-12-20T04:03:15+08:00"
+  },
+  {
+   "run": "d077",
+   "seed": 275914193,
+   "policy": "84f50d37827ad3f225e4a7348404726ebf9bb8d8e654c0567b88d525e3ccb5e3",
+   "team": "alchemist|glacialskull",
+   "trace": "6f242d89067ed2f1e125d0f8b22d208935651d5d7187429949e8457cdbccf6ec",
+   "outcome": "victory",
+   "chapter": 5,
+   "clear": 1,
+   "utility": 1.0,
+   "started": "2026-12-20T04:08:41+08:00"
+  },
+  {
+   "run": "d078",
+   "seed": 1870074102,
+   "policy": "86dfb0f3e9f515f0393f5ab93bccfd181f647ed8d24ea0b71f9820d6dc23f1c4",
+   "team": "alchemist|glacialskull",
+   "trace": "249febe494f5f109130049b53aebcf10bc1d203caaaa690c997cd9de533b7ebd",
+   "outcome": "victory",
+   "chapter": 5,
+   "clear": 1,
+   "utility": 1.0,
+   "started": "2026-12-20T04:10:36+08:00"
+  },
+  {
+   "run": "d079",
+   "seed": 1773021947,
+   "policy": "6939e4a55ab92bdfb845a6ffbab1616cf71c266775f3997d15bea5d1581888ce",
+   "team": "alchemist|glacialskull",
+   "trace": "c269a7c0fccc0da5c60f2f663e29fd36dacbf6e401a1a85aaf3604aa4aa789fc",
+   "outcome": "death",
+   "chapter": 4,
+   "clear": 0,
+   "utility": 0.3,
+   "started": "2026-12-20T04:19:04+08:00"
+  },
+  {
+   "run": "d080",
+   "seed": 66851268,
+   "policy": "6939e4a55ab92bdfb845a6ffbab1616cf71c266775f3997d15bea5d1581888ce",
+   "team": "alchemist|glacialskull",
+   "trace": "75abb09c11336d76847e25464f0ebd6da3d1199f322de4f53cf66fa37309cc7e",
+   "outcome": "victory",
+   "chapter": 5,
+   "clear": 1,
+   "utility": 1.0,
+   "started": "2026-12-20T04:19:31+08:00"
+  },
+  {
+   "run": "d081",
+   "seed": 942378502,
+   "policy": "9c2f36c9d93e081f67d8eb74a13d80cf69a7a33a5c11318a3ead482498391fa7",
+   "team": "alchemist|glacialskull",
+   "trace": "dcdac18a6134b9f4e66a2db71e0eebad9fa731abce1e362d13f5ef238399f159",
+   "outcome": "death",
+   "chapter": 4,
+   "clear": 0,
+   "utility": 0.3,
+   "started": "2026-12-20T04:26:17+08:00"
+  },
+  {
+   "run": "d082",
+   "seed": 358558625,
+   "policy": "9c2f36c9d93e081f67d8eb74a13d80cf69a7a33a5c11318a3ead482498391fa7",
+   "team": "alchemist|glacialskull",
+   "trace": "098331818949be861248395a95c5487bb2b4db0d913958724de6d8ebe601c1e1",
+   "outcome": "death",
+   "chapter": 1,
+   "clear": 0,
+   "utility": 0.0,
+   "started": "2026-12-20T04:27:43+08:00"
+  },
+  {
+   "run": "d083",
+   "seed": 358558625,
+   "policy": "9e56a866a2fcca4239586c2d62418c9f9573e64fadb90418d2c4c2da5d3265ec",
+   "team": "alchemist|glacialskull",
+   "trace": "d2ca99b006d633d7f0a8936ba05028dabf996cf72c9322b1f60b901263f11c31",
+   "outcome": "death",
+   "chapter": 3,
+   "clear": 0,
+   "utility": 0.2,
+   "started": "2026-12-20T04:29:49+08:00"
+  },
+  {
+   "run": "d084",
+   "seed": 1825189980,
+   "policy": "9e56a866a2fcca4239586c2d62418c9f9573e64fadb90418d2c4c2da5d3265ec",
+   "team": "alchemist|glacialskull",
+   "trace": "7941566b33eef0b871dcc767d84d939a8b1eaae1b9996c1688ad080be86f1d14",
+   "outcome": "victory",
+   "chapter": 5,
+   "clear": 1,
+   "utility": 1.0,
+   "started": "2026-12-20T04:30:33+08:00"
+  },
+  {
+   "run": "d085",
+   "seed": 327028578,
+   "policy": "32761c502b1c375afc194aa5c8ee26151d9d88b2e097e79b759586c76d98dd5b",
+   "team": "alchemist|glacialskull",
+   "trace": "5e1eba9a7efb9c916b727036e4cd340cfa94a7fbdba8c9308e26bec481d6c021",
+   "outcome": "death",
+   "chapter": 5,
+   "clear": 0,
+   "utility": 0.48,
+   "started": "2026-12-20T04:38:04+08:00"
+  },
+  {
+   "run": "d086",
+   "seed": 543720193,
+   "policy": "32761c502b1c375afc194aa5c8ee26151d9d88b2e097e79b759586c76d98dd5b",
+   "team": "alchemist|glacialskull",
+   "trace": "8515140bf465ad9b1e37697d7901d040d12d3fa94b94971ac48201e83456ce94",
+   "outcome": "death",
+   "chapter": 1,
+   "clear": 0,
+   "utility": 0.0,
+   "started": "2026-12-20T04:38:29+08:00"
+  },
+  {
+   "run": "d087",
+   "seed": 58684438,
+   "policy": "32761c502b1c375afc194aa5c8ee26151d9d88b2e097e79b759586c76d98dd5b",
+   "team": "alchemist|glacialskull",
+   "trace": "b7757bc7af526df5abd45de577cdd155a15a1abed055a3815f126a553d0d4671",
+   "outcome": "death",
+   "chapter": 5,
+   "clear": 0,
+   "utility": 0.48,
+   "started": "2026-12-20T04:40:32+08:00"
+  },
+  {
+   "run": "d088",
+   "seed": 543720193,
+   "policy": "464db21198bc0514f579434885cb47644804100ee383d83a8ccbdee9ea0c31c5",
+   "team": "alchemist|glacialskull",
+   "trace": "639a74f78712b00cba9a4f71a36f1081ed53cb633887a0f93cbc8853b15d920b",
+   "outcome": "stalled",
+   "chapter": 1,
+   "clear": 0,
+   "utility": 0.0,
+   "started": "2026-12-20T04:45:12+08:00"
+  },
+  {
+   "run": "d089",
+   "seed": 543720193,
+   "policy": "45d917a14123f88487f19f1bb2262293e8668e3727ff3258b630b30bdf38d5b1",
+   "team": "alchemist|glacialskull",
+   "trace": "7b2367525249b2044fed1554cb646ea68cb69a3707dfef8ec8ae8a8d2688ce0a",
+   "outcome": "death",
+   "chapter": 4,
+   "clear": 0,
+   "utility": 0.3,
+   "started": "2026-12-20T04:49:17+08:00"
+  },
+  {
+   "run": "d090",
+   "seed": 211897042,
+   "policy": "45d917a14123f88487f19f1bb2262293e8668e3727ff3258b630b30bdf38d5b1",
+   "team": "alchemist|glacialskull",
+   "trace": "fff232e4266d84b9d942b256363781f539f559e73878df5312737c19cc48a7f6",
+   "outcome": "death",
+   "chapter": 4,
+   "clear": 0,
+   "utility": 0.3,
+   "started": "2026-12-20T04:49:18+08:00"
+  }
+ ],
+ "seeds": [
+  21457283,
+  58684438,
+  66851268,
+  88199757,
+  144302699,
+  211897042,
+  229563335,
+  275914193,
+  327028578,
+  358558625,
+  423018437,
+  476222934,
+  543720193,
+  725864200,
+  799394577,
+  858924745,
+  942378502,
+  943058236,
+  1039644167,
+  1099836166,
+  1113074727,
+  1139413352,
+  1263758721,
+  1338110709,
+  1410114661,
+  1412607165,
+  1545022108,
+  1585897942,
+  1597823962,
+  1639111600,
+  1656899361,
+  1685783122,
+  1773021947,
+  1825189980,
+  1868429888,
+  1870074102
+ ],
+ "default": 0.4076199545317957,
+ "observations": {
+  "skeleton_shield|skul": {
+   "average": 0.0,
+   "shrunk": 0.39089,
+   "n": 1,
+   "weight": 0.12838,
+   "adjustment": -0.4015
+  },
+  "ghoul|skeleton_shield": {
+   "average": 0.05282,
+   "shrunk": 0.32078,
+   "n": 4,
+   "weight": 0.97226,
+   "adjustment": -6.2527
+  },
+  "ghoul|glacialskull": {
+   "average": 0.0,
+   "shrunk": 0.38956,
+   "n": 1,
+   "weight": 0.13907,
+   "adjustment": -0.4334
+  },
+  "alchemist|skeleton_shield": {
+   "average": 0.27316,
+   "shrunk": 0.30955,
+   "n": 18,
+   "weight": 8.0832,
+   "adjustment": -7.0607
+  },
+  "bombskul|glacialskull": {
+   "average": 0.3,
+   "shrunk": 0.38881,
+   "n": 1,
+   "weight": 0.63558,
+   "adjustment": -0.4515
+  },
+  "alchemist|glacialskull": {
+   "average": 0.55134,
+   "shrunk": 0.52097,
+   "n": 14,
+   "weight": 11.19744,
+   "adjustment": 8.1611
+  }
+ },
+ "chronological_with_other_seeds": {
+  "base": 0.0689115549592442,
+  "model": 0.06646132177895621,
+  "rows": [
+   [
+    "d022",
+    0.0001427680221248365,
+    0.0004726276
+   ],
+   [
+    "d023",
+    0.007753056557325486,
+    0.006124627600000002
+   ],
+   [
+    "d024",
+    0.007753056557325486,
+    0.006124627600000002
+   ],
+   [
+    "d025",
+    0.0005730029987904728,
+    0.0012138256000000002
+   ],
+   [
+    "d026",
+    0.006077232777424107,
+    0.004212010000000002
+   ],
+   [
+    "d027",
+    0.0012608703543097444,
+    0.0005774409
+   ],
+   [
+    "d028",
+    0.07037411347306542,
+    0.06053568159999999
+   ],
+   [
+    "d029",
+    0.0055989674103270265,
+    0.0030880249000000007
+   ],
+   [
+    "d031",
+    0.0018339720159600444,
+    0.0039250225
+   ],
+   [
+    "d032",
+    0.07346119626411891,
+    0.0667085584
+   ],
+   [
+    "d033",
+    0.0026438033760170132,
+    0.0008661249000000006
+   ],
+   [
+    "d034",
+    0.027438376250126708,
+    0.0210685225
+   ],
+   [
+    "d035",
+    0.0024925886992085925,
+    0.0054730404
+   ],
+   [
+    "d036",
+    0.0021809378018284747,
+    0.0041036836000000005
+   ],
+   [
+    "d037",
+    0.0022362151145817557,
+    0.0048469444
+   ],
+   [
+    "d038",
+    0.002778487872623981,
+    0.0009229444000000002
+   ],
+   [
+    "d039",
+    0.06149845376803754,
+    0.052560147599999996
+   ],
+   [
+    "d040",
+    0.0032390888664612506,
+    0.0013660416000000006
+   ],
+   [
+    "d041",
+    0.06041302766881346,
+    0.052331137599999994
+   ],
+   [
+    "d042",
+    0.018900116739059857,
+    0.012117606400000003
+   ],
+   [
+    "d043",
+    0.05973635326997925,
+    0.04849684839999999
+   ],
+   [
+    "d044",
+    0.000943335863031848,
+    9.216000000000049e-07
+   ],
+   [
+    "d045",
+    0.0006235137904717469,
+    4.409999999999495e-08
+   ],
+   [
+    "d046",
+    0.05643182505537755,
+    0.046087502399999994
+   ],
+   [
+    "d047",
+    0.04797255924554918,
+    0.0396169216
+   ],
+   [
+    "d048",
+    0.0001630484308460462,
+    0.00013248009999999982
+   ],
+   [
+    "d049",
+    0.04556926690308403,
+    0.035864784399999995
+   ],
+   [
+    "d050",
+    2.153112170307121e-06,
+    0.0008508889
+   ],
+   [
+    "d051",
+    0.039293759381344356,
+    0.0303177744
+   ],
+   [
+    "d052",
+    0.030598600329151862,
+    0.023137452099999997
+   ],
+   [
+    "d053",
+    0.005115208842071257,
+    0.0016957924000000019
+   ],
+   [
+    "d054",
+    0.029419346484126092,
+    0.0199317924
+   ],
+   [
+    "d055",
+    0.018377413659924968,
+    0.0254849296
+   ],
+   [
+    "d056",
+    0.00016301963709175287,
+    0.0014258175999999991
+   ],
+   [
+    "d057",
+    0.03136277363098737,
+    0.024230035599999998
+   ],
+   [
+    "d058",
+    0.030404128152567784,
+    0.022641220899999998
+   ],
+   [
+    "d059",
+    0.0650419567945646,
+    0.0541074121
+   ],
+   [
+    "d060",
+    0.025096679987810188,
+    0.017271216399999994
+   ],
+   [
+    "d061",
+    0.02250440672929144,
+    0.016164579599999992
+   ],
+   [
+    "d062",
+    0.10518667784515034,
+    0.08944286489999997
+   ],
+   [
+    "d063",
+    0.08323387287749022,
+    0.06792278439999998
+   ],
+   [
+    "d064",
+    0.014614279207102203,
+    0.022497000099999994
+   ],
+   [
+    "d065",
+    0.011976849361394655,
+    0.0036469520999999998
+   ],
+   [
+    "d066",
+    0.010052780417456532,
+    0.0046308025
+   ],
+   [
+    "d067",
+    0.6270997879092932,
+    0.5789383744
+   ],
+   [
+    "d068",
+    0.0021624989675883234,
+    5.520489999999988e-05
+   ],
+   [
+    "d069",
+    0.027327684750521487,
+    0.0411927616
+   ],
+   [
+    "d070",
+    0.0022331885371336254,
+    0.0002090915999999992
+   ],
+   [
+    "d071",
+    0.024387767812698843,
+    0.0349839616
+   ],
+   [
+    "d072",
+    0.0020570248507346903,
+    0.005273664399999995
+   ],
+   [
+    "d073",
+    0.003324241523806591,
+    0.003324241523806591
+   ],
+   [
+    "d074",
+    0.05474496624521602,
+    0.05474496624521602
+   ],
+   [
+    "d075",
+    0.5469833714989757,
+    0.4688003961
+   ],
+   [
+    "d076",
+    0.030847563729635513,
+    1.9321000000000065e-06
+   ],
+   [
+    "d077",
+    0.469954796376142,
+    0.26869708959999994
+   ],
+   [
+    "d078",
+    0.4189909468982233,
+    0.18301283999999995
+   ],
+   [
+    "d079",
+    0.007704616013985393,
+    0.11478544000000003
+   ],
+   [
+    "d080",
+    0.380504999274128,
+    0.1635555364
+   ],
+   [
+    "d081",
+    0.01318544608460261,
+    0.12008997160000001
+   ],
+   [
+    "d082",
+    0.16734230638870787,
+    0.37142930250000006
+   ],
+   [
+    "d083",
+    0.04371233046072192,
+    0.16764930250000004
+   ],
+   [
+    "d084",
+    0.3676861427845635,
+    0.19728698889999996
+   ],
+   [
+    "d085",
+    0.003208791913881022,
+    0.014464872899999997
+   ],
+   [
+    "d086",
+    0.18153478962934472,
+    0.34830062889999996
+   ],
+   [
+    "d087",
+    0.005464354892322206,
+    0.003608404900000008
+   ],
+   [
+    "d088",
+    0.18369738299070854,
+    0.3380724735999999
+   ],
+   [
+    "d089",
+    0.016537786870604414,
+    0.07920847359999998
+   ],
+   [
+    "d090",
+    0.012759809229500412,
+    0.05744650240000003
+   ]
+  ]
+ }
+}

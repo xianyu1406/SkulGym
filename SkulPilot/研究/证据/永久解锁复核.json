@@ -1,0 +1,16 @@
+{
+ "quotes": 127,
+ "accepted": 13,
+ "items": 36,
+ "approved": [
+  "RecoveryRoot",
+  "HandOfGlory",
+  "CloneStamp",
+  "MedalBox",
+  "MagicalPocketWatch",
+  "PotofGreed"
+ ],
+ "pool": "566d5dd1e8988b5bf574e38875a35b2eccfba191c74ba76467dbe8bfbd49641e",
+ "loadout": "a389eda91517e74d47d90cd08a0c136c5b087cfeb45d52dfa2c519c587ea7775",
+ "fixture": "a6fbc875884f239076271cf63932074176d230563b03e932d20d3bf19d0bcc2a"
+}

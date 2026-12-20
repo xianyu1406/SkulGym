@@ -1,0 +1,1236 @@
+{
+ "group": "dmfinal02",
+ "registered": "2026-12-20T09:19:30+08:00",
+ "policy": "be936e3e9670e3beead1775bc76101bb0919c0d9f1bdd67f6eaa054614e1d98e",
+ "stamp": "07bb9ae0c5d2449caac54a5b3d457cde05e422c0a5c53ee3dcd48e52ef8d8536",
+ "settings": {
+  "mode": "dm10",
+  "style": "auto",
+  "risk": "on",
+  "motion": "search",
+  "avoid": "forecast",
+  "traits": "max",
+  "tech": "auto",
+  "unlocks": "curated",
+  "limit": 1150000
+ },
+ "trials": 10,
+ "wins": 9,
+ "threshold": 8,
+ "interval": [
+  0.595849973204771,
+  0.9821237869049263
+ ],
+ "accepted": true,
+ "matches": 238091,
+ "samples": 238091,
+ "frames": 3195414,
+ "opening": {
+  "darkQuartz": 17942,
+  "unlocked": [
+   "Item|RecoveryRoot"
+  ],
+  "previous": "d024"
+ },
+ "end": {
+  "darkQuartz": 87205,
+  "unlocked": [
+   "Item|RecoveryRoot",
+   "Item|PotofGreed",
+   "Item|MagicalPocketWatch"
+  ],
+  "previous": "dmfinal02-10",
+  "clears": {
+   "10": {
+    "run": "dmfinal02-01",
+    "policy": "be936e3e9670e3beead1775bc76101bb0919c0d9f1bdd67f6eaa054614e1d98e"
+   }
+  }
+ },
+ "expenses": {
+  "Gold": {
+   "gear": 76200,
+   "glyph": 41055,
+   "service": 30844,
+   "food": 39800,
+   "refresh": 91920,
+   "unmatched": 904
+  },
+  "DarkQuartz": {
+   "opening": 200,
+   "unlock": 6120
+  }
+ },
+ "unconfirmed": [
+  {
+   "name": "dmfinal02-05",
+   "unit": "Gold",
+   "frame": 101741,
+   "room": 23,
+   "amount": 302,
+   "before": 5608,
+   "after": 5306,
+   "button": null,
+   "kind": "unmatched",
+   "action": "",
+   "proof": ""
+  },
+  {
+   "name": "dmfinal02-09",
+   "unit": "Gold",
+   "frame": 41368,
+   "room": 11,
+   "amount": 602,
+   "before": 1493,
+   "after": 891,
+   "button": null,
+   "kind": "unmatched",
+   "action": "",
+   "proof": ""
+  }
+ ],
+ "price_rows": {
+  "Gold": 217,
+  "DarkQuartz": 22
+ },
+ "permanent": [
+  {
+   "name": "dmfinal02-01",
+   "room": 36,
+   "first": 158142,
+   "item": "PotofGreed",
+   "price": 4680,
+   "balance": 19366,
+   "received": true,
+   "decision": "long horizon",
+   "extra": "n=166 tier=19 pool_delta=29.85 robust=24.28 positive=0.98 single_delta=47.90",
+   "before": 53.9427490234375,
+   "after": 53.9427490234375,
+   "attempts": [
+    158344
+   ]
+  },
+  {
+   "name": "dmfinal02-01",
+   "room": 52,
+   "first": 226085,
+   "item": "MagicalPocketWatch",
+   "price": 1440,
+   "balance": 17168,
+   "received": true,
+   "decision": "long horizon",
+   "extra": "n=166 tier=59 pool_delta=14.99 robust=10.05 positive=0.75 single_delta=27.00",
+   "before": 11.65399169921875,
+   "after": 11.65399169921875,
+   "attempts": [
+    226263
+   ]
+  },
+  {
+   "name": "dmfinal02-02",
+   "room": 6,
+   "first": 25080,
+   "item": "OffensiveWheel",
+   "price": 450,
+   "balance": 19739,
+   "received": false,
+   "decision": "protect future pool",
+   "extra": "n=166 tier=96 pool_delta=5.36 robust=1.65 positive=0.61 single_delta=12.97",
+   "before": 0.0,
+   "after": 0.0,
+   "attempts": []
+  },
+  {
+   "name": "dmfinal02-02",
+   "room": 27,
+   "first": 108139,
+   "item": "MysteriousApparatus",
+   "price": 405,
+   "balance": 20258,
+   "received": false,
+   "decision": "protect future pool",
+   "extra": "n=166 tier=96 pool_delta=-5.05 robust=-6.84 positive=0.14 single_delta=-8.02",
+   "before": 0.0,
+   "after": 0.0,
+   "attempts": []
+  },
+  {
+   "name": "dmfinal02-02",
+   "room": 69,
+   "first": 286833,
+   "item": "HextechStaff",
+   "price": 1200,
+   "balance": 27548,
+   "received": false,
+   "decision": "protect future pool",
+   "extra": "n=166 tier=59 pool_delta=-4.66 robust=-5.35 positive=0.01 single_delta=-4.31",
+   "before": 0.0,
+   "after": 0.0,
+   "attempts": []
+  },
+  {
+   "name": "dmfinal02-03",
+   "room": 11,
+   "first": 43587,
+   "item": "PrayerBeforeMeal",
+   "price": 145,
+   "balance": 27654,
+   "received": false,
+   "decision": "protect future pool",
+   "extra": "n=166 tier=17 pool_delta=1.77 robust=-3.07 positive=0.39 single_delta=7.19",
+   "before": 0.0,
+   "after": 0.0,
+   "attempts": []
+  },
+  {
+   "name": "dmfinal02-03",
+   "room": 37,
+   "first": 138427,
+   "item": "HealthScreeningsMachine",
+   "price": 390,
+   "balance": 29085,
+   "received": false,
+   "decision": "protect future pool",
+   "extra": "n=166 tier=96 pool_delta=-7.37 robust=-8.52 positive=0.00 single_delta=-16.49",
+   "before": 0.0,
+   "after": 0.0,
+   "attempts": []
+  },
+  {
+   "name": "dmfinal02-03",
+   "room": 73,
+   "first": 286417,
+   "item": "ManaGauntlet",
+   "price": 1200,
+   "balance": 35779,
+   "received": false,
+   "decision": "protect future pool",
+   "extra": "n=166 tier=59 pool_delta=-2.16 robust=-3.91 positive=0.25 single_delta=0.83",
+   "before": 0.0,
+   "after": 0.0,
+   "attempts": []
+  },
+  {
+   "name": "dmfinal02-05",
+   "room": 23,
+   "first": 101433,
+   "item": "BoneOfMadness",
+   "price": 420,
+   "balance": 36256,
+   "received": false,
+   "decision": "protect future pool",
+   "extra": "n=166 tier=96 pool_delta=-7.22 robust=-8.40 positive=0.00 single_delta=-17.36",
+   "before": 0.0,
+   "after": 0.0,
+   "attempts": []
+  },
+  {
+   "name": "dmfinal02-05",
+   "room": 32,
+   "first": 140542,
+   "item": "RingOfMoon",
+   "price": 405,
+   "balance": 36595,
+   "received": false,
+   "decision": "protect future pool",
+   "extra": "n=166 tier=96 pool_delta=-6.02 robust=-7.29 positive=0.02 single_delta=-9.63",
+   "before": 0.0,
+   "after": 0.0,
+   "attempts": []
+  },
+  {
+   "name": "dmfinal02-05",
+   "room": 51,
+   "first": 224816,
+   "item": "CloneStamp",
+   "price": 1500,
+   "balance": 38039,
+   "received": false,
+   "decision": "keep run intact",
+   "extra": "n=166 tier=59 pool_delta=20.54 robust=13.77 positive=0.99 single_delta=34.26 variants=32",
+   "before": -15.38739013671875,
+   "after": -15.2255859375,
+   "attempts": []
+  },
+  {
+   "name": "dmfinal02-06",
+   "room": 22,
+   "first": 82642,
+   "item": "ManaGauntlet",
+   "price": 1680,
+   "balance": 45052,
+   "received": false,
+   "decision": "protect future pool",
+   "extra": "n=166 tier=59 pool_delta=-2.16 robust=-3.91 positive=0.25 single_delta=0.83",
+   "before": 0.0,
+   "after": 0.0,
+   "attempts": []
+  },
+  {
+   "name": "dmfinal02-06",
+   "room": 41,
+   "first": 152413,
+   "item": "TransmittedScabbard",
+   "price": 390,
+   "balance": 46222,
+   "received": false,
+   "decision": "protect future pool",
+   "extra": "n=166 tier=96 pool_delta=-1.26 robust=-5.03 positive=0.27 single_delta=-1.14",
+   "before": 0.0,
+   "after": 0.0,
+   "attempts": []
+  },
+  {
+   "name": "dmfinal02-07",
+   "room": 23,
+   "first": 111892,
+   "item": "InvisibleKnife",
+   "price": 420,
+   "balance": 53719,
+   "received": false,
+   "decision": "protect future pool",
+   "extra": "n=166 tier=96 pool_delta=-7.39 robust=-8.54 positive=0.00 single_delta=-15.75",
+   "before": 0.0,
+   "after": 0.0,
+   "attempts": []
+  },
+  {
+   "name": "dmfinal02-07",
+   "room": 42,
+   "first": 236504,
+   "item": "RingOfMoon",
+   "price": 390,
+   "balance": 54995,
+   "received": false,
+   "decision": "protect future pool",
+   "extra": "n=166 tier=96 pool_delta=-6.02 robust=-7.29 positive=0.02 single_delta=-9.63",
+   "before": 0.0,
+   "after": 0.0,
+   "attempts": []
+  },
+  {
+   "name": "dmfinal02-07",
+   "room": 62,
+   "first": 346357,
+   "item": "BoneOfMadness",
+   "price": 360,
+   "balance": 58163,
+   "received": false,
+   "decision": "protect future pool",
+   "extra": "n=166 tier=96 pool_delta=-7.22 robust=-8.40 positive=0.00 single_delta=-17.36",
+   "before": 0.0,
+   "after": 0.0,
+   "attempts": []
+  },
+  {
+   "name": "dmfinal02-07",
+   "room": 71,
+   "first": 395753,
+   "item": "WitchesBrew",
+   "price": 1320,
+   "balance": 59139,
+   "received": false,
+   "decision": "protect future pool",
+   "extra": "n=166 tier=59 pool_delta=1.54 robust=-0.75 positive=0.48 single_delta=8.07",
+   "before": 0.0,
+   "after": 0.0,
+   "attempts": []
+  },
+  {
+   "name": "dmfinal02-08",
+   "room": 22,
+   "first": 87878,
+   "item": "BoneOfMadness",
+   "price": 420,
+   "balance": 62984,
+   "received": false,
+   "decision": "protect future pool",
+   "extra": "n=166 tier=96 pool_delta=-7.22 robust=-8.40 positive=0.00 single_delta=-17.36",
+   "before": 0.0,
+   "after": 0.0,
+   "attempts": []
+  },
+  {
+   "name": "dmfinal02-08",
+   "room": 40,
+   "first": 166551,
+   "item": "WitchesBrew",
+   "price": 1560,
+   "balance": 64074,
+   "received": false,
+   "decision": "protect future pool",
+   "extra": "n=166 tier=59 pool_delta=1.54 robust=-0.75 positive=0.48 single_delta=8.07",
+   "before": 0.0,
+   "after": 0.0,
+   "attempts": []
+  },
+  {
+   "name": "dmfinal02-08",
+   "room": 48,
+   "first": 207116,
+   "item": "BoneOfMadness",
+   "price": 375,
+   "balance": 64707,
+   "received": false,
+   "decision": "protect future pool",
+   "extra": "n=166 tier=96 pool_delta=-7.22 robust=-8.40 positive=0.00 single_delta=-17.36",
+   "before": 0.0,
+   "after": 0.0,
+   "attempts": []
+  },
+  {
+   "name": "dmfinal02-08",
+   "room": 68,
+   "first": 293199,
+   "item": "WitchesBrew",
+   "price": 1320,
+   "balance": 67914,
+   "received": false,
+   "decision": "protect future pool",
+   "extra": "n=166 tier=59 pool_delta=1.54 robust=-0.75 positive=0.48 single_delta=8.07",
+   "before": 0.0,
+   "after": 0.0,
+   "attempts": []
+  },
+  {
+   "name": "dmfinal02-09",
+   "room": 36,
+   "first": 145345,
+   "item": "TransmittedScabbard",
+   "price": 390,
+   "balance": 72505,
+   "received": false,
+   "decision": "protect future pool",
+   "extra": "n=166 tier=96 pool_delta=-1.26 robust=-5.03 positive=0.27 single_delta=-1.14",
+   "before": 0.0,
+   "after": 0.0,
+   "attempts": []
+  },
+  {
+   "name": "dmfinal02-09",
+   "room": 69,
+   "first": 272730,
+   "item": "FrostGiantsLeather",
+   "price": 1200,
+   "balance": 79031,
+   "received": false,
+   "decision": "protect future pool",
+   "extra": "n=166 tier=59 pool_delta=3.68 robust=1.28 positive=0.62 single_delta=12.41",
+   "before": 0.0,
+   "after": 0.0,
+   "attempts": []
+  },
+  {
+   "name": "dmfinal02-10",
+   "room": 20,
+   "first": 79627,
+   "item": "MysteriousApparatus",
+   "price": 420,
+   "balance": 79406,
+   "received": false,
+   "decision": "protect future pool",
+   "extra": "n=166 tier=96 pool_delta=-5.05 robust=-6.84 positive=0.14 single_delta=-8.02",
+   "before": 0.0,
+   "after": 0.0,
+   "attempts": []
+  },
+  {
+   "name": "dmfinal02-10",
+   "room": 46,
+   "first": 212054,
+   "item": "MysteriousApparatus",
+   "price": 375,
+   "balance": 80995,
+   "received": false,
+   "decision": "protect future pool",
+   "extra": "n=166 tier=96 pool_delta=-5.05 robust=-6.84 positive=0.14 single_delta=-8.02",
+   "before": 0.0,
+   "after": 0.0,
+   "attempts": []
+  },
+  {
+   "name": "dmfinal02-10",
+   "room": 63,
+   "first": 276949,
+   "item": "FrostGiantsLeather",
+   "price": 1320,
+   "balance": 83810,
+   "received": false,
+   "decision": "protect future pool",
+   "extra": "n=166 tier=59 pool_delta=3.68 robust=1.28 positive=0.62 single_delta=12.41",
+   "before": 0.0,
+   "after": 0.0,
+   "attempts": []
+  }
+ ],
+ "changes": [
+  {
+   "name": "dmfinal02-01",
+   "added": [
+    "Item|MagicalPocketWatch",
+    "Item|PotofGreed"
+   ]
+  }
+ ],
+ "orders": [
+  {
+   "run": "dmfinal02-01",
+   "action": "glyph Wisdom",
+   "room": 11,
+   "frame": 47809
+  },
+  {
+   "run": "dmfinal02-01",
+   "action": "glyph Heirloom",
+   "room": 11,
+   "frame": 48401
+  },
+  {
+   "run": "dmfinal02-02",
+   "action": "glyph Treasure",
+   "room": 11,
+   "frame": 42458
+  },
+  {
+   "run": "dmfinal02-02",
+   "action": "glyph Antique",
+   "room": 11,
+   "frame": 42781
+  },
+  {
+   "run": "dmfinal02-02",
+   "action": "glyph Artifact",
+   "room": 20,
+   "frame": 81131
+  },
+  {
+   "run": "dmfinal02-03",
+   "action": "glyph Antique",
+   "room": 11,
+   "frame": 43588
+  },
+  {
+   "run": "dmfinal02-03",
+   "action": "glyph Rapidity",
+   "room": 20,
+   "frame": 74515
+  },
+  {
+   "run": "dmfinal02-03",
+   "action": "glyph ManaCycle",
+   "room": 37,
+   "frame": 138611
+  },
+  {
+   "run": "dmfinal02-03",
+   "action": "glyph Heirloom",
+   "room": 46,
+   "frame": 169690
+  },
+  {
+   "run": "dmfinal02-05",
+   "action": "glyph Artifact",
+   "room": 7,
+   "frame": 27206
+  },
+  {
+   "run": "dmfinal02-05",
+   "action": "glyph Relic",
+   "room": 12,
+   "frame": 46080
+  },
+  {
+   "run": "dmfinal02-05",
+   "action": "glyph Heirloom",
+   "room": 12,
+   "frame": 46441
+  },
+  {
+   "run": "dmfinal02-05",
+   "action": "glyph Wisdom",
+   "room": 42,
+   "frame": 188111
+  },
+  {
+   "run": "dmfinal02-05",
+   "action": "glyph Treasure",
+   "room": 42,
+   "frame": 188918
+  },
+  {
+   "run": "dmfinal02-05",
+   "action": "glyph AbsoluteZero",
+   "room": 71,
+   "frame": 313577
+  },
+  {
+   "run": "dmfinal02-06",
+   "action": "glyph Wisdom",
+   "room": 7,
+   "frame": 27500
+  },
+  {
+   "run": "dmfinal02-06",
+   "action": "glyph Antique",
+   "room": 12,
+   "frame": 46124
+  },
+  {
+   "run": "dmfinal02-06",
+   "action": "glyph Artifact",
+   "room": 22,
+   "frame": 82794
+  },
+  {
+   "run": "dmfinal02-06",
+   "action": "glyph Treasure",
+   "room": 41,
+   "frame": 152937
+  },
+  {
+   "run": "dmfinal02-06",
+   "action": "glyph ManaCycle",
+   "room": 51,
+   "frame": 188879
+  },
+  {
+   "run": "dmfinal02-07",
+   "action": "glyph Relic",
+   "room": 13,
+   "frame": 54820
+  },
+  {
+   "run": "dmfinal02-07",
+   "action": "glyph Fortress",
+   "room": 13,
+   "frame": 55104
+  },
+  {
+   "run": "dmfinal02-07",
+   "action": "glyph Spoils",
+   "room": 30,
+   "frame": 158084
+  },
+  {
+   "run": "dmfinal02-07",
+   "action": "glyph Wisdom",
+   "room": 51,
+   "frame": 282841
+  },
+  {
+   "run": "dmfinal02-07",
+   "action": "glyph Artifact",
+   "room": 71,
+   "frame": 395939
+  },
+  {
+   "run": "dmfinal02-07",
+   "action": "inscription draw",
+   "room": 71,
+   "frame": 396150
+  },
+  {
+   "run": "dmfinal02-08",
+   "action": "glyph AbsoluteZero",
+   "room": 12,
+   "frame": 46066
+  },
+  {
+   "run": "dmfinal02-08",
+   "action": "glyph Relic",
+   "room": 22,
+   "frame": 87879
+  },
+  {
+   "run": "dmfinal02-08",
+   "action": "glyph Wisdom",
+   "room": 58,
+   "frame": 248102
+  },
+  {
+   "run": "dmfinal02-08",
+   "action": "glyph Artifact",
+   "room": 68,
+   "frame": 294005
+  },
+  {
+   "run": "dmfinal02-09",
+   "action": "glyph Heirloom",
+   "room": 20,
+   "frame": 76935
+  },
+  {
+   "run": "dmfinal02-09",
+   "action": "glyph Relic",
+   "room": 27,
+   "frame": 102759
+  },
+  {
+   "run": "dmfinal02-09",
+   "action": "glyph Rapidity",
+   "room": 36,
+   "frame": 145863
+  },
+  {
+   "run": "dmfinal02-09",
+   "action": "glyph Artifact",
+   "room": 60,
+   "frame": 239282
+  },
+  {
+   "run": "dmfinal02-09",
+   "action": "glyph Fortress",
+   "room": 69,
+   "frame": 272894
+  },
+  {
+   "run": "dmfinal02-10",
+   "action": "glyph Antique",
+   "room": 6,
+   "frame": 21774
+  },
+  {
+   "run": "dmfinal02-10",
+   "action": "glyph AbsoluteZero",
+   "room": 11,
+   "frame": 40707
+  },
+  {
+   "run": "dmfinal02-10",
+   "action": "inscription draw",
+   "room": 20,
+   "frame": 80033
+  },
+  {
+   "run": "dmfinal02-10",
+   "action": "glyph Wisdom",
+   "room": 28,
+   "frame": 120092
+  },
+  {
+   "run": "dmfinal02-10",
+   "action": "glyph Treasure",
+   "room": 38,
+   "frame": 169380
+  },
+  {
+   "run": "dmfinal02-10",
+   "action": "glyph Relic",
+   "room": 63,
+   "frame": 277175
+  }
+ ],
+ "runs": [
+  {
+   "name": "dmfinal02-01",
+   "status": "victory",
+   "won": true,
+   "verified": true,
+   "mode": "dm10",
+   "hp": 206.0,
+   "cap": 355.0,
+   "revives": 0,
+   "heads": [
+    "Alchemist_3",
+    "GlacialSkull_3"
+   ],
+   "frames": 313964,
+   "sample": 23695,
+   "matched": 23695,
+   "native_credit": {
+    "frame": 313432,
+    "chapter": "HardmodeChapter5",
+    "level": 10,
+    "wins": 11
+   },
+   "chapters": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "seconds": 778.64,
+   "room": 73,
+   "currencies": {
+    "Gold": {
+     "start": 0,
+     "inflow": 46370,
+     "debits": 31140,
+     "matched": 31140,
+     "other": 0,
+     "end": 15230
+    },
+    "DarkQuartz": {
+     "start": 17942,
+     "inflow": 7885,
+     "debits": 6140,
+     "matched": 6140,
+     "other": 0,
+     "end": 19687
+    }
+   },
+   "seed": 1696833284,
+   "trace": "ddbdec17d15322aeb8a39547a166dfc4b2b1d6c96af547c9351f0c2cc8c12ca2"
+  },
+  {
+   "name": "dmfinal02-02",
+   "status": "victory",
+   "won": true,
+   "verified": true,
+   "mode": "dm10",
+   "hp": 283.0,
+   "cap": 468.0,
+   "revives": 1,
+   "heads": [
+    "GlacialSkull_3",
+    "Alchemist_3"
+   ],
+   "frames": 314504,
+   "sample": 25892,
+   "matched": 25892,
+   "native_credit": {
+    "frame": 313941,
+    "chapter": "HardmodeChapter5",
+    "level": 10,
+    "wins": 11
+   },
+   "chapters": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "seconds": 692.5,
+   "room": 73,
+   "currencies": {
+    "Gold": {
+     "start": 0,
+     "inflow": 36199,
+     "debits": 28408,
+     "matched": 28408,
+     "other": 0,
+     "end": 7791
+    },
+    "DarkQuartz": {
+     "start": 19687,
+     "inflow": 7881,
+     "debits": 20,
+     "matched": 20,
+     "other": 0,
+     "end": 27548
+    }
+   },
+   "seed": 569140077,
+   "trace": "d5954890da10fb3e7e0b7a328eb8d99d069405412a0d559727474b7d3e4b3598"
+  },
+  {
+   "name": "dmfinal02-03",
+   "status": "victory",
+   "won": true,
+   "verified": true,
+   "mode": "dm10",
+   "hp": 144.0,
+   "cap": 293.0,
+   "revives": 0,
+   "heads": [
+    "GlacialSkull_3",
+    "Alchemist_3"
+   ],
+   "frames": 314696,
+   "sample": 22371,
+   "matched": 22371,
+   "native_credit": {
+    "frame": 314152,
+    "chapter": "HardmodeChapter5",
+    "level": 10,
+    "wins": 11
+   },
+   "chapters": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "seconds": 676.91,
+   "room": 77,
+   "currencies": {
+    "Gold": {
+     "start": 0,
+     "inflow": 25256,
+     "debits": 20220,
+     "matched": 20220,
+     "other": 0,
+     "end": 5036
+    },
+    "DarkQuartz": {
+     "start": 27548,
+     "inflow": 8251,
+     "debits": 20,
+     "matched": 20,
+     "other": 0,
+     "end": 35779
+    }
+   },
+   "seed": 535809868,
+   "trace": "17cf6dffd5f8282301920204d3810ef566d14b50670dd9d3b2bd0475cda70676"
+  },
+  {
+   "name": "dmfinal02-04",
+   "status": "stalled",
+   "won": false,
+   "verified": true,
+   "mode": "dm10",
+   "hp": 175.0,
+   "cap": 175.0,
+   "revives": 0,
+   "heads": [
+    "GlacialSkull",
+    "Alchemist"
+   ],
+   "frames": 33282,
+   "sample": 2200,
+   "matched": 2200,
+   "native_credit": null,
+   "chapters": [
+    1
+   ],
+   "seconds": 48.99,
+   "room": 4,
+   "currencies": {
+    "Gold": {
+     "start": 0,
+     "inflow": 717,
+     "debits": 0,
+     "matched": 0,
+     "other": 0,
+     "end": 717
+    },
+    "DarkQuartz": {
+     "start": 35779,
+     "inflow": 38,
+     "debits": 20,
+     "matched": 20,
+     "other": 0,
+     "end": 35797
+    }
+   },
+   "seed": 1884543416,
+   "trace": "53dcc54634ef392a4bec291713093d8b77b450c0724b86333d7f5e7ae63ca031"
+  },
+  {
+   "name": "dmfinal02-05",
+   "status": "victory",
+   "won": true,
+   "verified": true,
+   "mode": "dm10",
+   "hp": 100.0,
+   "cap": 325.0,
+   "revives": 1,
+   "heads": [
+    "Alchemist_2",
+    "GlacialSkull_3"
+   ],
+   "frames": 407132,
+   "sample": 31375,
+   "matched": 31375,
+   "native_credit": {
+    "frame": 406560,
+    "chapter": "HardmodeChapter5",
+    "level": 10,
+    "wins": 11
+   },
+   "chapters": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "seconds": 877.41,
+   "room": 85,
+   "currencies": {
+    "Gold": {
+     "start": 0,
+     "inflow": 45563,
+     "debits": 40885,
+     "matched": 40583,
+     "other": 302,
+     "end": 4678
+    },
+    "DarkQuartz": {
+     "start": 35797,
+     "inflow": 8854,
+     "debits": 20,
+     "matched": 20,
+     "other": 0,
+     "end": 44631
+    }
+   },
+   "seed": 1122605389,
+   "trace": "6939eae672d4710b10c8fe342ba702454c132d67840e41ce0f99507915903a0d"
+  },
+  {
+   "name": "dmfinal02-06",
+   "status": "victory",
+   "won": true,
+   "verified": true,
+   "mode": "dm10",
+   "hp": 212.0,
+   "cap": 423.0,
+   "revives": 0,
+   "heads": [
+    "GlacialSkull_3",
+    "Alchemist_3"
+   ],
+   "frames": 328388,
+   "sample": 27450,
+   "matched": 27450,
+   "native_credit": {
+    "frame": 327832,
+    "chapter": "HardmodeChapter5",
+    "level": 10,
+    "wins": 11
+   },
+   "chapters": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "seconds": 679.14,
+   "room": 85,
+   "currencies": {
+    "Gold": {
+     "start": 0,
+     "inflow": 37415,
+     "debits": 34007,
+     "matched": 34007,
+     "other": 0,
+     "end": 3408
+    },
+    "DarkQuartz": {
+     "start": 44631,
+     "inflow": 8609,
+     "debits": 20,
+     "matched": 20,
+     "other": 0,
+     "end": 53220
+    }
+   },
+   "seed": 1992770495,
+   "trace": "49fbf00a92a15305802ce016e50db158a296753fa574db91aab029a9a3dccd6a"
+  },
+  {
+   "name": "dmfinal02-07",
+   "status": "victory",
+   "won": true,
+   "verified": true,
+   "mode": "dm10",
+   "hp": 172.0,
+   "cap": 342.0,
+   "revives": 0,
+   "heads": [
+    "GlacialSkull_3",
+    "Alchemist_3"
+   ],
+   "frames": 482096,
+   "sample": 31497,
+   "matched": 31497,
+   "native_credit": {
+    "frame": 481540,
+    "chapter": "HardmodeChapter5",
+    "level": 10,
+    "wins": 11
+   },
+   "chapters": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "seconds": 1094.3,
+   "room": 85,
+   "currencies": {
+    "Gold": {
+     "start": 0,
+     "inflow": 38145,
+     "debits": 34760,
+     "matched": 34760,
+     "other": 0,
+     "end": 3385
+    },
+    "DarkQuartz": {
+     "start": 53220,
+     "inflow": 9292,
+     "debits": 20,
+     "matched": 20,
+     "other": 0,
+     "end": 62492
+    }
+   },
+   "seed": 1833123015,
+   "trace": "4bff3809f75a4bd7135710be6c8bb9a2a9714d8c2f09f8c47b4b6238cd3c4149"
+  },
+  {
+   "name": "dmfinal02-08",
+   "status": "victory",
+   "won": true,
+   "verified": true,
+   "mode": "dm10",
+   "hp": 307.0,
+   "cap": 388.0,
+   "revives": 1,
+   "heads": [
+    "Alchemist_2",
+    "GlacialSkull_3"
+   ],
+   "frames": 362828,
+   "sample": 25814,
+   "matched": 25814,
+   "native_credit": {
+    "frame": 362280,
+    "chapter": "HardmodeChapter5",
+    "level": 10,
+    "wins": 11
+   },
+   "chapters": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "seconds": 790.46,
+   "room": 81,
+   "currencies": {
+    "Gold": {
+     "start": 0,
+     "inflow": 41471,
+     "debits": 37671,
+     "matched": 37671,
+     "other": 0,
+     "end": 3800
+    },
+    "DarkQuartz": {
+     "start": 62492,
+     "inflow": 8633,
+     "debits": 20,
+     "matched": 20,
+     "other": 0,
+     "end": 71105
+    }
+   },
+   "seed": 585724852,
+   "trace": "b668ad28fc007a77cb06d223b0ef3b6a7846947b740dce2d5f799983482a9b22"
+  },
+  {
+   "name": "dmfinal02-09",
+   "status": "victory",
+   "won": true,
+   "verified": true,
+   "mode": "dm10",
+   "hp": 228.0,
+   "cap": 355.0,
+   "revives": 0,
+   "heads": [
+    "Alchemist_3",
+    "GlacialSkull_3"
+   ],
+   "frames": 294008,
+   "sample": 20919,
+   "matched": 20919,
+   "native_credit": {
+    "frame": 293451,
+    "chapter": "HardmodeChapter5",
+    "level": 10,
+    "wins": 11
+   },
+   "chapters": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "seconds": 691.24,
+   "room": 73,
+   "currencies": {
+    "Gold": {
+     "start": 0,
+     "inflow": 24284,
+     "debits": 20740,
+     "matched": 20138,
+     "other": 602,
+     "end": 3544
+    },
+    "DarkQuartz": {
+     "start": 71105,
+     "inflow": 7946,
+     "debits": 20,
+     "matched": 20,
+     "other": 0,
+     "end": 79031
+    }
+   },
+   "seed": 528433089,
+   "trace": "4fb9a04143e9049f174a0308fef07f42b2f96efdef801636ccaeaca02bb037e9"
+  },
+  {
+   "name": "dmfinal02-10",
+   "status": "victory",
+   "won": true,
+   "verified": true,
+   "mode": "dm10",
+   "hp": 119.0,
+   "cap": 397.0,
+   "revives": 0,
+   "heads": [
+    "GlacialSkull_3",
+    "Alchemist_3"
+   ],
+   "frames": 344516,
+   "sample": 26878,
+   "matched": 26878,
+   "native_credit": {
+    "frame": 343980,
+    "chapter": "HardmodeChapter5",
+    "level": 10,
+    "wins": 11
+   },
+   "chapters": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "seconds": 796.55,
+   "room": 77,
+   "currencies": {
+    "Gold": {
+     "start": 0,
+     "inflow": 38768,
+     "debits": 32892,
+     "matched": 32892,
+     "other": 0,
+     "end": 5876
+    },
+    "DarkQuartz": {
+     "start": 79031,
+     "inflow": 8194,
+     "debits": 20,
+     "matched": 20,
+     "other": 0,
+     "end": 87205
+    }
+   },
+   "seed": 609099301,
+   "trace": "0235eda104e7f7f158704ed10bbbd242278dfd5cdefc7af279d20142f5d2d735"
+  }
+ ]
+}

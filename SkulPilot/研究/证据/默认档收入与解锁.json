@@ -1,0 +1,315 @@
+{
+ "initial": {
+  "darkQuartz": 0,
+  "unlocked": [],
+  "previous": null
+ },
+ "settlements": [
+  {
+   "run": "n008",
+   "seed": 264023512,
+   "dm": -1,
+   "before": 0,
+   "after": 1161,
+   "additions": [],
+   "frames": 153359,
+   "trace": "aeddaafa6c47b8c1ebb7e81679bdd0659e34086554b338292985b75d0dcacedd",
+   "actions": "84a3558b1d61fe354227b4ed8b2f268c7f63fffe66508ac9549f2afdfa92d096"
+  },
+  {
+   "run": "n009",
+   "seed": 264023512,
+   "dm": -1,
+   "before": 1161,
+   "after": 2335,
+   "additions": [],
+   "frames": 150904,
+   "trace": "8d4bd63521cd2d9fad5a59487276f0ea6e8475174c983aed31d9f198249c3b03",
+   "actions": "f6030b616e3d7c0e95f036424abd6c0a8b98d6b0b9a827829f5f9b5e2e2069d2"
+  },
+  {
+   "run": "n010",
+   "seed": 264023512,
+   "dm": -1,
+   "before": 2335,
+   "after": 3579,
+   "additions": [
+    "Item|RecoveryRoot"
+   ],
+   "frames": 185847,
+   "trace": "304079b1d17d13af0b1c1a4bd15b7a0a2da686e5c7cad3d8d0f0a84a28b23fae",
+   "actions": "fdf70eeca14a447c2e2e4c8840bef381f919f8b692f1b55a77954819aab8bd37"
+  },
+  {
+   "run": "d013",
+   "seed": 21457283,
+   "dm": 10,
+   "before": 3579,
+   "after": 3801,
+   "additions": [],
+   "frames": 74997,
+   "trace": "20d40c64f8aee52c4ae23146aafa7313bc14997739a08e33f7299235e0f5b997",
+   "actions": "3e060f25de791bb5fd6379b484dc52d54243987e8d1f83cb4005e0a5667e1643"
+  },
+  {
+   "run": "d014",
+   "seed": 943058236,
+   "dm": 10,
+   "before": 3801,
+   "after": 3902,
+   "additions": [],
+   "frames": 48660,
+   "trace": "dd0aa702d553c32cadf42950ab62a5c4e30c6beff24296917a9d350cc1bcf71d",
+   "actions": "9aa5df9b443cc19cd6c5f1a7b81ae86ef5313c5d7897f75a2202dac7703944fc"
+  },
+  {
+   "run": "n011",
+   "seed": 264023512,
+   "dm": -1,
+   "before": 3902,
+   "after": 5320,
+   "additions": [],
+   "frames": 183948,
+   "trace": "fffdb74d9297603c41e13cc9dd03ed93b50a293834a42b1d505c9ec1a6535b14",
+   "actions": "6fe88e286fb0ab232c014d9dcbb2529f5ac040c7bbe55712b9785fc88ac8baf9"
+  },
+  {
+   "run": "d015",
+   "seed": 1639111600,
+   "dm": 10,
+   "before": 5320,
+   "after": 5376,
+   "additions": [],
+   "frames": 30508,
+   "trace": "297e6d574b5282c366a4d48708d6c273aa2d316138af81817a5dbd0830b3f685",
+   "actions": "d11204f6ae8ca2d4bb71541ee73bb05a985a185a848f79815fe50a22a7d0d0bf"
+  },
+  {
+   "run": "d016",
+   "seed": 21457283,
+   "dm": 10,
+   "before": 5376,
+   "after": 5598,
+   "additions": [],
+   "frames": 89594,
+   "trace": "13bc54713fbfcf623b167c8cb18bd44f823812a29bfc6504500bdee4ee2f7b81",
+   "actions": "2489344bff1e638273802dad3179564db5d3b907b68f667a9c8d2668dddc534f"
+  },
+  {
+   "run": "d017",
+   "seed": 21457283,
+   "dm": 10,
+   "before": 5598,
+   "after": 5935,
+   "additions": [],
+   "frames": 92871,
+   "trace": "5e7784627e47e81c0d0530d52af2cf86fe25c63a87bfda65d28b7475d3a40f2f",
+   "actions": "576baf5d77e067daf36005ecb50cef96a5d1e99956fe763a3dd2e66c0799a63d"
+  },
+  {
+   "run": "d018",
+   "seed": 21457283,
+   "dm": 10,
+   "before": 5935,
+   "after": 6319,
+   "additions": [],
+   "frames": 95676,
+   "trace": "168654e9f71648d7b1c897b221b5a3816345b3d57c40032afbbc3a583250a697",
+   "actions": "8876c685718670f79f64198988cf3b7b736382ba4aa7d4c28a3bad4ecb5e5155"
+  },
+  {
+   "run": "n012",
+   "seed": 264023512,
+   "dm": -1,
+   "before": 6319,
+   "after": 7798,
+   "additions": [],
+   "frames": 199950,
+   "trace": "9f5d77a08e9e1fa86209e7a4efd56ea007f1ea618dfe23268c69c3d03ea75671",
+   "actions": "f11dff906246962d01214096a288cbe0548aa3aa29f15102594cf5fd6d58ae33"
+  },
+  {
+   "run": "d019",
+   "seed": 21457283,
+   "dm": 10,
+   "before": 7798,
+   "after": 8420,
+   "additions": [],
+   "frames": 122406,
+   "trace": "7c127a815fe1fb70d9b0bb73f7bed7bc61610087e30efebfcc75f0c9beb10d8a",
+   "actions": "b3d7b26f07d66408cab4f85b2c15bbe534a732f79fdb19bb6cd6fa0a726a3ad7"
+  },
+  {
+   "run": "n013",
+   "seed": 264023512,
+   "dm": -1,
+   "before": 8420,
+   "after": 10418,
+   "additions": [],
+   "frames": 246684,
+   "trace": "12ad32d1449f23311c55e8519d35f591606802ea422db34daf05edde6786377b",
+   "actions": "8e9188c3c6d8dd060c11dce1ba4e52bc1849925891e1d00e5893d30455b80c08"
+  },
+  {
+   "run": "d020",
+   "seed": 21457283,
+   "dm": 10,
+   "before": 10418,
+   "after": 10469,
+   "additions": [],
+   "frames": 32457,
+   "trace": "4ee7f7a6ea7afa279804d8310d96f7f766a8c17d90d513fb89692319bb31a124",
+   "actions": "2d442c3c523223ccc093634007d715d966620b5ed37e5588ee39c5e719302ce5"
+  },
+  {
+   "run": "d021",
+   "seed": 21457283,
+   "dm": 10,
+   "before": 10469,
+   "after": 11143,
+   "additions": [],
+   "frames": 151270,
+   "trace": "c14073850c8f0444dc3f26ed6299f6b65417864adb3857b1e2805cba0bfbdd2a",
+   "actions": "3d8a9eb59da7f32ef62c6dd6859e72f115bf3bc00cf7ed1f73abb9243052e2e9"
+  },
+  {
+   "run": "n014",
+   "seed": 264023512,
+   "dm": -1,
+   "before": 11143,
+   "after": 13236,
+   "additions": [],
+   "frames": 244515,
+   "trace": "1ce10baee24cb2105a839b4b0a55d332fac7159e8d1f4e7b93965bbc6cd699c2",
+   "actions": "02a9b2a9587b97749bf024eaeb2d45def903b6ce0f4f983db51d49988512f9d4"
+  },
+  {
+   "run": "n015",
+   "seed": 264023512,
+   "dm": -1,
+   "before": 13236,
+   "after": 15533,
+   "additions": [],
+   "frames": 252973,
+   "trace": "1ada7770b028f13938e58b22c24db1eb16ed43696a4d33019c0a8efc14a9b5bd",
+   "actions": "dccb15308119afa32ddc828ce0595da8f12e74d4e4aa6c9eaba3d125f3570229"
+  },
+  {
+   "run": "pairs01-01",
+   "seed": 88199757,
+   "dm": 10,
+   "before": 15533,
+   "after": 15584,
+   "additions": [],
+   "frames": 38316,
+   "trace": "31bcab0e1ad3ef8b5625736120abc8d9f7f3dff908f5698d753aa469ac631501",
+   "actions": "296eb18ab47820a0cb7a002786d48fed686666cb465f4d63f291b66a2809b746"
+  },
+  {
+   "run": "pairs01-02",
+   "seed": 88199757,
+   "dm": 10,
+   "before": 15584,
+   "after": 15639,
+   "additions": [],
+   "frames": 48464,
+   "trace": "4b0463972b42d6c42d7949ed162d1a7fc6fd7a016abba8ccf895f06212d0d07c",
+   "actions": "138966f9bae5eeb8f3300962084c015ca00cf67c552fca9692f0af2910a33773"
+  },
+  {
+   "run": "pairs01-03",
+   "seed": 1412607165,
+   "dm": 10,
+   "before": 15639,
+   "after": 15694,
+   "additions": [],
+   "frames": 38857,
+   "trace": "4b8c740ba3e75ed2c54c47faadc5b3a52326c81e15b8a90f1ded824d1de68bea",
+   "actions": "aff9825fea8e3492d483da9fd15b7719b1c3489e1e00727734f81adadd08a4b7"
+  },
+  {
+   "run": "pairs01-04",
+   "seed": 1412607165,
+   "dm": 10,
+   "before": 15694,
+   "after": 15737,
+   "additions": [],
+   "frames": 44338,
+   "trace": "50c4ff56726216b00b05450b11b0987cd4eeef8503cdc33924de01183f79fe51",
+   "actions": "180bc3c8520e4cdd01b46061b5c0727efc06061c1afd759bf62e7378101ef121"
+  },
+  {
+   "run": "pairs01-05",
+   "seed": 1685783122,
+   "dm": 10,
+   "before": 15737,
+   "after": 15875,
+   "additions": [],
+   "frames": 66797,
+   "trace": "a23a9abb208e2539bb3b83bef6f4cda8b7caf4e3d3aa2b562ed561c4cec4d973",
+   "actions": "c893f8c3beb8f63c16acd4f30b6370f0f36a9856b04634b59d80b362ba25cdba"
+  },
+  {
+   "run": "pairs01-06",
+   "seed": 1685783122,
+   "dm": 10,
+   "before": 15875,
+   "after": 16027,
+   "additions": [],
+   "frames": 68187,
+   "trace": "437823611a29f9ed1402b9b641158f9df961fb083a67e38115212b9cd9d7b1be",
+   "actions": "032f92bcd09fb803a1da624eeb45773a1e6712008fc81a2788f7a94c5dc411c7"
+  },
+  {
+   "run": "d022",
+   "seed": 88199757,
+   "dm": 10,
+   "before": 16027,
+   "after": 16066,
+   "additions": [],
+   "frames": 33020,
+   "trace": "d876968a727cc5fbe911f8b956ad4f608b7d0b9995f995f686ec38bb289e12d5",
+   "actions": "a781147bf66f50eaf1c0c41e666b917c58886ad4ea81682ade5b3822f0689de0"
+  },
+  {
+   "run": "d023",
+   "seed": 88199757,
+   "dm": 10,
+   "before": 16066,
+   "after": 16565,
+   "additions": [],
+   "frames": 101219,
+   "trace": "8615bb2185711bd461d9ab530cd0954b3e14651902a0a026e5bf834db0e8b029",
+   "actions": "96f71a97ece5bd3fab31c8a4a3def2a725bac62da3ebb7a6c4137979081aa76a"
+  },
+  {
+   "run": "n016",
+   "seed": 264023512,
+   "dm": -1,
+   "before": 16565,
+   "after": 17132,
+   "additions": [],
+   "frames": 126695,
+   "trace": "4e3fd8239ea15c904937ebb55d4f43ffd11db79fe51ab5bc32baee903149124d",
+   "actions": "a49cbf96d7de9970610201848061466160fca02edc793bb8630a2efd1b4ae455"
+  },
+  {
+   "run": "d024",
+   "seed": 88199757,
+   "dm": 10,
+   "before": 17132,
+   "after": 17942,
+   "additions": [],
+   "frames": 127201,
+   "trace": "ce1e493dec4cdded9e5f81a9008a640979cbfb2dfe305b21fb011f7b13b2b6b9",
+   "actions": "68726919ecb0437775ba6ef93df92246e021939ea56ad58bd10e4e0cf9878cd8"
+  }
+ ],
+ "result": {
+  "darkQuartz": 17942,
+  "unlocked": [
+   "Item|RecoveryRoot"
+  ],
+  "previous": "d024"
+ }
+}

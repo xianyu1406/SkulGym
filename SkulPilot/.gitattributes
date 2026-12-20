@@ -1,0 +1,5 @@
+# Keep the exact byte representation of signed source and calibrated fixtures.
+** -text
+*.md text eol=lf
+*.gz binary
+

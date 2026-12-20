@@ -23,7 +23,11 @@ namespace SkulGym {
         static bool Has(string s,string part){return !String.IsNullOrEmpty(s)&&s.IndexOf(part,StringComparison.OrdinalIgnoreCase)>=0;}
         static int Chapter(State s){int n=s.chapter==null?0:s.chapter.Length;return n>0&&char.IsDigit(s.chapter[n-1])?s.chapter[n-1]-48:0;}
         static int Pulse(int button,int delay){return t%delay==0&&((priorKey&button)==0)?button:0;}
+        static readonly bool stopAfterDark=Environment.GetEnvironmentVariable("PILOT_DARK_ONLY")=="yes";
         static int PlanCore(State s){
+            if(stopAfterDark && s.difficulty>=0 && Chapter(s)==6 && s.hiddenSeen && s.hiddenDoor && s.hp>0 && s.hiddenClear>=s.difficulty){
+                End=true;Why="dark objective confirmed";return 0;
+            }
             t=s.frame;
             if(!String.IsNullOrEmpty(s.resultSource)){
                 Why="confirm ending";return Pulse(OK,13);
@@ -55,7 +59,7 @@ namespace SkulGym {
             if(s.frame<3||String.IsNullOrEmpty(s.map)||String.IsNullOrEmpty(s.skull)||!s.hasCollider||s.hp<=0){
                 Why="loading";return Pulse(OK,11);
             }
-            nav.Refresh(s);SnapshotStats(s);
+            nav.Refresh(s);nav.PriceContact(s,s.hp,s.maxHp);SnapshotStats(s);
             if(portalRoom==s.room && t<portalUntil){
                 if(s.blocked||s.dialogue||s.dt<=0){portalUntil=Math.Max(portalUntil,t+760);}
                 Why="wait for transition";
@@ -81,7 +85,18 @@ namespace SkulGym {
             }
             if(t<heldUse){Why="dismantle";return Use;}
             if(t<eatingUntil){Why="consume flesh";return Down;}
+            int extra=cluesPath.Step(s);if(extra>=0)return extra;
             int choice=Enemy(s);
+            if(choice<0){
+                int free=ReleasePrompt(s);if(free>=0)return free;
+            }
+            if(choice<0&&s.rescueNearby!=0){
+                int action=Liberate(s);if(action>=0)return action;
+            }
+            if(!s.invulnerability&&!s.evasion){
+                int escapeSurface=nav.SafeLanding(s,choice>=0?BodyX(s,choice):s.footX);
+                if(escapeSurface>=0){s.policyAction=Why="leave harmful surface";return escapeSurface;}
+            }
             rhythm.See(s);
             int leave=fields.Avoid(s);if(leave>=0)return leave;
             if(useEscape && roomClass>=2){
@@ -132,7 +147,7 @@ namespace SkulGym {
                     if(alternative>=0)key=alternative;
                 }
             }
-            key=AuthorizeSpending(s,FinishPassage(s,key));
+            key=AuthorizeSpending(s,FinishPassage(s,key));if(!End)key=ProbeContact(s,key);
             skills.Record(s,key);
             priorKey=key;
             return key;
@@ -146,6 +161,9 @@ namespace SkulGym {
         static int CastlePlan(State s) {
             int skull=-1,item=-1,gear=-1;
             bool manufactured=Has(s.chapter,"Hardmode");
+            if(!manufactured){
+                int ally=Greeting(s);if(ally>=0)return ally;
+            }
             for(int i=0;i<s.objectCount;i++){
                 var n=s.objectNames[i];if(Usable(s,i)==0)continue;
                 if(Has(n,"SkullManufacturingMachine"))skull=i;

@@ -1,0 +1,103 @@
+using System;
+namespace SkulGym {
+    // Passed exclusively to the JSON writer. Does not feed back into gameplay.
+    [Serializable]
+    internal sealed class EvidenceFrame {
+        public bool rookie,normalFlag,hiddenSeen,hiddenDoor,emperorCleared,stop,cleared,blocked,dialogue;
+        public float hp,maxHp,shield,damage,taken,footX,footY,x,y,risk;
+        public float[] objects;
+        public int frame,room,seed,difficulty,stage,node,path,clearedLevel,wins,revives,gold,bones,darkQuartz,quartz,kills,bossKills,clues,hiddenClear,pressed,released,held,sampled,interacting,enemyCount,riskChecks,riskInputs,pathsTested,pathsChosen,pathsLanded,defensePlans,defenseMoves;
+        public int[] traits,prices,objectIds;
+        public string chapter,map,skull,rank,otherRank,nextSkull,essence,skill1,skill2,outcome,resultSource,sensorError,dialogueName,policyAction,why;
+        public string[] tech,items,slots,upgrades,unlocked,inscriptions,deaths,hits,stock,objectNames,currency,enemyNames;
+        public int rescued,freedHere,rescueNearby,castleServices;
+        public EvidenceFrame(State readout){
+            rescued=readout.rescued;
+            freedHere=readout.freedHere;
+            rescueNearby=readout.rescueNearby;
+            castleServices=readout.castleServices;
+
+            frame=readout.frame;
+            room=readout.room;
+            seed=readout.seed;
+            difficulty=readout.difficulty;
+            chapter=readout.chapter;
+            map=readout.map;
+            stage=readout.stage;
+            node=readout.node;
+            path=readout.path;
+            rookie=readout.rookie;
+            traits=readout.traits;
+            tech=readout.tech;
+            clearedLevel=readout.clearedLevel;
+            wins=readout.wins;
+            hp=readout.hp;
+            maxHp=readout.maxHp;
+            shield=readout.shield;
+            revives=readout.revives;
+            gold=readout.gold;
+            bones=readout.bones;
+            darkQuartz=readout.darkQuartz;
+            quartz=readout.quartz;
+            kills=readout.kills;
+            bossKills=readout.bossKills;
+            damage=readout.damage;
+            taken=readout.taken;
+            skull=readout.skull;
+            rank=readout.rank;
+            otherRank=readout.otherRank;
+            nextSkull=readout.nextSkull;
+            essence=readout.essence;
+            skill1=readout.skill1;
+            skill2=readout.skill2;
+            items=readout.items;
+            slots=readout.slots;
+            upgrades=readout.upgrades;
+            unlocked=readout.unlocked;
+            inscriptions=readout.inscriptions;
+            outcome=readout.outcome;
+            deaths=readout.deaths;
+            hits=readout.hits;
+            resultSource=readout.resultSource;
+            sensorError=readout.sensorError;
+            normalFlag=readout.normalFlag;
+            dialogueName=readout.dialogueName;
+            clues=readout.clues;
+            hiddenSeen=readout.hiddenSeen;
+            hiddenClear=readout.hiddenClear;
+            hiddenDoor=readout.hiddenDoor;
+            emperorCleared=readout.emperorCleared;
+            pressed=readout.pressed;
+            released=readout.released;
+            held=readout.held;
+            sampled=readout.sampled;
+            policyAction=readout.policyAction;
+            why=readout.why;
+            stop=readout.stop;
+            cleared=readout.cleared;
+            blocked=readout.blocked;
+            dialogue=readout.dialogue;
+            stock=readout.stock;
+            objectNames=readout.objectNames;
+            currency=readout.currency;
+            prices=readout.prices;
+            objectIds=readout.objectIds;
+            objects=readout.objects;
+            interacting=readout.interacting;
+            enemyNames=readout.enemyNames;
+            enemyCount=readout.enemyCount;
+            footX=readout.footX;
+            footY=readout.footY;
+            x=readout.x;
+            y=readout.y;
+            risk=readout.risk;
+            riskChecks=readout.riskChecks;
+            riskInputs=readout.riskInputs;
+            pathsTested=readout.pathsTested;
+            pathsChosen=readout.pathsChosen;
+            pathsLanded=readout.pathsLanded;
+            defensePlans=readout.defensePlans;
+            defenseMoves=readout.defenseMoves;
+        }
+    }
+}

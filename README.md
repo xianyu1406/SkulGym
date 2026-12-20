@@ -1,5 +1,9 @@
 # SkulGym 0.4.0
 
+**实机全流程开发分支**　[SkulPilot 安装与复核](SkulPilot/README.md) · [出发设置与从零成长](SkulPilot/使用说明.md) · [各版本开发样本](SkulPilot/研究/证据/跨版本开发进展.json)
+
+这个独立子项目提供魔女天赋、各难度科技、自主配装、两条额外首领路线、装备收集与跨局救援。全部难度的稳定性仍在实测。原模拟环境和复现实验入口见下文。
+
 **第二代 SkulAgent 已完成 252 局冻结真机测试。** 在第一章双树精房，新 PPO 与主动防御规则均取得自由无伤击杀 18/18、已有前摇下回避反击无伤 12/12。要求指定目标首击后亲自反击的完整链条，新 PPO 通过 6/12。
 
 [V4 实验报告与运行命令](docs/V4.md) · [逐帧回放](reports-v4/results/replay.html) · [六策略结果](reports-v4/results/RESULTS.md) · [第二代权重](reports-v4/model/actor.npz) · [检查点索引](reports-v4/results/checkpoints.csv)

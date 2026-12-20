@@ -11,8 +11,9 @@ namespace SkulGym {
         static int previousTravel=-999;
         static string popup="";static bool fireUsed;
         static int altarFrame=-5000,altarRoom=-1;
+        static int optionalGateRoom=-1,optionalGateAt=-1;
         static readonly bool extraChapter=Environment.GetEnvironmentVariable("PILOT_ENDING")=="emperor";
-        static void NewMarket(){travelEvidence.Begin();obstacle=0;inspectId=0;lockedSince=contactSince=-1;fireUsed=false;ClearShop();NewShelf();focusFailures.Clear();attempts.Clear();skip.Clear();waitLoot=rolls=toward=startedToward=0;popup="";uiStart=t;seenGate=-1;selectedSlot=-1;}
+        static void NewMarket(){travelEvidence.Begin();contact.Clear();obstacle=0;inspectId=0;lockedSince=contactSince=-1;fireUsed=false;ClearShop();NewShelf();focusFailures.Clear();attempts.Clear();skip.Clear();waitLoot=rolls=toward=startedToward=0;popup="";uiStart=t;seenGate=-1;selectedSlot=-1;}
         static string Starter(State s){
             if(style=="alchemy")return "Alchemist";
             if(style=="pike")return "Skeleton_Spear";
@@ -50,6 +51,9 @@ namespace SkulGym {
         }
         static int Collect(State s){
             if(t<waitLoot){Why="wait reward";return 0;}
+            if(collection.Pending(s.frame,s.room,s.gold,s.combat)){
+                Why="collect dismantled coins";refreshed=-100;return 0;
+            }
             if(t-previousTravel>5){toward=0;moveStale=0;}
             previousTravel=t;
             PriceChoices(s);Bid bid=null;int target=-1;float best=-9999;
@@ -87,7 +91,13 @@ namespace SkulGym {
                 }
                 else if(kind=="InteractionInvoker" && Has(nm,"/Portalto") && s.difficulty>=0 && Chapter(s)==5 && s.cleared && s.bossKills>0 && s.clearedLevel>=s.difficulty){
                     bool extend=Has(nm,"/PortaltoChapter6/");
-                    if(extend!=extraChapter)continue;
+                    if(extend!=extraChapter){
+                        if(optionalGateRoom!=s.room){optionalGateRoom=s.room;optionalGateAt=t;}
+                        if(extend||t-optionalGateAt<300)continue;
+                        bool farther=false;
+                        for(int z=0;z<s.objectCount;z++)if(Usable(s,z)>0&&Has(s.objectNames[z],"/PortaltoChapter6/"))farther=true;
+                        if(farther)continue;
+                    }
                     v=360;tag=extend?"continue run":"return from mirror";
                 }
                 else if(kind=="InteractionInvoker" && Has(nm,"/DimensionAltar/") && s.difficulty>=0 && Chapter(s)==5 && s.cleared && s.bossKills>0){
@@ -196,6 +206,8 @@ namespace SkulGym {
                         portalRoom=s.room;portalUntil=t+920;
                     }
                     if(bid!=null){
+                        if(dismantle && bid.price==0 && bid.offer!=null && bid.offer.StartsWith("Item|") && s.discardQuote!=null)
+                            collection.Begin(s.frame,s.room,s.gold,s.discardQuote[target]);
                         selectedSlot=bid.replace;
                         LogChoice(s,action,true);
                         if(bid.kind=="CollectorReroll"){rolls++;skip[selected]=t+110;}

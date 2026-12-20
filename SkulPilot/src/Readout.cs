@@ -87,6 +87,7 @@ namespace SkulGym {
                     s.cleared=map.waveContainer!=null && map.waveContainer.state==EnemyWaveContainer.State.Empty;
                 }
             }
+            Rescues.Read(s);
             var player=l.player;
             if(player!=null){
                 var p=player.transform.position;

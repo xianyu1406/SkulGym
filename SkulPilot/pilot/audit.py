@@ -63,16 +63,47 @@ def scan(folder,info=None,*,check_files=True):
             need(sum(by_name.get(n,0) for n in (entry['tech'] or []))==req['techMask'],'tech_readback')
     before=read(folder/'start.json')
     need(entry['darkQuartz']==before['darkQuartz'] and set(entry.get('unlocked') or [])==set(before['unlocked']),'wallet_start')
+    if 'career' in info or 'development'in before:
+        from pilot.career import review_opening
+        need(review_opening(info,before) and all(info.get(k)==plan.get(k) for k in ('before_profile','career','collection','target_gear')),'career_opening')
+    seen_offers={};bought=set(before.get('unlocked',[]));payments={}
+    track=info.get('unlocks') in ('collect','targets') or 'development'in before
+    from pilot.goals import Quest
+    quest=Quest(entry)
+    need(plan.get('ending','mirror')==info.get('ending','mirror'),'ending_binding')
+    history=before.get('rescued',0);saved=history;rescue_events=[];available_castle=0
+    social='rescued'in entry or bool(history)
+    if social:need(type(history)is int and 0<=history<=15 and entry.get('rescued')==history and entry.get('freedHere')==0,'rescue_entry')
     chapters=[];rooms=[];deaths=[];counts=[];skulls=set();tech_changes=[]
     observed=0;matches=0;held_samples=0;last_frame=-1;last_room=None;bosses=[]
     credited=None;mode_complete=False
     def add(s):
-        nonlocal observed,matches,held_samples,last_frame,last_room,credited
+        nonlocal observed,matches,held_samples,last_frame,last_room,credited,saved,available_castle
         f=s['frame']
         need(f>=last_frame and f<=frames,'frame_sequence')
         if last_frame>=0:need(f-last_frame<=62,'sparse_gap')
         last_frame=f
         need(s['difficulty']==dm and not s['rookie'] and s['traits']==req['traits'],'difficulty_or_talents')
+        if track:
+            for offer,price,currency in zip(s.get('stock')or[],s.get('prices')or[],s.get('currency')or[]):
+                if not offer or price<=0 or currency!='DarkQuartz':continue
+                row=offer.split('|')
+                if len(row)>=5 and row[0] in ('Weapon','Item','Quintessence'):
+                    item=row[0]+'|'+row[1]
+                    seen_offers[item]=price
+            for item in s.get('unlocked') or []:
+                if item in bought:continue
+                bought.add(item)
+                if item in seen_offers:payments[item]=seen_offers[item]
+        if social:
+            count=s.get('rescued',-1);flags=s.get('freedHere',-1)
+            need(type(count)is int and 0<=count<=15 and not (saved&~count) and flags==(count&~history),'rescue_readback')
+            if s['chapter'] in ('Castle','HardmodeCastle'):available_castle|=s.get('castleServices',0)
+            if count!=saved:
+                need(dm==-1 and 1<=group_number(s['chapter'])<=4 and f>0 and (count&~saved) in (1,2,4,8),'rescue_origin')
+                rescue_events.append(dict(mask=count&~saved,frame=f,room=s['room'],map=s['map'],chapter=s['chapter']))
+                saved=count
+        quest.sample(s)
         if s.get('sensorError'):need(False,'sensor_error')
         if s['skull']:skulls.add(s['skull'])
         if s['bossKills'] and (not counts or counts[-1][1]!=s['bossKills']):counts.append([f,s['bossKills'],s['chapter']])
@@ -144,10 +175,19 @@ def scan(folder,info=None,*,check_files=True):
     cleared=not violations and info['status']=='victory' and not plan['practice']
     mirror_credit=bool(not violations and body_confirmed and credited and credited['frame']>=bosses[-1]['frame'])
     mode_complete=mirror_credit if dm>=0 else cleared
+    facts=quest.receipt(info.get('ending','mirror'),mirror_credit,cleared,not violations)
+    if info['status']=='dark_goal':
+        need(facts['goal']=='dark' and facts['goal_met'] and final.get('hp',0)>0 and final.get('stop'),'hidden_receipt')
+    if violations:
+        cleared=mode_complete=mirror_credit=False
+        facts=quest.receipt(info.get('ending','mirror'),False,False,False)
     return dict(name=plan['name'],policy=plan['policy'],valid=not violations,cleared=cleared,mode=dm,
         chapters=chapters,native=native,rooms=rooms,kill_events=deaths,counter=counts,skulls=sorted(skulls),
         observations=observed,readback=matches,held_samples=held_samples,frames=frames,violations=violations,warnings=warnings,
         principal_bosses=bosses,credit_event=credited,mirror_credit=mirror_credit,mode_complete=mode_complete,
+        tracking_collection=track,permanent_quotes=sorted(seen_offers),permanent_paid=sum(payments.values()),
+        quest=facts,goal_met=facts['goal_met'],
+        rescue_valid=social and not any(x.startswith('rescue_')for x in violations),rescued=saved,rescue_events=rescue_events,castle_services=available_castle,
         tech_changes=tech_changes,outcome=info['status'],source=final.get('resultSource'),ending_hp=final['hp'])
 if __name__=='__main__':
     for arg in sys.argv[1:]:

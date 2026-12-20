@@ -16,7 +16,8 @@ namespace SkulGym {
         }
         internal class Hop {
             public Floor a,b;
-            public float from,to,seconds;
+            public float from,to,seconds,exposure;
+            public float predictedTravel;public int predictedAt=-1;
             public Flight flight; public int op; // 0 walk, 1 jump, 2 descend, 3 walk off
             public long Key{get{return a.id*65536L+b.id+(op==3&&to<from?4294967296L:0);}}
         }
@@ -47,9 +48,124 @@ namespace SkulGym {
             }
         }
         string map;
+        // Damage on a static hazard can be attributed even if the attacking
+        // object is not in the active enemy list. All learning is room-local.
+        float[] lossAt=new float[0];
+        float lastCapacity,lastHp;int observedAt=-10,groundHit=-200;
+        int sourceAt=-1;
+        int HazardIndex(float x,float y,float w,float h){
+            if(spikes==null)return -1;
+            for(int j=0;j+3<spikes.Length;j+=4)
+                if(x+w>spikes[j] && x-w<spikes[j+2] && y+h>spikes[j+1] && y<spikes[j+3])return j;
+            return -1;
+        }
+        public void PriceContact(State s,float hp,float maximum){
+            float lost=Math.Min(maximum*.48f,lastHp-hp);
+            if(observedAt+1!=s.frame || lastCapacity!=maximum)lost=0;
+            observedAt=s.frame;lastHp=hp;lastCapacity=maximum;
+            if(s.blocked||lost<.5f||spikes==null||spikes.Length==0)return;
+            int i=HazardIndex(s.footX,s.footY-.13f,s.halfWidth+.11f,s.bodyHeight+.22f);
+            if(i<0)return;
+            if(lossAt.Length!=spikes.Length)lossAt=new float[spikes.Length];
+            float risk=lost/Math.Max(1,hp);
+            lossAt[i]=Math.Min(30,lossAt[i]+.7f+24*risk);
+            sourceAt=i;groundHit=s.frame;
+            if(active!=null&&active.op==1){
+                float old;avoid.TryGetValue(active.Key,out old);
+                avoid[active.Key]=Math.Min(76,old+1.55f+42*risk);
+            }
+        }
+        bool OverlapsRisk(Hop h,int i){
+            float l=Math.Min(h.from,h.to),r=Math.Max(h.from,h.to);
+            float high=Math.Max(h.a.y,h.b.y)+(h.op==1?5.75f:1.45f);
+            float low=Math.Min(h.a.y,h.b.y)-.18f;
+            return l<spikes[i+2]+.37f&&r>spikes[i]-.37f&&low<spikes[i+3]&&high>spikes[i+1];
+        }
+        float ExposurePrice(Hop h){
+            if(spikes==null||spikes.Length==0)return 0;
+            float cost=0;
+            if(h.op==1 && h.b.y<h.a.y-.55f){
+                // A nominal descending jump under a shelf can carry the player
+                // onto a different, higher floor. Preserve a low route if one exists.
+                float left=Math.Min(h.to,h.from),right=Math.Max(h.to,h.from);
+                foreach(var upper in floors){
+                    if(upper==h.a||upper==h.b||upper.thin||upper.y<h.a.y-.54f||upper.y>h.a.y+5.12f)continue;
+                    float overlap=Math.Min(upper.r,right)-Math.Max(upper.l,left);
+                    if(overlap<.21f)continue;
+                    cost+=upper.harm?36:24;break;
+                }
+            }
+            // Walking off a ledge requires a free horizontal exit. A raised
+            // neighbour at ankle height cannot be crossed by holding left/right.
+            if(h.op==3){
+                float x=h.to<h.from?h.a.l-.23f:h.a.r+.23f;
+                foreach(var next in floors){
+                    if(next!=h.a&&!next.thin&&next.y>h.a.y+.14f&&next.y<h.a.y+1.49f&&next.Gap(x)<.02f){
+                        cost+=36;break;
+                    }
+                }
+            }
+            return cost;
+        }
+        float LostHere(Hop h){
+            if(sourceAt<0||spikes==null||spikes.Length!=lossAt.Length)return 0;
+            float amount=0;
+            for(int i=0;i<lossAt.Length;i+=4)
+                if(lossAt[i]>0 && (h.a.y>spikes[i+1]-.35f || h.op==1) && OverlapsRisk(h,i))
+                    amount=Math.Max(amount,lossAt[i]);
+            return amount;
+        }
+        public int SafeLanding(State s,float targetX){
+            if(sourceAt<0||spikes==null||sourceAt+3>=spikes.Length||s.frame-groundHit>44||s.frame-groundHit<1||
+                !s.grounded||s.ceiling||s.frame-jumpAt<13||s.blocked)return -1;
+            if(HazardIndex(s.footX,s.footY,s.halfWidth,s.bodyHeight)<0)return -1;
+            var floor=Here(s.footX,s.footY,.29f);
+            if(floor==null||edges==null)return -1;
+            float best=999,landing=0;
+            foreach(var dest in floors){
+                float rise=dest.y-s.footY;
+                if(dest.pad||rise>2.1f||rise< -1.55f)continue;
+                foreach(int sign in new[]{-1,1}){
+                    float x=dest.Clamp((sign<0?spikes[sourceAt]:spikes[sourceAt+2])+sign*(s.halfWidth+.38f),s.halfWidth+.09f);
+                    float span=Math.Abs(x-s.footX);
+                    if((x-s.footX)*sign<=.15f||span>4.86f||dest.Gap(x)>.05f)continue;
+                    if(HazardIndex(x,dest.y,s.halfWidth+.13f,s.bodyHeight)>=0)continue;
+                    float cost=span+.15f*Math.Abs(targetX-x)+Math.Max(0,rise)*.38f;
+                    if(span>3.1f)cost+=s.dashReady?1:9;
+                    if(cost<best){best=cost;landing=x;}
+                }
+            }
+            if(best>9)return -1;
+            Forget();crossingX=landing;crossingY=s.footY;crossingAt=s.frame;
+            return Dir(landing-s.footX)|Jump(s.frame);
+        }
+
+
+        internal static TransitModel forecast;
+        State actor;float walkSpeed=5;int revision;float heightScore,widthScore;string categoryScore;
+        // Expected elapsed time including ordinary misses and recovery attempts.
+        // The damage head was weaker on validation and is never used for routing.
+        float LearnedTravel(Hop candidate){
+            if(forecast==null||!search||actor==null||actor.bodyHeight<.15f)return 0;
+            if(candidate.predictedAt==revision)return candidate.predictedTravel;
+            float miss,unused,delay;
+            forecast.Predict(Arc(actor,candidate,walkSpeed),out miss,out unused,out delay);
+            float estimate=delay*2.75f;
+            float retry=Math.Min(2.4f,miss/Math.Max(.25f,1-miss));
+            candidate.predictedTravel=.47f*estimate*(1+retry);
+            candidate.predictedAt=revision;
+            return candidate.predictedTravel;
+        }
         public void Refresh(State s){
+            actor=s;
+            if(s.frame==0 || s.room!=room)walkSpeed=5;
+            if(s.grounded&&Math.Abs(s.vx)>3.6f&&Math.Abs(s.vx)<8.05f)
+                walkSpeed=.94f*walkSpeed+.06f*Math.Abs(s.vx);
+            if(Math.Abs(s.bodyHeight-heightScore)>.18f||Math.Abs(s.halfWidth-widthScore)>.12f||categoryScore!=s.category){
+                heightScore=s.bodyHeight;widthScore=s.halfWidth;categoryScore=s.category;revision++;
+            }
             if(room!=s.room || map!=s.map || s.frame==0){
-                room=s.room;map=s.map;
+                room=s.room;map=s.map;sourceAt=-1;observedAt=-10;groundHit=-200;lossAt=new float[0];spikes=null;
                 floors.Clear();avoid.Clear();badFlights.Clear();launchFrame=-1000;launchIndex=-1;repeatFailures=0;active=null;edges=null;launch=null;lift=-100;
                 launchers=null;riding=-1;stepTime=rideStart=cooldown=-100;
                 born=lastGround=begin=s.frame;attempts=0;blocked=0;steadyUntil=directionChanges=steady=0;
@@ -124,6 +240,7 @@ namespace SkulGym {
             edges=new List<Hop>[floors.Count];
             for(int i=0;i<floors.Count;i++){floors[i].id=i;edges[i]=new List<Hop>();}
             foreach(Floor f in floors)foreach(Floor g in floors)if(f!=g)Connect(f,g);
+            foreach(var list in edges)foreach(var step in list)step.exposure=ExposurePrice(step);
         }
         bool Sealed(float x,float y,float high){
             foreach(var v in blocks){
@@ -328,6 +445,7 @@ namespace SkulGym {
                     if(done[j])continue;
                     float extra=0;avoid.TryGetValue(edge.Key,out extra);
                     float cost=best+(edge.b.harm?15:0)+edge.seconds+Math.Abs(pos[k]-edge.from)*.19f+extra;
+                    cost+=edge.exposure+LostHere(edge)+LearnedTravel(edge);
                     if(edge.b.pad && edge.b.y<edge.a.y-.4f && goal.y>=edge.a.y-.45f)cost+=7;
                     if(goal.y<a.y-.45f && edge.b.y>goal.y+.75f){
                         bool bounce=edge.b.pad;

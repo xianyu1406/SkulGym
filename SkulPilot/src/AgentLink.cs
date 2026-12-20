@@ -53,6 +53,7 @@ namespace SkulGym {
                 Hook(typeof(SteamPlatform),"SaveDataToFile","Block");
                 Hook(typeof(SteamPlatform),"SetAchievement","Block");
                 Hook(typeof(SteamSaveSystem),"Load","NewProfile");
+                Hook(typeof(GameData.Progress),"SetRescued","OnRescue",true);
                 Hook(typeof(GameData.Gear),"SetUnlocked","GearUnlocked",true);
                 Hook(typeof(Scenes.Main),"CWaitForInput","SkipKey");
                 Hook(typeof(LevelManager),"LoadGame","TitleReady");
@@ -80,6 +81,9 @@ namespace SkulGym {
                 Logger.LogError(e);
                 Application.Quit();
             }
+        }
+        static void OnRescue(Level.Npc.NpcType __0,bool __1){
+            if(boot && isolated && controlled)Rescues.Completed(__0,__1);
         }
         static void GearUnlocked(string __0,string __1,bool __2){if(boot && controlled && isolated && __2)Profile.Unlock(__0,__1);}
         static bool Block(){return false;}
@@ -302,7 +306,7 @@ namespace SkulGym {
                 if(command.skipStory && PlayerInput.blocked.value){Reply("Opening sequence still owns input");return;}
                 Application.targetFrameRate=command.fps==0?-1:command.fps;
                 names=Setup.Names();
-                Setup.Check(command,Level);Profile.configuring=null;
+                Setup.Check(command,Level);Profile.configuring=null;Rescues.Start();
                 controlled=true;
                 Reply(null,true);
             } else if(active!=null && (command.op=="step" || command.op=="auto")){

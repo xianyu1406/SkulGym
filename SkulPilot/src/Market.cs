@@ -7,6 +7,39 @@ namespace SkulGym {
         static int glyphId,startGlyph,lastGlyph;
         static readonly HashSet<int> fixedGlyphs=new HashSet<int>();
 
+        static bool CollectionChoice(State s,Kit kit,Bid offer,string[] data){
+            PoolVerdict v;
+            if(!decisions.TryGetValue(offer.offer,out v))decisions[offer.offer]=v=AssessPool(data);
+            if(data[0]=="Item"){
+                int slot;var option=new Piece(data,1,kit.m,s);
+                offer.marginal=kit.Gain(option,out slot);offer.empirical=kit.EvidenceDelta(option,slot);
+                if(kit.len>=9)offer.replace=slot;
+            }else if(data[0]=="Quintessence"){
+                float strength=35+10*Grade(data[4])+Evidence.Companion(data[1]);
+                float equipped=!s.hasEssence?0:54+Evidence.Companion(s.essence);
+                offer.marginal=ExchangePrice(s,data[1],kit.m,strength)-ExchangePrice(s,s.essence,kit.m,equipped);
+            }else if(data[0]=="Weapon"){
+                string current=s.skill1+" "+s.skill2;
+                float now=Pair(s,s.skull,s.rank,current,s.nextSkull,s.otherRank,s.otherSkills);
+                float replace=Pair(s,data[1],data[4],"",s.nextSkull,s.otherRank,s.otherSkills);
+                float second=Pair(s,s.skull,s.rank,current,data[1],data[4],"");
+                offer.switchFirst=second>replace&&!String.IsNullOrEmpty(s.nextSkull);
+                offer.marginal=(String.IsNullOrEmpty(s.nextSkull)?second:Math.Max(replace,second))-now;
+            }else {offer.reason="unknown permanent offer";return false;}
+            bool sacrifice=(data[0]=="Item"?kit.len>=9:data[0]=="Weapon"?!String.IsNullOrEmpty(s.nextSkull):s.hasEssence);
+            if(sacrifice && offer.marginal<0){offer.reason="keep run intact";return false;}
+            int past=Array.IndexOf(acquisitionPlan.names,data[0]+"|"+data[1]);
+            int n=past<0?0:acquisitionPlan.visits[past];
+            string why;
+            float value=Priority(offer.marginal,(float)v.lower,(float)v.advantage,(float)v.coverage,offer.price,s.darkQuartz,acquisitionPlan.reserve,
+                                acquisitionPlan.rounds,n,acquisitionPlan.remaining,acquisitionPlan.average,acquisitionPlan.policy=="targets",v.contexts>=12,out why);
+            offer.extra=(v.rest??"")+" / "+why;
+            if(value<=0){offer.reason="wait for better terms";return false;}
+            offer.action="unlock "+data[1];offer.reason="planned collection";
+            offer.value=121+Math.Min(70,value);
+            return true;
+        }
+
         static void NewShelf(){
             offers.Clear();refreshed=-100;offerHash=0;lastTrade="";lastDecision=-100;
             reserve=0;glyphId=startGlyph=lastGlyph=0;fixedGlyphs.Clear();inscriptionTarget="";
@@ -52,6 +85,7 @@ namespace SkulGym {
                 if(FieldOffer(s,b,kit)){offers[id]=b;continue;}
                 if(quartz&&kind=="DroppedGear"&&cost>0){
                     if(!AllowUnlock(s,stock.Split('|'),b)){offers[id]=b;continue;}
+                    if(Accumulating()){CollectionChoice(s,kit,b,stock.Split('|'));offers[id]=b;continue;}
                     var data=stock.Split('|');
                     int slot;var candidate=new Piece(data,1,kit.m,s);
                     b.marginal=kit.Gain(candidate,out slot);b.empirical=kit.EvidenceDelta(candidate,slot);
@@ -152,6 +186,7 @@ namespace SkulGym {
                         }
                         else if(cost==0&&s.canSalvage[i]&&b.marginal<=0){b.discard=true;b.action="salvage "+data[1];b.value=45;b.reason="healing from spare";}
                     }
+                    CompareDiscard(s,i,b,data,kit,ref sequence);
                  }else if(kind=="Arachne"){
                     if(sequence==null)sequence=new Evolutions(s);
                     Evolutions.Result plan=sequence.Solve(s.bones);

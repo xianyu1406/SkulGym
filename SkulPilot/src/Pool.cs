@@ -33,7 +33,51 @@ namespace SkulGym {
             if(sample<0||id==null||!statIndex.TryGetValue(id,out at))return 0;
             return reference.stat_scores[sample*statIndex.Count+at];
         }
+#pragma warning disable 0649
+        [Serializable] internal class CollectionPlan {
+            public string policy;
+            public string[] names,target;
+            public int[] visits;
+            public int reserve,rounds,average,remaining;
+        }
+#pragma warning restore 0649
+        static CollectionPlan acquisitionPlan;
+        static void ReadCollection(){
+            acquisitionPlan=null;
+            string value=Environment.GetEnvironmentVariable("PILOT_COLLECTION");
+            if(String.IsNullOrEmpty(value))return;
+            acquisitionPlan=JsonUtility.FromJson<CollectionPlan>(value);
+            if(acquisitionPlan==null||acquisitionPlan.names==null||acquisitionPlan.visits==null||acquisitionPlan.visits.Length!=acquisitionPlan.names.Length||
+               acquisitionPlan.target==null || acquisitionPlan.reserve<0||acquisitionPlan.average<0||acquisitionPlan.rounds<0||acquisitionPlan.remaining<0)
+                throw new InvalidDataException("Collection history");
+        }
+        static bool Accumulating(){return acquisitionPlan!=null&&(acquisitionPlan.policy=="collect"||acquisitionPlan.policy=="targets");}
+        static bool InScope(string name){
+            if(acquisitionPlan==null)return true;
+            return acquisitionPlan.policy!="hold" && (acquisitionPlan.policy!="targets"||Array.IndexOf(acquisitionPlan.target,name)>=0);
+        }
+        // Scheduling is separate from the kit delta. Declining a particular offer
+        // preserves a decision for a later run, at the cost of expected waiting.
+        internal static float Priority(float now,float robust,float better,float share,int cost,int wallet,int reserve,
+                                       int attempts,int observed,int remaining,int income,bool named,bool evidence,out string detail){
+            // Renewal estimate with a mild prior to avoid an infinite wait for a newly observed type.
+            float chance=(observed+1f)/(attempts+4f);
+            float wait=(1-Math.Min(.95f,chance))/Math.Max(.04f,chance);
+            float liquidity=(wallet-reserve)/(float)Math.Max(150,Math.Max(income,1));
+            float fraction=cost/(float)Math.Max(1,wallet-reserve);
+            float expense=(float)Math.Log(1+Math.Max(0,fraction))*24+cost*7f/Math.Max(500,income);
+            float urgency=(float)Math.Log(1+wait)*4+14f/(float)Math.Sqrt(Math.Max(1,remaining));
+            // Repeated deferrals and progress increase the cost of waiting.
+            float postponed=6*(float)Math.Sqrt(observed)+Math.Min(36,attempts*.65f);
+            float option=evidence?Math.Max(-22,Math.Min(18,robust+.16f*better+8*(share-.5f))):-7;
+            float live=Math.Max(-30,Math.Min(24,.21f*now));
+            float value=option+live+urgency+postponed-expense+(named?6:0)-9/(1+Math.Max(0,liquidity))-6;
+            detail=String.Format(CultureInfo.InvariantCulture,"priority={0:F2} live={1:F2} future={2:F2} wait={3:F2} deferred={4:F2} expense={5:F2} reserve={6} seen={7}",value,live,option,wait,postponed,expense,reserve,observed);
+            return value;
+        }
+
         static void LoadPool(){
+            ReadCollection();
             var path=Environment.GetEnvironmentVariable("PILOT_POOL");
             reference=null;lastRoster=null;pending.Clear();decisions.Clear();blockedUnlocks.Clear();
             if(!String.IsNullOrEmpty(path))reference=JsonUtility.FromJson<ReferencePool>(File.ReadAllText(path));
@@ -131,9 +175,14 @@ namespace SkulGym {
         static bool AllowUnlock(State s,string[] data,Bid offer){
             offer.extra="permanent decision";
             if(data.Length<5||reference==null){offer.reason="unlock off";return false;}
+            if(!InScope(data[1])){offer.reason="outside collection plan";return false;}
             if(blockedUnlocks.Contains(data[1])||blockedUnlocks.Contains("*")){offer.reason="player exclusion";return false;}
             if(Array.IndexOf(s.unlocked,data[0]+"|"+data[1])>=0){offer.reason="already unlocked";return false;}
             Roster(s.unlocked);
+            if(Accumulating()){
+                if(offer.price<=0||s.darkQuartz<offer.price+Math.Max(20,acquisitionPlan.reserve)){offer.reason="reserve progression";return false;}
+                return true;
+            }
             PoolVerdict r;
             if(!decisions.TryGetValue(offer.offer,out r))decisions[offer.offer]=r=AssessPool(data);
             offer.extra=r.rest;

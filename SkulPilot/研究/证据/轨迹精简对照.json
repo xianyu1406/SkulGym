@@ -1,0 +1,52 @@
+[
+ {
+  "case": "wide01-normal-01",
+  "full": 5513229,
+  "focused": 1306540,
+  "events": 20171,
+  "held": 20170,
+  "victory": true,
+  "decisions": 248,
+  "matched": true
+ },
+ {
+  "case": "wide01-dm4-01",
+  "full": 9954979,
+  "focused": 2152760,
+  "events": 27243,
+  "held": 27242,
+  "victory": true,
+  "decisions": 297,
+  "matched": true
+ },
+ {
+  "case": "wide01-dm5-01",
+  "full": 10337777,
+  "focused": 2203086,
+  "events": 27042,
+  "held": 27041,
+  "victory": false,
+  "decisions": 265,
+  "matched": true
+ },
+ {
+  "case": "dmfinal02-04",
+  "full": 411561,
+  "focused": 108017,
+  "events": 2201,
+  "held": 2200,
+  "victory": false,
+  "decisions": 4,
+  "matched": true
+ },
+ {
+  "case": "dmfinal02-07",
+  "full": 11774222,
+  "focused": 2587854,
+  "events": 31498,
+  "held": 31497,
+  "victory": true,
+  "decisions": 273,
+  "matched": true
+ }
+]

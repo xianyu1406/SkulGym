@@ -11,7 +11,7 @@ ESSENTIAL=('entry.json','plan.json','latest.json','result.json','start.json','en
 def check_one(folder,*,rejected=False,emit=print):
     audit=scan(folder)
     old=read(folder/'audit.json')
-    for key in ('valid','cleared','frames','rooms','source','held_samples','readback','principal_bosses','observations','violations','warnings','credit_event','mirror_credit'):
+    for key in ('valid','cleared','frames','rooms','source','held_samples','readback','principal_bosses','observations','violations','warnings','credit_event','mirror_credit','rescue_events','rescued','castle_services','rescue_valid','quest','goal_met','permanent_paid','permanent_quotes'):
         if key in old and audit[key]!=old[key]:
             raise ValueError(f'{folder.name} 复核记录不一致 {key}')
     if rejected:
@@ -35,7 +35,8 @@ def check_series(z,archive,summary,audits,emit=print):
     fixed=load('registration.json');score=load('score.json')
     rows=fixed['rows']
     if fixed['name']!=archive or fixed['kind']!='evaluation' or len({x['id'] for x in rows})!=len(rows) or len({x['seed'] for x in rows})!=len(rows):raise ValueError('批次身份或种子有误')
-    if len({tuple(row[k] for k in ['mode','style','motion','risk','tech','traits','avoid','unlocks','limit']) for row in rows})!=1:raise ValueError('评测条件发生变化')
+    from pilot.talent_matrix import validate_modes
+    validate_modes(rows,mode(rows[0]['mode'])[0],fixed.get('trait_design','fixed'))
     prior=load('opening-profile.json')
     if prior!=load('profile-at-registration.json') or hashlib.sha256(z.read(root+'profile-at-registration.json')).hexdigest()!=fixed['profile_digest']:raise ValueError('初始档案摘要不符')
     if fixed['policy']!=summary['policy'] or score['policy']!=fixed['policy'] or len(score['rows'])!=len(rows):raise ValueError('批次版本有误')
@@ -76,7 +77,8 @@ def check_series(z,archive,summary,audits,emit=print):
         raise ValueError('登记门槛或统计值不一致')
     if not score['complete'] or score['requested']!=n or score['finished']!=n or wins!=score['wins'] or score['accepted']!=(n>=10 and wins>=threshold and all(s['verified'] and s['bound'] for s in score['rows'])):
         raise ValueError('整组判定不一致')
-    emit(f'{archive}　固定批次 {wins}/{n} 局胜利，'+('达到登记目标。' if score['accepted'] else '未达到登记目标。'),flush=True)
+    label='变动天赋组'if fixed.get('trait_design')=='varied-v1' else '固定天赋组'
+    emit(f'{archive}　{label} {wins}/{n} 局胜利，'+('达到登记目标。' if score['accepted'] else '未达到登记目标。'),flush=True)
 
 def check_path(z,profile,summary,audits,emit=print):
     from journey import validate_step,level,title

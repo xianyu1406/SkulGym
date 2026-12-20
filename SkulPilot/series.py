@@ -8,6 +8,7 @@ from pilot.client import running,profile_hashes
 from pilot.wallet import read_wallet,settle
 from pilot.config import RunConfig,mode
 from pilot.options import choose_tech,talents
+from pilot.talent_matrix import assignments,validate_modes
 
 def wilson(k,n):
     if not n:return [0,1]
@@ -44,8 +45,15 @@ def new_seeds(n):
     return vals
 
 
-def register(series,kind,rows,profile):
+def register(series,kind,rows,profile,design="fixed"):
     series=valid_name(series);valid_name(profile)
+    if kind=='evaluation':
+        if not rows:raise ValueError('未登记对局')
+        dm,_=mode(rows[0]['mode'])
+        validate_modes(rows,dm,design)
+        for row in rows:
+            talents(row['traits'],row['style'])
+            choose_tech(row['tech'],dm,row['style'])
     archive=WORK/'series'/series
     archive.mkdir(exist_ok=False,parents=True)
     pin=src_hash()
@@ -57,7 +65,7 @@ def register(series,kind,rows,profile):
     cfg=dict(name=series,registered=time_str(),kind=kind,profile=profile,policy=pin['policy'],files=pin['files'],rows=rows)
     if kind=='evaluation':
         if len(set(r['seed'] for r in rows))!=len(rows):raise ValueError('evaluation seeds must be unique')
-        if len(set((r['mode'],r['style'],r['motion'],r['risk'],r['tech'],r['traits'],r['avoid'],r['unlocks'],r['limit']) for r in rows))!=1:raise ValueError('settings must remain fixed')
+        cfg['trait_design']=design
         cfg['threshold']=math.ceil(.8*len(rows))
     dump(archive/'profile-at-registration.json',read_wallet(profile))
     cfg['profile_digest']=sha(archive/'profile-at-registration.json')
@@ -68,6 +76,8 @@ def register(series,kind,rows,profile):
 def score(archive):
     plan=read(archive/'registration.json')
     if sha(archive/'registration.json')!=(archive/'registration.sha256').read_text(encoding='ascii').strip():raise ValueError('registration changed')
+    if plan['kind']=='evaluation':
+        validate_modes(plan['rows'],mode(plan['rows'][0]['mode'])[0],plan.get('trait_design','fixed'))
     stats=[];done=0;wins=0;credits=0
     path=archive/'opening-profile.json'
     expected_wallet=read(path) if path.is_file() else None
@@ -161,6 +171,7 @@ def main():
     pa.add_argument('--risk',choices=('on','off','shadow'),default='on')
     pa.add_argument('--avoid',choices=('reactive','forecast'),default='forecast')
     pa.add_argument('--motion',choices=('graph','search'),default='search')
+    pa.add_argument('--traits',default='max',help='max / none / 12 项 JSON 数组 / varied-v1（预登记的十个合法加点）')
     pa.add_argument('--tech',default='auto')
     pa.add_argument('--unlocks',choices=('hold','curated'),default='curated')
     pa.add_argument('--limit',type=int,default=1050000)
@@ -171,11 +182,14 @@ def main():
         if a.design and a.kind!='dev':raise ValueError('A custom design is for development only')
         if not 1<=a.count<=99:raise ValueError('invalid trial count')
         cases=read(a.design) if a.design else [dict(seed=x) for x in new_seeds(a.count)]
+        varying=a.traits=='varied-v1'
+        if varying and (len(cases)!=10 or a.design):raise ValueError('变动天赋使用预设十局，不能替换顺序或自设试次')
+        levels=assignments(mode(a.mode)[0]) if varying else [a.traits]*len(cases)
         rows=[]
         for i,case in enumerate(cases):
-            r=dict(mode=a.mode,style=a.style,risk=a.risk,motion=a.motion,avoid=a.avoid,traits='max',tech=a.tech,unlocks=a.unlocks,limit=a.limit)
+            r=dict(mode=a.mode,style=a.style,risk=a.risk,motion=a.motion,avoid=a.avoid,traits=levels[i],tech=a.tech,unlocks=a.unlocks,limit=a.limit)
             r.update(case);r['id']=a.series+'-%02d'%(i+1)
             rows.append(r)
-        register(a.series,a.kind,rows,a.profile)
+        register(a.series,a.kind,rows,a.profile,'varied-v1' if varying else 'fixed')
     play(root)
 if __name__=='__main__':main()

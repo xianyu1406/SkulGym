@@ -11,6 +11,9 @@ from moneytrail import unit as monetary_unit
 from pilot.sandbox import ROOT,WORK,SOURCE
 from pilot.client import running
 from journey import level,load_run
+from pilot.goals import LABELS,route
+from pilot.career import roster,cleared_prefix,opening,empty
+POLICIES={'curated':'策略精选','collect':'逐步全收集','targets':'指定清单','hold':'暂停新解锁'}
 
 BG='#10151e';PANEL='#18212e';FIELD='#202d3d';FG='#edf1ef';MUTED='#a8b5c3'
 GOLD='#f4cb78';MINT='#5edac0';HOT='#f58d83';BORDER='#334459'
@@ -104,6 +107,7 @@ class App:
         self.display=tk.StringVar(value=cfg.get('display','后台加速'));self.use_risk=tk.BooleanVar(value=cfg.get('risk',True))
         self.ladder=tk.BooleanVar(value=False)
         self.carry=tk.BooleanVar(value=cfg.get('earned_tech',False));self.autotech=tk.BooleanVar(value=cfg.get('ai_tech',True));self.curated=tk.BooleanVar(value=cfg.get('curated',True));self.ban=tk.StringVar(value=cfg.get('ban',''))
+        self.init_begin(cfg)
         self.techVars=[tk.BooleanVar() for row in TECH];self.savedTech=cfg.get('technology',{})
         self.traitVars=[tk.IntVar(value=n) for n in cfg.get('traits',CAPS)]
         self.level_budget=tk.StringVar(value=str(cfg.get('level_budget',sum(CAPS))))
@@ -120,7 +124,9 @@ class App:
         field(shell,'挑战难度',self.mode,CHOICES)
         field(shell,'构筑倾向',self.style,list(STYLES.values()))
         field(shell,'运行方式',self.display,['后台加速','窗口观看 · 60 帧'])
-        field(shell,'AI 档案名 · 可输入新名称',self.profile,['selected','verified','fresh']).configure(state='normal')
+        known=sorted(p.stem for p in (WORK/'profiles').glob('*.json') if re.fullmatch('[a-zA-Z0-9_-]{1,70}',p.stem) and not p.stem.startswith(('trial-','acct-','research','line-')))
+        self.profile_select=field(shell,'AI 档案名 · 可输入新名称',self.profile,list(dict.fromkeys(['selected','verified','fresh',*known])))
+        self.profile_select.configure(state='normal')
         self.walletLabel=label(shell,size=9,fg=GOLD,textvariable=self.wallet,wraplength=210,justify='left')
         self.walletLabel.pack(fill='x',pady=(0,8))
         pair=panel(shell);pair.pack(fill='x')
@@ -131,17 +137,141 @@ class App:
         pages=panel(body,BG);pages.pack(side='left',fill='both',expand=True)
         tabs=panel(pages,BG);tabs.pack(fill='x',pady=(0,9))
         self.pages={};self.tabs={}
-        for name in ('天赋与策略','魔镜科技','永久解锁','逐级挑战','实战观察','历史复盘'):
-            b=button(tabs,name,lambda k=name:self.select(k));b.configure(padx=11);b.pack(side='left',padx=(0,6))
+        for name in ('出发设置','天赋与策略','魔镜科技','永久解锁','逐级挑战','实战观察','历史复盘'):
+            b=button(tabs,name,lambda k=name:self.select(k));b.configure(padx=7);b.pack(side='left',padx=(0,6))
             self.tabs[name]=b;self.pages[name]=panel(pages)
+        self.create_begin(self.pages['出发设置'])
         self.create_traits(self.pages['天赋与策略']);self.create_tech(self.pages['魔镜科技'])
         self.create_unlocks(self.pages['永久解锁']);self.create_journey(self.pages['逐级挑战'])
         self.create_live(self.pages['实战观察']);self.create_history(self.pages['历史复盘'])
         footer=panel(root,BG);footer.pack(fill='x',padx=23,pady=(2,11))
         label(footer,fg=MUTED,size=9,textvariable=self.notice).pack(side='left')
         label(footer,'STEAM   20492693   /   LOCAL',MUTED,9).pack(side='right')
-        self.update_tech();self.show_wallet();self.select('天赋与策略')
+        self.update_tech();self.show_wallet();self.begin_changed();self.select('出发设置')
         root.protocol('WM_DELETE_WINDOW',self.quit);root.after(350,self.tick)
+    def init_begin(self,cfg):
+        self.earned=tk.BooleanVar(value=bool(cfg.get('earned_mode',False)))
+        self.choose_dark=tk.BooleanVar(value=bool(cfg.get('dark',False)))
+        self.choose_emperor=tk.BooleanVar(value=bool(cfg.get('emperor',False)))
+        self.witch_limit=tk.StringVar(value=cfg.get('witch_limit',''))
+        self.catalog=roster()
+        ids={v['id'] for v in self.catalog.values()}
+        self.goals=set(cfg.get('planned_gear',[]))&ids
+        self.preunlocked=set(cfg.get('starting_pool',[]))&ids
+        policy=cfg.get('collection_policy','curated' if self.curated.get()else 'hold')
+        self.gear_policy=tk.StringVar(value=POLICIES.get(policy,POLICIES['curated']))
+        self.start_detail=tk.StringVar();self.setting_note=tk.StringVar();self.gear_note=tk.StringVar()
+        self.friend_status=tk.StringVar();self.talent_resume=tk.StringVar();self.launch_alert=tk.StringVar()
+    def gear_code(self):
+        return next((k for k,v in POLICIES.items()if self.gear_policy.get()==v),'curated')
+    def mission(self):
+        return route(self.choose_dark.get(),self.choose_emperor.get())
+    def fresh_profile(self):
+        self.earned.set(True);self.ladder.set(False);self.carry.set(False)
+        self.seed.set('');self.preunlocked.clear()
+        for j in range(1,10001):
+            tag='journey'+str(j).zfill(3)
+            if not (WORK/'profiles'/(tag+'.json')).exists()and not(WORK/'expeditions'/(tag+'.json')).exists():break
+        else:raise ValueError('请指定新的档案名')
+        self.profile.set(tag);self.levels(CAPS);self.witch_limit.set('')
+        self.gear_policy.set(POLICIES['collect']);self.count.set('12')
+        self.begin_changed()
+    def create_begin(self,p):
+        header=panel(p);header.pack(fill='x',padx=18,pady=(8,5))
+        label(header,'出发设置',MINT,15,True).pack(side='left')
+        button(header,'从零建新档',self.fresh_profile,True).pack(side='right')
+        label(header,'可恢复上次结算进度',MUTED,9).pack(side='right',padx=13)
+        grid=panel(p);grid.pack(fill='x',padx=15)
+        for i in range(2):grid.columnconfigure(i,weight=1,uniform='launch')
+        card=panel(grid,FIELD);card.grid(row=0,column=0,sticky='nsew',padx=3)
+        label(card,'01    成长方式',GOLD,10,True).pack(fill='x',padx=12,pady=(9,2))
+        for value,title in [(False,'自由开局，按设定出发'),(True,'从零成长，用实赚魔石加点')]:
+            tk.Radiobutton(card,text=title,value=value,variable=self.earned,command=self.begin_changed,font=(F,10),bg=FIELD,fg=FG,selectcolor=BG,activebackground=PANEL,activeforeground=MINT,anchor='w',pady=4,borderwidth=0).pack(fill='x',padx=9)
+        row=panel(card,FIELD);row.pack(fill='x',padx=11,pady=(3,9))
+        label(row,'每局加点限额',MUTED,9).pack(side='left')
+        self.limit_box=entry(row,self.witch_limit,8);self.limit_box.pack(side='left',padx=7,ipady=2)
+        label(row,'留空自动',MUTED,9).pack(side='left')
+        card=panel(grid,FIELD);card.grid(row=0,column=1,sticky='nsew',padx=3)
+        label(card,'02    第六章目标',GOLD,10,True).pack(fill='x',padx=12,pady=(9,2))
+        self.boss_boxes=[]
+        for title,var in [('黑暗小骨  ·  途中寻找六条线索',self.choose_dark),('皇帝  ·  继续挑战最终战',self.choose_emperor)]:
+            ctl=check(card,title,var,self.refresh_begin);ctl.configure(selectcolor=BG);ctl.pack(fill='x',padx=7);self.boss_boxes.append(ctl)
+        label(card,fg=MUTED,size=9,textvariable=self.setting_note,wraplength=285,justify='left').pack(fill='x',padx=12,pady=(1,7))
+        lower=panel(p);lower.pack(fill='x',padx=18,pady=(7,2))
+        label(lower,'03    永久解锁',GOLD,10,True).pack(side='left',padx=(0,11))
+        picker=ttk.Combobox(lower,textvariable=self.gear_policy,values=list(POLICIES.values()),font=(F,10),state='readonly',width=21)
+        picker.pack(side='left',ipady=3)
+        button(lower,'管理装备清单',lambda:self.select('永久解锁')).pack(side='right')
+        label(p,fg=MUTED,size=9,textvariable=self.gear_note,wraplength=620,justify='left').pack(fill='x',padx=18,pady=(2,5))
+        line=panel(p,FIELD);line.pack(fill='x',padx=18,pady=(0,5))
+        label(line,fg=MINT,size=11,bold=True,textvariable=self.start_detail,wraplength=605,justify='left').pack(fill='x',padx=12,pady=(10,3))
+        label(line,fg=FG,size=9,textvariable=self.talent_resume,wraplength=602,justify='left').pack(fill='x',padx=12,pady=3)
+        label(line,fg=FG,size=9,textvariable=self.friend_status,wraplength=602,justify='left').pack(fill='x',padx=12,pady=(3,9))
+        quick=panel(p);quick.pack(fill='x',padx=18)
+        for name,action in [('天赋调节',lambda:self.select('天赋与策略')),('零天赋',lambda:self.levels((0,)*12)),('满级上限',lambda:self.levels(CAPS)),('魔镜科技',lambda:self.select('魔镜科技'))]:
+            button(quick,name,action).pack(side='left',padx=(0,6))
+        label(p,fg=GOLD,size=9,textvariable=self.launch_alert,wraplength=621,justify='left').pack(fill='x',padx=18,pady=(6,3))
+        for var in [self.profile,self.mode,self.count,self.witch_limit,self.gear_policy,self.ban,*self.traitVars]:
+            var.trace_add('write',self.refresh_begin)
+        self.gear_policy.trace_add('write',self.policy_changed)
+    def policy_changed(self,*_):
+        self.curated.set(self.gear_code()!='hold')
+        if hasattr(self,'pool_view'):self.refresh_pool()
+    def begin_changed(self,*_):
+        if self.earned.get():
+            self.ladder.set(False);self.carry.set(False);self.preunlocked.clear()
+        self.ladder_changed();self.refresh_begin();self.refresh_pool()
+    def refresh_begin(self,*_):
+        if not hasattr(self,'boss_boxes'):return
+        dm=self.difficulty();e=self.earned.get()
+        if dm<0 or self.ladder.get():
+            self.choose_dark.set(False);self.choose_emperor.set(False)
+        self.limit_box['state']='normal'if e else 'disabled'
+        for c in self.boss_boxes:c['state']='normal'if dm>=0 and not self.ladder.get()else 'disabled'
+        q=self.mission()
+        self.setting_note.set('普通模式没有第六章。' if dm<0 else '传统逐级挑战使用本体结算。' if self.ladder.get() else
+            {'mirror':'均不选时，完成第五章后返回。','dark':'击败黑暗小骨并收到凭据后停止。','emperor':'跳过隐藏战，前往皇帝所在区域。','secret':'同一局先打黑暗小骨，再打皇帝。'}[q])
+        self.gear_note.set({'curated':'比较长期掉落收益、当局配装和余额。可以暂缓不合适的装备。','hold':'本次暂停新的永久解锁。现有装备池仍然保留。',
+            'targets':f'只考虑所选 {len(self.goals)} 件，按报价和收益安排顺序。可在永久解锁页增删目标。','collect':'逐步收集商人可解锁的装备。保留个人排除项，优先照顾生存和预算。'}[self.gear_code()])
+        try:
+            a=read_wallet(self.profile.get())
+            stages=cleared_prefix(a);profile=a.get('development',{})
+            bits=a.get('rescued',0)
+            owned=len(set(a['unlocked'])&set(self.catalog))
+            actual='、'.join(n for i,n in enumerate(('狐狸','食人魔','德鲁伊','死亡骑士'))if bits&(1<<i))or'暂无'
+            next_level=-1 if e and bits!=15 else min(stages,dm)if e else dm
+            title=CHOICES[dm+1];levels=[x.get()for x in self.traitVars]
+            self.start_detail.set((f'从{CHOICES[next_level+1]}出发    →    {title}    ·    {stages+1}/12 已过'if e else f'{title}    ·    {LABELS[q]}')+f'    ·    最多 {self.count.get() or "—"} 局')
+            amount=sum(levels);t=sum(profile.get('levels',[]));mask=sum(1 for v in self.techVars if v.get())
+            self.talent_resume.set((f'魔女天赋已购 {t} 级，上限 {amount} 级' if e else f'魔女天赋 {amount}/72 级')+
+                f'    ·    目标档科技 {mask} 项    ·    商人装备 {owned}/{len(self.catalog)}'+(f'    ·    自选池 {len(self.preunlocked)} 件'if self.preunlocked else ''))
+            self.friend_status.set(f'已解救 {bits.bit_count()}/4    ·    {actual}')
+            if e and not (empty(a)or profile):
+                tip='此档已有自由开局进度。请点「从零建新档」或输入已有成长档名。'
+            elif not e and profile:tip='这是实赚成长档，请切换为「从零成长」继续。'
+            elif self.gear_code()=='targets'and not self.goals:tip='请先在「永久解锁」加入至少一个目标。'
+            elif self.preunlocked and not empty(a):tip='自选装备池仅在创建独立新档时生效。当前已建档，将沿用实际拥有的装备。'
+            elif e:tip='首局从零出发。先救人，再逐级挑战。每局按预算购买天赋，失败也保留已核验的收获。'
+            else:tip='天赋与科技独立设置。自选装备只改变初始掉落池，开局不会直接穿戴。额外首领按实际开放条件进入。'
+            self.launch_alert.set(tip)
+        except (ValueError,tk.TclError,KeyError,TypeError,OSError):
+            self.start_detail.set('请输入有效的独立档名。');self.talent_resume.set('');self.friend_status.set('');self.launch_alert.set('档名支持英文、数字、短横线和下划线。')
+        if hasattr(self,'play'):
+            self.play.configure(text='开始成长' if e else '开始逐级挑战' if self.ladder.get() else '开始挑战')
+    def edit_gear(self,where):
+        row=self.pool_view.selection()
+        if not row:return
+        name=row[0];target=self.goals if where=='goal' else self.preunlocked
+        if name in target:target.remove(name)
+        else:
+            target.add(name)
+            if where=='goal':
+                self.gear_policy.set(POLICIES['targets'])
+                self.ban.set(','.join(v for v in self.exclusions()if v.lower()!=name.lower()))
+            else:self.earned.set(False)
+        self.refresh_begin();self.refresh_pool()
+
+
     def create_traits(self,p):
         head=panel(p);head.pack(fill='x',padx=19,pady=12)
         label(head,'魔女天赋',FG,14,True).pack(side='left')
@@ -166,7 +296,7 @@ class App:
                 label(c,q.effect,MUTED,8).pack(fill='x',padx=11,pady=(0,6))
         group=panel(p);group.pack(fill='x',padx=19,pady=(11,3))
         check(group,'使用受伤预测模型',self.use_risk).pack(side='left')
-        check(group,'精选永久解锁（关闭后暂停解锁）',self.curated).pack(side='left',padx=10)
+        button(group,'出发与收集设置',lambda:self.select('出发设置')).pack(side='left',padx=10)
         line=panel(p);line.pack(fill='x',padx=19,pady=4)
         label(line,'禁止解锁的装备 ID',MUTED,9).pack(side='left',padx=(0,10));entry(line,self.ban).pack(fill='x',expand=True,ipady=4)
         label(p,'可在「永久解锁」按名称勾选排除项。selected 为累积档，verified 为通关档，填新档名可从零开始。',MUTED,9,wraplength=690,justify='left').pack(fill='x',padx=19,pady=6)
@@ -197,10 +327,16 @@ class App:
         NAMES.update(fetch(ROOT/'研究'/'证据'/'实战名称.json',{}))
         NAMES['DimLightDarkcite']=NAMES['DimLightDarkQuartz']
         NAMES.update({k:v['name'] for k,v in self.pool_rows.items() if v.get('name')})
+        self.kinds={}
+        for key,value in self.catalog.items():
+            k=value['id']
+            self.kinds[k]={'Item':'道具','Weapon':'头骨','Quintessence':'精华'}[value['type']]
+            NAMES[k]=value['label']
+            self.pool_rows.setdefault(k,dict(a='',b='',seen=[],price=[],received=[]))
         self.pool_search=tk.StringVar();self.pool_info=tk.StringVar();self.pool_detail=tk.StringVar()
         top=panel(p);top.pack(fill='x',padx=17,pady=(13,5))
         label(top,'商人候选',FG,13,True).pack(side='left')
-        check(top,'允许 AI 精选解锁',self.curated,self.refresh_pool).pack(side='right')
+        ttk.Combobox(top,textvariable=self.gear_policy,values=list(POLICIES.values()),font=(F,10),state='readonly',width=19).pack(side='right',ipady=2)
         line=panel(p);line.pack(fill='x',padx=17,pady=(5,8))
         label(line,'筛选名称、ID 或铭刻',MUTED,9).pack(side='left',padx=(0,10))
         entry(line,self.pool_search,14).pack(side='left',fill='x',expand=True,ipady=4)
@@ -218,7 +354,9 @@ class App:
         foot=panel(p);foot.pack(fill='x',padx=17,pady=6)
         self.pool_button=button(foot,'禁止解锁所选装备',self.toggle_pool)
         self.pool_button.pack(side='left')
-        label(foot,'仅影响以后的 AI 选择，已经获得的装备会保留。',MUTED,9,wraplength=375,justify='left').pack(side='left',padx=(12,0))
+        self.goal_button=button(foot,'加入目标清单',lambda:self.edit_gear('goal'));self.goal_button.pack(side='left',padx=6)
+        self.initial_button=button(foot,'加入初始池',lambda:self.edit_gear('initial'));self.initial_button.pack(side='left')
+        button(foot,'清空两份清单',self.clear_plans).pack(side='right')
         label(p,fg=FG,size=9,textvariable=self.pool_detail,wraplength=626,justify='left').pack(fill='x',padx=17,pady=(2,6))
         label(p,'长期估值只比较未来掉落。结账时还要核对当局配装、实际报价和余额。',MUTED,9,wraplength=630,justify='left').pack(fill='x',padx=17,pady=(0,6))
         view.bind('<<TreeviewSelect>>',self.pool_details)
@@ -226,6 +364,8 @@ class App:
         self.profile.trace_add('write',self.refresh_pool)
         self.ban.trace_add('write',self.refresh_pool)
         self.refresh_pool()
+    def clear_plans(self):
+        self.goals.clear();self.preunlocked.clear();self.refresh_pool();self.refresh_begin()
     def exclusions(self):
         return [q.strip() for q in re.split(r'[,，;； ]+',self.ban.get()) if q.strip()]
     def refresh_pool(self,*_):
@@ -240,10 +380,15 @@ class App:
         view.delete(*view.get_children())
         for k,v in sorted(self.pool_rows.items(),key=lambda kv:(kv[0] not in self.owned,kv[0].lower() not in omitted,cn(kv[0]))):
             glyphs={2:'随机同名 × 2',1:'随机两种'}.get(v.get('roll'),cn(v['a'])+' · '+cn(v['b']))
+            if not v['a'] and not v['b']:glyphs=self.kinds.get(k,'道具')+' · 待观察'
             words=[word for words in v.get('variants',[]) for word in words.split('|')]
-            if needle not in ' '.join([k,cn(k),glyphs,v['a'],v['b'],*words,*map(cn,words)]).lower():continue
-            prices=v['price'];cost=str(prices[0]) if len(prices)==1 else str(min(prices))+'–'+str(max(prices))
+            if needle not in ' '.join([k,cn(k),self.kinds.get(k,''),glyphs,v['a'],v['b'],*words,*map(cn,words)]).lower():continue
+            prices=v['price'];cost='待观察' if not prices else str(prices[0]) if len(prices)==1 else str(min(prices))+'–'+str(max(prices))
             text='已解锁' if k in self.owned else '已禁止' if k.lower() in omitted or '*' in omitted else 'AI 评估' if self.curated.get() else '已暂停'
+            if k not in self.owned and text!='已禁止':
+                if k in self.preunlocked:text='初始池'
+                elif self.gear_code()=='targets':text='收集目标'if k in self.goals else '清单外'
+                elif self.gear_code()=='collect':text='可收集'
             forecast=v.get('projection')
             if text=='AI 评估' and forecast:
                 permitted=forecast['approved']
@@ -256,7 +401,7 @@ class App:
             val=format(score['adjusted'],'+.1f') if score and score.get('n',20)>=12 else '—'
             view.insert('','end',iid=k,values=(text,cn(k),glyphs,cost,val),tags=(tag,))
         visible=view.get_children()
-        self.pool_info.set(f'显示 {len(visible)} / {len(self.pool_rows)} 件      独立档已解锁 {len(self.owned)} 件      个人排除 {len(omitted)} 项')
+        self.pool_info.set(f'显示 {len(visible)}/{len(self.pool_rows)}     本档 {len(self.owned)}     初始池 {len(self.preunlocked)}     目标 {len(self.goals)}     排除 {len(omitted)}')
         if visible:
             choice=old[0] if old and old[0] in visible else visible[0]
             view.selection_set(choice);view.see(choice)
@@ -264,12 +409,18 @@ class App:
     def pool_details(self,*_):
         choice=self.pool_view.selection()
         if not choice:
+            self.goal_button.configure(state='disabled');self.initial_button.configure(state='disabled')
             self.pool_detail.set('没有匹配的装备。');self.pool_button.configure(state='disabled');return
         k=choice[0];row=self.pool_rows[k];score=row.get('latest')
         deny={q.lower() for q in self.exclusions()}
+        self.goal_button.configure(text='移出目标清单' if k in self.goals else '加入目标清单',state='normal' if k in self.kinds else 'disabled')
+        try:blank=empty(read_wallet(self.profile.get()))
+        except (ValueError,OSError):blank=False
+        self.initial_button.configure(text='移出初始池' if k in self.preunlocked else '加入初始池',
+            state='normal' if k in self.kinds and (k in self.preunlocked or blank and not self.earned.get() and not self.ladder.get()) else 'disabled')
         action='取消禁止' if k.lower() in deny else '禁止解锁所选装备'
         self.pool_button.configure(text=action,state='normal' if k not in self.owned and '*' not in deny else 'disabled')
-        text=cn(k)+'  /  '+k+'    ·    出现于 '+str(len(row['seen']))+' 局'
+        text=self.kinds.get(k,'装备')+'    '+cn(k)+'  /  '+k+'    ·    出现于 '+str(len(row['seen']))+' 局'
         forecast=row.get('projection')
         if forecast:
             accepted=forecast['approved']
@@ -335,9 +486,10 @@ class App:
         else:msg=f'下次从{CHOICES[at+1]}出发，本次最多尝试 {self.count.get() or "—"} 局。'
         self.route_progress.set(msg+' 累计记录 '+str(len(rows))+' 局。')
     def ladder_changed(self):
+        if self.ladder.get():self.earned.set(False);self.preunlocked.clear()
         self.play.configure(text='开始逐级挑战' if self.ladder.get() else '开始挑战')
-        self.carry_switch.configure(state='disabled' if self.ladder.get() else 'normal')
-        self.update_tech();self.refresh_journey()
+        self.carry_switch.configure(state='disabled' if self.ladder.get() or self.earned.get() else 'normal')
+        self.update_tech();self.refresh_journey();self.refresh_begin()
     def create_live(self,p):
         self.heading=tk.StringVar(value='等待游戏启动');self.info=tk.StringVar();self.bag=tk.StringVar();self.link=tk.StringVar()
         row=panel(p);row.pack(fill='x',padx=17,pady=(7,3))
@@ -378,6 +530,7 @@ class App:
             p.pack_forget();self.tabs[k].config(bg=MINT if k==name else FIELD,fg=BG if k==name else FG)
         self.pages[name].pack(fill='both',expand=True)
         if name=='历史复盘':self.history()
+        if name=='出发设置':self.refresh_begin()
         if name=='永久解锁':self.refresh_pool()
         if name=='逐级挑战':self.refresh_journey()
         if name=='实战观察':self.shown=None
@@ -386,7 +539,7 @@ class App:
     def difficulty(self):return CHOICES.index(self.mode.get())-1
     def prior_level(self):
         dm=self.difficulty()
-        if self.ladder.get() or not self.carry.get() or dm<0:return dm-1
+        if self.earned.get() or self.ladder.get() or not self.carry.get() or dm<0:return dm-1
         try:return eligible(dm,read_wallet(self.profile.get()),True)
         except (ValueError,OSError):return dm-1
     def update_tech(self,*_):
@@ -398,7 +551,7 @@ class App:
             c['state']='normal' if on and not auto else 'disabled'
             self.techVars[i].set(bool(use&(1<<i)))
         self.tech_default=('普通模式不使用魔镜科技。' if dm<0 else f'已选 {use.bit_count()} / {pool.bit_count()} 项。悬停查看用途，取消「交给 AI」可单独保存。')
-        self.techHint.set(self.tech_default)
+        self.techHint.set(self.tech_default);self.refresh_begin()
     def describe_tech(self,index):
         notes=('规划初始双头骨','选择开局装备','开放预兆宝箱的可能','在黑市增加特殊商品','增加黑暗技能候选','花骨粉强化属性','用魔石重抽黑市道具','给配装补足刻印','继续扩大黑暗技能选择','提高骨墓的骨粉收益','增加金币堆收益','增加诅咒类技能候选','开放城堡中的观测仪')
         key,title,required=TECH[index]
@@ -422,6 +575,7 @@ class App:
         wins=completed(d)
         best=max(wins,default=-2)
         award='' if best< -1 else '    ·    已过普通' if best<0 else '    ·    已过镜 '+str(best)
+        self.refresh_begin()
         self.wallet.set('魔石 {:,}    ·    解锁 {} 件'.format(d.get('darkQuartz',0),len(d.get('unlocked',[])))+award)
     def open_point_planner(self):
         from pointdesk import TalentDesk
@@ -438,6 +592,8 @@ class App:
             messagebox.showerror('无法分配','总等级请输入 0 至 72 的整数。',parent=self.root)
     def save(self):
         cfg=dict(level_budget=self.level_budget.get(),mode=self.mode.get(),ai_tech=self.autotech.get(),earned_tech=self.carry.get(),style=self.style.get(),display=self.display.get(),profile=self.profile.get(),technology=self.savedTech,
+                 earned_mode=self.earned.get(),witch_limit=self.witch_limit.get(),dark=self.choose_dark.get(),emperor=self.choose_emperor.get(),
+                 collection_policy=self.gear_code(),planned_gear=sorted(self.goals),starting_pool=sorted(self.preunlocked),
                  traits=[n.get() for n in self.traitVars],curated=self.curated.get(),ban=self.ban.get(),risk=self.use_risk.get())
         WORK.mkdir(exist_ok=True,parents=True)
         self.settings.write_text(json.dumps(cfg,ensure_ascii=False,indent=2),encoding='utf8')
@@ -447,13 +603,32 @@ class App:
         if not re.fullmatch('[a-zA-Z0-9_-]{1,70}',self.profile.get()):raise ValueError('请使用英文字母、数字、- 或 _ 作为档名。')
         mask=sum(1<<i for i,v in enumerate(self.techVars) if v.get())
         command=['--kind','play','--name',name,'--mode','normal' if dm<0 else 'dm'+str(dm),'--traits',json.dumps([v.get() for v in self.traitVars]),
-            '--profile',self.profile.get(),'--history','profile' if self.carry.get() else 'first','--tech','auto' if self.autotech.get() else str(mask),'--unlocks','curated' if self.curated.get() else 'hold','--exclude',','.join(self.exclusions()),
+            '--profile',self.profile.get(),'--history','profile' if self.carry.get() else 'first','--tech','auto' if self.autotech.get() else str(mask),'--unlocks',self.gear_code(),'--exclude',','.join(self.exclusions()),
             '--style',self.selected_style(),'--risk','on' if self.use_risk.get() else 'off','--count',str(count)]
+        wallet=read_wallet(self.profile.get())
+        if self.gear_code()=='targets':
+            if not self.goals:raise ValueError('请在永久解锁页指定至少一件目标装备')
+            command.extend(['--goals',','.join(sorted(self.goals))])
+        if self.earned.get():
+            if not empty(wallet) and 'development' not in wallet:raise ValueError('从零成长需要新档名，或继续已有的实赚成长档')
+            command.extend(['--progression','earned'])
+            if self.witch_limit.get().strip():
+                v=int(self.witch_limit.get())
+                if v<0:raise ValueError('加点限额不能为负数')
+                command.extend(['--witch-cap',str(v)])
+            opening(wallet,'earned',[v.get()for v in self.traitVars],min(dm,cleared_prefix(wallet)),self.selected_style())
+        else:
+            if 'development' in wallet:raise ValueError('本档已有实赚成长记录，请打开从零成长选项')
+            if empty(wallet) and self.preunlocked:command.extend(['--initial-gear',','.join(sorted(self.preunlocked))])
+        if self.ladder.get() and self.mission()!='mirror':raise ValueError('额外首领请在自由开局或从零成长中选择。')
+        command.extend(['--ending',self.mission(),'--limit','1450000'])
         if seed:
             if not -(2**31)<=int(seed)<2**31:raise ValueError('种子应为 32 位有符号整数。')
             command.extend(['--seed',str(int(seed))])
         if self.display.get().startswith('窗口'):command.extend(['--window','--sample','60'])
-        if self.ladder.get():
+        if self.earned.get():
+            command.extend(['--phase-tech',json.dumps({} if self.autotech.get() else self.savedTech,separators=(',',':'))])
+        elif self.ladder.get():
             if level(load_run(self.profile.get())['steps'])>dm:raise ValueError('已完成这个目标。可以提高目标、切换档案或关闭逐级挑战。')
             table={} if self.autotech.get() else self.savedTech
             command.extend(['--phase-tech',json.dumps(table,separators=(',',':'))])
@@ -469,7 +644,7 @@ class App:
             if (WORK/'STOP').exists():raise ValueError('当前工作区有全局停止标记。请先检查其他运行。')
             self.log=(WORK/(name+'.log')).open('wb')
             exe=Path(sys.executable).with_name('python.exe')
-            driver='journey.py' if self.ladder.get() else 'run.py'
+            driver='expedition.py' if self.earned.get() else 'journey.py' if self.ladder.get() else 'run.py'
             self.proc=subprocess.Popen([str(exe),'-B','-u',str(ROOT/driver),*opts],cwd=ROOT,env=dict(os.environ,PYTHONUTF8='1'),
                 stdout=self.log,stderr=subprocess.STDOUT,creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
             self.play['state']='disabled';self.stop['state']='normal';self.status.set('正在核验并启动');self.notice.set('首次启动将核对本地副本。只运行一个客户端。')
@@ -488,7 +663,7 @@ class App:
                 if code is not None:
                     self.log.close();self.log=None;self.proc=None;self.play['state']='normal';self.stop['state']='disabled'
                     self.status.set('运行结束' if not code else '运行异常')
-                    self.show_wallet();self.refresh_pool();self.refresh_journey()
+                    self.show_wallet();self.refresh_pool();self.refresh_journey();self.refresh_begin()
                     if code:
                         lines=(WORK/(self.own+'.log')).read_text(encoding='utf8',errors='replace').splitlines()
                         messagebox.showerror('运行异常',('\n'.join(lines[-5:]))[-640:],parent=self.root)

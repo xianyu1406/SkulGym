@@ -14,6 +14,7 @@ def read_wallet(name,*,root=ROOT,work=WORK):
     gear=value.get('unlocked')
     if not isinstance(gear,list) or not all(isinstance(x,str) and x.count('|')==1 and len(x)<=140 for x in gear) or len(gear)!=len(set(gear)):
         raise ValueError('AI 档案的已解锁物品格式错误')
+    if type(value.get('rescued',0)) is not int or not 0<=value.get('rescued',0)<=15:raise ValueError('解救记录格式错误')
     completed(value)
     return value
 
@@ -37,7 +38,22 @@ def settle(prior,state,audit):
         dm=audit['mode']
         if dm<0 or audit.get('mirror_credit'):
             clears.setdefault(str(dm),dict(run=audit['name'],policy=audit['policy']))
+    if audit.get('mirror_credit') and audit.get('quest',{}).get('chapter6') is not None and audit['mode']>=0:
+        clears.setdefault(str(audit['mode']),dict(run=audit['name'],policy=audit['policy']))
     if clears:value['clears']=clears
+    if 'quest' in audit:
+        from pilot.goals import store_ending
+        store_ending(value,prior,audit)
+    saved=prior.get('rescued',0)
+    count=state.get('rescued',0)
+    if saved or count or 'rescued' in state:
+        if (type(count)is not int or not 0<=count<=15 or saved&~count or
+            count!=audit.get('rescued') or state.get('freedHere')!=count&~saved or not audit.get('rescue_valid')):
+            raise ValueError('解救回执与独立档不匹配')
+        if count:value['rescued']=count
+    if 'development'in prior or 'customStart'in prior or audit.get('tracking_collection'):
+        from pilot.career import carry
+        carry(prior,value,audit)
     completed(value)
     return value
 

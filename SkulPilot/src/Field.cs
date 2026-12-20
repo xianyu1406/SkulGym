@@ -213,13 +213,15 @@ namespace SkulGym {
                 Profile.Observe(s);ItemStats.Begin(s,p);Gauge.Read(s,p);Retaliation.Read(s,p);FieldService.Track(s,p);
                 s.slots=p.playerComponents.inventory.item.items.Select(x=>ItemKey(x)).ToArray();
                 s.objectIds=new int[objects.Length];s.interactionModes=new string[objects.Length];s.pressHints=new string[objects.Length];s.pressKeys=new int[objects.Length];
-                s.canSalvage=new bool[objects.Length];s.stock=new string[objects.Length];s.prices=new int[objects.Length];
+                s.discardQuote=new int[objects.Length];s.canSalvage=new bool[objects.Length];s.stock=new string[objects.Length];s.prices=new int[objects.Length];
                 s.currency=new string[objects.Length];s.mapKinds=new string[objects.Length];
                 for(int i=0;i<objects.Length;i++){
                     var a=objects[i];s.objectIds[i]=a.GetInstanceID();s.interactionModes[i]=a.interactionType.ToString();if(a is Runnables.PressInteractionInvoker)ObstacleScan.Prompt(s,i,a);
                     var g=a as DroppedGear;
                     if(g!=null && g.gear!=null && g.activated){
-                        s.canSalvage[i]=g.gear.destructible;var it=g.gear as Item;
+                        s.canSalvage[i]=g.gear.destructible;
+                        if(g.gear.destructible && g.price==0 && g.gear.dropped==g)s.discardQuote[i]=g.gear.currencyByDiscard;
+                        var it=g.gear as Item;
                         if(it!=null)ItemStats.Offer(it);
                         var power=g.gear as Characters.Gear.Quintessences.Quintessence;
                         if(power!=null&&!Exchange.Seen(power.name))Exchange.Record(power.name,power.activeDescription);

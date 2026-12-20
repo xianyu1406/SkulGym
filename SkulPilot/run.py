@@ -46,7 +46,7 @@ def exclusive():
             f.seek(0)
             msvcrt.locking(f.fileno(),msvcrt.LK_UNLCK,1)
 def short(s):
-    keys='frame room chapter map stage node path difficulty traits rookie clearedLevel wins tech hp maxHp shield gold bones darkQuartz quartz revives skull rank otherRank nextSkull skill1 skill2 items slots essence upgrades unlocked bossKills kills damage taken outcome normalFlag resultSource hiddenSeen emperorCleared why footX footY blocked dialogueName enemyCount riskChecks riskInputs pathsTested pathsChosen pathsLanded defensePlans defenseMoves anticipationActions conservedActions observedLocks predictedLock forecastDelay expectedStrike awakenCost otherCost inscriptions meals counters refunds rhythmDodges steerRequests steerSuccess dashSamples fieldPlans fieldFrames impactPlans impactSteps deaths'.split()
+    keys='frame room chapter map stage node path difficulty traits rookie clearedLevel wins tech hp maxHp shield gold bones darkQuartz quartz revives skull rank otherRank nextSkull skill1 skill2 items slots essence upgrades unlocked bossKills kills damage taken outcome normalFlag resultSource clues hiddenDoor hiddenSeen hiddenClear emperorCleared rescued freedHere rescueNearby castleServices why footX footY blocked dialogueName enemyCount riskChecks riskInputs pathsTested pathsChosen pathsLanded defensePlans defenseMoves anticipationActions conservedActions observedLocks predictedLock forecastDelay expectedStrike awakenCost otherCost inscriptions meals counters refunds rhythmDodges steerRequests steerSuccess dashSamples fieldPlans fieldFrames impactPlans impactSteps deaths'.split()
     return {k:s.get(k) for k in keys}
 def valid_name(v):
     if not re.fullmatch('[A-Za-z0-9_-]{1,70}',v):raise ValueError(v)
@@ -68,13 +68,17 @@ def parse_args():
     ap.add_argument('--chapter',type=int,default=1)
     ap.add_argument('--limit',type=int,default=1000000)
     ap.add_argument('--window',action='store_true')
-    ap.add_argument('--ending',choices=('mirror','emperor'),default='mirror')
+    ap.add_argument('--ending',choices=('mirror','emperor','secret','dark'),default='mirror')
     ap.add_argument('--skip-story',action='store_true')
     ap.add_argument('--kind',choices=['dev','probe','evaluation','play'],default='dev')
     ap.add_argument('--sample',type=int,default=480)
     ap.add_argument('--style',default='auto',choices=list(STYLES))
     ap.add_argument('--count',type=int,default=1)
-    ap.add_argument('--unlocks',choices=['curated','hold'],default='curated')
+    ap.add_argument('--unlocks',choices=['curated','hold','collect','targets'],default='curated')
+    ap.add_argument('--goals',default='',help='指定解锁清单，按逗号分隔')
+    ap.add_argument('--initial-gear',default='',help='新的自由开局档的初始装备池，按逗号分隔')
+    ap.add_argument('--progression',choices=['preset','earned'],default='preset')
+    ap.add_argument('--witch-cap',type=int,default=None,help='每次出发前使用已赚魔石的天赋支出上限')
     ap.add_argument('--exclude',default='')
     ap.add_argument('--avoid',choices=['reactive','forecast'],default='forecast')
     ap.add_argument('--motion',choices=['graph','search'],default='search')
@@ -86,9 +90,24 @@ def run(args,name,seed):
     prior=read_wallet(args.profile)
     dm,rookie=mode(args.mode)
     if rookie:raise ValueError('不使用新手减伤模式')
+    if dm<0 and args.ending!='mirror':raise ValueError('额外首领需要魔镜，普通模式没有第六章')
+    if args.kind=='evaluation' and args.ending!='mirror':raise ValueError('常规分档评测与额外首领路线分开记录')
     start=args.start or ('castle' if args.chapter==1 else 'entry')
     traits=talents(args.traits,args.style,args.points)
     if args.kind=='evaluation' and args.history!='first':raise ValueError('评测统一使用首次挑战时的科技范围')
+    from pilot.career import opening,shopping,choices,roster,cleared_prefix
+    custom=choices(args.initial_gear,roster()) if args.initial_gear else []
+    goals=choices(args.goals,roster()) if args.goals else []
+    if args.unlocks=='targets' and not goals:raise ValueError('请选择至少一件目标装备')
+    if args.unlocks!='targets' and goals:raise ValueError('指定装备清单需要选择目标解锁模式')
+    banned=[q.strip() for q in args.exclude.split(',') if q.strip()]
+    if any(k.split('|')[1].casefold() in {z.casefold() for z in banned} for k in goals) or goals and '*'in banned:raise ValueError('解锁目标已在排除清单中')
+    if args.kind=='evaluation' and (custom or goals or args.progression!='preset' or args.unlocks not in ('curated','hold') or 'customStart'in prior):
+        raise ValueError('评测只使用预登记档案和收支方案')
+    if args.progression=='earned' and (args.kind!='play' or start!='castle' or args.skip_story or args.chapter!=1):raise ValueError('实赚成长需要保留剧情并从城堡开始')
+    wallet_before=prior
+    prior,traits,career=opening(wallet_before,args.progression,traits,dm,args.style,custom,args.witch_cap)
+    cart=shopping(prior,args.style,args.unlocks,goals,banned)
     history=eligible(dm,prior,args.history=='profile') if dm>=0 else None
     cfg=RunConfig(difficulty=args.mode,traits=traits,chapter=args.chapter,start=start,skip_story=args.skip_story,fps=60 if args.window else 0,cleared_through=history)
     payload=cfg.payload(seed)
@@ -100,9 +119,12 @@ def run(args,name,seed):
     inst=Session(prepare(),window=args.window,logs=folder/'logs')
     before=profile_hashes()
     folder.mkdir(parents=True,exist_ok=False)
-    os.environ.update(PILOT_LOG=str(folder),PILOT_STYLE=args.style,PILOT_ENDING=args.ending)
-    os.environ.update(PILOT_POOL=str(ROOT/'models/pool.json') if args.unlocks=='curated' else '',PILOT_SKIP_GEAR=args.exclude,PILOT_MOTION=args.motion,PILOT_AVOID=args.avoid)
+    os.environ['PILOT_EVIDENCE_ONLY']='yes' if args.kind=='evaluation' else 'no'
+    os.environ.update(PILOT_LOG=str(folder),PILOT_STYLE=args.style,PILOT_ENDING='emperor' if args.ending!='mirror' else 'mirror',PILOT_RELIC='collect' if args.ending in ('dark','secret') else 'skip',PILOT_DARK_ONLY='yes' if args.ending=='dark' else 'no')
+    os.environ['PILOT_COLLECTION']=json.dumps(cart,separators=(',',':'))
+    os.environ.update(PILOT_POOL=str(ROOT/'models/pool.json'),PILOT_SKIP_GEAR=args.exclude,PILOT_MOTION=args.motion,PILOT_AVOID=args.avoid)
     os.environ['PILOT_PROGRESS']=str(ROOT/'models/progression.json')
+    os.environ['PILOT_TRANSIT']=str(ROOT/'models/traverse.json') if args.motion=='search' else ''
     os.environ['PILOT_MARKET']=str(ROOT/'models/market.json')
     os.environ['PILOT_LOADOUT']=str(ROOT/'models/loadout.json')
     os.environ['PILOT_ANTICIPATION']=str(ROOT/'models/anticipation.json') if args.risk=='on' else ''
@@ -110,8 +132,9 @@ def run(args,name,seed):
     os.environ.update(PILOT_ADAPT=str(ROOT/'models/adapt.json') if args.risk!='off' else '')
     os.environ.update(PILOT_RISK=str(ROOT/'models/risk.json') if args.risk!='off' else '',RISK_USE='yes' if args.risk=='on' else 'no')
     dump(folder/'start.json',prior)
-    info=dict(name=name,profile=args.profile,history_policy=args.history,unlocks=args.unlocks,exclude=args.exclude,risk=args.risk,motion=args.motion,avoid=args.avoid,kind=args.kind,practice=practice,style=args.style,ending=args.ending,request=payload,start=start,
+    info=dict(name=name,trace_format='receipts-v1' if args.kind=='evaluation' else 'detailed',profile=args.profile,history_policy=args.history,unlocks=args.unlocks,exclude=args.exclude,risk=args.risk,motion=args.motion,avoid=args.avoid,kind=args.kind,practice=practice,style=args.style,ending=args.ending,request=payload,start=start,
               started=time_str(),status='starting',window=args.window,budget=args.limit,**src_hash())
+    info.update(before_profile=wallet_before,career=career,collection=cart,target_gear=goals)
     archive=WORK/'builds'/info['policy']
     for rel,expected in info['files'].items():
         path=archive/rel
@@ -130,6 +153,7 @@ def run(args,name,seed):
             s=inst.call('reset',**payload)['state']
             dump(folder/'entry.json',s)
             verify_profile(s,dm,payload['techMask'])
+            if s.get('rescued',0)!=prior.get('rescued',0):raise RuntimeError('开局解救状态没有恢复')
             if (s['frame']!=0 or s['room']!=1 or s['difficulty']!=dm or s['rookie'] or tuple(s['traits'])!=cfg.traits or s['hp']!=s['maxHp'] or s['items'] or s['kills'] or s['bossKills'] or s['gold'] or s['darkQuartz']!=prior['darkQuartz'] or set(s['unlocked'] or ())!=set(prior['unlocked'])):
                 raise RuntimeError('开局状态核验失败')
             print('ENTRY',s['chapter'],s['map'],s['tech'],s['hp'],s['darkQuartz'],flush=True)
@@ -154,7 +178,7 @@ def run(args,name,seed):
                         info['status']=s['outcome']
                         break
                     if s['stop']:
-                        info['status']='stalled'
+                        info['status']='dark_goal' if args.ending=='dark' and dm>=0 and s.get('hiddenClear',-1)>=dm and s['hp']>0 else 'stalled'
                         break
                     if s['frame']>=args.limit:
                         info['status']='limit'
@@ -198,10 +222,12 @@ def run(args,name,seed):
         info['cleared']=checked['cleared']
         info['mirror_credit']=checked['mirror_credit']
         info['mode_complete']=checked['mode_complete']
+        info['goal_met']=checked['goal_met']
+        info['quest']=checked['quest']
         dump(folder/'audit.json',checked)
         dump(folder/'result.json',info)
         print('AUDIT',checked['valid'],checked['chapters'],checked['counter'],checked['violations'],checked['warnings'],flush=True)
-    if not practice and info.get('audited') and info['status'] in ['victory','death','stalled','limit'] and info.get('inputs')==s['frame']:
+    if not practice and info.get('audited') and info['status'] in ['victory','death','stalled','limit','dark_goal'] and info.get('inputs')==s['frame']:
         value=settle(prior,s,checked)
         dump(folder/'end.json',value)
         profile.parent.mkdir(exist_ok=True)

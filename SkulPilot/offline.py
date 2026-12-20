@@ -15,6 +15,8 @@ def checked(command):
 
 def main():
     checked([sys.executable,'-B',ROOT/'tests/test_core.py'])
+    checked([sys.executable,'-B',ROOT/'tests/check_career.py'])
+    print('从零成长的虚拟结算、个人装备池和解锁清单通过复核。',flush=True)
     print('档案、天赋、科技、回执和胜利条件的单元测试通过。',flush=True)
     home=Path(os.environ.get('WINDIR','C:/Windows'))
     csc=home/'Microsoft.NET/Framework64/v4.0.30319/csc.exe'
@@ -26,6 +28,11 @@ def main():
             exe=root/(name+'.exe')
             checked([csc,'/nologo','/warn:0','/optimize+','/codepage:65001','/reference:System.Web.Extensions.dll','/main:SkulGym.'+main_type,'/out:'+str(exe),*files])
             return exe
+        model=build('arc','ArcCheck',C/'TransitModel.cs',L/'ArcCheck.cs')
+        import gzip
+        sample=root/'landing.tsv'
+        sample.write_bytes(gzip.decompress((F/'landing.tsv.gz').read_bytes()))
+        print('跨地形模型推理比对',checked([model,M/'traverse.json',sample]),flush=True)
         check=json.loads((F/'checks.json').read_bytes())
         wanted=['risk.jsonl','forecast.jsonl','shelves.jsonl','offers.tsv','inscriptions.tsv']
         if (C/'Travel.cs').exists():wanted.append('travel.jsonl')
@@ -42,7 +49,7 @@ def main():
                 raise ValueError('交替决策实验数量不符')
             print(f"交替决策实验 {role_scores['cases']} 个状态，{role_scores['searches']} 种冷却和规划步长，最大分差 {role_scores['maxError']:.6g}。",flush=True)
         if 'travel.jsonl' in wanted:
-            travel=build('travel','Trial',C/'Navigation.cs',C/'Trajectory.cs',C/'Effort.cs',C/'Travel.cs',L/'TravelCheck.cs')
+            travel=build('travel','Trial',C/'Navigation.cs',C/'Trajectory.cs',C/'Effort.cs',C/'Travel.cs',L/'TravelCheck.cs',C/'ArcShape.cs',C/'TransitModel.cs')
             rows=checked([travel,root/'travel.jsonl']).splitlines()
             summary=collections.Counter()
             for row in rows:

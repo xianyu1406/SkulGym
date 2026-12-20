@@ -11,7 +11,7 @@ using Level.BlackMarket;
 
 namespace SkulGym {
     [Serializable] internal sealed class Progress {
-        public int darkQuartz=0;
+        public int darkQuartz=0,rescued=0;
         public string[] unlocked=new string[0];
     }
     // Only read the AI's own last committed balance and merchant receipts.
@@ -39,7 +39,7 @@ namespace SkulGym {
                 acquired.Add(pair);
             }
         }
-        internal static void LoadWallet(){GameData.Currency.darkQuartz.balance=prior.darkQuartz;}
+        internal static void LoadWallet(){GameData.Currency.darkQuartz.balance=prior.darkQuartz;Rescues.Restore(prior.rescued);}
         internal static bool Permitted(DarktechData.Type type,int selected){return (selected & (1<<(int)type))!=0;}
         internal static void ApplyTech(Command c){
             var rows=new List<string>();var legal=new HashSet<string>();

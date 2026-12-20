@@ -1,0 +1,726 @@
+{
+ "wide01": {
+  "wins": 9,
+  "total": 12,
+  "controller": "be936e3e9670e3beead1775bc76101bb0919c0d9f1bdd67f6eaa054614e1d98e",
+  "pre_registered": "771b6227ae4d12e47da0fdf32cbe0109a2c443afb8af0fd0ba495ee9def31085",
+  "samples": [
+   {
+    "mode": "normal",
+    "tech": 0,
+    "status": "victory",
+    "win": true,
+    "valid": true,
+    "seed": 557025605,
+    "hp": 181.0,
+    "room": 72,
+    "moves": 259098,
+    "trace": "81317b044de71c73cb50f39a3f086de8f4146d76bcf26c57bd2cb8815bf72c6d"
+   },
+   {
+    "mode": "dm2",
+    "tech": 7,
+    "status": "death",
+    "win": false,
+    "valid": true,
+    "seed": 1242967778,
+    "hp": 0.0,
+    "room": 77,
+    "moves": 304632,
+    "trace": "29d718b7d099e7255c92c983d987efcf91dd10105133bdd4324ef65c2baceefa"
+   },
+   {
+    "mode": "dm6",
+    "tech": 127,
+    "status": "victory",
+    "win": true,
+    "valid": true,
+    "seed": 1442647864,
+    "hp": 308.0,
+    "room": 77,
+    "moves": 309824,
+    "trace": "02109cfc3ee195280b917edad0963288a0177a6d7b6b3740f6e58e390755128a"
+   },
+   {
+    "mode": "dm0",
+    "tech": 0,
+    "status": "victory",
+    "win": true,
+    "valid": true,
+    "seed": 437319192,
+    "hp": 273.0,
+    "room": 73,
+    "moves": 291929,
+    "trace": "82410c4f8861dbc15627d864c45eaf039f278abebfcc68709d4a75bcc11c0eba"
+   },
+   {
+    "mode": "dm3",
+    "tech": 15,
+    "status": "victory",
+    "win": true,
+    "valid": true,
+    "seed": 1779893494,
+    "hp": 200.0,
+    "room": 81,
+    "moves": 319388,
+    "trace": "babc1383544aab6da8a98e021b9b95e6ffef057e555ebf591ea87373697655d3"
+   },
+   {
+    "mode": "dm8",
+    "tech": 511,
+    "status": "victory",
+    "win": true,
+    "valid": true,
+    "seed": 464656093,
+    "hp": 236.0,
+    "room": 73,
+    "moves": 317240,
+    "trace": "9edc5023ff83f5cc76ff59791fbe44c8d4680eb44c11f100fadf94fe432c927b"
+   },
+   {
+    "mode": "dm1",
+    "tech": 3,
+    "status": "victory",
+    "win": true,
+    "valid": true,
+    "seed": 705721789,
+    "hp": 221.0,
+    "room": 73,
+    "moves": 264733,
+    "trace": "650956daf89cf77b58b4603b09b05d15c9e0fcf066ff94b35d4385eca0990a83"
+   },
+   {
+    "mode": "dm4",
+    "tech": 31,
+    "status": "victory",
+    "win": true,
+    "valid": true,
+    "seed": 1164356417,
+    "hp": 286.0,
+    "room": 85,
+    "moves": 389648,
+    "trace": "757cb6603e323c4f02edcfca4efa55db14f2fe817a05e2a5f50d2fb6b90793f2"
+   },
+   {
+    "mode": "dm9",
+    "tech": 2047,
+    "status": "victory",
+    "win": true,
+    "valid": true,
+    "seed": 769717875,
+    "hp": 208.0,
+    "room": 77,
+    "moves": 277688,
+    "trace": "e726041c5fbe50398b385e8eb57625a76b05b832aaa54ebd7c2cf7f9c12bea0e"
+   },
+   {
+    "mode": "dm7",
+    "tech": 255,
+    "status": "death",
+    "win": false,
+    "valid": true,
+    "seed": 1457080022,
+    "hp": 0.0,
+    "room": 31,
+    "moves": 145338,
+    "trace": "ee1df65264f2e1aa66165de13f4b0e409def202e6ac6eb5477d83eec401ed854"
+   },
+   {
+    "mode": "dm5",
+    "tech": 63,
+    "status": "death",
+    "win": false,
+    "valid": true,
+    "seed": 964885918,
+    "hp": 0.0,
+    "room": 81,
+    "moves": 378785,
+    "trace": "c308a6c37c92bb605bf712d6577bf5d56f1e6cb9ef0a22f2b9898a30e6634895"
+   },
+   {
+    "mode": "dm7",
+    "tech": 255,
+    "status": "victory",
+    "win": true,
+    "valid": true,
+    "seed": 864713186,
+    "hp": 288.0,
+    "room": 81,
+    "moves": 353096,
+    "trace": "2249fc2a60323251e97fd6d5ac2e7f32b915518b35f5ddf7748f18d9e99a1dfd"
+   }
+  ]
+ },
+ "zero01": {
+  "wins": 1,
+  "total": 12,
+  "controller": "628b522fe7ddb6544bbf8febe8596bc762f1656971ec4e7b9d863580bffc5035",
+  "pre_registered": "a45129845ad33a22da39f2956fdcc8826c67f5d3d42b615f238b080923f05a5b",
+  "samples": [
+   {
+    "mode": "dm10",
+    "tech": 4095,
+    "status": "death",
+    "win": false,
+    "valid": true,
+    "seed": 888919832,
+    "hp": 0.0,
+    "room": 9,
+    "moves": 36970,
+    "trace": "e90b72735d8453e194ff228d4f62a4011637918b1b30d3bc584dd1de96345aa9"
+   },
+   {
+    "mode": "dm3",
+    "tech": 15,
+    "status": "death",
+    "win": false,
+    "valid": true,
+    "seed": 533164968,
+    "hp": 0.0,
+    "room": 47,
+    "moves": 207359,
+    "trace": "86d844c78f5c6b4eb2fa71b2dd6c556ca1944daf13e69af1606e9f3399b48643"
+   },
+   {
+    "mode": "dm6",
+    "tech": 127,
+    "status": "death",
+    "win": false,
+    "valid": true,
+    "seed": 1513241331,
+    "hp": 0.0,
+    "room": 73,
+    "moves": 277513,
+    "trace": "306ee65911368d9ded301a184534b2f2cd110c97aa0ae24f306febd60eb9630f"
+   },
+   {
+    "mode": "dm7",
+    "tech": 255,
+    "status": "death",
+    "win": false,
+    "valid": true,
+    "seed": 53546382,
+    "hp": 0.0,
+    "room": 65,
+    "moves": 353491,
+    "trace": "4d98f23e8642c4b096f8c4cdb85d759b4a998fab1bd4391b4ccbe75ca3d36d8f"
+   },
+   {
+    "mode": "dm2",
+    "tech": 7,
+    "status": "victory",
+    "win": true,
+    "valid": true,
+    "seed": 1356970355,
+    "hp": 227.0,
+    "room": 85,
+    "moves": 362822,
+    "trace": "d5d6e42550576fc030a20115466084f7cd3e172105e584021bcb13dca5b52842"
+   },
+   {
+    "mode": "dm8",
+    "tech": 511,
+    "status": "death",
+    "win": false,
+    "valid": true,
+    "seed": 1961395963,
+    "hp": 0.0,
+    "room": 4,
+    "moves": 15967,
+    "trace": "724f9d3151cf0ea5db146c9d87eb3dcc632e8428863c3c789720e05c3ce6b856"
+   },
+   {
+    "mode": "normal",
+    "tech": 0,
+    "status": "death",
+    "win": false,
+    "valid": true,
+    "seed": 540525213,
+    "hp": 0.0,
+    "room": 69,
+    "moves": 231260,
+    "trace": "22a5c0ba111f77924f9575b110e4c827ab0c7a9b67f082bb1e54e8eb93ba6524"
+   },
+   {
+    "mode": "dm5",
+    "tech": 63,
+    "status": "death",
+    "win": false,
+    "valid": true,
+    "seed": 1861678513,
+    "hp": 0.0,
+    "room": 66,
+    "moves": 300283,
+    "trace": "397d1b4298f4f4721a338fa4d6b373e734557e2436b0641da466d997e71ffbfe"
+   },
+   {
+    "mode": "dm9",
+    "tech": 2047,
+    "status": "death",
+    "win": false,
+    "valid": true,
+    "seed": 1995926286,
+    "hp": 0.0,
+    "room": 6,
+    "moves": 26743,
+    "trace": "f1b747fd58fbb08d1f5116367e158b5100fb05beab729032adf177973871bb9f"
+   },
+   {
+    "mode": "dm0",
+    "tech": 0,
+    "status": "death",
+    "win": false,
+    "valid": true,
+    "seed": 1616566895,
+    "hp": 0.0,
+    "room": 4,
+    "moves": 10890,
+    "trace": "6072bd5d3a071ee200ae5367d983edf3e2a7443efcf87885ff1ebb592cf7aed8"
+   },
+   {
+    "mode": "dm4",
+    "tech": 31,
+    "status": "death",
+    "win": false,
+    "valid": true,
+    "seed": 759565724,
+    "hp": 0.0,
+    "room": 49,
+    "moves": 216719,
+    "trace": "8c2c619deec65efd43f123a835d3f78c0fb1f4d9cc54341e33bf77e3eac91f1c"
+   },
+   {
+    "mode": "dm1",
+    "tech": 3,
+    "status": "death",
+    "win": false,
+    "valid": true,
+    "seed": 592372250,
+    "hp": 0.0,
+    "room": 13,
+    "moves": 49629,
+    "trace": "ab7928327e3f92856155a5f12858df5dda53d776d30dc39b49a029656ac0bd73"
+   }
+  ]
+ },
+ "relic01": {
+  "policy": "558473cabb3d437d7abca75ba40ff8fd3b44a6a6e78c2fbedd7c7a50a286c152",
+  "kind": "dev",
+  "seed": 1113393899,
+  "difficulty": 10,
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "tech": 4095,
+  "status": "death",
+  "victory": false,
+  "mirror": true,
+  "trace": "b741da0251eb377559cdba6d173265966986e9b405683d4eddcdb85812ed5d22",
+  "frames": 416766,
+  "readback": 27128,
+  "deaths": [
+   [
+    78266,
+    "HardmodeChapter1",
+    "Yggdrasil"
+   ],
+   [
+    155202,
+    "HardmodeChapter2",
+    "LeianaLongHair"
+   ],
+   [
+    163461,
+    "HardmodeChapter2",
+    "AwakenLeiana"
+   ],
+   [
+    234748,
+    "HardmodeChapter3",
+    "Chimera"
+   ],
+   [
+    323586,
+    "HardmodeChapter4",
+    "Unspecified"
+   ],
+   [
+    324644,
+    "HardmodeChapter4",
+    "Unspecified"
+   ],
+   [
+    333537,
+    "HardmodeChapter4",
+    "Pope"
+   ],
+   [
+    360886,
+    "HardmodeChapter5",
+    "FirstHero1"
+   ],
+   [
+    378102,
+    "HardmodeChapter5",
+    "FirstDarkHero"
+   ],
+   [
+    411927,
+    "HardmodeChapter6",
+    "DarkSkul1"
+   ]
+  ],
+  "starting": 17942,
+  "ending": 25873,
+  "budget": null,
+  "rescued": [],
+  "services": null,
+  "castle": null
+ },
+ "crown01": {
+  "policy": "28f6480c5f266df8783e5d813674c775e1a6ceeb8e9dad1532bb3f301cafacc3",
+  "kind": "dev",
+  "seed": 285380317,
+  "difficulty": 2,
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "tech": 7,
+  "status": "death",
+  "victory": false,
+  "mirror": true,
+  "trace": "0679a5071cdd2a0c203a950f361150ce22511f37ad3d3b5b8a812a93a6fd8839",
+  "frames": 389475,
+  "readback": 27573,
+  "deaths": [
+   [
+    53147,
+    "HardmodeChapter1",
+    "Yggdrasil"
+   ],
+   [
+    107873,
+    "HardmodeChapter2",
+    "LeianaLongHair"
+   ],
+   [
+    111694,
+    "HardmodeChapter2",
+    "AwakenLeiana"
+   ],
+   [
+    183916,
+    "HardmodeChapter3",
+    "Chimera"
+   ],
+   [
+    269139,
+    "HardmodeChapter4",
+    "Unspecified"
+   ],
+   [
+    271671,
+    "HardmodeChapter4",
+    "Unspecified"
+   ],
+   [
+    278976,
+    "HardmodeChapter4",
+    "Pope"
+   ],
+   [
+    306347,
+    "HardmodeChapter5",
+    "FirstHero1"
+   ],
+   [
+    320281,
+    "HardmodeChapter5",
+    "FirstDarkHero"
+   ],
+   [
+    357704,
+    "HardmodeChapter6",
+    "Alexander1"
+   ],
+   [
+    365694,
+    "HardmodeChapter6",
+    "Alexander2_Right"
+   ],
+   [
+    370424,
+    "HardmodeChapter6",
+    "Alexander2_Left"
+   ],
+   [
+    375489,
+    "HardmodeChapter6",
+    "Alexander2_Heart"
+   ]
+  ],
+  "starting": 17942,
+  "ending": 24154,
+  "budget": null,
+  "rescued": [],
+  "services": 0,
+  "castle": 0
+ },
+ "origin01-001": {
+  "policy": "4215d09343f093ecb4305cd91792994a588628eb538c3c1fb5454714041e4cfd",
+  "kind": "play",
+  "seed": 1073725586,
+  "difficulty": -1,
+  "traits": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "tech": 0,
+  "status": "death",
+  "victory": false,
+  "mirror": false,
+  "trace": "74af9b772dde5eeaf6dd04fd108134f5b28fb0ea0dc2678834830e5b36044a08",
+  "frames": 107458,
+  "readback": 7614,
+  "deaths": [
+   [
+    50137,
+    "Chapter1",
+    "Yggdrasil"
+   ]
+  ],
+  "starting": 0,
+  "ending": 457,
+  "budget": 0,
+  "rescued": [
+   {
+    "mask": 1,
+    "frame": 36415,
+    "room": 12,
+    "map": "Rescue Fox(Clone)",
+    "chapter": "Chapter1"
+   },
+   {
+    "mask": 2,
+    "frame": 69571,
+    "room": 20,
+    "map": "Rescue Ogre(Clone)",
+    "chapter": "Chapter2"
+   }
+  ],
+  "services": 0,
+  "castle": 0
+ },
+ "origin01-002": {
+  "policy": "4215d09343f093ecb4305cd91792994a588628eb538c3c1fb5454714041e4cfd",
+  "kind": "play",
+  "seed": 1965951986,
+  "difficulty": -1,
+  "traits": [
+   1,
+   1,
+   0,
+   0,
+   2,
+   2,
+   0,
+   0,
+   2,
+   0,
+   0,
+   0
+  ],
+  "tech": 0,
+  "status": "death",
+  "victory": false,
+  "mirror": false,
+  "trace": "653a80361a0b0d9ad82d95c0de7e2c15fefaca97df4e3e3c2c68619ce53fbc68",
+  "frames": 151712,
+  "readback": 10431,
+  "deaths": [
+   [
+    51255,
+    "Chapter1",
+    "Yggdrasil"
+   ],
+   [
+    105198,
+    "Chapter2",
+    "LeianaLongHair"
+   ],
+   [
+    107464,
+    "Chapter2",
+    "AwakenLeiana"
+   ]
+  ],
+  "starting": 87,
+  "ending": 1828,
+  "budget": 370,
+  "rescued": [
+   {
+    "mask": 4,
+    "frame": 117766,
+    "room": 38,
+    "map": "Rescue Druid(Clone)",
+    "chapter": "Chapter3"
+   }
+  ],
+  "services": 3,
+  "castle": 3
+ },
+ "founder02": {
+  "policy": "4215d09343f093ecb4305cd91792994a588628eb538c3c1fb5454714041e4cfd",
+  "kind": "play",
+  "seed": 1610088389,
+  "difficulty": -1,
+  "traits": [
+   1,
+   1,
+   0,
+   0,
+   2,
+   1,
+   0,
+   0,
+   1,
+   0,
+   0,
+   0
+  ],
+  "tech": 0,
+  "status": "death",
+  "victory": false,
+  "mirror": false,
+  "trace": "6f83e4f740f3edcc02ba08c9cafd7b6be367950a7a5febb7dddd6f4bdf1888c0",
+  "frames": 118341,
+  "readback": 8739,
+  "deaths": [
+   [
+    47074,
+    "Chapter1",
+    "Yggdrasil"
+   ],
+   [
+    98138,
+    "Chapter2",
+    "LeianaShortHair"
+   ],
+   [
+    100268,
+    "Chapter2",
+    "AwakenLeiana"
+   ]
+  ],
+  "starting": 48,
+  "ending": 1316,
+  "budget": 230,
+  "rescued": [
+   {
+    "mask": 1,
+    "frame": 29836,
+    "room": 10,
+    "map": "Rescue Fox(Clone)",
+    "chapter": "Chapter1"
+   },
+   {
+    "mask": 2,
+    "frame": 61138,
+    "room": 18,
+    "map": "Rescue Ogre(Clone)",
+    "chapter": "Chapter2"
+   },
+   {
+    "mask": 4,
+    "frame": 109684,
+    "room": 33,
+    "map": "Rescue Druid(Clone)",
+    "chapter": "Chapter3"
+   }
+  ],
+  "services": 0,
+  "castle": 0
+ },
+ "founder03": {
+  "policy": "ad3d6978013fdcadc840384c2691c5767dadcee1870f9a2b9741fdb0943e3fd3",
+  "kind": "play",
+  "seed": 243033245,
+  "difficulty": -1,
+  "traits": [
+   3,
+   2,
+   0,
+   0,
+   4,
+   4,
+   0,
+   0,
+   3,
+   2,
+   0,
+   0
+  ],
+  "tech": 0,
+  "status": "death",
+  "victory": false,
+  "mirror": false,
+  "trace": "7652c521e2d3842d392ff41656c15bd8c07b269a900850f32b1f2efc89fb1243",
+  "frames": 159026,
+  "readback": 9784,
+  "deaths": [
+   [
+    46408,
+    "Chapter1",
+    "Yggdrasil"
+   ],
+   [
+    93380,
+    "Chapter2",
+    "LeianaShortHair"
+   ],
+   [
+    98547,
+    "Chapter2",
+    "AwakenLeiana"
+   ]
+  ],
+  "starting": 246,
+  "ending": 1787,
+  "budget": 1070,
+  "rescued": [],
+  "services": 7,
+  "castle": 7
+ }
+}

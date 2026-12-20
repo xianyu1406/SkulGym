@@ -55,7 +55,7 @@ def matched(before,req,after,bid):
         if word=='return':return after.get('outcome')=='victory'
         return after['chapter']=='HardmodeChapter6'
     if word=='unlock':
-        return 'Item|'+name in (after['unlocked'] or []) and price>0 and before['quartz']-after['darkQuartz']==price
+        return any(k.split('|')[-1]==name for k in (after.get('unlocked') or [])) and price>0 and before['quartz']-after['darkQuartz']==price
     if word=='awaken':
         return after['bones']<before['bones'] and after['skull']!=before['skull']
     if word=='bone':return after['bones']<before['bones']

@@ -112,7 +112,9 @@ namespace SkulGym {
                 return best;
             }
         }
+        static int basketSpend;
         static void BudgetBasket(State s,Kit kit,Dictionary<int,Piece> candidates,ISet<string> locked){
+            basketSpend=0;
             if(s.gold<=reserve)return;
             int cash=s.gold-reserve;
             var shelf=new List<Basket.Entry>();
@@ -130,6 +132,7 @@ namespace SkulGym {
             if(shelf.Count+glyphs.Count<2)return;
             var plan=new Basket(kit,cash,shelf,glyphs,locked).Solve();
             if(plan.price>cash)return;
+            if(plan.gain>0)basketSpend=plan.price;
             if(plan.items==0){
                 Bid first;
                 if(plan.firstGlyph!=""&&offers.TryGetValue(plan.glyphId,out first)){

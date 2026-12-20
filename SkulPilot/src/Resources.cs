@@ -48,6 +48,40 @@ namespace SkulGym {
             evidence=String.Format(CultureInfo.InvariantCulture,"spendable {0}->{1} / rank now {2:F2}, next {3:F2}, later {4:F2} / crosses {5}/{6}",lower,higher,immediate,next,later,thresholds,samples);
             return value;
         }
+        static LiquidUse liquidity;
+        static void ReadLiquidity(string menu){
+            liquidity=null;
+            if(String.IsNullOrEmpty(menu))return;
+            string path=System.IO.Path.Combine(System.IO.Path.GetDirectoryName(menu),"opportunity.json");
+            if(!System.IO.File.Exists(path))return;
+            var model=UnityEngine.JsonUtility.FromJson<LiquidUse>(System.IO.File.ReadAllText(path));
+            model.Validate();liquidity=model;
+        }
+        // Apply the forecast only to an optional resource offer when all
+        // currently selected purchases remain affordable. Never discount the
+        // quoted price, increase the wallet, or use a future receipt as cash.
+        static void ConsiderWallet(State s){
+            if(liquidity==null||!Has(s.map,"BlackMarket"))return;
+            int cash=s.gold-reserve;
+            foreach(var gift in offers.Values){
+                if(gift.kind!="PurchasableCurrency"||gift.offer==null||!gift.offer.StartsWith("Wallet|Bone|")||
+                   gift.currency!="Gold"||gift.price<=0||gift.price>cash||String.IsNullOrEmpty(gift.extra)||
+                   (gift.reason!="keep liquidity"&&gift.reason!="advance a purchase"))continue;
+                int committed=basketSpend;
+                foreach(var option in offers.Values){
+                    if(option==gift||option.value<=0||option.price<=0||option.kind=="AbilityBuffDisplay")continue;
+                    if(option.currency!="Gold"&&option.kind!="CollectorReroll")continue;
+                    if(option.price<=cash)committed=Math.Max(committed,option.price);
+                }
+                float fraction=liquidity.Displaced(Chapter(s),s.stage,cash,gift.price,committed);
+                float debit=BudgetFrontier.Debit(cash,gift.price,delegate(int n){return StockOutlook.GoldValue(s,n);});
+                gift.marginal+=debit*(1-fraction);
+                gift.extra+=String.Format(CultureInfo.InvariantCulture,
+                    " / visible plan {0} / displaced {1:F4} / adjusted debit {2:F3}",committed,fraction,debit*fraction);
+                gift.reason=gift.marginal>.4f?"advance a purchase":"keep liquidity";
+                if(gift.marginal>.4f)gift.value=72+Math.Min(76,gift.marginal);
+            }
+        }
         static void EstimateWallet(State s,Bid b,ref Evolutions next){
             string[] f=(b.offer??"").Split('|');int amount,count;
             b.action="resource";b.reason="unverified quantity";
@@ -59,12 +93,10 @@ namespace SkulGym {
             float cost=StockOutlook.GoldValue(s,cash-b.price)*b.price;float benefit=0;
             if(f[1]=="Bone"){
                 if(next==null)next=new Evolutions(s);
-                string proof;benefit=BoneOpportunity(s,next,s.bones,s.bones+amount,out proof);
-                int left=Chapter(s)>=5?0:1;
-                float blessing=left>0&&s.tech!=null&&Array.IndexOf(s.tech,"HealthAuxiliaryEquipment")>=0?
-                    Math.Min(5,2.8f*amount/15f):0;
-                if(left==0)benefit=0;
-                benefit=Math.Max(benefit,blessing);b.extra=proof;
+                string proof="no remaining upgrade location";
+                if(Chapter(s)<5)benefit=JointValue(s,next,s.bones,s.bones+amount,out proof);
+                cost=BudgetFrontier.Debit(cash,b.price,delegate(int x){return StockOutlook.GoldValue(s,x);});
+                b.extra=proof;
             }else if(f[1]=="Gold")benefit=amount*StockOutlook.GoldValue(s,cash);
             else if(f[1]=="HeartQuartz"&&Chapter(s)<5)benefit=Math.Min(15,amount*3);
             else {b.reason="resource has no eligible use";return;}
@@ -91,15 +123,10 @@ namespace SkulGym {
                 float.TryParse(f[5],NumberStyles.Float,CultureInfo.InvariantCulture,out updated);
             }
             float gain=updated-current;
-            float life=(s.hp+s.shield)/Math.Max(1,s.maxHp)+SpareLife(s);
-            float attack=Math.Max(1,.5f*(s.physicalScale+s.magicScale));
             bool hp=Has(f[1],"Health"),power=Has(f[1],"Damage");
             float fallback=hp?12:power?.12f:.065f;
             if(gain<=0)gain=fallback/(1+.12f*level);
-            double baseValue=hp?gain/Math.Max(100,s.maxHp):power?gain/attack:gain/Math.Max(1,1+current);
-            double speed=EffectMath.Speed(1+current+gain)/EffectMath.Speed(1+current);
-            float utility=hp?(float)(105*Math.Log(1+baseValue)/(.55f+life)):
-                          power?(float)(100*Math.Log(1+baseValue)):(float)(72*ChannelHistory.AttackShare*Math.Log(speed));
+            float utility=StepUtility(s,f[1],current,gain,0);
             b.marginal=utility-delay;
             b.extra=String.Format(CultureInfo.InvariantCulture,"rank price {0:F2} / stat value {1:F2} / level {2} / change {3:F3} / {4}",delay,utility,level,gain,proof);
             b.reason=utility>delay?"immediate benefit":"future awakening";

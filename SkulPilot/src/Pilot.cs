@@ -23,7 +23,7 @@ namespace SkulGym {
         static string prevInventory,prevMap;
         static readonly string folder=Environment.GetEnvironmentVariable("PILOT_LOG");
         internal static void Reset(){
-            Components.Clear();ResetDevices();estimatedContact.Reset();darkAt=kingAt=-1;LearnPlan();
+            Components.Clear();equipmentBook.Clear();ResetDevices();estimatedContact.Reset();darkAt=kingAt=-1;LearnPlan();
             verticalRange.Init();contact.Reset();cluesPath.Clear();collection.Reset();riskCount=learnedActions=0;escapes.Reset();recovery.Reset();steering.Reset();Performance.Clear();Exchange.Clear();Consequences.Clear();LoadPool();LoadRewards();FutureRanks.Load(Environment.GetEnvironmentVariable("PILOT_PROGRESS"));OpeningEvidence.Load();
             Walk.forecast=null;
             string traceModel=Environment.GetEnvironmentVariable("PILOT_TRANSIT");
@@ -45,7 +45,7 @@ namespace SkulGym {
             fields.Begin(Environment.GetEnvironmentVariable("PILOT_ANTICIPATION"));volley.Reset();Persistence.Load(Environment.GetEnvironmentVariable("PILOT_ANTICIPATION"));
             Evidence.Start(Environment.GetEnvironmentVariable("PILOT_LOADOUT"));
             skills.Load(Environment.GetEnvironmentVariable("PILOT_LOADOUT"));
-            outlook.Load(Environment.GetEnvironmentVariable("PILOT_MARKET"));
+            outlook.Load(Environment.GetEnvironmentVariable("PILOT_MARKET"));ReadLiquidity(Environment.GetEnvironmentVariable("PILOT_MARKET"));
             Risk.model=null;Risk.enabled=Components.Neural&&Environment.GetEnvironmentVariable("RISK_USE")=="yes";
             if(Components.Neural&&!String.IsNullOrEmpty(model)){
                 Risk.model=JsonUtility.FromJson<RiskNetwork>(File.ReadAllText(model));

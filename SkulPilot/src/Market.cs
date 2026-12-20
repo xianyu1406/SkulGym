@@ -114,6 +114,7 @@ namespace SkulGym {
             return alignment*(preference+carry);
         }
         static void PriceChoices(State s){
+            equipmentBook.Observe(s);
             int sig=s.gold*17+s.darkQuartz*153+s.items.Length*47+s.bones*121+s.objectCount;
             for(int i=0;i<s.objectCount;i++)if(Usable(s,i)>0)sig^=s.objectIds[i]*73;
             if(copyJob!=null){
@@ -313,7 +314,7 @@ namespace SkulGym {
                 }
                 offers[id]=b;
             }
-            BudgetBasket(s,kit,shopping,fixedKeys);
+            BudgetBasket(s,kit,shopping,fixedKeys);ConsiderWallet(s);
             RestoreSet(s,kit);PriceLiquidation(s);CoordinateCopy(s,kit);
         }
         static int Glyph(State s,int i,Bid b){

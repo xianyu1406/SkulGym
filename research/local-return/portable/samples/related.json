@@ -1,0 +1,46 @@
+{
+ "nodes": [
+  {
+   "input": "start1",
+   "known_root": true,
+   "node": "run1",
+   "output": "after1",
+   "parent": null,
+   "profile": "inventory1",
+   "seed": "world1",
+   "trace": "log1"
+  },
+  {
+   "input": "after1",
+   "known_root": false,
+   "node": "run2",
+   "output": "after2",
+   "parent": "run1",
+   "profile": "inventory2",
+   "seed": "world2",
+   "trace": "log2"
+  }
+ ],
+ "partitions": {
+  "example": {
+   "test": [
+    "run2"
+   ],
+   "train": [
+    "run1"
+   ]
+  }
+ },
+ "requirements": {
+  "holdout": {
+   "disjoint": [
+    "seed",
+    "root",
+    "trace"
+   ],
+   "left": "train",
+   "right": "test",
+   "study": "example"
+  }
+ }
+}

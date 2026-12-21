@@ -1,0 +1,9 @@
+case,arm,scenario,status,verified,play_seconds
+start0,baseline,instance-0,victory,1,57
+start0,candidate,instance-0,victory,1,53
+start1,baseline,instance-1,death,1,68
+start1,candidate,instance-1,victory,1,64
+start2,baseline,instance-2,death,1,79
+start2,candidate,instance-2,victory,1,75
+start3,baseline,instance-3,victory,1,90
+start3,candidate,instance-3,death,1,86

@@ -1,0 +1,25 @@
+{
+ "after": {
+  "revision": 6,
+  "scope": "synthetic",
+  "values": {
+   "ally": 0,
+   "level": 2
+  }
+ },
+ "before": {
+  "revision": 5,
+  "scope": "synthetic",
+  "values": {
+   "ally": 0,
+   "level": 1
+  }
+ },
+ "target": {
+  "revision": 5,
+  "scope": "synthetic",
+  "values": {
+   "level": 2
+  }
+ }
+}

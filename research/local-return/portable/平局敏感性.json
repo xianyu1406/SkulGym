@@ -1,0 +1,234 @@
+{
+ "examples": [
+  [
+   {
+    "action": "try",
+    "credits": "2",
+    "goal": "pass",
+    "owned": "3",
+    "passed": "False",
+    "reason": "planned",
+    "states": "8",
+    "steps": "2",
+    "success": "16/25",
+    "supported": "False",
+    "values": "{\"support\": \"1/2\", \"try\": \"16/25\"}"
+   },
+   {
+    "action": "support",
+    "credits": "2",
+    "goal": "collect",
+    "owned": "3",
+    "passed": "False",
+    "reason": "planned",
+    "states": "8",
+    "steps": "2",
+    "success": "1/2",
+    "supported": "False",
+    "values": "{\"support\": \"1/2\", \"try\": \"2/5\"}"
+   }
+  ],
+  [
+   {
+    "action": "try",
+    "credits": "3",
+    "goal": "pass",
+    "owned": "3",
+    "passed": "False",
+    "reason": "planned",
+    "states": "9",
+    "steps": "2",
+    "success": "16/25",
+    "supported": "False",
+    "values": "{\"support\": \"1/2\", \"try\": \"16/25\"}"
+   },
+   {
+    "action": "support",
+    "credits": "3",
+    "goal": "collect",
+    "owned": "3",
+    "passed": "False",
+    "reason": "planned",
+    "states": "10",
+    "steps": "2",
+    "success": "1/2",
+    "supported": "False",
+    "values": "{\"support\": \"1/2\", \"try\": \"2/5\"}"
+   }
+  ],
+  [
+   {
+    "action": "try",
+    "credits": "2",
+    "goal": "pass",
+    "owned": "1",
+    "passed": "False",
+    "reason": "planned",
+    "states": "20",
+    "steps": "3",
+    "success": "59087/64000",
+    "supported": "False",
+    "values": "{\"support\": \"1431/1600\", \"try\": \"59087/64000\", \"unlock_2\": \"16/25\"}"
+   },
+   {
+    "action": "support",
+    "credits": "2",
+    "goal": "collect",
+    "owned": "1",
+    "passed": "False",
+    "reason": "planned",
+    "states": "23",
+    "steps": "3",
+    "success": "27/40",
+    "supported": "False",
+    "values": "{\"support\": \"27/40\", \"try\": \"23/40\", \"unlock_2\": \"2/5\"}"
+   }
+  ],
+  [
+   {
+    "action": "try",
+    "credits": "2",
+    "goal": "pass",
+    "owned": "3",
+    "passed": "False",
+    "reason": "planned",
+    "states": "13",
+    "steps": "3",
+    "success": "98/125",
+    "supported": "False",
+    "values": "{\"support\": \"3/4\", \"try\": \"98/125\"}"
+   },
+   {
+    "action": "support",
+    "credits": "2",
+    "goal": "collect",
+    "owned": "3",
+    "passed": "False",
+    "reason": "planned",
+    "states": "14",
+    "steps": "3",
+    "success": "3/4",
+    "supported": "False",
+    "values": "{\"support\": \"3/4\", \"try\": \"7/10\"}"
+   }
+  ],
+  [
+   {
+    "action": "try",
+    "credits": "3",
+    "goal": "pass",
+    "owned": "1",
+    "passed": "False",
+    "reason": "planned",
+    "states": "27",
+    "steps": "3",
+    "success": "59087/64000",
+    "supported": "False",
+    "values": "{\"support\": \"1431/1600\", \"try\": \"59087/64000\", \"unlock_2\": \"16/25\"}"
+   },
+   {
+    "action": "support",
+    "credits": "3",
+    "goal": "collect",
+    "owned": "1",
+    "passed": "False",
+    "reason": "planned",
+    "states": "32",
+    "steps": "3",
+    "success": "27/40",
+    "supported": "False",
+    "values": "{\"support\": \"27/40\", \"try\": \"23/40\", \"unlock_2\": \"1/2\"}"
+   }
+  ],
+  [
+   {
+    "action": "try",
+    "credits": "3",
+    "goal": "pass",
+    "owned": "3",
+    "passed": "False",
+    "reason": "planned",
+    "states": "16",
+    "steps": "3",
+    "success": "98/125",
+    "supported": "False",
+    "values": "{\"support\": \"3/4\", \"try\": \"98/125\"}"
+   },
+   {
+    "action": "support",
+    "credits": "3",
+    "goal": "collect",
+    "owned": "3",
+    "passed": "False",
+    "reason": "planned",
+    "states": "18",
+    "steps": "3",
+    "success": "3/4",
+    "supported": "False",
+    "values": "{\"support\": \"3/4\", \"try\": \"7/10\"}"
+   }
+  ],
+  [
+   {
+    "action": "try",
+    "credits": "2",
+    "goal": "pass",
+    "owned": "1",
+    "passed": "False",
+    "reason": "planned",
+    "states": "33",
+    "steps": "4",
+    "success": "2476479/2560000",
+    "supported": "False",
+    "values": "{\"support\": \"61803/64000\", \"try\": \"2476479/2560000\", \"unlock_2\": \"98/125\"}"
+   },
+   {
+    "action": "support",
+    "credits": "2",
+    "goal": "collect",
+    "owned": "1",
+    "passed": "False",
+    "reason": "planned",
+    "states": "39",
+    "steps": "4",
+    "success": "1431/1600",
+    "supported": "False",
+    "values": "{\"support\": \"1431/1600\", \"try\": \"1379/1600\", \"unlock_2\": \"7/10\"}"
+   }
+  ],
+  [
+   {
+    "action": "try",
+    "credits": "3",
+    "goal": "pass",
+    "owned": "1",
+    "passed": "False",
+    "reason": "planned",
+    "states": "42",
+    "steps": "4",
+    "success": "2476479/2560000",
+    "supported": "False",
+    "values": "{\"support\": \"61803/64000\", \"try\": \"2476479/2560000\", \"unlock_2\": \"98/125\"}"
+   },
+   {
+    "action": "support",
+    "credits": "3",
+    "goal": "collect",
+    "owned": "1",
+    "passed": "False",
+    "reason": "planned",
+    "states": "50",
+    "steps": "4",
+    "success": "1431/1600",
+    "supported": "False",
+    "values": "{\"support\": \"1431/1600\", \"try\": \"1379/1600\", \"unlock_2\": \"3/4\"}"
+   }
+  ]
+ ],
+ "forced_optimal_change": 8,
+ "no_score_ties": {
+  "better": 1,
+  "tied": 655,
+  "worse": 144
+ }
+}

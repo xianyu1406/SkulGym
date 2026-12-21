@@ -1,0 +1,159 @@
+{
+ "dimensions": [
+  "difficulty"
+ ],
+ "rows": [
+  {
+   "arm": "baseline",
+   "assigned": {
+    "difficulty": "low"
+   },
+   "identity": "instance-0",
+   "realized": {
+    "option": "Q"
+   },
+   "stages": {
+    "end": {
+     "completed": true,
+     "seen": true,
+     "target": true
+    }
+   },
+   "success": true,
+   "unit": "start0"
+  },
+  {
+   "arm": "candidate",
+   "assigned": {
+    "difficulty": "low"
+   },
+   "identity": "instance-0",
+   "realized": {
+    "option": "Q"
+   },
+   "stages": {
+    "end": {
+     "completed": true,
+     "seen": true,
+     "target": true
+    }
+   },
+   "success": true,
+   "unit": "start0"
+  },
+  {
+   "arm": "baseline",
+   "assigned": {
+    "difficulty": "low"
+   },
+   "identity": "instance-1",
+   "realized": {
+    "option": "P"
+   },
+   "stages": {
+    "end": {
+     "completed": null,
+     "seen": false,
+     "target": false
+    }
+   },
+   "success": false,
+   "unit": "start1"
+  },
+  {
+   "arm": "candidate",
+   "assigned": {
+    "difficulty": "low"
+   },
+   "identity": "instance-1",
+   "realized": {
+    "option": "P"
+   },
+   "stages": {
+    "end": {
+     "completed": true,
+     "seen": true,
+     "target": true
+    }
+   },
+   "success": true,
+   "unit": "start1"
+  },
+  {
+   "arm": "baseline",
+   "assigned": {
+    "difficulty": "high"
+   },
+   "identity": "instance-2",
+   "realized": {
+    "option": "Q"
+   },
+   "stages": {
+    "end": {
+     "completed": false,
+     "seen": true,
+     "target": true
+    }
+   },
+   "success": false,
+   "unit": "start2"
+  },
+  {
+   "arm": "candidate",
+   "assigned": {
+    "difficulty": "high"
+   },
+   "identity": "instance-2",
+   "realized": {
+    "option": "Q"
+   },
+   "stages": {
+    "end": {
+     "completed": true,
+     "seen": true,
+     "target": true
+    }
+   },
+   "success": true,
+   "unit": "start2"
+  },
+  {
+   "arm": "baseline",
+   "assigned": {
+    "difficulty": "high"
+   },
+   "identity": "instance-3",
+   "realized": {
+    "option": "P"
+   },
+   "stages": {
+    "end": {
+     "completed": true,
+     "seen": true,
+     "target": true
+    }
+   },
+   "success": true,
+   "unit": "start3"
+  },
+  {
+   "arm": "candidate",
+   "assigned": {
+    "difficulty": "high"
+   },
+   "identity": "instance-3",
+   "realized": {
+    "option": "P"
+   },
+   "stages": {
+    "end": {
+     "completed": null,
+     "seen": false,
+     "target": false
+    }
+   },
+   "success": false,
+   "unit": "start3"
+  }
+ ]
+}

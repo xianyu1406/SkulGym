@@ -1,0 +1,769 @@
+steps,credits,owned,supported,passed,goal,success,action,states,reason,values
+1,0,0,False,False,pass,1/4,try,3,planned,"{""try"": ""1/4""}"
+1,0,0,False,False,collect,0,try,3,planned,"{""try"": ""0""}"
+1,0,0,False,True,pass,1,,1,satisfied,{}
+1,0,0,False,True,collect,0,try,2,planned,"{""try"": ""0""}"
+1,0,0,True,False,pass,7/20,try,3,planned,"{""try"": ""7/20""}"
+1,0,0,True,False,collect,0,try,3,planned,"{""try"": ""0""}"
+1,0,0,True,True,pass,1,,1,satisfied,{}
+1,0,0,True,True,collect,0,try,2,planned,"{""try"": ""0""}"
+1,0,1,False,False,pass,23/40,try,3,planned,"{""try"": ""23/40""}"
+1,0,1,False,False,collect,0,try,3,planned,"{""try"": ""0""}"
+1,0,1,False,True,pass,1,,1,satisfied,{}
+1,0,1,False,True,collect,0,try,2,planned,"{""try"": ""0""}"
+1,0,1,True,False,pass,27/40,try,3,planned,"{""try"": ""27/40""}"
+1,0,1,True,False,collect,0,try,3,planned,"{""try"": ""0""}"
+1,0,1,True,True,pass,1,,1,satisfied,{}
+1,0,1,True,True,collect,0,try,2,planned,"{""try"": ""0""}"
+1,0,2,False,False,pass,3/20,try,3,planned,"{""try"": ""3/20""}"
+1,0,2,False,False,collect,0,try,3,planned,"{""try"": ""0""}"
+1,0,2,False,True,pass,1,,1,satisfied,{}
+1,0,2,False,True,collect,0,try,2,planned,"{""try"": ""0""}"
+1,0,2,True,False,pass,1/4,try,3,planned,"{""try"": ""1/4""}"
+1,0,2,True,False,collect,0,try,3,planned,"{""try"": ""0""}"
+1,0,2,True,True,pass,1,,1,satisfied,{}
+1,0,2,True,True,collect,0,try,2,planned,"{""try"": ""0""}"
+1,0,3,False,False,pass,2/5,try,3,planned,"{""try"": ""2/5""}"
+1,0,3,False,False,collect,0,try,3,planned,"{""try"": ""0""}"
+1,0,3,False,True,pass,1,,1,satisfied,{}
+1,0,3,False,True,collect,0,try,2,planned,"{""try"": ""0""}"
+1,0,3,True,False,pass,1/2,try,3,planned,"{""try"": ""1/2""}"
+1,0,3,True,False,collect,1/2,try,3,planned,"{""try"": ""1/2""}"
+1,0,3,True,True,pass,1,,1,satisfied,{}
+1,0,3,True,True,collect,1,,1,satisfied,{}
+1,1,0,False,False,pass,1/4,try,5,planned,"{""try"": ""1/4"", ""unlock_1"": ""0"", ""unlock_2"": ""0""}"
+1,1,0,False,False,collect,0,try,5,planned,"{""try"": ""0"", ""unlock_1"": ""0"", ""unlock_2"": ""0""}"
+1,1,0,False,True,pass,1,,1,satisfied,{}
+1,1,0,False,True,collect,0,try,4,planned,"{""try"": ""0"", ""unlock_1"": ""0"", ""unlock_2"": ""0""}"
+1,1,0,True,False,pass,7/20,try,5,planned,"{""try"": ""7/20"", ""unlock_1"": ""0"", ""unlock_2"": ""0""}"
+1,1,0,True,False,collect,0,try,5,planned,"{""try"": ""0"", ""unlock_1"": ""0"", ""unlock_2"": ""0""}"
+1,1,0,True,True,pass,1,,1,satisfied,{}
+1,1,0,True,True,collect,0,try,4,planned,"{""try"": ""0"", ""unlock_1"": ""0"", ""unlock_2"": ""0""}"
+1,1,1,False,False,pass,23/40,try,4,planned,"{""try"": ""23/40"", ""unlock_2"": ""0""}"
+1,1,1,False,False,collect,0,try,4,planned,"{""try"": ""0"", ""unlock_2"": ""0""}"
+1,1,1,False,True,pass,1,,1,satisfied,{}
+1,1,1,False,True,collect,0,try,3,planned,"{""try"": ""0"", ""unlock_2"": ""0""}"
+1,1,1,True,False,pass,27/40,try,4,planned,"{""try"": ""27/40"", ""unlock_2"": ""0""}"
+1,1,1,True,False,collect,0,try,4,planned,"{""try"": ""0"", ""unlock_2"": ""0""}"
+1,1,1,True,True,pass,1,,1,satisfied,{}
+1,1,1,True,True,collect,1,unlock_2,3,planned,"{""try"": ""0"", ""unlock_2"": ""1""}"
+1,1,2,False,False,pass,3/20,try,4,planned,"{""try"": ""3/20"", ""unlock_1"": ""0""}"
+1,1,2,False,False,collect,0,try,4,planned,"{""try"": ""0"", ""unlock_1"": ""0""}"
+1,1,2,False,True,pass,1,,1,satisfied,{}
+1,1,2,False,True,collect,0,try,3,planned,"{""try"": ""0"", ""unlock_1"": ""0""}"
+1,1,2,True,False,pass,1/4,try,4,planned,"{""try"": ""1/4"", ""unlock_1"": ""0""}"
+1,1,2,True,False,collect,0,try,4,planned,"{""try"": ""0"", ""unlock_1"": ""0""}"
+1,1,2,True,True,pass,1,,1,satisfied,{}
+1,1,2,True,True,collect,1,unlock_1,3,planned,"{""try"": ""0"", ""unlock_1"": ""1""}"
+1,1,3,False,False,pass,2/5,try,3,planned,"{""try"": ""2/5""}"
+1,1,3,False,False,collect,0,try,3,planned,"{""try"": ""0""}"
+1,1,3,False,True,pass,1,,1,satisfied,{}
+1,1,3,False,True,collect,0,try,2,planned,"{""try"": ""0""}"
+1,1,3,True,False,pass,1/2,try,3,planned,"{""try"": ""1/2""}"
+1,1,3,True,False,collect,1/2,try,3,planned,"{""try"": ""1/2""}"
+1,1,3,True,True,pass,1,,1,satisfied,{}
+1,1,3,True,True,collect,1,,1,satisfied,{}
+1,2,0,False,False,pass,1/4,try,6,planned,"{""support"": ""0"", ""try"": ""1/4"", ""unlock_1"": ""0"", ""unlock_2"": ""0""}"
+1,2,0,False,False,collect,0,support,6,planned,"{""support"": ""0"", ""try"": ""0"", ""unlock_1"": ""0"", ""unlock_2"": ""0""}"
+1,2,0,False,True,pass,1,,1,satisfied,{}
+1,2,0,False,True,collect,0,support,5,planned,"{""support"": ""0"", ""try"": ""0"", ""unlock_1"": ""0"", ""unlock_2"": ""0""}"
+1,2,0,True,False,pass,7/20,try,5,planned,"{""try"": ""7/20"", ""unlock_1"": ""0"", ""unlock_2"": ""0""}"
+1,2,0,True,False,collect,0,try,5,planned,"{""try"": ""0"", ""unlock_1"": ""0"", ""unlock_2"": ""0""}"
+1,2,0,True,True,pass,1,,1,satisfied,{}
+1,2,0,True,True,collect,0,try,4,planned,"{""try"": ""0"", ""unlock_1"": ""0"", ""unlock_2"": ""0""}"
+1,2,1,False,False,pass,23/40,try,5,planned,"{""support"": ""0"", ""try"": ""23/40"", ""unlock_2"": ""0""}"
+1,2,1,False,False,collect,0,support,5,planned,"{""support"": ""0"", ""try"": ""0"", ""unlock_2"": ""0""}"
+1,2,1,False,True,pass,1,,1,satisfied,{}
+1,2,1,False,True,collect,0,support,4,planned,"{""support"": ""0"", ""try"": ""0"", ""unlock_2"": ""0""}"
+1,2,1,True,False,pass,27/40,try,4,planned,"{""try"": ""27/40"", ""unlock_2"": ""0""}"
+1,2,1,True,False,collect,0,try,4,planned,"{""try"": ""0"", ""unlock_2"": ""0""}"
+1,2,1,True,True,pass,1,,1,satisfied,{}
+1,2,1,True,True,collect,1,unlock_2,3,planned,"{""try"": ""0"", ""unlock_2"": ""1""}"
+1,2,2,False,False,pass,3/20,try,5,planned,"{""support"": ""0"", ""try"": ""3/20"", ""unlock_1"": ""0""}"
+1,2,2,False,False,collect,0,support,5,planned,"{""support"": ""0"", ""try"": ""0"", ""unlock_1"": ""0""}"
+1,2,2,False,True,pass,1,,1,satisfied,{}
+1,2,2,False,True,collect,0,support,4,planned,"{""support"": ""0"", ""try"": ""0"", ""unlock_1"": ""0""}"
+1,2,2,True,False,pass,1/4,try,4,planned,"{""try"": ""1/4"", ""unlock_1"": ""0""}"
+1,2,2,True,False,collect,0,try,4,planned,"{""try"": ""0"", ""unlock_1"": ""0""}"
+1,2,2,True,True,pass,1,,1,satisfied,{}
+1,2,2,True,True,collect,1,unlock_1,3,planned,"{""try"": ""0"", ""unlock_1"": ""1""}"
+1,2,3,False,False,pass,2/5,try,4,planned,"{""support"": ""0"", ""try"": ""2/5""}"
+1,2,3,False,False,collect,0,support,4,planned,"{""support"": ""0"", ""try"": ""0""}"
+1,2,3,False,True,pass,1,,1,satisfied,{}
+1,2,3,False,True,collect,1,support,3,planned,"{""support"": ""1"", ""try"": ""0""}"
+1,2,3,True,False,pass,1/2,try,3,planned,"{""try"": ""1/2""}"
+1,2,3,True,False,collect,1/2,try,3,planned,"{""try"": ""1/2""}"
+1,2,3,True,True,pass,1,,1,satisfied,{}
+1,2,3,True,True,collect,1,,1,satisfied,{}
+1,3,0,False,False,pass,1/4,try,6,planned,"{""support"": ""0"", ""try"": ""1/4"", ""unlock_1"": ""0"", ""unlock_2"": ""0""}"
+1,3,0,False,False,collect,0,support,6,planned,"{""support"": ""0"", ""try"": ""0"", ""unlock_1"": ""0"", ""unlock_2"": ""0""}"
+1,3,0,False,True,pass,1,,1,satisfied,{}
+1,3,0,False,True,collect,0,support,4,planned,"{""support"": ""0"", ""unlock_1"": ""0"", ""unlock_2"": ""0""}"
+1,3,0,True,False,pass,7/20,try,5,planned,"{""try"": ""7/20"", ""unlock_1"": ""0"", ""unlock_2"": ""0""}"
+1,3,0,True,False,collect,0,try,5,planned,"{""try"": ""0"", ""unlock_1"": ""0"", ""unlock_2"": ""0""}"
+1,3,0,True,True,pass,1,,1,satisfied,{}
+1,3,0,True,True,collect,0,unlock_1,3,planned,"{""unlock_1"": ""0"", ""unlock_2"": ""0""}"
+1,3,1,False,False,pass,23/40,try,5,planned,"{""support"": ""0"", ""try"": ""23/40"", ""unlock_2"": ""0""}"
+1,3,1,False,False,collect,0,support,5,planned,"{""support"": ""0"", ""try"": ""0"", ""unlock_2"": ""0""}"
+1,3,1,False,True,pass,1,,1,satisfied,{}
+1,3,1,False,True,collect,0,support,3,planned,"{""support"": ""0"", ""unlock_2"": ""0""}"
+1,3,1,True,False,pass,27/40,try,4,planned,"{""try"": ""27/40"", ""unlock_2"": ""0""}"
+1,3,1,True,False,collect,0,try,4,planned,"{""try"": ""0"", ""unlock_2"": ""0""}"
+1,3,1,True,True,pass,1,,1,satisfied,{}
+1,3,1,True,True,collect,1,unlock_2,2,planned,"{""unlock_2"": ""1""}"
+1,3,2,False,False,pass,3/20,try,5,planned,"{""support"": ""0"", ""try"": ""3/20"", ""unlock_1"": ""0""}"
+1,3,2,False,False,collect,0,support,5,planned,"{""support"": ""0"", ""try"": ""0"", ""unlock_1"": ""0""}"
+1,3,2,False,True,pass,1,,1,satisfied,{}
+1,3,2,False,True,collect,0,support,3,planned,"{""support"": ""0"", ""unlock_1"": ""0""}"
+1,3,2,True,False,pass,1/4,try,4,planned,"{""try"": ""1/4"", ""unlock_1"": ""0""}"
+1,3,2,True,False,collect,0,try,4,planned,"{""try"": ""0"", ""unlock_1"": ""0""}"
+1,3,2,True,True,pass,1,,1,satisfied,{}
+1,3,2,True,True,collect,1,unlock_1,2,planned,"{""unlock_1"": ""1""}"
+1,3,3,False,False,pass,2/5,try,4,planned,"{""support"": ""0"", ""try"": ""2/5""}"
+1,3,3,False,False,collect,0,support,4,planned,"{""support"": ""0"", ""try"": ""0""}"
+1,3,3,False,True,pass,1,,1,satisfied,{}
+1,3,3,False,True,collect,1,support,2,planned,"{""support"": ""1""}"
+1,3,3,True,False,pass,1/2,try,3,planned,"{""try"": ""1/2""}"
+1,3,3,True,False,collect,1/2,try,3,planned,"{""try"": ""1/2""}"
+1,3,3,True,True,pass,1,,1,satisfied,{}
+1,3,3,True,True,collect,1,,1,satisfied,{}
+2,0,0,False,False,pass,7/16,try,7,planned,"{""try"": ""7/16""}"
+2,0,0,False,False,collect,0,try,9,planned,"{""try"": ""0""}"
+2,0,0,False,True,pass,1,,1,satisfied,{}
+2,0,0,False,True,collect,0,try,5,planned,"{""try"": ""0""}"
+2,0,0,True,False,pass,231/400,try,7,planned,"{""try"": ""231/400""}"
+2,0,0,True,False,collect,0,try,9,planned,"{""try"": ""0""}"
+2,0,0,True,True,pass,1,,1,satisfied,{}
+2,0,0,True,True,collect,0,try,5,planned,"{""try"": ""0""}"
+2,0,1,False,False,pass,1311/1600,try,6,planned,"{""try"": ""1311/1600""}"
+2,0,1,False,False,collect,0,try,7,planned,"{""try"": ""0""}"
+2,0,1,False,True,pass,1,,1,satisfied,{}
+2,0,1,False,True,collect,0,try,4,planned,"{""try"": ""0""}"
+2,0,1,True,False,pass,1431/1600,try,6,planned,"{""try"": ""1431/1600""}"
+2,0,1,True,False,collect,27/40,try,7,planned,"{""try"": ""27/40""}"
+2,0,1,True,True,pass,1,,1,satisfied,{}
+2,0,1,True,True,collect,1,try,4,planned,"{""try"": ""1""}"
+2,0,2,False,False,pass,111/400,try,6,planned,"{""try"": ""111/400""}"
+2,0,2,False,False,collect,0,try,7,planned,"{""try"": ""0""}"
+2,0,2,False,True,pass,1,,1,satisfied,{}
+2,0,2,False,True,collect,0,try,4,planned,"{""try"": ""0""}"
+2,0,2,True,False,pass,7/16,try,6,planned,"{""try"": ""7/16""}"
+2,0,2,True,False,collect,1/4,try,7,planned,"{""try"": ""1/4""}"
+2,0,2,True,True,pass,1,,1,satisfied,{}
+2,0,2,True,True,collect,1,try,4,planned,"{""try"": ""1""}"
+2,0,3,False,False,pass,16/25,try,5,planned,"{""try"": ""16/25""}"
+2,0,3,False,False,collect,0,try,5,planned,"{""try"": ""0""}"
+2,0,3,False,True,pass,1,,1,satisfied,{}
+2,0,3,False,True,collect,0,try,3,planned,"{""try"": ""0""}"
+2,0,3,True,False,pass,3/4,try,5,planned,"{""try"": ""3/4""}"
+2,0,3,True,False,collect,3/4,try,5,planned,"{""try"": ""3/4""}"
+2,0,3,True,True,pass,1,,1,satisfied,{}
+2,0,3,True,True,collect,1,,1,satisfied,{}
+2,1,0,False,False,pass,23/40,unlock_1,12,planned,"{""try"": ""7/16"", ""unlock_1"": ""23/40"", ""unlock_2"": ""3/20""}"
+2,1,0,False,False,collect,0,try,13,planned,"{""try"": ""0"", ""unlock_1"": ""0"", ""unlock_2"": ""0""}"
+2,1,0,False,True,pass,1,,1,satisfied,{}
+2,1,0,False,True,collect,0,try,8,planned,"{""try"": ""0"", ""unlock_1"": ""0"", ""unlock_2"": ""0""}"
+2,1,0,True,False,pass,27/40,unlock_1,11,planned,"{""try"": ""231/400"", ""unlock_1"": ""27/40"", ""unlock_2"": ""1/4""}"
+2,1,0,True,False,collect,0,try,11,planned,"{""try"": ""0"", ""unlock_1"": ""0"", ""unlock_2"": ""0""}"
+2,1,0,True,True,pass,1,,1,satisfied,{}
+2,1,0,True,True,collect,0,try,7,planned,"{""try"": ""0"", ""unlock_1"": ""0"", ""unlock_2"": ""0""}"
+2,1,1,False,False,pass,1311/1600,try,9,planned,"{""try"": ""1311/1600"", ""unlock_2"": ""2/5""}"
+2,1,1,False,False,collect,0,try,10,planned,"{""try"": ""0"", ""unlock_2"": ""0""}"
+2,1,1,False,True,pass,1,,1,satisfied,{}
+2,1,1,False,True,collect,0,try,6,planned,"{""try"": ""0"", ""unlock_2"": ""0""}"
+2,1,1,True,False,pass,1431/1600,try,8,planned,"{""try"": ""1431/1600"", ""unlock_2"": ""1/2""}"
+2,1,1,True,False,collect,27/40,try,8,planned,"{""try"": ""27/40"", ""unlock_2"": ""1/2""}"
+2,1,1,True,True,pass,1,,1,satisfied,{}
+2,1,1,True,True,collect,1,unlock_2,5,planned,"{""try"": ""1"", ""unlock_2"": ""1""}"
+2,1,2,False,False,pass,2/5,unlock_1,9,planned,"{""try"": ""111/400"", ""unlock_1"": ""2/5""}"
+2,1,2,False,False,collect,0,try,10,planned,"{""try"": ""0"", ""unlock_1"": ""0""}"
+2,1,2,False,True,pass,1,,1,satisfied,{}
+2,1,2,False,True,collect,0,try,6,planned,"{""try"": ""0"", ""unlock_1"": ""0""}"
+2,1,2,True,False,pass,1/2,unlock_1,8,planned,"{""try"": ""7/16"", ""unlock_1"": ""1/2""}"
+2,1,2,True,False,collect,1/2,unlock_1,8,planned,"{""try"": ""1/4"", ""unlock_1"": ""1/2""}"
+2,1,2,True,True,pass,1,,1,satisfied,{}
+2,1,2,True,True,collect,1,unlock_1,5,planned,"{""try"": ""1"", ""unlock_1"": ""1""}"
+2,1,3,False,False,pass,16/25,try,6,planned,"{""try"": ""16/25""}"
+2,1,3,False,False,collect,2/5,try,7,planned,"{""try"": ""2/5""}"
+2,1,3,False,True,pass,1,,1,satisfied,{}
+2,1,3,False,True,collect,1,try,4,planned,"{""try"": ""1""}"
+2,1,3,True,False,pass,3/4,try,5,planned,"{""try"": ""3/4""}"
+2,1,3,True,False,collect,3/4,try,5,planned,"{""try"": ""3/4""}"
+2,1,3,True,True,pass,1,,1,satisfied,{}
+2,1,3,True,True,collect,1,,1,satisfied,{}
+2,2,0,False,False,pass,23/40,unlock_1,15,planned,"{""support"": ""7/20"", ""try"": ""7/16"", ""unlock_1"": ""23/40"", ""unlock_2"": ""3/20""}"
+2,2,0,False,False,collect,0,support,15,planned,"{""support"": ""0"", ""try"": ""0"", ""unlock_1"": ""0"", ""unlock_2"": ""0""}"
+2,2,0,False,True,pass,1,,1,satisfied,{}
+2,2,0,False,True,collect,0,support,9,planned,"{""support"": ""0"", ""try"": ""0"", ""unlock_1"": ""0"", ""unlock_2"": ""0""}"
+2,2,0,True,False,pass,27/40,unlock_1,12,planned,"{""try"": ""231/400"", ""unlock_1"": ""27/40"", ""unlock_2"": ""1/4""}"
+2,2,0,True,False,collect,0,try,12,planned,"{""try"": ""0"", ""unlock_1"": ""0"", ""unlock_2"": ""0""}"
+2,2,0,True,True,pass,1,,1,satisfied,{}
+2,2,0,True,True,collect,1,unlock_1,7,planned,"{""try"": ""0"", ""unlock_1"": ""1"", ""unlock_2"": ""1""}"
+2,2,1,False,False,pass,1311/1600,try,11,planned,"{""support"": ""27/40"", ""try"": ""1311/1600"", ""unlock_2"": ""2/5""}"
+2,2,1,False,False,collect,0,support,11,planned,"{""support"": ""0"", ""try"": ""0"", ""unlock_2"": ""0""}"
+2,2,1,False,True,pass,1,,1,satisfied,{}
+2,2,1,False,True,collect,0,support,6,planned,"{""support"": ""0"", ""try"": ""0"", ""unlock_2"": ""0""}"
+2,2,1,True,False,pass,1431/1600,try,8,planned,"{""try"": ""1431/1600"", ""unlock_2"": ""1/2""}"
+2,2,1,True,False,collect,27/40,try,8,planned,"{""try"": ""27/40"", ""unlock_2"": ""1/2""}"
+2,2,1,True,True,pass,1,,1,satisfied,{}
+2,2,1,True,True,collect,1,unlock_2,4,planned,"{""try"": ""1"", ""unlock_2"": ""1""}"
+2,2,2,False,False,pass,2/5,unlock_1,11,planned,"{""support"": ""1/4"", ""try"": ""111/400"", ""unlock_1"": ""2/5""}"
+2,2,2,False,False,collect,0,support,11,planned,"{""support"": ""0"", ""try"": ""0"", ""unlock_1"": ""0""}"
+2,2,2,False,True,pass,1,,1,satisfied,{}
+2,2,2,False,True,collect,0,support,6,planned,"{""support"": ""0"", ""try"": ""0"", ""unlock_1"": ""0""}"
+2,2,2,True,False,pass,1/2,unlock_1,8,planned,"{""try"": ""7/16"", ""unlock_1"": ""1/2""}"
+2,2,2,True,False,collect,1/2,unlock_1,8,planned,"{""try"": ""1/4"", ""unlock_1"": ""1/2""}"
+2,2,2,True,True,pass,1,,1,satisfied,{}
+2,2,2,True,True,collect,1,unlock_1,4,planned,"{""try"": ""1"", ""unlock_1"": ""1""}"
+2,2,3,False,False,pass,16/25,try,8,planned,"{""support"": ""1/2"", ""try"": ""16/25""}"
+2,2,3,False,False,collect,1/2,support,8,planned,"{""support"": ""1/2"", ""try"": ""2/5""}"
+2,2,3,False,True,pass,1,,1,satisfied,{}
+2,2,3,False,True,collect,1,support,4,planned,"{""support"": ""1"", ""try"": ""1""}"
+2,2,3,True,False,pass,3/4,try,5,planned,"{""try"": ""3/4""}"
+2,2,3,True,False,collect,3/4,try,5,planned,"{""try"": ""3/4""}"
+2,2,3,True,True,pass,1,,1,satisfied,{}
+2,2,3,True,True,collect,1,,1,satisfied,{}
+2,3,0,False,False,pass,23/40,unlock_1,20,planned,"{""support"": ""7/20"", ""try"": ""7/16"", ""unlock_1"": ""23/40"", ""unlock_2"": ""3/20""}"
+2,3,0,False,False,collect,0,support,23,planned,"{""support"": ""0"", ""try"": ""0"", ""unlock_1"": ""0"", ""unlock_2"": ""0""}"
+2,3,0,False,True,pass,1,,1,satisfied,{}
+2,3,0,False,True,collect,0,support,10,planned,"{""support"": ""0"", ""unlock_1"": ""0"", ""unlock_2"": ""0""}"
+2,3,0,True,False,pass,27/40,unlock_1,14,planned,"{""try"": ""231/400"", ""unlock_1"": ""27/40"", ""unlock_2"": ""1/4""}"
+2,3,0,True,False,collect,0,try,16,planned,"{""try"": ""0"", ""unlock_1"": ""0"", ""unlock_2"": ""0""}"
+2,3,0,True,True,pass,1,,1,satisfied,{}
+2,3,0,True,True,collect,1,unlock_1,6,planned,"{""unlock_1"": ""1"", ""unlock_2"": ""1""}"
+2,3,1,False,False,pass,1311/1600,try,14,planned,"{""support"": ""27/40"", ""try"": ""1311/1600"", ""unlock_2"": ""2/5""}"
+2,3,1,False,False,collect,0,support,16,planned,"{""support"": ""0"", ""try"": ""0"", ""unlock_2"": ""0""}"
+2,3,1,False,True,pass,1,,1,satisfied,{}
+2,3,1,False,True,collect,1,support,6,planned,"{""support"": ""1"", ""unlock_2"": ""1""}"
+2,3,1,True,False,pass,1431/1600,try,9,planned,"{""try"": ""1431/1600"", ""unlock_2"": ""1/2""}"
+2,3,1,True,False,collect,27/40,try,10,planned,"{""try"": ""27/40"", ""unlock_2"": ""1/2""}"
+2,3,1,True,True,pass,1,,1,satisfied,{}
+2,3,1,True,True,collect,1,unlock_2,2,planned,"{""unlock_2"": ""1""}"
+2,3,2,False,False,pass,2/5,unlock_1,14,planned,"{""support"": ""1/4"", ""try"": ""111/400"", ""unlock_1"": ""2/5""}"
+2,3,2,False,False,collect,0,support,16,planned,"{""support"": ""0"", ""try"": ""0"", ""unlock_1"": ""0""}"
+2,3,2,False,True,pass,1,,1,satisfied,{}
+2,3,2,False,True,collect,1,support,6,planned,"{""support"": ""1"", ""unlock_1"": ""1""}"
+2,3,2,True,False,pass,1/2,unlock_1,9,planned,"{""try"": ""7/16"", ""unlock_1"": ""1/2""}"
+2,3,2,True,False,collect,1/2,unlock_1,10,planned,"{""try"": ""1/4"", ""unlock_1"": ""1/2""}"
+2,3,2,True,True,pass,1,,1,satisfied,{}
+2,3,2,True,True,collect,1,unlock_1,2,planned,"{""unlock_1"": ""1""}"
+2,3,3,False,False,pass,16/25,try,9,planned,"{""support"": ""1/2"", ""try"": ""16/25""}"
+2,3,3,False,False,collect,1/2,support,10,planned,"{""support"": ""1/2"", ""try"": ""2/5""}"
+2,3,3,False,True,pass,1,,1,satisfied,{}
+2,3,3,False,True,collect,1,support,2,planned,"{""support"": ""1""}"
+2,3,3,True,False,pass,3/4,try,5,planned,"{""try"": ""3/4""}"
+2,3,3,True,False,collect,3/4,try,5,planned,"{""try"": ""3/4""}"
+2,3,3,True,True,pass,1,,1,satisfied,{}
+2,3,3,True,True,collect,1,,1,satisfied,{}
+3,0,0,False,False,pass,109/160,try,14,planned,"{""try"": ""109/160""}"
+3,0,0,False,False,collect,0,try,17,planned,"{""try"": ""0""}"
+3,0,0,False,True,pass,1,,1,satisfied,{}
+3,0,0,False,True,collect,0,try,9,planned,"{""try"": ""0""}"
+3,0,0,True,False,pass,631/800,try,13,planned,"{""try"": ""631/800""}"
+3,0,0,True,False,collect,0,try,15,planned,"{""try"": ""0""}"
+3,0,0,True,True,pass,1,,1,satisfied,{}
+3,0,0,True,True,collect,0,try,8,planned,"{""try"": ""0""}"
+3,0,1,False,False,pass,59087/64000,try,11,planned,"{""try"": ""59087/64000""}"
+3,0,1,False,False,collect,0,try,13,planned,"{""try"": ""0""}"
+3,0,1,False,True,pass,1,,1,satisfied,{}
+3,0,1,False,True,collect,0,try,7,planned,"{""try"": ""0""}"
+3,0,1,True,False,pass,61803/64000,try,10,planned,"{""try"": ""61803/64000""}"
+3,0,1,True,False,collect,1431/1600,try,11,planned,"{""try"": ""1431/1600""}"
+3,0,1,True,True,pass,1,,1,satisfied,{}
+3,0,1,True,True,collect,1,try,6,planned,"{""try"": ""1""}"
+3,0,2,False,False,pass,49/100,try,11,planned,"{""try"": ""49/100""}"
+3,0,2,False,False,collect,0,try,13,planned,"{""try"": ""0""}"
+3,0,2,False,True,pass,1,,1,satisfied,{}
+3,0,2,False,True,collect,0,try,7,planned,"{""try"": ""0""}"
+3,0,2,True,False,pass,5/8,try,10,planned,"{""try"": ""5/8""}"
+3,0,2,True,False,collect,5/8,try,11,planned,"{""try"": ""5/8""}"
+3,0,2,True,True,pass,1,,1,satisfied,{}
+3,0,2,True,True,collect,1,try,6,planned,"{""try"": ""1""}"
+3,0,3,False,False,pass,98/125,try,8,planned,"{""try"": ""98/125""}"
+3,0,3,False,False,collect,16/25,try,9,planned,"{""try"": ""16/25""}"
+3,0,3,False,True,pass,1,,1,satisfied,{}
+3,0,3,False,True,collect,1,try,5,planned,"{""try"": ""1""}"
+3,0,3,True,False,pass,7/8,try,7,planned,"{""try"": ""7/8""}"
+3,0,3,True,False,collect,7/8,try,7,planned,"{""try"": ""7/8""}"
+3,0,3,True,True,pass,1,,1,satisfied,{}
+3,0,3,True,True,collect,1,,1,satisfied,{}
+3,1,0,False,False,pass,1311/1600,unlock_1,21,planned,"{""try"": ""109/160"", ""unlock_1"": ""1311/1600"", ""unlock_2"": ""111/400""}"
+3,1,0,False,False,collect,0,try,23,planned,"{""try"": ""0"", ""unlock_1"": ""0"", ""unlock_2"": ""0""}"
+3,1,0,False,True,pass,1,,1,satisfied,{}
+3,1,0,False,True,collect,0,try,12,planned,"{""try"": ""0"", ""unlock_1"": ""0"", ""unlock_2"": ""0""}"
+3,1,0,True,False,pass,1431/1600,unlock_1,18,planned,"{""try"": ""631/800"", ""unlock_1"": ""1431/1600"", ""unlock_2"": ""7/16""}"
+3,1,0,True,False,collect,27/40,unlock_1,19,planned,"{""try"": ""7/20"", ""unlock_1"": ""27/40"", ""unlock_2"": ""1/4""}"
+3,1,0,True,True,pass,1,,1,satisfied,{}
+3,1,0,True,True,collect,1,try,10,planned,"{""try"": ""1"", ""unlock_1"": ""1"", ""unlock_2"": ""1""}"
+3,1,1,False,False,pass,59087/64000,try,15,planned,"{""try"": ""59087/64000"", ""unlock_2"": ""16/25""}"
+3,1,1,False,False,collect,0,try,16,planned,"{""try"": ""0"", ""unlock_2"": ""0""}"
+3,1,1,False,True,pass,1,,1,satisfied,{}
+3,1,1,False,True,collect,0,try,8,planned,"{""try"": ""0"", ""unlock_2"": ""0""}"
+3,1,1,True,False,pass,61803/64000,try,12,planned,"{""try"": ""61803/64000"", ""unlock_2"": ""3/4""}"
+3,1,1,True,False,collect,1431/1600,try,12,planned,"{""try"": ""1431/1600"", ""unlock_2"": ""3/4""}"
+3,1,1,True,True,pass,1,,1,satisfied,{}
+3,1,1,True,True,collect,1,unlock_2,6,planned,"{""try"": ""1"", ""unlock_2"": ""1""}"
+3,1,2,False,False,pass,16/25,unlock_1,15,planned,"{""try"": ""49/100"", ""unlock_1"": ""16/25""}"
+3,1,2,False,False,collect,0,try,16,planned,"{""try"": ""0"", ""unlock_1"": ""0""}"
+3,1,2,False,True,pass,1,,1,satisfied,{}
+3,1,2,False,True,collect,0,try,8,planned,"{""try"": ""0"", ""unlock_1"": ""0""}"
+3,1,2,True,False,pass,3/4,unlock_1,12,planned,"{""try"": ""5/8"", ""unlock_1"": ""3/4""}"
+3,1,2,True,False,collect,3/4,unlock_1,12,planned,"{""try"": ""5/8"", ""unlock_1"": ""3/4""}"
+3,1,2,True,True,pass,1,,1,satisfied,{}
+3,1,2,True,True,collect,1,unlock_1,6,planned,"{""try"": ""1"", ""unlock_1"": ""1""}"
+3,1,3,False,False,pass,98/125,try,10,planned,"{""try"": ""98/125""}"
+3,1,3,False,False,collect,7/10,try,11,planned,"{""try"": ""7/10""}"
+3,1,3,False,True,pass,1,,1,satisfied,{}
+3,1,3,False,True,collect,1,try,5,planned,"{""try"": ""1""}"
+3,1,3,True,False,pass,7/8,try,7,planned,"{""try"": ""7/8""}"
+3,1,3,True,False,collect,7/8,try,7,planned,"{""try"": ""7/8""}"
+3,1,3,True,True,pass,1,,1,satisfied,{}
+3,1,3,True,True,collect,1,,1,satisfied,{}
+3,2,0,False,False,pass,1311/1600,unlock_1,30,planned,"{""support"": ""231/400"", ""try"": ""109/160"", ""unlock_1"": ""1311/1600"", ""unlock_2"": ""2/5""}"
+3,2,0,False,False,collect,0,support,35,planned,"{""support"": ""0"", ""try"": ""0"", ""unlock_1"": ""0"", ""unlock_2"": ""0""}"
+3,2,0,False,True,pass,1,,1,satisfied,{}
+3,2,0,False,True,collect,0,support,15,planned,"{""support"": ""0"", ""try"": ""0"", ""unlock_1"": ""0"", ""unlock_2"": ""0""}"
+3,2,0,True,False,pass,1431/1600,unlock_1,22,planned,"{""try"": ""631/800"", ""unlock_1"": ""1431/1600"", ""unlock_2"": ""1/2""}"
+3,2,0,True,False,collect,27/40,unlock_1,24,planned,"{""try"": ""7/20"", ""unlock_1"": ""27/40"", ""unlock_2"": ""1/2""}"
+3,2,0,True,True,pass,1,,1,satisfied,{}
+3,2,0,True,True,collect,1,unlock_1,10,planned,"{""try"": ""1"", ""unlock_1"": ""1"", ""unlock_2"": ""1""}"
+3,2,1,False,False,pass,59087/64000,try,20,planned,"{""support"": ""1431/1600"", ""try"": ""59087/64000"", ""unlock_2"": ""16/25""}"
+3,2,1,False,False,collect,27/40,support,23,planned,"{""support"": ""27/40"", ""try"": ""23/40"", ""unlock_2"": ""2/5""}"
+3,2,1,False,True,pass,1,,1,satisfied,{}
+3,2,1,False,True,collect,1,support,9,planned,"{""support"": ""1"", ""try"": ""1"", ""unlock_2"": ""1""}"
+3,2,1,True,False,pass,61803/64000,try,13,planned,"{""try"": ""61803/64000"", ""unlock_2"": ""3/4""}"
+3,2,1,True,False,collect,1431/1600,try,14,planned,"{""try"": ""1431/1600"", ""unlock_2"": ""3/4""}"
+3,2,1,True,True,pass,1,,1,satisfied,{}
+3,2,1,True,True,collect,1,unlock_2,4,planned,"{""try"": ""1"", ""unlock_2"": ""1""}"
+3,2,2,False,False,pass,16/25,unlock_1,20,planned,"{""support"": ""7/16"", ""try"": ""49/100"", ""unlock_1"": ""16/25""}"
+3,2,2,False,False,collect,2/5,unlock_1,23,planned,"{""support"": ""1/4"", ""try"": ""3/20"", ""unlock_1"": ""2/5""}"
+3,2,2,False,True,pass,1,,1,satisfied,{}
+3,2,2,False,True,collect,1,support,9,planned,"{""support"": ""1"", ""try"": ""1"", ""unlock_1"": ""1""}"
+3,2,2,True,False,pass,3/4,unlock_1,13,planned,"{""try"": ""5/8"", ""unlock_1"": ""3/4""}"
+3,2,2,True,False,collect,3/4,unlock_1,14,planned,"{""try"": ""5/8"", ""unlock_1"": ""3/4""}"
+3,2,2,True,True,pass,1,,1,satisfied,{}
+3,2,2,True,True,collect,1,unlock_1,4,planned,"{""try"": ""1"", ""unlock_1"": ""1""}"
+3,2,3,False,False,pass,98/125,try,13,planned,"{""support"": ""3/4"", ""try"": ""98/125""}"
+3,2,3,False,False,collect,3/4,support,14,planned,"{""support"": ""3/4"", ""try"": ""7/10""}"
+3,2,3,False,True,pass,1,,1,satisfied,{}
+3,2,3,False,True,collect,1,support,4,planned,"{""support"": ""1"", ""try"": ""1""}"
+3,2,3,True,False,pass,7/8,try,7,planned,"{""try"": ""7/8""}"
+3,2,3,True,False,collect,7/8,try,7,planned,"{""try"": ""7/8""}"
+3,2,3,True,True,pass,1,,1,satisfied,{}
+3,2,3,True,True,collect,1,,1,satisfied,{}
+3,3,0,False,False,pass,1311/1600,unlock_1,42,planned,"{""support"": ""27/40"", ""try"": ""109/160"", ""unlock_1"": ""1311/1600"", ""unlock_2"": ""2/5""}"
+3,3,0,False,False,collect,0,support,51,planned,"{""support"": ""0"", ""try"": ""0"", ""unlock_1"": ""0"", ""unlock_2"": ""0""}"
+3,3,0,False,True,pass,1,,1,satisfied,{}
+3,3,0,False,True,collect,0,support,14,planned,"{""support"": ""0"", ""unlock_1"": ""0"", ""unlock_2"": ""0""}"
+3,3,0,True,False,pass,1431/1600,unlock_1,25,planned,"{""try"": ""631/800"", ""unlock_1"": ""1431/1600"", ""unlock_2"": ""1/2""}"
+3,3,0,True,False,collect,27/40,unlock_1,30,planned,"{""try"": ""7/20"", ""unlock_1"": ""27/40"", ""unlock_2"": ""1/2""}"
+3,3,0,True,True,pass,1,,1,satisfied,{}
+3,3,0,True,True,collect,1,unlock_1,7,planned,"{""unlock_1"": ""1"", ""unlock_2"": ""1""}"
+3,3,1,False,False,pass,59087/64000,try,27,planned,"{""support"": ""1431/1600"", ""try"": ""59087/64000"", ""unlock_2"": ""16/25""}"
+3,3,1,False,False,collect,27/40,support,32,planned,"{""support"": ""27/40"", ""try"": ""23/40"", ""unlock_2"": ""1/2""}"
+3,3,1,False,True,pass,1,,1,satisfied,{}
+3,3,1,False,True,collect,1,support,8,planned,"{""support"": ""1"", ""unlock_2"": ""1""}"
+3,3,1,True,False,pass,61803/64000,try,14,planned,"{""try"": ""61803/64000"", ""unlock_2"": ""3/4""}"
+3,3,1,True,False,collect,1431/1600,try,16,planned,"{""try"": ""1431/1600"", ""unlock_2"": ""3/4""}"
+3,3,1,True,True,pass,1,,1,satisfied,{}
+3,3,1,True,True,collect,1,unlock_2,2,planned,"{""unlock_2"": ""1""}"
+3,3,2,False,False,pass,16/25,unlock_1,27,planned,"{""support"": ""1/2"", ""try"": ""49/100"", ""unlock_1"": ""16/25""}"
+3,3,2,False,False,collect,1/2,support,32,planned,"{""support"": ""1/2"", ""try"": ""3/20"", ""unlock_1"": ""1/2""}"
+3,3,2,False,True,pass,1,,1,satisfied,{}
+3,3,2,False,True,collect,1,support,8,planned,"{""support"": ""1"", ""unlock_1"": ""1""}"
+3,3,2,True,False,pass,3/4,unlock_1,14,planned,"{""try"": ""5/8"", ""unlock_1"": ""3/4""}"
+3,3,2,True,False,collect,3/4,unlock_1,16,planned,"{""try"": ""5/8"", ""unlock_1"": ""3/4""}"
+3,3,2,True,True,pass,1,,1,satisfied,{}
+3,3,2,True,True,collect,1,unlock_1,2,planned,"{""unlock_1"": ""1""}"
+3,3,3,False,False,pass,98/125,try,16,planned,"{""support"": ""3/4"", ""try"": ""98/125""}"
+3,3,3,False,False,collect,3/4,support,18,planned,"{""support"": ""3/4"", ""try"": ""7/10""}"
+3,3,3,False,True,pass,1,,1,satisfied,{}
+3,3,3,False,True,collect,1,support,2,planned,"{""support"": ""1""}"
+3,3,3,True,False,pass,7/8,try,7,planned,"{""try"": ""7/8""}"
+3,3,3,True,False,collect,7/8,try,7,planned,"{""try"": ""7/8""}"
+3,3,3,True,True,pass,1,,1,satisfied,{}
+3,3,3,True,True,collect,1,,1,satisfied,{}
+4,0,0,False,False,pass,5533/6400,try,23,planned,"{""try"": ""5533/6400""}"
+4,0,0,False,False,collect,0,try,27,planned,"{""try"": ""0""}"
+4,0,0,False,True,pass,1,,1,satisfied,{}
+4,0,0,False,True,collect,0,try,13,planned,"{""try"": ""0""}"
+4,0,0,True,False,pass,29803/32000,try,20,planned,"{""try"": ""29803/32000""}"
+4,0,0,True,False,collect,631/800,try,23,planned,"{""try"": ""631/800""}"
+4,0,0,True,True,pass,1,,1,satisfied,{}
+4,0,0,True,True,collect,1,try,11,planned,"{""try"": ""1""}"
+4,0,1,False,False,pass,2476479/2560000,try,17,planned,"{""try"": ""2476479/2560000""}"
+4,0,1,False,False,collect,0,try,19,planned,"{""try"": ""0""}"
+4,0,1,False,True,pass,1,,1,satisfied,{}
+4,0,1,False,True,collect,0,try,9,planned,"{""try"": ""0""}"
+4,0,1,True,False,pass,2531439/2560000,try,14,planned,"{""try"": ""2531439/2560000""}"
+4,0,1,True,False,collect,61803/64000,try,15,planned,"{""try"": ""61803/64000""}"
+4,0,1,True,True,pass,1,,1,satisfied,{}
+4,0,1,True,True,collect,1,try,7,planned,"{""try"": ""1""}"
+4,0,2,False,False,pass,347/500,try,17,planned,"{""try"": ""347/500""}"
+4,0,2,False,False,collect,0,try,19,planned,"{""try"": ""0""}"
+4,0,2,False,True,pass,1,,1,satisfied,{}
+4,0,2,False,True,collect,0,try,9,planned,"{""try"": ""0""}"
+4,0,2,True,False,pass,13/16,try,14,planned,"{""try"": ""13/16""}"
+4,0,2,True,False,collect,13/16,try,15,planned,"{""try"": ""13/16""}"
+4,0,2,True,True,pass,1,,1,satisfied,{}
+4,0,2,True,True,collect,1,try,7,planned,"{""try"": ""1""}"
+4,0,3,False,False,pass,544/625,try,12,planned,"{""try"": ""544/625""}"
+4,0,3,False,False,collect,41/50,try,13,planned,"{""try"": ""41/50""}"
+4,0,3,False,True,pass,1,,1,satisfied,{}
+4,0,3,False,True,collect,1,try,6,planned,"{""try"": ""1""}"
+4,0,3,True,False,pass,15/16,try,9,planned,"{""try"": ""15/16""}"
+4,0,3,True,False,collect,15/16,try,9,planned,"{""try"": ""15/16""}"
+4,0,3,True,True,pass,1,,1,satisfied,{}
+4,0,3,True,True,collect,1,,1,satisfied,{}
+4,1,0,False,False,pass,59087/64000,unlock_1,36,planned,"{""try"": ""5533/6400"", ""unlock_1"": ""59087/64000"", ""unlock_2"": ""49/100""}"
+4,1,0,False,False,collect,0,try,43,planned,"{""try"": ""0"", ""unlock_1"": ""0"", ""unlock_2"": ""0""}"
+4,1,0,False,True,pass,1,,1,satisfied,{}
+4,1,0,False,True,collect,0,try,18,planned,"{""try"": ""0"", ""unlock_1"": ""0"", ""unlock_2"": ""0""}"
+4,1,0,True,False,pass,61803/64000,unlock_1,28,planned,"{""try"": ""29803/32000"", ""unlock_1"": ""61803/64000"", ""unlock_2"": ""5/8""}"
+4,1,0,True,False,collect,1431/1600,unlock_1,31,planned,"{""try"": ""631/800"", ""unlock_1"": ""1431/1600"", ""unlock_2"": ""5/8""}"
+4,1,0,True,True,pass,1,,1,satisfied,{}
+4,1,0,True,True,collect,1,try,13,planned,"{""try"": ""1"", ""unlock_1"": ""1"", ""unlock_2"": ""1""}"
+4,1,1,False,False,pass,2476479/2560000,try,24,planned,"{""try"": ""2476479/2560000"", ""unlock_2"": ""98/125""}"
+4,1,1,False,False,collect,1379/1600,try,28,planned,"{""try"": ""1379/1600"", ""unlock_2"": ""16/25""}"
+4,1,1,False,True,pass,1,,1,satisfied,{}
+4,1,1,False,True,collect,1,try,11,planned,"{""try"": ""1"", ""unlock_2"": ""1""}"
+4,1,1,True,False,pass,2531439/2560000,try,17,planned,"{""try"": ""2531439/2560000"", ""unlock_2"": ""7/8""}"
+4,1,1,True,False,collect,61803/64000,try,18,planned,"{""try"": ""61803/64000"", ""unlock_2"": ""7/8""}"
+4,1,1,True,True,pass,1,,1,satisfied,{}
+4,1,1,True,True,collect,1,unlock_2,6,planned,"{""try"": ""1"", ""unlock_2"": ""1""}"
+4,1,2,False,False,pass,98/125,unlock_1,24,planned,"{""try"": ""347/500"", ""unlock_1"": ""98/125""}"
+4,1,2,False,False,collect,16/25,unlock_1,28,planned,"{""try"": ""49/100"", ""unlock_1"": ""16/25""}"
+4,1,2,False,True,pass,1,,1,satisfied,{}
+4,1,2,False,True,collect,1,try,11,planned,"{""try"": ""1"", ""unlock_1"": ""1""}"
+4,1,2,True,False,pass,7/8,unlock_1,17,planned,"{""try"": ""13/16"", ""unlock_1"": ""7/8""}"
+4,1,2,True,False,collect,7/8,unlock_1,18,planned,"{""try"": ""13/16"", ""unlock_1"": ""7/8""}"
+4,1,2,True,True,pass,1,,1,satisfied,{}
+4,1,2,True,True,collect,1,unlock_1,6,planned,"{""try"": ""1"", ""unlock_1"": ""1""}"
+4,1,3,False,False,pass,544/625,try,15,planned,"{""try"": ""544/625""}"
+4,1,3,False,False,collect,17/20,try,17,planned,"{""try"": ""17/20""}"
+4,1,3,False,True,pass,1,,1,satisfied,{}
+4,1,3,False,True,collect,1,try,5,planned,"{""try"": ""1""}"
+4,1,3,True,False,pass,15/16,try,9,planned,"{""try"": ""15/16""}"
+4,1,3,True,False,collect,15/16,try,9,planned,"{""try"": ""15/16""}"
+4,1,3,True,True,pass,1,,1,satisfied,{}
+4,1,3,True,True,collect,1,,1,satisfied,{}
+4,2,0,False,False,pass,59087/64000,unlock_1,52,planned,"{""support"": ""631/800"", ""try"": ""5533/6400"", ""unlock_1"": ""59087/64000"", ""unlock_2"": ""16/25""}"
+4,2,0,False,False,collect,0,support,63,planned,"{""support"": ""0"", ""try"": ""0"", ""unlock_1"": ""0"", ""unlock_2"": ""0""}"
+4,2,0,False,True,pass,1,,1,satisfied,{}
+4,2,0,False,True,collect,0,support,19,planned,"{""support"": ""0"", ""try"": ""0"", ""unlock_1"": ""0"", ""unlock_2"": ""0""}"
+4,2,0,True,False,pass,61803/64000,unlock_1,33,planned,"{""try"": ""29803/32000"", ""unlock_1"": ""61803/64000"", ""unlock_2"": ""3/4""}"
+4,2,0,True,False,collect,1431/1600,unlock_1,38,planned,"{""try"": ""631/800"", ""unlock_1"": ""1431/1600"", ""unlock_2"": ""3/4""}"
+4,2,0,True,True,pass,1,,1,satisfied,{}
+4,2,0,True,True,collect,1,unlock_1,11,planned,"{""try"": ""1"", ""unlock_1"": ""1"", ""unlock_2"": ""1""}"
+4,2,1,False,False,pass,2476479/2560000,try,33,planned,"{""support"": ""61803/64000"", ""try"": ""2476479/2560000"", ""unlock_2"": ""98/125""}"
+4,2,1,False,False,collect,1431/1600,support,39,planned,"{""support"": ""1431/1600"", ""try"": ""1379/1600"", ""unlock_2"": ""7/10""}"
+4,2,1,False,True,pass,1,,1,satisfied,{}
+4,2,1,False,True,collect,1,support,11,planned,"{""support"": ""1"", ""try"": ""1"", ""unlock_2"": ""1""}"
+4,2,1,True,False,pass,2531439/2560000,try,18,planned,"{""try"": ""2531439/2560000"", ""unlock_2"": ""7/8""}"
+4,2,1,True,False,collect,61803/64000,try,20,planned,"{""try"": ""61803/64000"", ""unlock_2"": ""7/8""}"
+4,2,1,True,True,pass,1,,1,satisfied,{}
+4,2,1,True,True,collect,1,unlock_2,4,planned,"{""try"": ""1"", ""unlock_2"": ""1""}"
+4,2,2,False,False,pass,98/125,unlock_1,33,planned,"{""support"": ""5/8"", ""try"": ""347/500"", ""unlock_1"": ""98/125""}"
+4,2,2,False,False,collect,7/10,unlock_1,39,planned,"{""support"": ""5/8"", ""try"": ""23/40"", ""unlock_1"": ""7/10""}"
+4,2,2,False,True,pass,1,,1,satisfied,{}
+4,2,2,False,True,collect,1,support,11,planned,"{""support"": ""1"", ""try"": ""1"", ""unlock_1"": ""1""}"
+4,2,2,True,False,pass,7/8,unlock_1,18,planned,"{""try"": ""13/16"", ""unlock_1"": ""7/8""}"
+4,2,2,True,False,collect,7/8,unlock_1,20,planned,"{""try"": ""13/16"", ""unlock_1"": ""7/8""}"
+4,2,2,True,True,pass,1,,1,satisfied,{}
+4,2,2,True,True,collect,1,unlock_1,4,planned,"{""try"": ""1"", ""unlock_1"": ""1""}"
+4,2,3,False,False,pass,7/8,support,20,planned,"{""support"": ""7/8"", ""try"": ""544/625""}"
+4,2,3,False,False,collect,7/8,support,22,planned,"{""support"": ""7/8"", ""try"": ""17/20""}"
+4,2,3,False,True,pass,1,,1,satisfied,{}
+4,2,3,False,True,collect,1,support,4,planned,"{""support"": ""1"", ""try"": ""1""}"
+4,2,3,True,False,pass,15/16,try,9,planned,"{""try"": ""15/16""}"
+4,2,3,True,False,collect,15/16,try,9,planned,"{""try"": ""15/16""}"
+4,2,3,True,True,pass,1,,1,satisfied,{}
+4,2,3,True,True,collect,1,,1,satisfied,{}
+4,3,0,False,False,pass,59087/64000,unlock_1,71,planned,"{""support"": ""1431/1600"", ""try"": ""5533/6400"", ""unlock_1"": ""59087/64000"", ""unlock_2"": ""16/25""}"
+4,3,0,False,False,collect,27/40,support,87,planned,"{""support"": ""27/40"", ""try"": ""0"", ""unlock_1"": ""27/40"", ""unlock_2"": ""2/5""}"
+4,3,0,False,True,pass,1,,1,satisfied,{}
+4,3,0,False,True,collect,1,support,18,planned,"{""support"": ""1"", ""unlock_1"": ""1"", ""unlock_2"": ""1""}"
+4,3,0,True,False,pass,61803/64000,unlock_1,38,planned,"{""try"": ""29803/32000"", ""unlock_1"": ""61803/64000"", ""unlock_2"": ""3/4""}"
+4,3,0,True,False,collect,1431/1600,unlock_1,46,planned,"{""try"": ""631/800"", ""unlock_1"": ""1431/1600"", ""unlock_2"": ""3/4""}"
+4,3,0,True,True,pass,1,,1,satisfied,{}
+4,3,0,True,True,collect,1,unlock_1,7,planned,"{""unlock_1"": ""1"", ""unlock_2"": ""1""}"
+4,3,1,False,False,pass,2476479/2560000,try,42,planned,"{""support"": ""61803/64000"", ""try"": ""2476479/2560000"", ""unlock_2"": ""98/125""}"
+4,3,1,False,False,collect,1431/1600,support,50,planned,"{""support"": ""1431/1600"", ""try"": ""1379/1600"", ""unlock_2"": ""3/4""}"
+4,3,1,False,True,pass,1,,1,satisfied,{}
+4,3,1,False,True,collect,1,support,9,planned,"{""support"": ""1"", ""unlock_2"": ""1""}"
+4,3,1,True,False,pass,2531439/2560000,try,19,planned,"{""try"": ""2531439/2560000"", ""unlock_2"": ""7/8""}"
+4,3,1,True,False,collect,61803/64000,try,22,planned,"{""try"": ""61803/64000"", ""unlock_2"": ""7/8""}"
+4,3,1,True,True,pass,1,,1,satisfied,{}
+4,3,1,True,True,collect,1,unlock_2,2,planned,"{""unlock_2"": ""1""}"
+4,3,2,False,False,pass,98/125,unlock_1,42,planned,"{""support"": ""3/4"", ""try"": ""347/500"", ""unlock_1"": ""98/125""}"
+4,3,2,False,False,collect,3/4,support,50,planned,"{""support"": ""3/4"", ""try"": ""23/40"", ""unlock_1"": ""3/4""}"
+4,3,2,False,True,pass,1,,1,satisfied,{}
+4,3,2,False,True,collect,1,support,9,planned,"{""support"": ""1"", ""unlock_1"": ""1""}"
+4,3,2,True,False,pass,7/8,unlock_1,19,planned,"{""try"": ""13/16"", ""unlock_1"": ""7/8""}"
+4,3,2,True,False,collect,7/8,unlock_1,22,planned,"{""try"": ""13/16"", ""unlock_1"": ""7/8""}"
+4,3,2,True,True,pass,1,,1,satisfied,{}
+4,3,2,True,True,collect,1,unlock_1,2,planned,"{""unlock_1"": ""1""}"
+4,3,3,False,False,pass,7/8,support,23,planned,"{""support"": ""7/8"", ""try"": ""544/625""}"
+4,3,3,False,False,collect,7/8,support,26,planned,"{""support"": ""7/8"", ""try"": ""17/20""}"
+4,3,3,False,True,pass,1,,1,satisfied,{}
+4,3,3,False,True,collect,1,support,2,planned,"{""support"": ""1""}"
+4,3,3,True,False,pass,15/16,try,9,planned,"{""try"": ""15/16""}"
+4,3,3,True,False,collect,15/16,try,9,planned,"{""try"": ""15/16""}"
+4,3,3,True,True,pass,1,,1,satisfied,{}
+4,3,3,True,True,collect,1,,1,satisfied,{}
+5,0,0,False,False,pass,241261/256000,try,38,planned,"{""try"": ""241261/256000""}"
+5,0,0,False,False,collect,0,try,47,planned,"{""try"": ""0""}"
+5,0,0,False,True,pass,1,,1,satisfied,{}
+5,0,0,False,True,collect,0,try,19,planned,"{""try"": ""0""}"
+5,0,0,True,False,pass,1251439/1280000,try,30,planned,"{""try"": ""1251439/1280000""}"
+5,0,0,True,False,collect,29803/32000,try,35,planned,"{""try"": ""29803/32000""}"
+5,0,0,True,True,pass,1,,1,satisfied,{}
+5,0,0,True,True,collect,1,try,14,planned,"{""try"": ""1""}"
+5,0,1,False,False,pass,100980143/102400000,try,26,planned,"{""try"": ""100980143/102400000""}"
+5,0,1,False,False,collect,60243/64000,try,31,planned,"{""try"": ""60243/64000""}"
+5,0,1,False,True,pass,1,,1,satisfied,{}
+5,0,1,False,True,collect,1,try,12,planned,"{""try"": ""1""}"
+5,0,1,True,False,pass,102028707/102400000,try,19,planned,"{""try"": ""102028707/102400000""}"
+5,0,1,True,False,collect,2531439/2560000,try,21,planned,"{""try"": ""2531439/2560000""}"
+5,0,1,True,True,pass,1,,1,satisfied,{}
+5,0,1,True,True,collect,1,try,7,planned,"{""try"": ""1""}"
+5,0,2,False,False,pass,2041/2500,try,26,planned,"{""try"": ""2041/2500""}"
+5,0,2,False,False,collect,347/500,try,31,planned,"{""try"": ""347/500""}"
+5,0,2,False,True,pass,1,,1,satisfied,{}
+5,0,2,False,True,collect,1,try,12,planned,"{""try"": ""1""}"
+5,0,2,True,False,pass,29/32,try,19,planned,"{""try"": ""29/32""}"
+5,0,2,True,False,collect,29/32,try,21,planned,"{""try"": ""29/32""}"
+5,0,2,True,True,pass,1,,1,satisfied,{}
+5,0,2,True,True,collect,1,try,7,planned,"{""try"": ""1""}"
+5,0,3,False,False,pass,2882/3125,try,17,planned,"{""try"": ""2882/3125""}"
+5,0,3,False,False,collect,91/100,try,19,planned,"{""try"": ""91/100""}"
+5,0,3,False,True,pass,1,,1,satisfied,{}
+5,0,3,False,True,collect,1,try,6,planned,"{""try"": ""1""}"
+5,0,3,True,False,pass,31/32,try,11,planned,"{""try"": ""31/32""}"
+5,0,3,True,False,collect,31/32,try,11,planned,"{""try"": ""31/32""}"
+5,0,3,True,True,pass,1,,1,satisfied,{}
+5,0,3,True,True,collect,1,,1,satisfied,{}
+5,1,0,False,False,pass,2476479/2560000,unlock_1,58,planned,"{""try"": ""241261/256000"", ""unlock_1"": ""2476479/2560000"", ""unlock_2"": ""347/500""}"
+5,1,0,False,False,collect,0,try,71,planned,"{""try"": ""0"", ""unlock_1"": ""0"", ""unlock_2"": ""0""}"
+5,1,0,False,True,pass,1,,1,satisfied,{}
+5,1,0,False,True,collect,0,try,22,planned,"{""try"": ""0"", ""unlock_1"": ""0"", ""unlock_2"": ""0""}"
+5,1,0,True,False,pass,2531439/2560000,unlock_1,39,planned,"{""try"": ""1251439/1280000"", ""unlock_1"": ""2531439/2560000"", ""unlock_2"": ""13/16""}"
+5,1,0,True,False,collect,61803/64000,unlock_1,45,planned,"{""try"": ""29803/32000"", ""unlock_1"": ""61803/64000"", ""unlock_2"": ""13/16""}"
+5,1,0,True,True,pass,1,,1,satisfied,{}
+5,1,0,True,True,collect,1,try,14,planned,"{""try"": ""1"", ""unlock_1"": ""1"", ""unlock_2"": ""1""}"
+5,1,1,False,False,pass,100980143/102400000,try,37,planned,"{""try"": ""100980143/102400000"", ""unlock_2"": ""544/625""}"
+5,1,1,False,False,collect,61127/64000,try,44,planned,"{""try"": ""61127/64000"", ""unlock_2"": ""41/50""}"
+5,1,1,False,True,pass,1,,1,satisfied,{}
+5,1,1,False,True,collect,1,try,13,planned,"{""try"": ""1"", ""unlock_2"": ""1""}"
+5,1,1,True,False,pass,102028707/102400000,try,22,planned,"{""try"": ""102028707/102400000"", ""unlock_2"": ""15/16""}"
+5,1,1,True,False,collect,2531439/2560000,try,24,planned,"{""try"": ""2531439/2560000"", ""unlock_2"": ""15/16""}"
+5,1,1,True,True,pass,1,,1,satisfied,{}
+5,1,1,True,True,collect,1,unlock_2,6,planned,"{""try"": ""1"", ""unlock_2"": ""1""}"
+5,1,2,False,False,pass,544/625,unlock_1,37,planned,"{""try"": ""2041/2500"", ""unlock_1"": ""544/625""}"
+5,1,2,False,False,collect,41/50,unlock_1,44,planned,"{""try"": ""149/200"", ""unlock_1"": ""41/50""}"
+5,1,2,False,True,pass,1,,1,satisfied,{}
+5,1,2,False,True,collect,1,try,13,planned,"{""try"": ""1"", ""unlock_1"": ""1""}"
+5,1,2,True,False,pass,15/16,unlock_1,22,planned,"{""try"": ""29/32"", ""unlock_1"": ""15/16""}"
+5,1,2,True,False,collect,15/16,unlock_1,24,planned,"{""try"": ""29/32"", ""unlock_1"": ""15/16""}"
+5,1,2,True,True,pass,1,,1,satisfied,{}
+5,1,2,True,True,collect,1,unlock_1,6,planned,"{""try"": ""1"", ""unlock_1"": ""1""}"
+5,1,3,False,False,pass,37/40,try,22,planned,"{""try"": ""37/40""}"
+5,1,3,False,False,collect,37/40,try,25,planned,"{""try"": ""37/40""}"
+5,1,3,False,True,pass,1,,1,satisfied,{}
+5,1,3,False,True,collect,1,try,5,planned,"{""try"": ""1""}"
+5,1,3,True,False,pass,31/32,try,11,planned,"{""try"": ""31/32""}"
+5,1,3,True,False,collect,31/32,try,11,planned,"{""try"": ""31/32""}"
+5,1,3,True,True,pass,1,,1,satisfied,{}
+5,1,3,True,True,collect,1,,1,satisfied,{}
+5,2,0,False,False,pass,2476479/2560000,unlock_1,81,planned,"{""support"": ""29803/32000"", ""try"": ""241261/256000"", ""unlock_1"": ""2476479/2560000"", ""unlock_2"": ""98/125""}"
+5,2,0,False,False,collect,1379/1600,unlock_1,99,planned,"{""support"": ""631/800"", ""try"": ""121/160"", ""unlock_1"": ""1379/1600"", ""unlock_2"": ""16/25""}"
+5,2,0,False,True,pass,1,,1,satisfied,{}
+5,2,0,False,True,collect,1,support,23,planned,"{""support"": ""1"", ""try"": ""1"", ""unlock_1"": ""1"", ""unlock_2"": ""1""}"
+5,2,0,True,False,pass,2531439/2560000,unlock_1,46,planned,"{""try"": ""1251439/1280000"", ""unlock_1"": ""2531439/2560000"", ""unlock_2"": ""7/8""}"
+5,2,0,True,False,collect,61803/64000,unlock_1,54,planned,"{""try"": ""29803/32000"", ""unlock_1"": ""61803/64000"", ""unlock_2"": ""7/8""}"
+5,2,0,True,True,pass,1,,1,satisfied,{}
+5,2,0,True,True,collect,1,unlock_1,11,planned,"{""try"": ""1"", ""unlock_1"": ""1"", ""unlock_2"": ""1""}"
+5,2,1,False,False,pass,2531439/2560000,support,48,planned,"{""support"": ""2531439/2560000"", ""try"": ""100980143/102400000"", ""unlock_2"": ""544/625""}"
+5,2,1,False,False,collect,61803/64000,support,57,planned,"{""support"": ""61803/64000"", ""try"": ""61127/64000"", ""unlock_2"": ""17/20""}"
+5,2,1,False,True,pass,1,,1,satisfied,{}
+5,2,1,False,True,collect,1,support,12,planned,"{""support"": ""1"", ""try"": ""1"", ""unlock_2"": ""1""}"
+5,2,1,True,False,pass,102028707/102400000,try,23,planned,"{""try"": ""102028707/102400000"", ""unlock_2"": ""15/16""}"
+5,2,1,True,False,collect,2531439/2560000,try,26,planned,"{""try"": ""2531439/2560000"", ""unlock_2"": ""15/16""}"
+5,2,1,True,True,pass,1,,1,satisfied,{}
+5,2,1,True,True,collect,1,unlock_2,4,planned,"{""try"": ""1"", ""unlock_2"": ""1""}"
+5,2,2,False,False,pass,544/625,unlock_1,48,planned,"{""support"": ""13/16"", ""try"": ""2041/2500"", ""unlock_1"": ""544/625""}"
+5,2,2,False,False,collect,17/20,unlock_1,57,planned,"{""support"": ""13/16"", ""try"": ""63/80"", ""unlock_1"": ""17/20""}"
+5,2,2,False,True,pass,1,,1,satisfied,{}
+5,2,2,False,True,collect,1,support,12,planned,"{""support"": ""1"", ""try"": ""1"", ""unlock_1"": ""1""}"
+5,2,2,True,False,pass,15/16,unlock_1,23,planned,"{""try"": ""29/32"", ""unlock_1"": ""15/16""}"
+5,2,2,True,False,collect,15/16,unlock_1,26,planned,"{""try"": ""29/32"", ""unlock_1"": ""15/16""}"
+5,2,2,True,True,pass,1,,1,satisfied,{}
+5,2,2,True,True,collect,1,unlock_1,4,planned,"{""try"": ""1"", ""unlock_1"": ""1""}"
+5,2,3,False,False,pass,15/16,support,27,planned,"{""support"": ""15/16"", ""try"": ""37/40""}"
+5,2,3,False,False,collect,15/16,support,30,planned,"{""support"": ""15/16"", ""try"": ""37/40""}"
+5,2,3,False,True,pass,1,,1,satisfied,{}
+5,2,3,False,True,collect,1,support,4,planned,"{""support"": ""1"", ""try"": ""1""}"
+5,2,3,True,False,pass,31/32,try,11,planned,"{""try"": ""31/32""}"
+5,2,3,True,False,collect,31/32,try,11,planned,"{""try"": ""31/32""}"
+5,2,3,True,True,pass,1,,1,satisfied,{}
+5,2,3,True,True,collect,1,,1,satisfied,{}
+5,3,0,False,False,pass,2476479/2560000,unlock_1,106,planned,"{""support"": ""61803/64000"", ""try"": ""241261/256000"", ""unlock_1"": ""2476479/2560000"", ""unlock_2"": ""98/125""}"
+5,3,0,False,False,collect,1431/1600,support,129,planned,"{""support"": ""1431/1600"", ""try"": ""121/160"", ""unlock_1"": ""1431/1600"", ""unlock_2"": ""7/10""}"
+5,3,0,False,True,pass,1,,1,satisfied,{}
+5,3,0,False,True,collect,1,support,21,planned,"{""support"": ""1"", ""unlock_1"": ""1"", ""unlock_2"": ""1""}"
+5,3,0,True,False,pass,2531439/2560000,unlock_1,51,planned,"{""try"": ""1251439/1280000"", ""unlock_1"": ""2531439/2560000"", ""unlock_2"": ""7/8""}"
+5,3,0,True,False,collect,61803/64000,unlock_1,62,planned,"{""try"": ""29803/32000"", ""unlock_1"": ""61803/64000"", ""unlock_2"": ""7/8""}"
+5,3,0,True,True,pass,1,,1,satisfied,{}
+5,3,0,True,True,collect,1,unlock_1,7,planned,"{""unlock_1"": ""1"", ""unlock_2"": ""1""}"
+5,3,1,False,False,pass,2531439/2560000,support,59,planned,"{""support"": ""2531439/2560000"", ""try"": ""100980143/102400000"", ""unlock_2"": ""7/8""}"
+5,3,1,False,False,collect,61803/64000,support,70,planned,"{""support"": ""61803/64000"", ""try"": ""61127/64000"", ""unlock_2"": ""7/8""}"
+5,3,1,False,True,pass,1,,1,satisfied,{}
+5,3,1,False,True,collect,1,support,9,planned,"{""support"": ""1"", ""unlock_2"": ""1""}"
+5,3,1,True,False,pass,102028707/102400000,try,24,planned,"{""try"": ""102028707/102400000"", ""unlock_2"": ""15/16""}"
+5,3,1,True,False,collect,2531439/2560000,try,28,planned,"{""try"": ""2531439/2560000"", ""unlock_2"": ""15/16""}"
+5,3,1,True,True,pass,1,,1,satisfied,{}
+5,3,1,True,True,collect,1,unlock_2,2,planned,"{""unlock_2"": ""1""}"
+5,3,2,False,False,pass,7/8,support,59,planned,"{""support"": ""7/8"", ""try"": ""2041/2500"", ""unlock_1"": ""7/8""}"
+5,3,2,False,False,collect,7/8,support,70,planned,"{""support"": ""7/8"", ""try"": ""63/80"", ""unlock_1"": ""7/8""}"
+5,3,2,False,True,pass,1,,1,satisfied,{}
+5,3,2,False,True,collect,1,support,9,planned,"{""support"": ""1"", ""unlock_1"": ""1""}"
+5,3,2,True,False,pass,15/16,unlock_1,24,planned,"{""try"": ""29/32"", ""unlock_1"": ""15/16""}"
+5,3,2,True,False,collect,15/16,unlock_1,28,planned,"{""try"": ""29/32"", ""unlock_1"": ""15/16""}"
+5,3,2,True,True,pass,1,,1,satisfied,{}
+5,3,2,True,True,collect,1,unlock_1,2,planned,"{""unlock_1"": ""1""}"
+5,3,3,False,False,pass,15/16,support,30,planned,"{""support"": ""15/16"", ""try"": ""37/40""}"
+5,3,3,False,False,collect,15/16,support,34,planned,"{""support"": ""15/16"", ""try"": ""37/40""}"
+5,3,3,False,True,pass,1,,1,satisfied,{}
+5,3,3,False,True,collect,1,support,2,planned,"{""support"": ""1""}"
+5,3,3,True,False,pass,31/32,try,11,planned,"{""try"": ""31/32""}"
+5,3,3,True,False,collect,31/32,try,11,planned,"{""try"": ""31/32""}"
+5,3,3,True,True,pass,1,,1,satisfied,{}
+5,3,3,True,True,collect,1,,1,satisfied,{}
+6,0,0,False,False,pass,9989437/10240000,try,60,planned,"{""try"": ""9989437/10240000""}"
+6,0,0,False,False,collect,0,try,75,planned,"{""try"": ""0""}"
+6,0,0,False,True,pass,1,,1,satisfied,{}
+6,0,0,False,True,collect,0,try,23,planned,"{""try"": ""0""}"
+6,0,0,True,False,pass,50828707/51200000,try,41,planned,"{""try"": ""50828707/51200000""}"
+6,0,0,True,False,collect,1251439/1280000,try,49,planned,"{""try"": ""1251439/1280000""}"
+6,0,0,True,True,pass,1,,1,satisfied,{}
+6,0,0,True,True,collect,1,try,15,planned,"{""try"": ""1""}"
+6,0,1,False,False,pass,4071862431/4096000000,try,39,planned,"{""try"": ""4071862431/4096000000""}"
+6,0,1,False,False,collect,2511159/2560000,try,47,planned,"{""try"": ""2511159/2560000""}"
+6,0,1,False,True,pass,1,,1,satisfied,{}
+6,0,1,False,True,collect,1,try,14,planned,"{""try"": ""1""}"
+6,0,1,True,False,pass,4091173191/4096000000,try,24,planned,"{""try"": ""4091173191/4096000000""}"
+6,0,1,True,False,collect,102028707/102400000,try,27,planned,"{""try"": ""102028707/102400000""}"
+6,0,1,True,True,pass,1,,1,satisfied,{}
+6,0,1,True,True,collect,1,try,7,planned,"{""try"": ""1""}"
+6,0,2,False,False,pass,11123/12500,try,39,planned,"{""try"": ""11123/12500""}"
+6,0,2,False,False,collect,847/1000,try,47,planned,"{""try"": ""847/1000""}"
+6,0,2,False,True,pass,1,,1,satisfied,{}
+6,0,2,False,True,collect,1,try,14,planned,"{""try"": ""1""}"
+6,0,2,True,False,pass,61/64,try,24,planned,"{""try"": ""61/64""}"
+6,0,2,True,False,collect,61/64,try,27,planned,"{""try"": ""61/64""}"
+6,0,2,True,True,pass,1,,1,satisfied,{}
+6,0,2,True,True,collect,1,try,7,planned,"{""try"": ""1""}"
+6,0,3,False,False,pass,191/200,try,24,planned,"{""try"": ""191/200""}"
+6,0,3,False,False,collect,191/200,try,27,planned,"{""try"": ""191/200""}"
+6,0,3,False,True,pass,1,,1,satisfied,{}
+6,0,3,False,True,collect,1,try,6,planned,"{""try"": ""1""}"
+6,0,3,True,False,pass,63/64,try,13,planned,"{""try"": ""63/64""}"
+6,0,3,True,False,collect,63/64,try,13,planned,"{""try"": ""63/64""}"
+6,0,3,True,True,pass,1,,1,satisfied,{}
+6,0,3,True,True,collect,1,,1,satisfied,{}
+6,1,0,False,False,pass,100980143/102400000,unlock_1,87,planned,"{""try"": ""9989437/10240000"", ""unlock_1"": ""100980143/102400000"", ""unlock_2"": ""2041/2500""}"
+6,1,0,False,False,collect,60243/64000,unlock_1,107,planned,"{""try"": ""5737/6400"", ""unlock_1"": ""60243/64000"", ""unlock_2"": ""347/500""}"
+6,1,0,False,True,pass,1,,1,satisfied,{}
+6,1,0,False,True,collect,1,try,26,planned,"{""try"": ""1"", ""unlock_1"": ""1"", ""unlock_2"": ""1""}"
+6,1,0,True,False,pass,102028707/102400000,unlock_1,52,planned,"{""try"": ""50828707/51200000"", ""unlock_1"": ""102028707/102400000"", ""unlock_2"": ""29/32""}"
+6,1,0,True,False,collect,2531439/2560000,unlock_1,61,planned,"{""try"": ""1251439/1280000"", ""unlock_1"": ""2531439/2560000"", ""unlock_2"": ""29/32""}"
+6,1,0,True,True,pass,1,,1,satisfied,{}
+6,1,0,True,True,collect,1,try,14,planned,"{""try"": ""1"", ""unlock_1"": ""1"", ""unlock_2"": ""1""}"
+6,1,1,False,False,pass,101914463/102400000,try,52,planned,"{""try"": ""101914463/102400000"", ""unlock_2"": ""2882/3125""}"
+6,1,1,False,False,collect,2522651/2560000,try,62,planned,"{""try"": ""2522651/2560000"", ""unlock_2"": ""91/100""}"
+6,1,1,False,True,pass,1,,1,satisfied,{}
+6,1,1,False,True,collect,1,try,14,planned,"{""try"": ""1"", ""unlock_2"": ""1""}"
+6,1,1,True,False,pass,4091173191/4096000000,try,27,planned,"{""try"": ""4091173191/4096000000"", ""unlock_2"": ""31/32""}"
+6,1,1,True,False,collect,102028707/102400000,try,30,planned,"{""try"": ""102028707/102400000"", ""unlock_2"": ""31/32""}"
+6,1,1,True,True,pass,1,,1,satisfied,{}
+6,1,1,True,True,collect,1,unlock_2,6,planned,"{""try"": ""1"", ""unlock_2"": ""1""}"
+6,1,2,False,False,pass,2882/3125,unlock_1,52,planned,"{""try"": ""11123/12500"", ""unlock_1"": ""2882/3125""}"
+6,1,2,False,False,collect,91/100,unlock_1,62,planned,"{""try"": ""349/400"", ""unlock_1"": ""91/100""}"
+6,1,2,False,True,pass,1,,1,satisfied,{}
+6,1,2,False,True,collect,1,try,14,planned,"{""try"": ""1"", ""unlock_1"": ""1""}"
+6,1,2,True,False,pass,31/32,unlock_1,27,planned,"{""try"": ""61/64"", ""unlock_1"": ""31/32""}"
+6,1,2,True,False,collect,31/32,unlock_1,30,planned,"{""try"": ""61/64"", ""unlock_1"": ""31/32""}"
+6,1,2,True,True,pass,1,,1,satisfied,{}
+6,1,2,True,True,collect,1,unlock_1,6,planned,"{""try"": ""1"", ""unlock_1"": ""1""}"
+6,1,3,False,False,pass,77/80,try,29,planned,"{""try"": ""77/80""}"
+6,1,3,False,False,collect,77/80,try,33,planned,"{""try"": ""77/80""}"
+6,1,3,False,True,pass,1,,1,satisfied,{}
+6,1,3,False,True,collect,1,try,5,planned,"{""try"": ""1""}"
+6,1,3,True,False,pass,63/64,try,13,planned,"{""try"": ""63/64""}"
+6,1,3,True,False,collect,63/64,try,13,planned,"{""try"": ""63/64""}"
+6,1,3,True,True,pass,1,,1,satisfied,{}
+6,1,3,True,True,collect,1,,1,satisfied,{}
+6,2,0,False,False,pass,100980143/102400000,unlock_1,116,planned,"{""support"": ""1251439/1280000"", ""try"": ""9989437/10240000"", ""unlock_1"": ""100980143/102400000"", ""unlock_2"": ""544/625""}"
+6,2,0,False,False,collect,61127/64000,unlock_1,141,planned,"{""support"": ""29803/32000"", ""try"": ""5893/6400"", ""unlock_1"": ""61127/64000"", ""unlock_2"": ""41/50""}"
+6,2,0,False,True,pass,1,,1,satisfied,{}
+6,2,0,False,True,collect,1,support,26,planned,"{""support"": ""1"", ""try"": ""1"", ""unlock_1"": ""1"", ""unlock_2"": ""1""}"
+6,2,0,True,False,pass,102028707/102400000,unlock_1,59,planned,"{""try"": ""50828707/51200000"", ""unlock_1"": ""102028707/102400000"", ""unlock_2"": ""15/16""}"
+6,2,0,True,False,collect,2531439/2560000,unlock_1,70,planned,"{""try"": ""1251439/1280000"", ""unlock_1"": ""2531439/2560000"", ""unlock_2"": ""15/16""}"
+6,2,0,True,True,pass,1,,1,satisfied,{}
+6,2,0,True,True,collect,1,unlock_1,11,planned,"{""try"": ""1"", ""unlock_1"": ""1"", ""unlock_2"": ""1""}"
+6,2,1,False,False,pass,102028707/102400000,support,65,planned,"{""support"": ""102028707/102400000"", ""try"": ""101914463/102400000"", ""unlock_2"": ""37/40""}"
+6,2,1,False,False,collect,2531439/2560000,support,77,planned,"{""support"": ""2531439/2560000"", ""try"": ""2522651/2560000"", ""unlock_2"": ""37/40""}"
+6,2,1,False,True,pass,1,,1,satisfied,{}
+6,2,1,False,True,collect,1,support,12,planned,"{""support"": ""1"", ""try"": ""1"", ""unlock_2"": ""1""}"
+6,2,1,True,False,pass,4091173191/4096000000,try,28,planned,"{""try"": ""4091173191/4096000000"", ""unlock_2"": ""31/32""}"
+6,2,1,True,False,collect,102028707/102400000,try,32,planned,"{""try"": ""102028707/102400000"", ""unlock_2"": ""31/32""}"
+6,2,1,True,True,pass,1,,1,satisfied,{}
+6,2,1,True,True,collect,1,unlock_2,4,planned,"{""try"": ""1"", ""unlock_2"": ""1""}"
+6,2,2,False,False,pass,37/40,unlock_1,65,planned,"{""support"": ""29/32"", ""try"": ""143/160"", ""unlock_1"": ""37/40""}"
+6,2,2,False,False,collect,37/40,unlock_1,77,planned,"{""support"": ""29/32"", ""try"": ""143/160"", ""unlock_1"": ""37/40""}"
+6,2,2,False,True,pass,1,,1,satisfied,{}
+6,2,2,False,True,collect,1,support,12,planned,"{""support"": ""1"", ""try"": ""1"", ""unlock_1"": ""1""}"
+6,2,2,True,False,pass,31/32,unlock_1,28,planned,"{""try"": ""61/64"", ""unlock_1"": ""31/32""}"
+6,2,2,True,False,collect,31/32,unlock_1,32,planned,"{""try"": ""61/64"", ""unlock_1"": ""31/32""}"
+6,2,2,True,True,pass,1,,1,satisfied,{}
+6,2,2,True,True,collect,1,unlock_1,4,planned,"{""try"": ""1"", ""unlock_1"": ""1""}"
+6,2,3,False,False,pass,31/32,support,34,planned,"{""support"": ""31/32"", ""try"": ""77/80""}"
+6,2,3,False,False,collect,31/32,support,38,planned,"{""support"": ""31/32"", ""try"": ""77/80""}"
+6,2,3,False,True,pass,1,,1,satisfied,{}
+6,2,3,False,True,collect,1,support,4,planned,"{""support"": ""1"", ""try"": ""1""}"
+6,2,3,True,False,pass,63/64,try,13,planned,"{""try"": ""63/64""}"
+6,2,3,True,False,collect,63/64,try,13,planned,"{""try"": ""63/64""}"
+6,2,3,True,True,pass,1,,1,satisfied,{}
+6,2,3,True,True,collect,1,,1,satisfied,{}
+6,3,0,False,False,pass,2531439/2560000,support,143,planned,"{""support"": ""2531439/2560000"", ""try"": ""9989437/10240000"", ""unlock_1"": ""2531439/2560000"", ""unlock_2"": ""544/625""}"
+6,3,0,False,False,collect,61803/64000,support,173,planned,"{""support"": ""61803/64000"", ""try"": ""5893/6400"", ""unlock_1"": ""61803/64000"", ""unlock_2"": ""17/20""}"
+6,3,0,False,True,pass,1,,1,satisfied,{}
+6,3,0,False,True,collect,1,support,22,planned,"{""support"": ""1"", ""unlock_1"": ""1"", ""unlock_2"": ""1""}"
+6,3,0,True,False,pass,102028707/102400000,unlock_1,64,planned,"{""try"": ""50828707/51200000"", ""unlock_1"": ""102028707/102400000"", ""unlock_2"": ""15/16""}"
+6,3,0,True,False,collect,2531439/2560000,unlock_1,78,planned,"{""try"": ""1251439/1280000"", ""unlock_1"": ""2531439/2560000"", ""unlock_2"": ""15/16""}"
+6,3,0,True,True,pass,1,,1,satisfied,{}
+6,3,0,True,True,collect,1,unlock_1,7,planned,"{""unlock_1"": ""1"", ""unlock_2"": ""1""}"
+6,3,1,False,False,pass,102028707/102400000,support,76,planned,"{""support"": ""102028707/102400000"", ""try"": ""101914463/102400000"", ""unlock_2"": ""15/16""}"
+6,3,1,False,False,collect,2531439/2560000,support,90,planned,"{""support"": ""2531439/2560000"", ""try"": ""2522651/2560000"", ""unlock_2"": ""15/16""}"
+6,3,1,False,True,pass,1,,1,satisfied,{}
+6,3,1,False,True,collect,1,support,9,planned,"{""support"": ""1"", ""unlock_2"": ""1""}"
+6,3,1,True,False,pass,4091173191/4096000000,try,29,planned,"{""try"": ""4091173191/4096000000"", ""unlock_2"": ""31/32""}"
+6,3,1,True,False,collect,102028707/102400000,try,34,planned,"{""try"": ""102028707/102400000"", ""unlock_2"": ""31/32""}"
+6,3,1,True,True,pass,1,,1,satisfied,{}
+6,3,1,True,True,collect,1,unlock_2,2,planned,"{""unlock_2"": ""1""}"
+6,3,2,False,False,pass,15/16,support,76,planned,"{""support"": ""15/16"", ""try"": ""143/160"", ""unlock_1"": ""15/16""}"
+6,3,2,False,False,collect,15/16,support,90,planned,"{""support"": ""15/16"", ""try"": ""143/160"", ""unlock_1"": ""15/16""}"
+6,3,2,False,True,pass,1,,1,satisfied,{}
+6,3,2,False,True,collect,1,support,9,planned,"{""support"": ""1"", ""unlock_1"": ""1""}"
+6,3,2,True,False,pass,31/32,unlock_1,29,planned,"{""try"": ""61/64"", ""unlock_1"": ""31/32""}"
+6,3,2,True,False,collect,31/32,unlock_1,34,planned,"{""try"": ""61/64"", ""unlock_1"": ""31/32""}"
+6,3,2,True,True,pass,1,,1,satisfied,{}
+6,3,2,True,True,collect,1,unlock_1,2,planned,"{""unlock_1"": ""1""}"
+6,3,3,False,False,pass,31/32,support,37,planned,"{""support"": ""31/32"", ""try"": ""77/80""}"
+6,3,3,False,False,collect,31/32,support,42,planned,"{""support"": ""31/32"", ""try"": ""77/80""}"
+6,3,3,False,True,pass,1,,1,satisfied,{}
+6,3,3,False,True,collect,1,support,2,planned,"{""support"": ""1""}"
+6,3,3,True,False,pass,63/64,try,13,planned,"{""try"": ""63/64""}"
+6,3,3,True,False,collect,63/64,try,13,planned,"{""try"": ""63/64""}"
+6,3,3,True,True,pass,1,,1,satisfied,{}
+6,3,3,True,True,collect,1,,1,satisfied,{}

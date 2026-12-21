@@ -1,0 +1,49 @@
+{
+ "start": "2026-12-21T09:04:32.403948+00:00",
+ "origin": "ad5917dfad3b19881b6ed31f28b9dd38cd24debc65942be2ef41771a5cbcf011",
+ "sample": "9b5e27c94da239cbc08cb33161c45bbc8c6ad65768f22082d29a5f35e4deb71b",
+ "split": "20ae2f872fb074ea58c5387d39df85123a7827503327be45e1df143b4853073d",
+ "code": {
+  "nn_reorder": "ab1056d26e69b5ceff6ef026c8e44e6d266c2a598ee4a77b193e1b46a4a2b14f",
+  "training_order": "1268afbc31675032080ed195fc76328a8277a87cdcbacbe943959de0e8b6d0a7",
+  "nn_filter": "5cbdbacd3a848147baa3925fc20bfdde75440efaf8641b31b7bbaa35998c70a3",
+  "nn_fit": "71d86c800e0122ba66c2860f28b37b71d0a36e600e20207bcd165c2d262d2af9",
+  "nn_validate": "9834e33693e655546c8f3e43adfa61fd55ea5500169becf00e86042e5d5a28e9"
+ },
+ "protocol": "19d3bb0db27241cc596add271ff07ca4e56a4db3bdda85424379976079d30400",
+ "design": "db689f95f5e4bea0751b0181e76d7e3bf6e0258459f11e59735cc553810c171a",
+ "reason": "Pilot: conditional mean validation NLL of local-quiet filtering improved for 24/24 states averaged over three fits. All 41 source tapes failed, but even stall-only beat the mixture. A filter that replaces 5 percent of rows may change almost every batch position. Did changing sample identities, schedule or finite optimizer randomness produce the apparent improvement?",
+ "scope": "Mechanism study of the fixed learning algorithm, not a deployment test. Reuse exactly the previously viewed early validation states. No deployment outcomes, additional games or network selection. The validation states are independent of training but not independent of hypothesis generation. All fitted models are ineligible for the registered live grid.",
+ "seeds": [
+  1241257,
+  1982762,
+  1550539,
+  1991272,
+  1431226,
+  1775278,
+  1375713,
+  1369908,
+  1269536,
+  1904195,
+  1956793,
+  1025085
+ ],
+ "roles": [
+  "A",
+  "C",
+  "P",
+  "F"
+ ],
+ "n": 346956,
+ "epochs": 9,
+ "optimizer": "Exact prior diagnostic, one CPU thread, no checkpoint selection. Use one shared initialization and minibatch permutation stream within each seed.",
+ "method": "Use one random ranking per seed. A is the sorted uniform sample. F is the sorted filtered sample, excluding only the original contiguous 600 tick zero-output history. C takes the exact F content through the A batch slots, pairing unmatched rows by rank. P keeps A content through the F slots. Identical source records in A and C share their batch and position; likewise P and F. Neither labels nor test data enter the mapping.",
+ "primary": "Use equal weight per validation seed within each training seed. Contents main effect ((C-A)+(F-P))/2 for 9-tick NLL. List the 12 paired estimates. Two-sided exact sign test across independent training draws (not individual frames). Descriptive paired 95 percent resampling of both axes, of training draws only, and of validation cases only.",
+ "secondary": "Report F-A, schedule main effect, interaction, all conditional contrasts and Brier. Variance of validation-case means on training runs vs conditional variance with fits held fixed. Mixed results or sign changes count against a broad benefit. Do not claim an order effect with weak evidence. This only tests paired slot placement under a common random sampler, not all optimization order or filtering interventions.",
+ "resampling": {
+  "seed": 381719,
+  "draws": 10000
+ },
+ "check": "Reproduce the first original pair before new fits, verify sample and weight bytes. It is a verification cost, not another independent run.",
+ "cost": "12 fresh paired draws x 4 fits plus 2 replay checks. Single CPU thread, no new game time. Keep all fits. No follow-up extension from the same validation set."
+}

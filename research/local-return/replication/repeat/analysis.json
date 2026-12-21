@@ -1,0 +1,324 @@
+{
+ "average_within_discordance": 0.16666666666666666,
+ "cluster_ci": [
+  0.0,
+  0.3333333333333333
+ ],
+ "comparisons": {
+  "new_vs_new": {
+   "before_play": 12,
+   "conditional_time_diff": 142.0,
+   "damage_absolute": 7.921573467044119,
+   "discordant": 0.25,
+   "flips": 3,
+   "identical": 0,
+   "interval": [
+    0.08894166769488562,
+    0.5323053370816633
+   ],
+   "mean_diff": 0.25,
+   "median_first": 649.5,
+   "n": 12,
+   "n_first": 12,
+   "offense_absolute": 392.0517854851622,
+   "places": {
+    "direction": 2,
+    "jump": 8,
+    "use": 2
+   },
+   "same_route": 5,
+   "var": 0.20454545454545456
+  },
+  "new_vs_off": {
+   "before_play": 12,
+   "conditional_time_diff": 103.5,
+   "damage_absolute": 4.215993919513078,
+   "discordant": 0.08333333333333333,
+   "flips": 1,
+   "identical": 0,
+   "interval": [
+    0.014865094239669363,
+    0.35387991372124555
+   ],
+   "mean_diff": 0.08333333333333333,
+   "median_first": 659.5,
+   "n": 12,
+   "n_first": 12,
+   "offense_absolute": 525.9992407735531,
+   "places": {
+    "direction": 2,
+    "jump": 6,
+    "use": 4
+   },
+   "same_route": 4,
+   "var": 0.08333333333333333
+  },
+  "old_vs_new": {
+   "before_play": 12,
+   "conditional_time_diff": 195.0,
+   "damage_absolute": 4.997764372050007,
+   "discordant": 0.0,
+   "flips": 0,
+   "identical": 0,
+   "interval": [
+    0,
+    0.2424940095530979
+   ],
+   "mean_diff": 0,
+   "median_first": 653.0,
+   "n": 12,
+   "n_first": 12,
+   "offense_absolute": 447.81826985396845,
+   "places": {
+    "direction": 2,
+    "jump": 8,
+    "use": 2
+   },
+   "same_route": 7,
+   "var": 0
+  },
+  "old_vs_new2": {
+   "before_play": 12,
+   "conditional_time_diff": 337.0,
+   "damage_absolute": 5.041928113920317,
+   "discordant": 0.25,
+   "flips": 3,
+   "identical": 0,
+   "interval": [
+    0.08894166769488562,
+    0.5323053370816633
+   ],
+   "mean_diff": 0.25,
+   "median_first": 635.5,
+   "n": 12,
+   "n_first": 12,
+   "offense_absolute": 717.2849145933301,
+   "places": {
+    "direction": 2,
+    "jump": 9,
+    "use": 1
+   },
+   "same_route": 6,
+   "var": 0.20454545454545456
+  },
+  "old_vs_off_old": {
+   "before_play": 12,
+   "conditional_time_diff": 197.5,
+   "damage_absolute": 8.014128203959386,
+   "discordant": 0.0,
+   "flips": 0,
+   "identical": 0,
+   "interval": [
+    0,
+    0.2424940095530979
+   ],
+   "mean_diff": 0,
+   "median_first": 659.0,
+   "n": 12,
+   "n_first": 12,
+   "offense_absolute": 510.433317019706,
+   "places": {
+    "direction": 2,
+    "jump": 7,
+    "use": 3
+   },
+   "same_route": 6,
+   "var": 0
+  },
+  "oldoff_vs_newoff": {
+   "before_play": 12,
+   "conditional_time_diff": 106.0,
+   "damage_absolute": 11.208041752552727,
+   "discordant": 0.08333333333333333,
+   "flips": 1,
+   "identical": 0,
+   "interval": [
+    0.014865094239669363,
+    0.35387991372124555
+   ],
+   "mean_diff": 0.08333333333333333,
+   "median_first": 660.0,
+   "n": 12,
+   "n_first": 12,
+   "offense_absolute": 778.3651657510159,
+   "places": {
+    "direction": 2,
+    "jump": 5,
+    "use": 5
+   },
+   "same_route": 4,
+   "var": 0.08333333333333333
+  }
+ },
+ "final": true,
+ "fluctuating": 3,
+ "matched": 496124,
+ "new_n": 36,
+ "probe_count": 496124,
+ "profiles": {
+  "nnf1": {
+   "dashes": 6870,
+   "mean_bosses": 2.25,
+   "mean_play": 2686.5,
+   "mean_rate": 61.04017198317046,
+   "n": 12,
+   "seconds": 9327.19,
+   "trials": {
+    "death": 10,
+    "victory": 2
+   },
+   "weighted_harm": 62.68134490417723,
+   "weighted_output": 9127.393298598783,
+   "wins": 2
+  },
+  "nnf2": {
+   "dashes": 7016,
+   "mean_bosses": 2.6666666666666665,
+   "mean_play": 2886.6666666666665,
+   "mean_rate": 65.06652431802848,
+   "n": 12,
+   "seconds": 10304.99,
+   "trials": {
+    "death": 7,
+    "victory": 5
+   },
+   "weighted_harm": 70.44286393855364,
+   "weighted_output": 9091.374189281694,
+   "wins": 5
+  },
+  "nnnon1": {
+   "dashes": 5129,
+   "mean_bosses": 2,
+   "mean_play": 2209.25,
+   "mean_rate": 63.883330094078886,
+   "n": 12,
+   "seconds": 7655.08,
+   "trials": {
+    "death": 9,
+    "victory": 3
+   },
+   "weighted_harm": 57.514673746014566,
+   "weighted_output": 8341.188870390237,
+   "wins": 3
+  },
+  "off_source": {
+   "dashes": 6074,
+   "mean_bosses": 2.3333333333333335,
+   "mean_play": 2815.25,
+   "mean_rate": 65.22896558751444,
+   "n": 12,
+   "seconds": 9525.62,
+   "trials": {
+    "death": 10,
+    "victory": 2
+   },
+   "weighted_harm": 67.30541825319868,
+   "weighted_output": 9139.653643308186,
+   "wins": 2
+  },
+  "source": {
+   "dashes": 5088,
+   "mean_bosses": 1.5833333333333333,
+   "mean_play": 1968.5,
+   "mean_rate": 61.5629720940392,
+   "n": 12,
+   "seconds": 6671.8,
+   "trials": {
+    "death": 10,
+    "victory": 2
+   },
+   "weighted_harm": 68.41058533744096,
+   "weighted_output": 8163.073705780392,
+   "wins": 2
+  }
+ },
+ "repeated_seconds": 27287.26,
+ "seed_variation": [
+  {
+   "case": "s026",
+   "flipped": false,
+   "max_difference": 24312,
+   "span": 0,
+   "win": 3
+  },
+  {
+   "case": "s085",
+   "flipped": true,
+   "max_difference": 356992,
+   "span": 5,
+   "win": 1
+  },
+  {
+   "case": "s049",
+   "flipped": false,
+   "max_difference": 8094,
+   "span": 0,
+   "win": 0
+  },
+  {
+   "case": "s002",
+   "flipped": false,
+   "max_difference": 11405,
+   "span": 0,
+   "win": 0
+  },
+  {
+   "case": "s042",
+   "flipped": false,
+   "max_difference": 13803,
+   "span": 0,
+   "win": 0
+  },
+  {
+   "case": "s012",
+   "flipped": true,
+   "max_difference": 306474,
+   "span": 5,
+   "win": 1
+  },
+  {
+   "case": "s080",
+   "flipped": false,
+   "max_difference": 75234,
+   "span": 1,
+   "win": 0
+  },
+  {
+   "case": "s045",
+   "flipped": false,
+   "max_difference": 1580,
+   "span": 0,
+   "win": 0
+  },
+  {
+   "case": "s036",
+   "flipped": false,
+   "max_difference": 22086,
+   "span": 0,
+   "win": 0
+  },
+  {
+   "case": "s066",
+   "flipped": true,
+   "max_difference": 131223,
+   "span": 2,
+   "win": 1
+  },
+  {
+   "case": "s013",
+   "flipped": false,
+   "max_difference": 21078,
+   "span": 0,
+   "win": 3
+  },
+  {
+   "case": "s017",
+   "flipped": false,
+   "max_difference": 29065,
+   "span": 0,
+   "win": 0
+  }
+ ],
+ "triples": 12,
+ "within_full_var": 0.08333333333333333
+}

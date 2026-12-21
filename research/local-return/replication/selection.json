@@ -1,0 +1,14 @@
+{
+ "created": "2026-12-21T08:58:23.543005+00:00",
+ "chosen": "uniform",
+ "selection_criterion": "macro action-weighted NLL",
+ "weights": "5a60c6115c5fd739bfaf50fe76f4972a45f7a736477935fea6aaed9fb77cbddf",
+ "reg": "f586fea873b9ce273bec65cfdd171c8cfe754b94031792f11024814902e120a3",
+ "n": 24,
+ "raw": "aabc30d3c336cf8a4a29c96c8f03ded937938d9dc2786f0cba28164c145660b1",
+ "inputs": "76eb24f699e4bcb123fcaf0759a8cff794805413ec35f1a9af3b06f14ff6eb1f",
+ "scores": "2a74b8e798d50cda8848c3aea6bb7f3ead8c1687d247a306632d5a651d7d7dd4",
+ "trace_reader": "aae3614a0d9b46eac1c6c75e49c1339cee05cb424cde0f38494c4c50adf09da3",
+ "steps": "9834e33693e655546c8f3e43adfa61fd55ea5500169becf00e86042e5d5a28e9",
+ "fit": "5e9bd595c97a4491ac34e09983f707d03e5b73a363ceb02cf2306c2001d008fb"
+}

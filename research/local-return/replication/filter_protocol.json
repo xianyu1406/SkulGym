@@ -1,0 +1,29 @@
+{
+ "created": "2026-12-21T08:36:57.519526+00:00",
+ "kind": "exploratory post-audit diagnostic; no model may enter the deployment comparison",
+ "trigger": "All 41 training games were failures, 23 stalled and 18 died. Many windows from eventually stalled games had normal interactions. Rejecting all global failures leaves no data.",
+ "question": "Does deleting whole stalled trajectories help predict 9-tick harm, compared with sampling the same number of windows across all episodes? Does removing only observations with no increase of gross output over a contiguous prior 600 ticks behave differently?",
+ "intervention": [
+  "mix",
+  "drop_stall",
+  "drop_local_quiet",
+  "stall_only"
+ ],
+ "seeds": [
+  184183,
+  994723,
+  711013
+ ],
+ "n": 346956,
+ "epochs": 9,
+ "lr": 0.0025,
+ "batch": 3072,
+ "training": "Reconstruct the same original training rows; no use of the previously fitted weights, validation labels or test tapes. Shared random initialization, architecture, label censoring, optimizer and number of updates within each paired initialization. Without replacement per tape pool. Independent subsets may change seed and skill composition.",
+ "primary": "Macro NLL on 9-tick total damage. Averaged per validation seed over three random starts, then paired difference drop_stall minus mix with 10000 bootstrap draws of validation seeds. Secondary Brier scores, local filtering and stalled only are descriptive. List all initializations.",
+ "aspects": "Report training coverage, number of retained seeds, class balance, measured compute and negative results. Higher NLL is worse. No claim of a change in victory or removal of all confounding by data selection.",
+ "caveat": "Hypothesis motivated by observed provenance. The 24 validation starts were already reserved and some early technical logs have been observed. They are shared with candidate selection but never used for this fit. No right to call this an independent deployment effect. The test suite and all candidate weights remain unchanged.",
+ "cost_limit": "One CPU thread, fixed 12 fits, no game starts or paid compute; pause allocation while low on host memory.",
+ "composition": "f49c1011d297b76b70acffe37ce91a8c4513e6cba0cad9c69d21dfda15c39e37",
+ "sample": "20ae2f872fb074ea58c5387d39df85123a7827503327be45e1df143b4853073d",
+ "gate": "db689f95f5e4bea0751b0181e76d7e3bf6e0258459f11e59735cc553810c171a"
+}

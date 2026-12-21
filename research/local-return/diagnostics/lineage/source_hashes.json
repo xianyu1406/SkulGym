@@ -1,0 +1,48 @@
+{
+ "aliases": "cd21922bb4236e71e5f09a43d393e7e097fff5a69bcfc5cfc9021b5d1170062c",
+ "blocks": "0b4128c74d1cbac506dc0c16aecdf5326c25d376f5e6224083bd0d85639bb4fc",
+ "inputs": "20ae2f872fb074ea58c5387d39df85123a7827503327be45e1df143b4853073d",
+ "models": {
+  "dodge": "43b65f328c4383bc14d7f8967a0b312e131b121b34b5159b8431cef86778de9d",
+  "forecast": "fabec3d79d5d7368e4542949e050875f05a9ec9d6fc539c1dc6fac795f60d869",
+  "impact_time": "dce52cbf68afe2d1b4c89973590a52748f0cb1a5fcf4c538e0481bbed00b44fa",
+  "risk": "f19caf8c472602f9efe09e404be1a91759d75bf6ecb192fffd18baaec8e32564",
+  "traverse": "d895cfe2d14dd9d7354fc66ced28bba7795ba70437907d9fe3f79490f1c003d3"
+ },
+ "n": 195,
+ "n_developer_nodes": 200,
+ "software": "266eec0c8b94af7e62fb1487caf22e0ebf96603f5b378d7406dbf51881aa36e8",
+ "sources": {
+  "dev-only.json": "d593f5b3f7d6088eb850df2a971931c36276109d96bb0e6e83cd39870a18c1b0",
+  "dodge_fit.json": "11952c8c03b908162b5f75bb4d3f04810bfb57b7c8157574a6a4729cadcb7f54",
+  "enrollment.json": "e54a0b6476283b0ca40a7d7ce7fd02aaafc6adc551c6a60da11915b0195e0fa1",
+  "fit.json": "5249126c4431b7eb2d4159f59766cab857d98c7dd09bcbc78e2cf96ff3f0fa55",
+  "forecast_fit.json": "691113c70d3ea52c93aab1b539d059efe091f540a9b7ca1147880e29f1552c1a",
+  "model-record.json": "2534e18a90e4d0eb8fbc7277a416985f1f38db46ae278eacdb69fc5c1c9709ee",
+  "partition.json": "a7f1ecc17ef3d29e2fa868c34c7c36b8bd720f02145b68deb8f52aa5866958de",
+  "study.json": "d13ce0cf202980498c9aa37beace3aa176eb854c3c32064359bde5f08576761d",
+  "traverse_fit.json": "e329ad6064332c2c6d1f2e33b29f52ce812dc679852760aa392c8a52e8d1c3cc"
+ },
+ "verified": [
+  [
+   "defense",
+   165
+  ],
+  [
+   "forecast",
+   56
+  ],
+  [
+   "instant",
+   12
+  ],
+  [
+   "timing",
+   178
+  ],
+  [
+   "transit",
+   146
+  ]
+ ]
+}

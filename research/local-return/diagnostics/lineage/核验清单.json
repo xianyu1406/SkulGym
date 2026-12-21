@@ -1,0 +1,20 @@
+{
+ "commands": [
+  [
+   "lineage_check.py"
+  ],
+  [
+   "lineage_report.py"
+  ]
+ ],
+ "files": {
+  "checks.json": "a634a9c9067df65a2f3883cae14b2734f637376dbcc3afadabc286a8fb92c59f",
+  "lineage.json": "cd21922bb4236e71e5f09a43d393e7e097fff5a69bcfc5cfc9021b5d1170062c",
+  "lineage_check.py": "266eec0c8b94af7e62fb1487caf22e0ebf96603f5b378d7406dbf51881aa36e8",
+  "lineage_report.py": "2fd32d629696c2c018385b6558ab480242c9e0355bc1c9d52448bd460e2bce37",
+  "source_hashes.json": "35c1c3667290c10f4dd0fbfad5bd8d03d6c052d68e2c7d60d024d69695614c0c",
+  "来源隔离.md": "53423ee711618f84d7b48dc70d538e6f4b3f1fb49c4dab0536922a36d44f914b"
+ },
+ "name": "数据来源与存档隔离",
+ "purpose": "检查训练、验证、留出之间的种子、钱包模板、存档继承和原始轨迹，按证据强度区分未知。"
+}

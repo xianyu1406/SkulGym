@@ -1,0 +1,9914 @@
+[
+ {
+  "bosses": {
+   "Yggdrasil": 249
+  },
+  "difficulty": -1,
+  "first": "(empty)|Skul",
+  "fit": false,
+  "frames": 3541,
+  "kind": "observer",
+  "pairs": {
+   "(empty)|Skul": 92,
+   "BombSkul|Ghoul": 492,
+   "Ghoul|Recruit": 93,
+   "Ghoul|Skeleton_Sword": 82,
+   "Recruit|Skeleton_Sword": 4,
+   "Recruit|Skul": 444,
+   "Recruit|Wizard": 617
+  },
+  "roles": [
+   [
+    "defense",
+    1
+   ],
+   [
+    "timing",
+    1
+   ]
+  ],
+  "signal": {
+   "(empty)|Skul": 94,
+   "BombSkul|Ghoul": 499,
+   "Ghoul|Recruit": 95,
+   "Ghoul|Skeleton_Sword": 84,
+   "Recruit|Skeleton_Sword": 5,
+   "Recruit|Skul": 449,
+   "Recruit|Wizard": 624
+  },
+  "trace": "fb73b4e3229e1c9afeafc1c72fe0f612f88301cb2cb4b34249c60394a908aa88",
+  "traits": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "usable": 1850
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 157,
+   "LeianaLongHair": 349,
+   "LeianaShortHair": 179,
+   "Yggdrasil": 125
+  },
+  "difficulty": -1,
+  "first": "(empty)|Skul",
+  "fit": false,
+  "frames": 12287,
+  "kind": "observer",
+  "pairs": {
+   "(empty)|Skul": 120,
+   "BombSkul|Ghoul": 6660,
+   "Ghoul|Recruit": 1840,
+   "Ghoul|Skeleton_Sword": 138,
+   "Recruit|Skul": 323,
+   "Recruit|Wizard": 565
+  },
+  "roles": [
+   [
+    "defense",
+    1
+   ],
+   [
+    "timing",
+    1
+   ]
+  ],
+  "signal": {
+   "(empty)|Skul": 122,
+   "BombSkul|Ghoul": 6683,
+   "Ghoul|Recruit": 1842,
+   "Ghoul|Skeleton_Sword": 140,
+   "Recruit|Skul": 328,
+   "Recruit|Wizard": 572
+  },
+  "trace": "44e414aece9a3fd0325776e5575b6558bae1a375b6cec8888dca8df90e46867d",
+  "traits": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "usable": 9687
+ },
+ {
+  "bosses": {},
+  "difficulty": 0,
+  "first": "(empty)|Skul",
+  "fit": false,
+  "frames": 1113,
+  "kind": "observer",
+  "pairs": {
+   "(empty)|Skul": 411
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "timing",
+    0
+   ]
+  ],
+  "signal": {
+   "(empty)|Skul": 415
+  },
+  "trace": "0890936b5c0ff54e65359927f5cfa62b84810d9493281975100a20dbef353071",
+  "traits": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "usable": 415
+ },
+ {
+  "bosses": {},
+  "difficulty": 9,
+  "first": "Alchemist|GlacialSkull",
+  "fit": false,
+  "frames": 1799,
+  "kind": "observer",
+  "pairs": {
+   "Alchemist|GlacialSkull": 714
+  },
+  "roles": [
+   [
+    "defense",
+    1
+   ],
+   [
+    "timing",
+    0
+   ]
+  ],
+  "signal": {
+   "Alchemist|GlacialSkull": 719
+  },
+  "trace": "7f9c7c930bfb6da4a71be18d05f03e21b86617dd76277ba58897e792be01c820",
+  "traits": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "usable": 719
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 158,
+   "Chimera": 173,
+   "FirstDarkHero": 781,
+   "FirstHero1": 467,
+   "LeianaLongHair": 105,
+   "LeianaShortHair": 426,
+   "Pope": 1062,
+   "Yggdrasil": 105
+  },
+  "difficulty": 2,
+  "first": "Skeleton_Shield|Skeleton_Spear",
+  "fit": false,
+  "frames": 27573,
+  "kind": "observer",
+  "pairs": {
+   "ArchLich|GlacialSkull": 12433,
+   "GlacialSkull|Prisoner": 1525,
+   "GlacialSkull|Skeleton_Spear": 2304,
+   "Skeleton_Shield|Skeleton_Spear": 859
+  },
+  "roles": [
+   [
+    "defense",
+    2
+   ],
+   [
+    "timing",
+    0
+   ]
+  ],
+  "signal": {
+   "ArchLich|GlacialSkull": 12502,
+   "GlacialSkull|Prisoner": 1544,
+   "GlacialSkull|Skeleton_Spear": 2329,
+   "Skeleton_Shield|Skeleton_Spear": 865
+  },
+  "trace": "0679a5071cdd2a0c203a950f361150ce22511f37ad3d3b5b8a812a93a6fd8839",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 17240
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 166,
+   "Chimera": 510,
+   "FirstDarkHero": 655,
+   "FirstHero1": 404,
+   "LeianaLongHair": 229,
+   "LeianaShortHair": 548,
+   "Pope": 1327,
+   "Yggdrasil": 205
+  },
+  "difficulty": 4,
+  "first": "Skeleton_Shield|Skeleton_Spear",
+  "fit": false,
+  "frames": 26132,
+  "kind": "observer",
+  "pairs": {
+   "Ghoul|Skeleton_Shield": 13883,
+   "Skeleton_Shield|Skeleton_Spear": 2755
+  },
+  "roles": [
+   [
+    "timing",
+    0
+   ]
+  ],
+  "signal": {
+   "Ghoul|Skeleton_Shield": 13972,
+   "Skeleton_Shield|Skeleton_Spear": 2781
+  },
+  "trace": "df4e52917bdf694362b907d0a1015fd588400a6f36a2d9220bdf76e192730dde",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 16753
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 120,
+   "Chimera": 485,
+   "FirstDarkHero": 613,
+   "FirstHero1": 329,
+   "LeianaLongHair": 125,
+   "LeianaShortHair": 384,
+   "Pope": 1656,
+   "Yggdrasil": 162
+  },
+  "difficulty": 1,
+  "first": "Skeleton_Shield|Skeleton_Spear",
+  "fit": false,
+  "frames": 22783,
+  "kind": "observer",
+  "pairs": {
+   "Skeleton_Shield|Skeleton_Spear": 16692
+  },
+  "roles": [
+   [
+    "timing",
+    0
+   ]
+  ],
+  "signal": {
+   "Skeleton_Shield|Skeleton_Spear": 16806
+  },
+  "trace": "1f47728232d3f61ee3ed7a104ecf1296951428c6b5df58c204bdb8a807460554",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 16806
+ },
+ {
+  "bosses": {},
+  "difficulty": 10,
+  "first": "Skeleton_Shield|Skul",
+  "fit": false,
+  "frames": 3944,
+  "kind": "observer",
+  "pairs": {
+   "Skeleton_Shield|Skul": 456,
+   "Skeleton_Shield|WereWolf": 1417
+  },
+  "roles": [
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Skeleton_Shield|Skul": 460,
+   "Skeleton_Shield|WereWolf": 1426
+  },
+  "trace": "57d2a97ccd4e583e23f443ec11d9d8d57d6f6ff98df731673f08a222190045b0",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 1886
+ },
+ {
+  "bosses": {},
+  "difficulty": 10,
+  "first": "Ghoul|Skeleton_Shield",
+  "fit": false,
+  "frames": 6264,
+  "kind": "observer",
+  "pairs": {
+   "Ghoul|Skeleton_Shield": 3962
+  },
+  "roles": [
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Ghoul|Skeleton_Shield": 3978
+  },
+  "trace": "20d40c64f8aee52c4ae23146aafa7313bc14997739a08e33f7299235e0f5b997",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 3978
+ },
+ {
+  "bosses": {},
+  "difficulty": 10,
+  "first": "Ghoul|Skeleton_Shield",
+  "fit": false,
+  "frames": 4352,
+  "kind": "observer",
+  "pairs": {
+   "Ghoul|Skeleton_Shield": 2227
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "timing",
+    0
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Ghoul|Skeleton_Shield": 2241
+  },
+  "trace": "dd0aa702d553c32cadf42950ab62a5c4e30c6beff24296917a9d350cc1bcf71d",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 2241
+ },
+ {
+  "bosses": {},
+  "difficulty": 10,
+  "first": "Ghoul|GlacialSkull",
+  "fit": false,
+  "frames": 2467,
+  "kind": "observer",
+  "pairs": {
+   "Ghoul|GlacialSkull": 975
+  },
+  "roles": [
+   [
+    "defense",
+    2
+   ],
+   [
+    "timing",
+    0
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Ghoul|GlacialSkull": 983
+  },
+  "trace": "297e6d574b5282c366a4d48708d6c273aa2d316138af81817a5dbd0830b3f685",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 983
+ },
+ {
+  "bosses": {
+   "Yggdrasil": 35
+  },
+  "difficulty": 10,
+  "first": "Alchemist|Skeleton_Shield",
+  "fit": false,
+  "frames": 5963,
+  "kind": "observer",
+  "pairs": {
+   "Alchemist|Skeleton_Shield": 1890,
+   "DarkPaladin|Skeleton_Shield": 1669
+  },
+  "roles": [
+   [
+    "defense",
+    1
+   ],
+   [
+    "timing",
+    0
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Alchemist|Skeleton_Shield": 1903,
+   "DarkPaladin|Skeleton_Shield": 1676
+  },
+  "trace": "13bc54713fbfcf623b167c8cb18bd44f823812a29bfc6504500bdee4ee2f7b81",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 3579
+ },
+ {
+  "bosses": {
+   "Yggdrasil": 267
+  },
+  "difficulty": 10,
+  "first": "Alchemist|Skeleton_Shield",
+  "fit": false,
+  "frames": 6413,
+  "kind": "observer",
+  "pairs": {
+   "Alchemist|Skeleton_Shield": 3537
+  },
+  "roles": [
+   [
+    "defense",
+    1
+   ],
+   [
+    "timing",
+    0
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Alchemist|Skeleton_Shield": 3558
+  },
+  "trace": "5e7784627e47e81c0d0530d52af2cf86fe25c63a87bfda65d28b7475d3a40f2f",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 3558
+ },
+ {
+  "bosses": {
+   "Yggdrasil": 179
+  },
+  "difficulty": 10,
+  "first": "Alchemist|Skeleton_Shield",
+  "fit": false,
+  "frames": 6480,
+  "kind": "observer",
+  "pairs": {
+   "Alchemist|Skeleton_Shield": 1754,
+   "DarkPaladin|Skeleton_Shield": 1565
+  },
+  "roles": [
+   [
+    "defense",
+    1
+   ],
+   [
+    "timing",
+    0
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Alchemist|Skeleton_Shield": 1767,
+   "DarkPaladin|Skeleton_Shield": 1577
+  },
+  "trace": "168654e9f71648d7b1c897b221b5a3816345b3d57c40032afbbc3a583250a697",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 3344
+ },
+ {
+  "bosses": {
+   "Yggdrasil": 150
+  },
+  "difficulty": 10,
+  "first": "Alchemist|Skeleton_Shield",
+  "fit": false,
+  "frames": 8350,
+  "kind": "observer",
+  "pairs": {
+   "Alchemist|Skeleton_Shield": 2001,
+   "DarkPaladin|Skeleton_Shield": 2606
+  },
+  "roles": [
+   [
+    "defense",
+    1
+   ],
+   [
+    "timing",
+    0
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Alchemist|Skeleton_Shield": 2014,
+   "DarkPaladin|Skeleton_Shield": 2628
+  },
+  "trace": "7c127a815fe1fb70d9b0bb73f7bed7bc61610087e30efebfcc75f0c9beb10d8a",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 4642
+ },
+ {
+  "bosses": {},
+  "difficulty": 10,
+  "first": "Alchemist|Skeleton_Shield",
+  "fit": false,
+  "frames": 2401,
+  "kind": "observer",
+  "pairs": {
+   "Alchemist|Skeleton_Shield": 1176
+  },
+  "roles": [
+   [
+    "defense",
+    1
+   ],
+   [
+    "timing",
+    0
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Alchemist|Skeleton_Shield": 1179
+  },
+  "trace": "4ee7f7a6ea7afa279804d8310d96f7f766a8c17d90d513fb89692319bb31a124",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 1179
+ },
+ {
+  "bosses": {
+   "Yggdrasil": 202
+  },
+  "difficulty": 10,
+  "first": "Alchemist|Skeleton_Shield",
+  "fit": false,
+  "frames": 10347,
+  "kind": "observer",
+  "pairs": {
+   "Alchemist|Skeleton_Shield": 6383
+  },
+  "roles": [
+   [
+    "defense",
+    1
+   ],
+   [
+    "timing",
+    0
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Alchemist|Skeleton_Shield": 6424
+  },
+  "trace": "c14073850c8f0444dc3f26ed6299f6b65417864adb3857b1e2805cba0bfbdd2a",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 6424
+ },
+ {
+  "bosses": {},
+  "difficulty": 10,
+  "first": "Alchemist|Skeleton_Shield",
+  "fit": true,
+  "frames": 2642,
+  "kind": "observer",
+  "pairs": {
+   "Alchemist|Skeleton_Shield": 1447
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "forecast",
+    "training"
+   ],
+   [
+    "timing",
+    0
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Alchemist|Skeleton_Shield": 1451
+  },
+  "trace": "d876968a727cc5fbe911f8b956ad4f608b7d0b9995f995f686ec38bb289e12d5",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 1451
+ },
+ {
+  "bosses": {
+   "Yggdrasil": 192
+  },
+  "difficulty": 10,
+  "first": "Alchemist|Skeleton_Shield",
+  "fit": true,
+  "frames": 7659,
+  "kind": "observer",
+  "pairs": {
+   "Alchemist|Skeleton_Shield": 4323
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "forecast",
+    "training"
+   ],
+   [
+    "timing",
+    0
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Alchemist|Skeleton_Shield": 4355
+  },
+  "trace": "8615bb2185711bd461d9ab530cd0954b3e14651902a0a026e5bf834db0e8b029",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 4355
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 38,
+   "LeianaLongHair": 151,
+   "LeianaShortHair": 100,
+   "Yggdrasil": 176
+  },
+  "difficulty": 10,
+  "first": "Alchemist|Skeleton_Shield",
+  "fit": true,
+  "frames": 9619,
+  "kind": "observer",
+  "pairs": {
+   "Alchemist|Skeleton_Shield": 5156
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "forecast",
+    "training"
+   ],
+   [
+    "timing",
+    0
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Alchemist|Skeleton_Shield": 5200
+  },
+  "trace": "ce1e493dec4cdded9e5f81a9008a640979cbfb2dfe305b21fb011f7b13b2b6b9",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 5200
+ },
+ {
+  "bosses": {},
+  "difficulty": 10,
+  "first": "Alchemist|Skeleton_Shield",
+  "fit": true,
+  "frames": 3433,
+  "kind": "observer",
+  "pairs": {
+   "Alchemist|Skeleton_Shield": 1826
+  },
+  "roles": [
+   [
+    "defense",
+    1
+   ],
+   [
+    "forecast",
+    "training"
+   ],
+   [
+    "timing",
+    0
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Alchemist|Skeleton_Shield": 1838
+  },
+  "trace": "bbb11f11a50290d7f366cc3982275a635d22ad8ef060d6796b571e5c96d410d1",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 1838
+ },
+ {
+  "bosses": {
+   "Yggdrasil": 107
+  },
+  "difficulty": 10,
+  "first": "Alchemist|Skeleton_Shield",
+  "fit": true,
+  "frames": 6972,
+  "kind": "observer",
+  "pairs": {
+   "Alchemist|Skeleton_Shield": 822,
+   "Minotaurus|Skeleton_Shield": 3290
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "forecast",
+    "training"
+   ],
+   [
+    "timing",
+    0
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Alchemist|Skeleton_Shield": 829,
+   "Minotaurus|Skeleton_Shield": 3310
+  },
+  "trace": "0be2c5ddf2fca0226881172a606b6c428e434de8cf28561ae4cb6ea777e857c1",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 4139
+ },
+ {
+  "bosses": {},
+  "difficulty": 10,
+  "first": "Ghoul|Skeleton_Shield",
+  "fit": true,
+  "frames": 5299,
+  "kind": "observer",
+  "pairs": {
+   "Ghoul|Skeleton_Shield": 3459
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "forecast",
+    "training"
+   ],
+   [
+    "timing",
+    0
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Ghoul|Skeleton_Shield": 3473
+  },
+  "trace": "46cbe2d94ab6e984fc76dd2a79ef166a7adfe73f5c30967bf70a8f5816ef0299",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 3473
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 142,
+   "Chimera": 666,
+   "LeianaLongHair": 204,
+   "LeianaShortHair": 505,
+   "Yggdrasil": 197
+  },
+  "difficulty": 10,
+  "first": "Alchemist|Skeleton_Shield",
+  "fit": true,
+  "frames": 17479,
+  "kind": "observer",
+  "pairs": {
+   "Alchemist|Skeleton_Shield": 9055,
+   "Ghoul|Skeleton_Shield": 2510
+  },
+  "roles": [
+   [
+    "defense",
+    1
+   ],
+   [
+    "forecast",
+    "training"
+   ],
+   [
+    "timing",
+    0
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Alchemist|Skeleton_Shield": 9118,
+   "Ghoul|Skeleton_Shield": 2521
+  },
+  "trace": "111452e234bd6915337c458e4684e27886ae0c313c95f2799ee70c06263486a0",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 11639
+ },
+ {
+  "bosses": {
+   "Yggdrasil": 104
+  },
+  "difficulty": 10,
+  "first": "Alchemist|Skeleton_Shield",
+  "fit": true,
+  "frames": 8781,
+  "kind": "observer",
+  "pairs": {
+   "Alchemist|Skeleton_Shield": 772,
+   "Minotaurus|Skeleton_Shield": 4814
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "forecast",
+    "training"
+   ],
+   [
+    "timing",
+    0
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Alchemist|Skeleton_Shield": 779,
+   "Minotaurus|Skeleton_Shield": 4846
+  },
+  "trace": "7847a13b2d8e5e671012513c39a0fbebe8f42de78e4f3db36da0b79b4eb0e636",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 5625
+ },
+ {
+  "bosses": {},
+  "difficulty": 10,
+  "first": "Alchemist|Skeleton_Shield",
+  "fit": true,
+  "frames": 6313,
+  "kind": "observer",
+  "pairs": {
+   "Alchemist|Skeleton_Shield": 4253
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "forecast",
+    "training"
+   ],
+   [
+    "timing",
+    0
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Alchemist|Skeleton_Shield": 4269
+  },
+  "trace": "2af9a6d9f9f7f4d308eb3f3760bbd904f205c8ae867ca5206d5b28ffe5b16b5b",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 4269
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 250,
+   "Chimera": 788,
+   "LeianaLongHair": 173,
+   "LeianaShortHair": 509,
+   "Yggdrasil": 223
+  },
+  "difficulty": 10,
+  "first": "Alchemist|Skeleton_Shield",
+  "fit": true,
+  "frames": 20560,
+  "kind": "observer",
+  "pairs": {
+   "Alchemist|Skeleton_Shield": 8335,
+   "Ghoul|Skeleton_Shield": 5798
+  },
+  "roles": [
+   [
+    "defense",
+    1
+   ],
+   [
+    "forecast",
+    "training"
+   ],
+   [
+    "timing",
+    0
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Alchemist|Skeleton_Shield": 8396,
+   "Ghoul|Skeleton_Shield": 5820
+  },
+  "trace": "e589355c2b6d2e0b67edee2e5cf772e5c1e5584ed08797d65f295b3075d03111",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 14216
+ },
+ {
+  "bosses": {
+   "Yggdrasil": 466
+  },
+  "difficulty": 10,
+  "first": "Alchemist|Skeleton_Shield",
+  "fit": true,
+  "frames": 10168,
+  "kind": "observer",
+  "pairs": {
+   "Alchemist|BombSkul": 681,
+   "Alchemist|Skeleton_Shield": 4281,
+   "BombSkul|Prisoner": 2152
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "forecast",
+    "training"
+   ],
+   [
+    "timing",
+    0
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Alchemist|BombSkul": 686,
+   "Alchemist|Skeleton_Shield": 4305,
+   "BombSkul|Prisoner": 2162
+  },
+  "trace": "41fd4c6d33a945ea830859ac4cf4b3faf6ee2caa89ccf1d819123dd8585d9052",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 7153
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 169,
+   "LeianaLongHair": 162,
+   "LeianaShortHair": 463,
+   "Yggdrasil": 166
+  },
+  "difficulty": 10,
+  "first": "Alchemist|Skeleton_Shield",
+  "fit": true,
+  "frames": 17307,
+  "kind": "observer",
+  "pairs": {
+   "Alchemist|Skeleton_Shield": 1022,
+   "Minotaurus|Skeleton_Shield": 11529
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "forecast",
+    "training"
+   ],
+   [
+    "timing",
+    0
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Alchemist|Skeleton_Shield": 1029,
+   "Minotaurus|Skeleton_Shield": 11589
+  },
+  "trace": "5512284d85452a9d72bb9139d25b36ccb434e50eddd28266c0597233401ca518",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 12618
+ },
+ {
+  "bosses": {
+   "Yggdrasil": 221
+  },
+  "difficulty": 10,
+  "first": "Alchemist|Skeleton_Shield",
+  "fit": true,
+  "frames": 4081,
+  "kind": "observer",
+  "pairs": {
+   "Alchemist|Skeleton_Shield": 1823,
+   "Ghoul|Skeleton_Shield": 487
+  },
+  "roles": [
+   [
+    "defense",
+    2
+   ],
+   [
+    "forecast",
+    "training"
+   ],
+   [
+    "timing",
+    2
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Alchemist|Skeleton_Shield": 1837,
+   "Ghoul|Skeleton_Shield": 492
+  },
+  "trace": "d565711d402dd5a25b2ef382507e2860063b01f5218d36bc55fc228d7b8ef5fb",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 2329
+ },
+ {
+  "bosses": {},
+  "difficulty": 10,
+  "first": "Alchemist|Skeleton_Shield",
+  "fit": true,
+  "frames": 4415,
+  "kind": "observer",
+  "pairs": {
+   "Alchemist|Skeleton_Shield": 2572
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "forecast",
+    "training"
+   ],
+   [
+    "timing",
+    0
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Alchemist|Skeleton_Shield": 2585
+  },
+  "trace": "6c0e899a475b8cafc67bfdf67e39bfc50a2132d988a6cc702526706c50f40b4a",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 2585
+ },
+ {
+  "bosses": {},
+  "difficulty": 10,
+  "first": "Alchemist|Skeleton_Shield",
+  "fit": true,
+  "frames": 3748,
+  "kind": "observer",
+  "pairs": {
+   "Alchemist|Skeleton_Shield": 2189
+  },
+  "roles": [
+   [
+    "defense",
+    2
+   ],
+   [
+    "forecast",
+    "training"
+   ],
+   [
+    "timing",
+    2
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Alchemist|Skeleton_Shield": 2200
+  },
+  "trace": "39eeb7c14f8189cf8fca6e475b031b3a3cfcbe5f778cb79daf0a6cb569a8cb2c",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 2200
+ },
+ {
+  "bosses": {
+   "Yggdrasil": 354
+  },
+  "difficulty": 10,
+  "first": "Alchemist|Skeleton_Shield",
+  "fit": true,
+  "frames": 6330,
+  "kind": "observer",
+  "pairs": {
+   "Alchemist|Skeleton_Shield": 1873,
+   "Ghoul|Skeleton_Shield": 1727
+  },
+  "roles": [
+   [
+    "defense",
+    2
+   ],
+   [
+    "forecast",
+    "training"
+   ],
+   [
+    "timing",
+    2
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Alchemist|Skeleton_Shield": 1887,
+   "Ghoul|Skeleton_Shield": 1742
+  },
+  "trace": "7faba0a2b2e837ee13ee425c33bb57dccdc1286c3c1c0d892129d3a3116b7857",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 3629
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 316,
+   "Chimera": 558,
+   "LeianaLongHair": 327,
+   "LeianaShortHair": 785,
+   "Yggdrasil": 234
+  },
+  "difficulty": 10,
+  "first": "Alchemist|Skeleton_Shield",
+  "fit": false,
+  "frames": 21527,
+  "kind": "observer",
+  "pairs": {
+   "Alchemist|BombSkul": 589,
+   "Alchemist|Skeleton_Shield": 3679,
+   "BombSkul|Ghoul": 9795,
+   "BombSkul|Prisoner": 1507
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "timing",
+    0
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Alchemist|BombSkul": 594,
+   "Alchemist|Skeleton_Shield": 3705,
+   "BombSkul|Ghoul": 9842,
+   "BombSkul|Prisoner": 1518
+  },
+  "trace": "0a7bace624aa899264737816a873b197cfc1323fff61dfa87d03f6a64b183967",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 15659
+ },
+ {
+  "bosses": {
+   "Yggdrasil": 97
+  },
+  "difficulty": 10,
+  "first": "Alchemist|Skeleton_Shield",
+  "fit": true,
+  "frames": 10946,
+  "kind": "observer",
+  "pairs": {
+   "Alchemist|Skeleton_Shield": 1276,
+   "Minotaurus|Skeleton_Shield": 6168
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "forecast",
+    "training"
+   ],
+   [
+    "timing",
+    0
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Alchemist|Skeleton_Shield": 1283,
+   "Minotaurus|Skeleton_Shield": 6201
+  },
+  "trace": "7f1bd4fc4b01efb49e2ba3e0afbc473b0ad6ca5158eeda2957008e1b449094a5",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 7484
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 485,
+   "Chimera": 588,
+   "LeianaLongHair": 454,
+   "LeianaShortHair": 1083,
+   "Yggdrasil": 258
+  },
+  "difficulty": 10,
+  "first": "Alchemist|Skeleton_Shield",
+  "fit": false,
+  "frames": 25043,
+  "kind": "observer",
+  "pairs": {
+   "Alchemist|Skeleton_Shield": 10331,
+   "Ghoul|Skeleton_Shield": 8021
+  },
+  "roles": [
+   [
+    "defense",
+    1
+   ],
+   [
+    "timing",
+    0
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Alchemist|Skeleton_Shield": 10393,
+   "Ghoul|Skeleton_Shield": 8049
+  },
+  "trace": "01d5fcd6c5dc719b1ca9429dd70c78b488b4d4cdaa0b81bba6aabda20882356c",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 18442
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 403,
+   "LeianaLongHair": 921,
+   "LeianaShortHair": 376,
+   "Yggdrasil": 403
+  },
+  "difficulty": 10,
+  "first": "Alchemist|Skeleton_Shield",
+  "fit": false,
+  "frames": 16552,
+  "kind": "observer",
+  "pairs": {
+   "Alchemist|Skeleton_Shield": 2412,
+   "Ghoul|Skeleton_Shield": 9931
+  },
+  "roles": [
+   [
+    "defense",
+    2
+   ],
+   [
+    "timing",
+    2
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Alchemist|Skeleton_Shield": 2426,
+   "Ghoul|Skeleton_Shield": 9983
+  },
+  "trace": "a5c95a1c959ff348264b4181b465efeb2c1b8a5f832ecce8814d91de1a6fb772",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 12409
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 354,
+   "Chimera": 586,
+   "LeianaLongHair": 807,
+   "LeianaShortHair": 303,
+   "Yggdrasil": 89
+  },
+  "difficulty": 10,
+  "first": "Alchemist|Skeleton_Shield",
+  "fit": false,
+  "frames": 21763,
+  "kind": "observer",
+  "pairs": {
+   "Alchemist|Skeleton_Shield": 881,
+   "Minotaurus|Skeleton_Shield": 15069
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "timing",
+    0
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Alchemist|Skeleton_Shield": 888,
+   "Minotaurus|Skeleton_Shield": 15138
+  },
+  "trace": "d75d06253084ea5e64b36b2742f5a3e73cd49374085ef22739e74990eca8ec1d",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 16026
+ },
+ {
+  "bosses": {
+   "Yggdrasil": 397
+  },
+  "difficulty": 10,
+  "first": "Alchemist|Skeleton_Shield",
+  "fit": true,
+  "frames": 7354,
+  "kind": "observer",
+  "pairs": {
+   "Alchemist|Skeleton_Shield": 2080,
+   "Ghoul|Skeleton_Shield": 2282
+  },
+  "roles": [
+   [
+    "defense",
+    2
+   ],
+   [
+    "forecast",
+    "training"
+   ],
+   [
+    "timing",
+    2
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Alchemist|Skeleton_Shield": 2094,
+   "Ghoul|Skeleton_Shield": 2298
+  },
+  "trace": "d113a380c2347337608946fb2f9c2072d219a1ca2b0cc1d970e8966a33371799",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 4392
+ },
+ {
+  "bosses": {
+   "Yggdrasil": 374
+  },
+  "difficulty": 10,
+  "first": "Alchemist|Skeleton_Shield",
+  "fit": false,
+  "frames": 8288,
+  "kind": "observer",
+  "pairs": {
+   "Alchemist|Skeleton_Shield": 5272
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "forecast",
+    "test"
+   ],
+   [
+    "timing",
+    2
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Alchemist|Skeleton_Shield": 5295
+  },
+  "trace": "a46a4bcb72d18d46b337b15448dadf9af926c32a98477dbf10f6e0283db51ed5",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 5295
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 375,
+   "Chimera": 556,
+   "LeianaLongHair": 812,
+   "LeianaShortHair": 272,
+   "Yggdrasil": 108
+  },
+  "difficulty": 10,
+  "first": "Alchemist|Skeleton_Shield",
+  "fit": true,
+  "frames": 25447,
+  "kind": "observer",
+  "pairs": {
+   "Alchemist|Skeleton_Shield": 907,
+   "Minotaurus|Skeleton_Shield": 17261
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "forecast",
+    "training"
+   ],
+   [
+    "timing",
+    0
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Alchemist|Skeleton_Shield": 914,
+   "Minotaurus|Skeleton_Shield": 17348
+  },
+  "trace": "e98209d4ac06bc6bbc33f366c08eda463fd68152669eef6eb3a6401032ae317c",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 18262
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 669,
+   "Chimera": 759,
+   "LeianaLongHair": 479,
+   "LeianaShortHair": 1296,
+   "Yggdrasil": 344
+  },
+  "difficulty": 10,
+  "first": "Alchemist|Skeleton_Shield",
+  "fit": true,
+  "frames": 21377,
+  "kind": "observer",
+  "pairs": {
+   "Alchemist|Skeleton_Shield": 11710,
+   "Ghoul|Skeleton_Shield": 4013
+  },
+  "roles": [
+   [
+    "defense",
+    1
+   ],
+   [
+    "forecast",
+    "training"
+   ],
+   [
+    "timing",
+    0
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Alchemist|Skeleton_Shield": 11773,
+   "Ghoul|Skeleton_Shield": 4027
+  },
+  "trace": "dd61e083b80bc6125a4f2a49bdeff80a4806469ab25b0261a32b483e180e0efa",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 15800
+ },
+ {
+  "bosses": {
+   "Yggdrasil": 618
+  },
+  "difficulty": 10,
+  "first": "Alchemist|Skeleton_Shield",
+  "fit": true,
+  "frames": 6293,
+  "kind": "observer",
+  "pairs": {
+   "Alchemist|Skeleton_Shield": 1494,
+   "Ghoul|Skeleton_Shield": 1902
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "forecast",
+    "training"
+   ],
+   [
+    "timing",
+    0
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Alchemist|Skeleton_Shield": 1507,
+   "Ghoul|Skeleton_Shield": 1913
+  },
+  "trace": "f8578320f20e8c7a80a2b079ba4d713cfc396e6fcb72c1f026a3dad54da141ce",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 3420
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 449,
+   "Chimera": 820,
+   "LeianaLongHair": 338,
+   "LeianaShortHair": 945,
+   "Yggdrasil": 370
+  },
+  "difficulty": 10,
+  "first": "Alchemist|Skeleton_Shield",
+  "fit": false,
+  "frames": 20043,
+  "kind": "observer",
+  "pairs": {
+   "Alchemist|Skeleton_Shield": 5105,
+   "Minotaurus|Skeleton_Shield": 9255
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "forecast",
+    "test"
+   ],
+   [
+    "timing",
+    2
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Alchemist|Skeleton_Shield": 5140,
+   "Minotaurus|Skeleton_Shield": 9295
+  },
+  "trace": "9f91099a1e39dc16191c26e69c8b8d236508649525b57c3b784762c0fec5dc26",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 14435
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 768,
+   "LeianaLongHair": 759,
+   "LeianaShortHair": 1598,
+   "Yggdrasil": 525
+  },
+  "difficulty": 10,
+  "first": "Alchemist|Skeleton_Shield",
+  "fit": true,
+  "frames": 13062,
+  "kind": "observer",
+  "pairs": {
+   "Alchemist|Skeleton_Shield": 4666,
+   "Ghoul|Skeleton_Shield": 2346,
+   "Minotaurus|Skeleton_Shield": 2204
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "forecast",
+    "training"
+   ],
+   [
+    "timing",
+    0
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Alchemist|Skeleton_Shield": 4689,
+   "Ghoul|Skeleton_Shield": 2353,
+   "Minotaurus|Skeleton_Shield": 2214
+  },
+  "trace": "712fd488fb464ab820a5ad30546eb6deccfd1a7d0e1c85de5a176a77ac348540",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 9256
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 443,
+   "Chimera": 497,
+   "LeianaLongHair": 965,
+   "LeianaShortHair": 431,
+   "Yggdrasil": 374
+  },
+  "difficulty": 10,
+  "first": "Alchemist|Skeleton_Shield",
+  "fit": true,
+  "frames": 24853,
+  "kind": "observer",
+  "pairs": {
+   "Alchemist|Skeleton_Shield": 3508,
+   "Minotaurus|Skeleton_Shield": 14859
+  },
+  "roles": [
+   [
+    "defense",
+    2
+   ],
+   [
+    "forecast",
+    "training"
+   ],
+   [
+    "timing",
+    0
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Alchemist|Skeleton_Shield": 3535,
+   "Minotaurus|Skeleton_Shield": 14928
+  },
+  "trace": "8520f8cb221ceda8ca8f8db9123db877ee55f78a6f7881eda09801402262c790",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 18463
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 568,
+   "Chimera": 562,
+   "LeianaLongHair": 1183,
+   "LeianaShortHair": 468,
+   "Yggdrasil": 262
+  },
+  "difficulty": 10,
+  "first": "Alchemist|Skeleton_Shield",
+  "fit": true,
+  "frames": 26037,
+  "kind": "observer",
+  "pairs": {
+   "Alchemist|Skeleton_Shield": 10697,
+   "Ghoul|Skeleton_Shield": 8806
+  },
+  "roles": [
+   [
+    "defense",
+    1
+   ],
+   [
+    "forecast",
+    "training"
+   ],
+   [
+    "timing",
+    0
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Alchemist|Skeleton_Shield": 10760,
+   "Ghoul|Skeleton_Shield": 8837
+  },
+  "trace": "481631d5dee1e6a4c0ea51658cf069092f9379f84bb1e0397bf5691262029c08",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 19597
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 481,
+   "LeianaLongHair": 483,
+   "LeianaShortHair": 1048,
+   "Yggdrasil": 520
+  },
+  "difficulty": 10,
+  "first": "Alchemist|Skeleton_Shield",
+  "fit": true,
+  "frames": 16805,
+  "kind": "observer",
+  "pairs": {
+   "Alchemist|Skeleton_Shield": 5091,
+   "Ghoul|Skeleton_Shield": 5622,
+   "Minotaurus|Skeleton_Shield": 1765
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "forecast",
+    "training"
+   ],
+   [
+    "timing",
+    0
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Alchemist|Skeleton_Shield": 5114,
+   "Ghoul|Skeleton_Shield": 5640,
+   "Minotaurus|Skeleton_Shield": 1775
+  },
+  "trace": "5507a5bbb768b6322f667273d813d02aec5f0904718e0dfbde3ba31b464bbb5a",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 12529
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 744,
+   "Chimera": 881,
+   "LeianaLongHair": 583,
+   "LeianaShortHair": 1419,
+   "Yggdrasil": 457
+  },
+  "difficulty": 10,
+  "first": "Alchemist|Skeleton_Shield",
+  "fit": true,
+  "frames": 26047,
+  "kind": "observer",
+  "pairs": {
+   "Alchemist|Skeleton_Shield": 4097,
+   "Ghoul|Skeleton_Shield": 13904,
+   "Minotaurus|Skeleton_Shield": 2000
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "forecast",
+    "training"
+   ],
+   [
+    "timing",
+    0
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Alchemist|Skeleton_Shield": 4120,
+   "Ghoul|Skeleton_Shield": 13952,
+   "Minotaurus|Skeleton_Shield": 2009
+  },
+  "trace": "ef06b23abb4d4e59ab1464b03e0bd10f63fb821f7bf5ac08477f17ce05f17f95",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 20081
+ },
+ {
+  "bosses": {},
+  "difficulty": 10,
+  "first": "Alchemist|Skeleton_Shield",
+  "fit": true,
+  "frames": 4909,
+  "kind": "observer",
+  "pairs": {
+   "Alchemist|Skeleton_Shield": 3021
+  },
+  "roles": [
+   [
+    "defense",
+    1
+   ],
+   [
+    "forecast",
+    "training"
+   ],
+   [
+    "timing",
+    0
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Alchemist|Skeleton_Shield": 3035
+  },
+  "trace": "9e8c47fd976ce85e2366f94495aff9198528d2af96aa7c176da928d0f11b5255",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 3035
+ },
+ {
+  "bosses": {
+   "Yggdrasil": 350
+  },
+  "difficulty": 10,
+  "first": "Alchemist|Skeleton_Shield",
+  "fit": true,
+  "frames": 9103,
+  "kind": "observer",
+  "pairs": {
+   "Alchemist|Skeleton_Shield": 4123,
+   "Ghoul|Skeleton_Shield": 1874
+  },
+  "roles": [
+   [
+    "defense",
+    2
+   ],
+   [
+    "forecast",
+    "training"
+   ],
+   [
+    "timing",
+    0
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Alchemist|Skeleton_Shield": 4154,
+   "Ghoul|Skeleton_Shield": 1881
+  },
+  "trace": "e5a7c6aa171a40e9cb3cad0218311677ef2db8d6d7fd704c1d3b5254f0d704f6",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 6035
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 346,
+   "Chimera": 632,
+   "LeianaLongHair": 789,
+   "LeianaShortHair": 290,
+   "Yggdrasil": 358
+  },
+  "difficulty": 10,
+  "first": "Alchemist|Skeleton_Shield",
+  "fit": true,
+  "frames": 23692,
+  "kind": "observer",
+  "pairs": {
+   "Alchemist|Skeleton_Shield": 9769,
+   "Ghoul|Skeleton_Shield": 7453
+  },
+  "roles": [
+   [
+    "defense",
+    1
+   ],
+   [
+    "forecast",
+    "training"
+   ],
+   [
+    "timing",
+    0
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Alchemist|Skeleton_Shield": 9833,
+   "Ghoul|Skeleton_Shield": 7483
+  },
+  "trace": "4a66500cf5357e392ae8b84c3414b4aada63cd7feb4bd2ed08aa8b31119a9793",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 17316
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 618,
+   "Chimera": 823,
+   "LeianaLongHair": 1299,
+   "LeianaShortHair": 608,
+   "Pope": 1478,
+   "Yggdrasil": 295
+  },
+  "difficulty": 10,
+  "first": "Alchemist|Skeleton_Shield",
+  "fit": false,
+  "frames": 25213,
+  "kind": "observer",
+  "pairs": {
+   "Alchemist|Skeleton_Shield": 5148,
+   "Ghoul|Skeleton_Shield": 13454
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "forecast",
+    "test"
+   ],
+   [
+    "timing",
+    2
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Alchemist|Skeleton_Shield": 5180,
+   "Ghoul|Skeleton_Shield": 13510
+  },
+  "trace": "a4f91ccd5f414b35932020a379ebef0c6c977d33b90e2b853b219497e4723ca3",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 18690
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 305,
+   "Chimera": 651,
+   "LeianaLongHair": 667,
+   "LeianaShortHair": 197,
+   "Pope": 2345,
+   "Yggdrasil": 199
+  },
+  "difficulty": 10,
+  "first": "Alchemist|Skeleton_Shield",
+  "fit": true,
+  "frames": 26287,
+  "kind": "observer",
+  "pairs": {
+   "Alchemist|Skeleton_Shield": 7397,
+   "Ghoul|Skeleton_Shield": 11418
+  },
+  "roles": [
+   [
+    "defense",
+    1
+   ],
+   [
+    "forecast",
+    "training"
+   ],
+   [
+    "timing",
+    0
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Alchemist|Skeleton_Shield": 7460,
+   "Ghoul|Skeleton_Shield": 11463
+  },
+  "trace": "5e40f75257e0c5b8f161002e88f7894da226ca60abd731717040def28718fa2e",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 18923
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 341,
+   "Chimera": 302,
+   "LeianaLongHair": 283,
+   "LeianaShortHair": 766,
+   "Yggdrasil": 244
+  },
+  "difficulty": 10,
+  "first": "Alchemist|Skeleton_Shield",
+  "fit": true,
+  "frames": 18878,
+  "kind": "observer",
+  "pairs": {
+   "Alchemist|Skeleton_Shield": 2390,
+   "Minotaurus|Skeleton_Shield": 9580
+  },
+  "roles": [
+   [
+    "defense",
+    2
+   ],
+   [
+    "forecast",
+    "training"
+   ],
+   [
+    "timing",
+    0
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Alchemist|Skeleton_Shield": 2417,
+   "Minotaurus|Skeleton_Shield": 9642
+  },
+  "trace": "318d2c96320b779278f890453ce9a06dfd71030af7546458b2328875ad9ca100",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 12059
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 350,
+   "Chimera": 709,
+   "LeianaLongHair": 795,
+   "LeianaShortHair": 305,
+   "Pope": 3618,
+   "Yggdrasil": 174
+  },
+  "difficulty": 10,
+  "first": "Alchemist|Skeleton_Shield",
+  "fit": true,
+  "frames": 29121,
+  "kind": "observer",
+  "pairs": {
+   "Alchemist|Skeleton_Shield": 8869,
+   "Ghoul|Skeleton_Shield": 13237
+  },
+  "roles": [
+   [
+    "defense",
+    1
+   ],
+   [
+    "forecast",
+    "training"
+   ],
+   [
+    "timing",
+    0
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Alchemist|Skeleton_Shield": 8935,
+   "Ghoul|Skeleton_Shield": 13272
+  },
+  "trace": "d23344469b4fef7a30aca2f1613349d46e26d159aeb3777b94ff10c1ff659dbf",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 22207
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 145,
+   "Chimera": 263,
+   "FirstDarkHero": 746,
+   "FirstHero1": 399,
+   "LeianaLongHair": 235,
+   "LeianaShortHair": 537,
+   "Pope": 988,
+   "Yggdrasil": 333
+  },
+  "difficulty": 10,
+  "first": "Alchemist|Skeleton_Shield",
+  "fit": false,
+  "frames": 22160,
+  "kind": "observer",
+  "pairs": {
+   "Alchemist|GlacialSkull": 2362,
+   "Alchemist|Skeleton_Shield": 3379,
+   "ArchLich|GlacialSkull": 8980
+  },
+  "roles": [
+   [
+    "defense",
+    1
+   ],
+   [
+    "forecast",
+    "validation"
+   ],
+   [
+    "timing",
+    0
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Alchemist|GlacialSkull": 2375,
+   "Alchemist|Skeleton_Shield": 3405,
+   "ArchLich|GlacialSkull": 9042
+  },
+  "trace": "e78a21f39dc991848cdb3485e94579ed86bcaef58975b3173cf2f71e336dbe40",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 14822
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 421,
+   "Chimera": 972,
+   "FirstDarkHero": 19,
+   "FirstHero1": 636,
+   "LeianaLongHair": 1058,
+   "LeianaShortHair": 499,
+   "Pope": 1421,
+   "Yggdrasil": 300
+  },
+  "difficulty": 10,
+  "first": "Alchemist|Skeleton_Shield",
+  "fit": false,
+  "frames": 26200,
+  "kind": "observer",
+  "pairs": {
+   "Alchemist|Skeleton_Shield": 3070,
+   "GlacialSkull|Skeleton_Shield": 15558
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "forecast",
+    "validation"
+   ],
+   [
+    "timing",
+    2
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Alchemist|Skeleton_Shield": 3095,
+   "GlacialSkull|Skeleton_Shield": 15636
+  },
+  "trace": "6377ff0bf562fa22a422d6d9c65316ccdfa8996b8df740536db2fd8593a7ab5e",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 18731
+ },
+ {
+  "bosses": {
+   "Yggdrasil": 363
+  },
+  "difficulty": 10,
+  "first": "Alchemist|Skeleton_Shield",
+  "fit": false,
+  "frames": 12011,
+  "kind": "observer",
+  "pairs": {
+   "Alchemist|Ghoul": 1499,
+   "Alchemist|GlacialSkull": 24,
+   "Alchemist|Skeleton_Shield": 1797,
+   "Ghoul|GlacialSkull": 5121
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "forecast",
+    "test"
+   ],
+   [
+    "timing",
+    2
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Alchemist|Ghoul": 1508,
+   "Alchemist|GlacialSkull": 25,
+   "Alchemist|Skeleton_Shield": 1811,
+   "Ghoul|GlacialSkull": 5136
+  },
+  "trace": "c8661b32fad1b4a40fc473a5822f45821d02c689040e097890e481c194ee4ba0",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 8480
+ },
+ {
+  "bosses": {
+   "Yggdrasil": 382
+  },
+  "difficulty": 10,
+  "first": "Ghoul|Skeleton_Shield",
+  "fit": true,
+  "frames": 6035,
+  "kind": "observer",
+  "pairs": {
+   "Ghoul|Skeleton_Shield": 3256
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "forecast",
+    "training"
+   ],
+   [
+    "timing",
+    1
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Ghoul|Skeleton_Shield": 3280
+  },
+  "trace": "ec4cc8ddbacc5d6ad9e070e778a25d19619c7a5444cfafdf9e5b723d36454c33",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 3280
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 344,
+   "Chimera": 1036,
+   "LeianaLongHair": 1378,
+   "LeianaShortHair": 957,
+   "Yggdrasil": 412
+  },
+  "difficulty": 10,
+  "first": "Alchemist|Skeleton_Shield",
+  "fit": true,
+  "frames": 22024,
+  "kind": "observer",
+  "pairs": {
+   "Alchemist|Ghoul": 3840,
+   "Alchemist|Skeleton_Shield": 1437,
+   "Berserker|Ghoul": 11074
+  },
+  "roles": [
+   [
+    "defense",
+    2
+   ],
+   [
+    "forecast",
+    "training"
+   ],
+   [
+    "timing",
+    0
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Alchemist|Ghoul": 3859,
+   "Alchemist|Skeleton_Shield": 1451,
+   "Berserker|Ghoul": 11128
+  },
+  "trace": "b1e4a01ead70cb7edfee302606995de568cc92fbebefb1c95ec3795db10bc1d9",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 16438
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 375,
+   "Chimera": 471,
+   "FirstDarkHero": 680,
+   "FirstHero1": 385,
+   "LeianaLongHair": 399,
+   "LeianaShortHair": 922,
+   "Pope": 781,
+   "Yggdrasil": 272
+  },
+  "difficulty": 10,
+  "first": "Alchemist|Skeleton_Shield",
+  "fit": false,
+  "frames": 22478,
+  "kind": "observer",
+  "pairs": {
+   "Alchemist|GlacialSkull": 13280,
+   "Alchemist|Skeleton_Shield": 2288
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "forecast",
+    "test"
+   ],
+   [
+    "timing",
+    0
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Alchemist|GlacialSkull": 13362,
+   "Alchemist|Skeleton_Shield": 2312
+  },
+  "trace": "dd1c5c44cfdbcfdcc577d8eb7be75791b19b932b88dd410ce1cd3ac8b6a5b61f",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 15674
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 418,
+   "Chimera": 762,
+   "LeianaLongHair": 515,
+   "LeianaShortHair": 1019,
+   "Pope": 1547,
+   "Yggdrasil": 294
+  },
+  "difficulty": 10,
+  "first": "Alchemist|Skeleton_Shield",
+  "fit": false,
+  "frames": 23837,
+  "kind": "observer",
+  "pairs": {
+   "Alchemist|Ghoul": 1663,
+   "Alchemist|Skeleton_Shield": 1545,
+   "Ghoul|GlacialSkull": 14565
+  },
+  "roles": [
+   [
+    "defense",
+    1
+   ],
+   [
+    "forecast",
+    "validation"
+   ],
+   [
+    "timing",
+    0
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Alchemist|Ghoul": 1675,
+   "Alchemist|Skeleton_Shield": 1558,
+   "Ghoul|GlacialSkull": 14628
+  },
+  "trace": "3a2b2541da731e86fddbdf634ffa3313e92de01483401f27ee5925252728986a",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 17861
+ },
+ {
+  "bosses": {
+   "Yggdrasil": 408
+  },
+  "difficulty": 10,
+  "first": "Alchemist|Skeleton_Shield",
+  "fit": true,
+  "frames": 7819,
+  "kind": "observer",
+  "pairs": {
+   "Alchemist|Ghoul": 2247,
+   "Alchemist|Skeleton_Shield": 884,
+   "Ghoul|Skeleton_Spear": 2067
+  },
+  "roles": [
+   [
+    "defense",
+    2
+   ],
+   [
+    "forecast",
+    "training"
+   ],
+   [
+    "timing",
+    1
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Alchemist|Ghoul": 2258,
+   "Alchemist|Skeleton_Shield": 889,
+   "Ghoul|Skeleton_Spear": 2075
+  },
+  "trace": "2c0b039329aa6cdce7118fcaed69072c2d73219f23c83eadb3fdb7ab843f86e2",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 5222
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 276,
+   "Chimera": 593,
+   "LeianaLongHair": 206,
+   "LeianaShortHair": 607,
+   "Yggdrasil": 343
+  },
+  "difficulty": 10,
+  "first": "Alchemist|Skeleton_Shield",
+  "fit": false,
+  "frames": 21671,
+  "kind": "observer",
+  "pairs": {
+   "Alchemist|Skeleton_Shield": 5166,
+   "Fighter|Skeleton_Shield": 4124,
+   "Gambler|Skeleton_Shield": 4629,
+   "Ghoul|Skeleton_Shield": 1452
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "timing",
+    0
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Alchemist|Skeleton_Shield": 5196,
+   "Fighter|Skeleton_Shield": 4149,
+   "Gambler|Skeleton_Shield": 4656,
+   "Ghoul|Skeleton_Shield": 1460
+  },
+  "trace": "cd684d01f929b0851708bc18d604e3d2d4b3658522a53fb1da5a0b14ca3fbb99",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 15461
+ },
+ {
+  "bosses": {
+   "Yggdrasil": 237
+  },
+  "difficulty": 10,
+  "first": "Alchemist|Skeleton_Shield",
+  "fit": false,
+  "frames": 10902,
+  "kind": "observer",
+  "pairs": {
+   "Alchemist|Ghoul": 2634,
+   "Alchemist|GlacialSkull": 26,
+   "Alchemist|Skeleton_Shield": 931,
+   "Ghoul|GlacialSkull": 3492
+  },
+  "roles": [
+   [
+    "defense",
+    1
+   ],
+   [
+    "forecast",
+    "validation"
+   ],
+   [
+    "timing",
+    2
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Alchemist|Ghoul": 2654,
+   "Alchemist|GlacialSkull": 27,
+   "Alchemist|Skeleton_Shield": 940,
+   "Ghoul|GlacialSkull": 3509
+  },
+  "trace": "5125d013d675a4f718964d7f8d89eb7b78d35381d9ab76e282bd9faeaea0c823",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 7130
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 298,
+   "Chimera": 480,
+   "LeianaLongHair": 318,
+   "LeianaShortHair": 768,
+   "Yggdrasil": 399
+  },
+  "difficulty": 10,
+  "first": "Alchemist|Skeleton_Shield",
+  "fit": true,
+  "frames": 13523,
+  "kind": "observer",
+  "pairs": {
+   "Alchemist|Skeleton_Shield": 4488,
+   "Ghoul|Skeleton_Shield": 777,
+   "Minotaurus|Skeleton_Shield": 4040
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "forecast",
+    "training"
+   ],
+   [
+    "timing",
+    1
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Alchemist|Skeleton_Shield": 4513,
+   "Ghoul|Skeleton_Shield": 785,
+   "Minotaurus|Skeleton_Shield": 4072
+  },
+  "trace": "6f2451c7071572dbce33dd406e1e000710f7fa7e4b8dc4f262715e2698510077",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 9370
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 263,
+   "Chimera": 325,
+   "LeianaLongHair": 556,
+   "LeianaShortHair": 216,
+   "Yggdrasil": 437
+  },
+  "difficulty": 10,
+  "first": "BombSkul|GlacialSkull",
+  "fit": false,
+  "frames": 20116,
+  "kind": "observer",
+  "pairs": {
+   "BombSkul|GlacialSkull": 13868
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "timing",
+    0
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "BombSkul|GlacialSkull": 13950
+  },
+  "trace": "0524f45cd7281033f25d9f7f3ce27fe2daef8b38a2962ad04a422b5e634583e3",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 13950
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 503,
+   "Chimera": 366,
+   "FirstDarkHero": 715,
+   "FirstHero1": 360,
+   "LeianaLongHair": 388,
+   "LeianaShortHair": 1038,
+   "Pope": 1002,
+   "Yggdrasil": 299
+  },
+  "difficulty": 10,
+  "first": "Alchemist|GlacialSkull",
+  "fit": false,
+  "frames": 23686,
+  "kind": "observer",
+  "pairs": {
+   "Alchemist|GlacialSkull": 16155
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "timing",
+    0
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Alchemist|GlacialSkull": 16265
+  },
+  "trace": "beb98c75487407193b9bb0c14178ad560101806e21b1863dfa9ccba06011410b",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 16265
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 249,
+   "Chimera": 300,
+   "FirstDarkHero": 529,
+   "FirstHero1": 290,
+   "LeianaLongHair": 609,
+   "LeianaShortHair": 202,
+   "Pope": 1014,
+   "Yggdrasil": 175
+  },
+  "difficulty": 10,
+  "first": "Alchemist|GlacialSkull",
+  "fit": false,
+  "frames": 19446,
+  "kind": "observer",
+  "pairs": {
+   "Alchemist|GlacialSkull": 12765
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "timing",
+    0
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Alchemist|GlacialSkull": 12877
+  },
+  "trace": "798265f7660ff9e087ad2d51ef1eafe33214bf12ea7a1e20e5bc732334b5b340",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 12877
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 309,
+   "Chimera": 646,
+   "FirstDarkHero": 839,
+   "FirstHero1": 460,
+   "LeianaLongHair": 323,
+   "LeianaShortHair": 801,
+   "Pope": 2005,
+   "Yggdrasil": 367
+  },
+  "difficulty": 10,
+  "first": "Alchemist|GlacialSkull",
+  "fit": false,
+  "frames": 29099,
+  "kind": "observer",
+  "pairs": {
+   "Alchemist|GlacialSkull": 4445,
+   "BombSkul|Ghoul": 16561,
+   "BombSkul|GlacialSkull": 24,
+   "Ghoul|GlacialSkull": 304
+  },
+  "roles": [
+   [
+    "defense",
+    2
+   ],
+   [
+    "timing",
+    0
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Alchemist|GlacialSkull": 4466,
+   "BombSkul|Ghoul": 16636,
+   "BombSkul|GlacialSkull": 25,
+   "Ghoul|GlacialSkull": 308
+  },
+  "trace": "048eb550ac555492396b5e2959a4d009e57c6efe24b55d5784310b978a9a21a3",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 21435
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 184,
+   "Chimera": 288,
+   "FirstDarkHero": 628,
+   "FirstHero1": 333,
+   "LeianaLongHair": 175,
+   "LeianaShortHair": 438,
+   "Pope": 576,
+   "Yggdrasil": 307
+  },
+  "difficulty": 10,
+  "first": "Alchemist|GlacialSkull",
+  "fit": false,
+  "frames": 23727,
+  "kind": "observer",
+  "pairs": {
+   "Alchemist|GlacialSkull": 3165,
+   "GlacialSkull|RockStar": 12589
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "timing",
+    0
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Alchemist|GlacialSkull": 3190,
+   "GlacialSkull|RockStar": 12698
+  },
+  "trace": "6f242d89067ed2f1e125d0f8b22d208935651d5d7187429949e8457cdbccf6ec",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 15888
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 289,
+   "Chimera": 320,
+   "FirstDarkHero": 529,
+   "FirstHero1": 291,
+   "LeianaLongHair": 317,
+   "LeianaShortHair": 751,
+   "Pope": 821,
+   "Yggdrasil": 250
+  },
+  "difficulty": 10,
+  "first": "Alchemist|GlacialSkull",
+  "fit": false,
+  "frames": 20964,
+  "kind": "observer",
+  "pairs": {
+   "Alchemist|GlacialSkull": 13142
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "timing",
+    0
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Alchemist|GlacialSkull": 13242
+  },
+  "trace": "249febe494f5f109130049b53aebcf10bc1d203caaaa690c997cd9de533b7ebd",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 13242
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 278,
+   "Chimera": 628,
+   "LeianaLongHair": 366,
+   "LeianaShortHair": 723,
+   "Yggdrasil": 694
+  },
+  "difficulty": 10,
+  "first": "Alchemist|GlacialSkull",
+  "fit": false,
+  "frames": 25030,
+  "kind": "observer",
+  "pairs": {
+   "Alchemist|GlacialSkull": 2050,
+   "BombSkul|Ghoul": 13828,
+   "BombSkul|GlacialSkull": 2402
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "timing",
+    2
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Alchemist|GlacialSkull": 2062,
+   "BombSkul|Ghoul": 13887,
+   "BombSkul|GlacialSkull": 2415
+  },
+  "trace": "c269a7c0fccc0da5c60f2f663e29fd36dacbf6e401a1a85aaf3604aa4aa789fc",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 18364
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 308,
+   "Chimera": 449,
+   "FirstDarkHero": 824,
+   "FirstHero1": 385,
+   "LeianaLongHair": 784,
+   "LeianaShortHair": 321,
+   "Pope": 982,
+   "Yggdrasil": 295
+  },
+  "difficulty": 10,
+  "first": "Alchemist|GlacialSkull",
+  "fit": false,
+  "frames": 23356,
+  "kind": "observer",
+  "pairs": {
+   "Alchemist|GlacialSkull": 15742
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "timing",
+    2
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Alchemist|GlacialSkull": 15852
+  },
+  "trace": "75abb09c11336d76847e25464f0ebd6da3d1199f322de4f53cf66fa37309cc7e",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 15852
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 148,
+   "Chimera": 508,
+   "LeianaLongHair": 300,
+   "LeianaShortHair": 595,
+   "Yggdrasil": 362
+  },
+  "difficulty": 10,
+  "first": "Alchemist|GlacialSkull",
+  "fit": false,
+  "frames": 24894,
+  "kind": "observer",
+  "pairs": {
+   "Alchemist|GlacialSkull": 17995
+  },
+  "roles": [
+   [
+    "defense",
+    2
+   ],
+   [
+    "timing",
+    0
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Alchemist|GlacialSkull": 18095
+  },
+  "trace": "dcdac18a6134b9f4e66a2db71e0eebad9fa731abce1e362d13f5ef238399f159",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 18095
+ },
+ {
+  "bosses": {},
+  "difficulty": 10,
+  "first": "Alchemist|GlacialSkull",
+  "fit": false,
+  "frames": 3941,
+  "kind": "observer",
+  "pairs": {
+   "Alchemist|GlacialSkull": 2078
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "timing",
+    0
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Alchemist|GlacialSkull": 2091
+  },
+  "trace": "098331818949be861248395a95c5487bb2b4db0d913958724de6d8ebe601c1e1",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 2091
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 215,
+   "Chimera": 290,
+   "LeianaLongHair": 79,
+   "LeianaShortHair": 441,
+   "Yggdrasil": 275
+  },
+  "difficulty": 10,
+  "first": "Alchemist|GlacialSkull",
+  "fit": false,
+  "frames": 12475,
+  "kind": "observer",
+  "pairs": {
+   "Alchemist|GlacialSkull": 5043,
+   "ArchLich|GlacialSkull": 3023
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "timing",
+    0
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Alchemist|GlacialSkull": 5078,
+   "ArchLich|GlacialSkull": 3047
+  },
+  "trace": "d2ca99b006d633d7f0a8936ba05028dabf996cf72c9322b1f60b901263f11c31",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 8125
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 311,
+   "Chimera": 519,
+   "FirstDarkHero": 759,
+   "FirstHero1": 380,
+   "LeianaLongHair": 655,
+   "LeianaShortHair": 192,
+   "Pope": 777,
+   "Yggdrasil": 242
+  },
+  "difficulty": 10,
+  "first": "Alchemist|GlacialSkull",
+  "fit": false,
+  "frames": 21955,
+  "kind": "observer",
+  "pairs": {
+   "Alchemist|GlacialSkull": 14619
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "timing",
+    0
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Alchemist|GlacialSkull": 14739
+  },
+  "trace": "7941566b33eef0b871dcc767d84d939a8b1eaae1b9996c1688ad080be86f1d14",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 14739
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 309,
+   "Chimera": 333,
+   "FirstDarkHero": 872,
+   "FirstHero1": 385,
+   "LeianaLongHair": 653,
+   "LeianaShortHair": 184,
+   "Pope": 1479,
+   "Yggdrasil": 193
+  },
+  "difficulty": 10,
+  "first": "Alchemist|GlacialSkull",
+  "fit": false,
+  "frames": 24700,
+  "kind": "observer",
+  "pairs": {
+   "Alchemist|GlacialSkull": 17116
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "timing",
+    0
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Alchemist|GlacialSkull": 17222
+  },
+  "trace": "5e1eba9a7efb9c916b727036e4cd340cfa94a7fbdba8c9308e26bec481d6c021",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 17222
+ },
+ {
+  "bosses": {},
+  "difficulty": 10,
+  "first": "Alchemist|GlacialSkull",
+  "fit": false,
+  "frames": 1799,
+  "kind": "observer",
+  "pairs": {
+   "Alchemist|GlacialSkull": 753
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "timing",
+    0
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Alchemist|GlacialSkull": 755
+  },
+  "trace": "8515140bf465ad9b1e37697d7901d040d12d3fa94b94971ac48201e83456ce94",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 755
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 236,
+   "Chimera": 379,
+   "FirstDarkHero": 967,
+   "FirstHero1": 433,
+   "LeianaLongHair": 526,
+   "LeianaShortHair": 171,
+   "Pope": 1463,
+   "Yggdrasil": 172
+  },
+  "difficulty": 10,
+  "first": "Alchemist|GlacialSkull",
+  "fit": false,
+  "frames": 26460,
+  "kind": "observer",
+  "pairs": {
+   "Alchemist|GlacialSkull": 18500
+  },
+  "roles": [
+   [
+    "defense",
+    2
+   ],
+   [
+    "timing",
+    0
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Alchemist|GlacialSkull": 18610
+  },
+  "trace": "b7757bc7af526df5abd45de577cdd155a15a1abed055a3815f126a553d0d4671",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 18610
+ },
+ {
+  "bosses": {},
+  "difficulty": 10,
+  "first": "Alchemist|GlacialSkull",
+  "fit": false,
+  "frames": 3980,
+  "kind": "observer",
+  "pairs": {
+   "Alchemist|GlacialSkull": 2092
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "timing",
+    0
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Alchemist|GlacialSkull": 2103
+  },
+  "trace": "639a74f78712b00cba9a4f71a36f1081ed53cb633887a0f93cbc8853b15d920b",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 2103
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 305,
+   "Chimera": 477,
+   "LeianaLongHair": 753,
+   "LeianaShortHair": 291,
+   "Pope": 1083,
+   "Yggdrasil": 282
+  },
+  "difficulty": 10,
+  "first": "Alchemist|GlacialSkull",
+  "fit": false,
+  "frames": 22218,
+  "kind": "observer",
+  "pairs": {
+   "Alchemist|GlacialSkull": 15749
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "timing",
+    0
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Alchemist|GlacialSkull": 15841
+  },
+  "trace": "7b2367525249b2044fed1554cb646ea68cb69a3707dfef8ec8ae8a8d2688ce0a",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 15841
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 506,
+   "Chimera": 562,
+   "LeianaLongHair": 1146,
+   "LeianaShortHair": 473,
+   "Pope": 1233,
+   "Yggdrasil": 274
+  },
+  "difficulty": 10,
+  "first": "Alchemist|GlacialSkull",
+  "fit": false,
+  "frames": 25936,
+  "kind": "observer",
+  "pairs": {
+   "Alchemist|Ghoul": 17917,
+   "Alchemist|GlacialSkull": 1214
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "timing",
+    0
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Alchemist|Ghoul": 17998,
+   "Alchemist|GlacialSkull": 1225
+  },
+  "trace": "fff232e4266d84b9d942b256363781f539f559e73878df5312737c19cc48a7f6",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 19223
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 200,
+   "Chimera": 272,
+   "FirstDarkHero": 654,
+   "FirstHero1": 389,
+   "LeianaLongHair": 458,
+   "LeianaShortHair": 105,
+   "Pope": 758,
+   "Yggdrasil": 307
+  },
+  "difficulty": 10,
+  "first": "Alchemist|GlacialSkull",
+  "fit": false,
+  "frames": 21850,
+  "kind": "observer",
+  "pairs": {
+   "Alchemist|GlacialSkull": 14353
+  },
+  "roles": [
+   [
+    "timing",
+    1
+   ]
+  ],
+  "signal": {
+   "Alchemist|GlacialSkull": 14473
+  },
+  "trace": "d4bf0a17f43e9cfd71e27d64a875f2d97d391ac480bbe3e1217c9fd36776e6fb",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 14473
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 110,
+   "Chimera": 477,
+   "FirstDarkHero": 544,
+   "FirstHero1": 267,
+   "LeianaLongHair": 513,
+   "LeianaShortHair": 220,
+   "Pope": 1347,
+   "Yggdrasil": 148
+  },
+  "difficulty": 4,
+  "first": "Skeleton_Shield|Skeleton_Spear",
+  "fit": false,
+  "frames": 28591,
+  "kind": "observer",
+  "pairs": {
+   "Ghoul|Skeleton_Shield": 16967,
+   "Prisoner|Skeleton_Shield": 2893,
+   "Skeleton_Shield|Skeleton_Spear": 923
+  },
+  "roles": [
+   [
+    "timing",
+    2
+   ]
+  ],
+  "signal": {
+   "Ghoul|Skeleton_Shield": 17055,
+   "Prisoner|Skeleton_Shield": 2919,
+   "Skeleton_Shield|Skeleton_Spear": 932
+  },
+  "trace": "7ecf821671fbb81257242c375c28184ddb7cf9405ff19e93700910fa0aa1afa8",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 20906
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 385,
+   "Chimera": 616,
+   "FirstDarkHero": 1020,
+   "FirstHero1": 634,
+   "LeianaLongHair": 308,
+   "LeianaShortHair": 864,
+   "Pope": 2080,
+   "Yggdrasil": 174
+  },
+  "difficulty": 7,
+  "first": "Skeleton_Shield|Skeleton_Spear",
+  "fit": false,
+  "frames": 28020,
+  "kind": "observer",
+  "pairs": {
+   "Skeleton_Shield|Skeleton_Spear": 20333
+  },
+  "roles": [
+   [
+    "timing",
+    1
+   ]
+  ],
+  "signal": {
+   "Skeleton_Shield|Skeleton_Spear": 20455
+  },
+  "trace": "38e950d1d1c9fd0f157fac861a6acc1beb5bba4d373e56db94d4ff8a0c73f5df",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 20455
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 63,
+   "Chimera": 191,
+   "FirstHero1": 337,
+   "FirstHero2": 236,
+   "FirstHero3": 153,
+   "LeianaLongHair": 90,
+   "LeianaShortHair": 297,
+   "Pope": 947,
+   "Yggdrasil": 73
+  },
+  "difficulty": -1,
+  "first": "(empty)|Skul",
+  "fit": false,
+  "frames": 23648,
+  "kind": "observer",
+  "pairs": {
+   "(empty)|Skul": 450,
+   "Fighter|Skeleton_Shield": 11141,
+   "Minotaurus|Skeleton_Shield": 3074,
+   "Skeleton_Shield|Skul": 324
+  },
+  "roles": [
+   [
+    "timing",
+    0
+   ]
+  ],
+  "signal": {
+   "(empty)|Skul": 455,
+   "Fighter|Skeleton_Shield": 11222,
+   "Minotaurus|Skeleton_Shield": 3104,
+   "Skeleton_Shield|Skul": 329
+  },
+  "trace": "faebbc96033964e7e65337d251af288985a1025234173a1581608ec9f77395b8",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 15110
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 155,
+   "LeianaLongHair": 469,
+   "LeianaShortHair": 174,
+   "Yggdrasil": 318
+  },
+  "difficulty": 10,
+  "first": "Alchemist|GlacialSkull",
+  "fit": false,
+  "frames": 9991,
+  "kind": "observer",
+  "pairs": {
+   "Alchemist|GlacialSkull": 6092
+  },
+  "roles": [
+   [
+    "timing",
+    1
+   ]
+  ],
+  "signal": {
+   "Alchemist|GlacialSkull": 6141
+  },
+  "trace": "d5e4f87ef4d352e085f0d305d4268aa91532988e60ec1d20d9bedecfc1432ebb",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 6141
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 71,
+   "LeianaLongHair": 324,
+   "LeianaShortHair": 88,
+   "Yggdrasil": 82
+  },
+  "difficulty": -1,
+  "first": "(empty)|Skul",
+  "fit": false,
+  "frames": 11820,
+  "kind": "observer",
+  "pairs": {
+   "(empty)|Skul": 332,
+   "Fighter|Skeleton_Shield": 3498,
+   "Minotaurus|Skeleton_Shield": 3343,
+   "Skeleton_Shield|Skul": 355
+  },
+  "roles": [
+   [
+    "timing",
+    0
+   ]
+  ],
+  "signal": {
+   "(empty)|Skul": 337,
+   "Fighter|Skeleton_Shield": 3527,
+   "Minotaurus|Skeleton_Shield": 3376,
+   "Skeleton_Shield|Skul": 360
+  },
+  "trace": "fdb8debc472352b1d9b6ab3a6aa4277e8fea0ca5d8f9baf0cc07379d807fadb2",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 7600
+ },
+ {
+  "bosses": {},
+  "difficulty": 10,
+  "first": "GlacialSkull|Skul",
+  "fit": false,
+  "frames": 1681,
+  "kind": "observer",
+  "pairs": {
+   "GlacialSkull|Skul": 625
+  },
+  "roles": [
+   [
+    "timing",
+    0
+   ]
+  ],
+  "signal": {
+   "GlacialSkull|Skul": 628
+  },
+  "trace": "eeb9a9b832144c5bd60cae5cf43f5db283477f89bcda3d57ff02dfce142c0039",
+  "traits": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "usable": 628
+ },
+ {
+  "bosses": {},
+  "difficulty": 4,
+  "first": "Ghoul|Skul",
+  "fit": false,
+  "frames": 1501,
+  "kind": "observer",
+  "pairs": {
+   "Ghoul|Skul": 198,
+   "Skeleton_Shield|Skul": 100
+  },
+  "roles": [
+   [
+    "timing",
+    0
+   ]
+  ],
+  "signal": {
+   "Ghoul|Skul": 200,
+   "Skeleton_Shield|Skul": 102
+  },
+  "trace": "a53473ee75082a7476442cf44c53e78ae4af79f2aeb49b1e5c5ba1c9d26258f4",
+  "traits": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "usable": 302
+ },
+ {
+  "bosses": {},
+  "difficulty": 6,
+  "first": "Skeleton_Shield|Skul",
+  "fit": false,
+  "frames": 1216,
+  "kind": "observer",
+  "pairs": {
+   "Skeleton_Shield|Skul": 179
+  },
+  "roles": [
+   [
+    "timing",
+    0
+   ]
+  ],
+  "signal": {
+   "Skeleton_Shield|Skul": 181
+  },
+  "trace": "339be47661925b00a0ace49b78c4c6a63a8a51bf0f9ab99b69e45a4809b6c018",
+  "traits": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "usable": 181
+ },
+ {
+  "bosses": {
+   "Yggdrasil": 121
+  },
+  "difficulty": -1,
+  "first": "(empty)|Skul",
+  "fit": false,
+  "frames": 4285,
+  "kind": "observer",
+  "pairs": {
+   "(empty)|Skul": 297,
+   "BombSkul|EntSkul": 141,
+   "EntSkul|Thief": 277,
+   "Skul|Thief": 2036
+  },
+  "roles": [
+   [
+    "timing",
+    0
+   ]
+  ],
+  "signal": {
+   "(empty)|Skul": 301,
+   "BombSkul|EntSkul": 144,
+   "EntSkul|Thief": 281,
+   "Skul|Thief": 2045
+  },
+  "trace": "f21379a45f35c5f20069a4fa00dcf42ca374abacbb9c20f27415095264b254fd",
+  "traits": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "usable": 2771
+ },
+ {
+  "bosses": {},
+  "difficulty": 10,
+  "first": "Ghoul|Skeleton_Spear",
+  "fit": false,
+  "frames": 1415,
+  "kind": "observer",
+  "pairs": {
+   "BombSkul|Ghoul": 188,
+   "BombSkul|Skeleton_Spear": 5,
+   "Ghoul|Skeleton_Spear": 202
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "timing",
+    1
+   ]
+  ],
+  "signal": {
+   "BombSkul|Ghoul": 190,
+   "BombSkul|Skeleton_Spear": 6,
+   "Ghoul|Skeleton_Spear": 204
+  },
+  "trace": "26a6dc9fd7901df02e54fa5a0d325efc6e062d0ab6fa021b49899320e54acbb5",
+  "traits": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "usable": 400
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 160,
+   "LeianaLongHair": 181,
+   "LeianaShortHair": 919,
+   "Yggdrasil": 201
+  },
+  "difficulty": -1,
+  "first": "(empty)|Skul",
+  "fit": false,
+  "frames": 9933,
+  "kind": "observer",
+  "pairs": {
+   "(empty)|Skul": 269,
+   "Alchemist|Skeleton_Shield": 859,
+   "GhostRider|Skeleton_Shield": 9,
+   "Ghoul|Skeleton_Shield": 3307,
+   "Skeleton_Shield|Skul": 1106
+  },
+  "roles": [
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "(empty)|Skul": 272,
+   "Alchemist|Skeleton_Shield": 870,
+   "GhostRider|Skeleton_Shield": 11,
+   "Ghoul|Skeleton_Shield": 3326,
+   "Skeleton_Shield|Skul": 1116
+  },
+  "trace": "aeddaafa6c47b8c1ebb7e81679bdd0659e34086554b338292985b75d0dcacedd",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 5595
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 139,
+   "LeianaLongHair": 858,
+   "LeianaShortHair": 139,
+   "Yggdrasil": 158
+  },
+  "difficulty": -1,
+  "first": "(empty)|Skul",
+  "fit": false,
+  "frames": 10318,
+  "kind": "observer",
+  "pairs": {
+   "(empty)|Skul": 173,
+   "Alchemist|Skeleton_Shield": 705,
+   "GhostRider|Skeleton_Shield": 27,
+   "Ghoul|Skeleton_Shield": 3700,
+   "Skeleton_Shield|Skul": 1078
+  },
+  "roles": [
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "(empty)|Skul": 176,
+   "Alchemist|Skeleton_Shield": 716,
+   "GhostRider|Skeleton_Shield": 29,
+   "Ghoul|Skeleton_Shield": 3720,
+   "Skeleton_Shield|Skul": 1088
+  },
+  "trace": "8d4bd63521cd2d9fad5a59487276f0ea6e8475174c983aed31d9f198249c3b03",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 5729
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 103,
+   "LeianaLongHair": 91,
+   "LeianaShortHair": 314,
+   "Yggdrasil": 192
+  },
+  "difficulty": -1,
+  "first": "(empty)|Skul",
+  "fit": false,
+  "frames": 12667,
+  "kind": "observer",
+  "pairs": {
+   "(empty)|Skul": 242,
+   "Alchemist|Skeleton_Shield": 817,
+   "GhostRider|Skeleton_Shield": 10,
+   "Ghoul|Skeleton_Shield": 4631,
+   "Skeleton_Shield|Skul": 1326
+  },
+  "roles": [
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "(empty)|Skul": 245,
+   "Alchemist|Skeleton_Shield": 828,
+   "GhostRider|Skeleton_Shield": 12,
+   "Ghoul|Skeleton_Shield": 4661,
+   "Skeleton_Shield|Skul": 1336
+  },
+  "trace": "304079b1d17d13af0b1c1a4bd15b7a0a2da686e5c7cad3d8d0f0a84a28b23fae",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 7082
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 172,
+   "LeianaLongHair": 456,
+   "LeianaShortHair": 183,
+   "Yggdrasil": 263
+  },
+  "difficulty": -1,
+  "first": "(empty)|Skul",
+  "fit": false,
+  "frames": 11596,
+  "kind": "observer",
+  "pairs": {
+   "(empty)|Skul": 150,
+   "Alchemist|Skeleton_Shield": 1350,
+   "GhostRider|Skeleton_Shield": 7,
+   "Ghoul|Skeleton_Shield": 3972,
+   "Skeleton_Shield|Skul": 1255
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "timing",
+    2
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "(empty)|Skul": 153,
+   "Alchemist|Skeleton_Shield": 1361,
+   "GhostRider|Skeleton_Shield": 9,
+   "Ghoul|Skeleton_Shield": 4001,
+   "Skeleton_Shield|Skul": 1265
+  },
+  "trace": "fffdb74d9297603c41e13cc9dd03ed93b50a293834a42b1d505c9ec1a6535b14",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 6789
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 93,
+   "LeianaLongHair": 341,
+   "LeianaShortHair": 183,
+   "Yggdrasil": 177
+  },
+  "difficulty": -1,
+  "first": "(empty)|Skul",
+  "fit": false,
+  "frames": 11862,
+  "kind": "observer",
+  "pairs": {
+   "(empty)|Skul": 256,
+   "Alchemist|Skeleton_Shield": 717,
+   "GhostRider|Skeleton_Shield": 6,
+   "Ghoul|Skeleton_Shield": 4431,
+   "Skeleton_Shield|Skul": 974
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "timing",
+    2
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "(empty)|Skul": 259,
+   "Alchemist|Skeleton_Shield": 728,
+   "GhostRider|Skeleton_Shield": 8,
+   "Ghoul|Skeleton_Shield": 4464,
+   "Skeleton_Shield|Skul": 984
+  },
+  "trace": "9f5d77a08e9e1fa86209e7a4efd56ea007f1ea618dfe23268c69c3d03ea75671",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 6443
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 129,
+   "LeianaLongHair": 174,
+   "LeianaShortHair": 410,
+   "Yggdrasil": 212
+  },
+  "difficulty": -1,
+  "first": "(empty)|Skul",
+  "fit": false,
+  "frames": 14303,
+  "kind": "observer",
+  "pairs": {
+   "(empty)|Skul": 243,
+   "Alchemist|Skeleton_Shield": 1062,
+   "GhostRider|Skeleton_Shield": 44,
+   "Ghoul|Skeleton_Shield": 6249,
+   "Skeleton_Shield|Skul": 1309
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "timing",
+    2
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "(empty)|Skul": 246,
+   "Alchemist|Skeleton_Shield": 1073,
+   "GhostRider|Skeleton_Shield": 46,
+   "Ghoul|Skeleton_Shield": 6292,
+   "Skeleton_Shield|Skul": 1319
+  },
+  "trace": "12ad32d1449f23311c55e8519d35f591606802ea422db34daf05edde6786377b",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 8976
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 230,
+   "Chimera": 598,
+   "LeianaLongHair": 530,
+   "LeianaShortHair": 150,
+   "Yggdrasil": 247
+  },
+  "difficulty": -1,
+  "first": "(empty)|Skul",
+  "fit": false,
+  "frames": 14940,
+  "kind": "observer",
+  "pairs": {
+   "(empty)|Skul": 194,
+   "Alchemist|Skeleton_Shield": 818,
+   "GhostRider|Skeleton_Shield": 7,
+   "Ghoul|Skeleton_Shield": 6501,
+   "Skeleton_Shield|Skul": 1141
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "timing",
+    2
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "(empty)|Skul": 197,
+   "Alchemist|Skeleton_Shield": 829,
+   "GhostRider|Skeleton_Shield": 9,
+   "Ghoul|Skeleton_Shield": 6545,
+   "Skeleton_Shield|Skul": 1151
+  },
+  "trace": "1ce10baee24cb2105a839b4b0a55d332fac7159e8d1f4e7b93965bbc6cd699c2",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 8731
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 125,
+   "Chimera": 397,
+   "LeianaLongHair": 123,
+   "LeianaShortHair": 365,
+   "Yggdrasil": 205
+  },
+  "difficulty": -1,
+  "first": "(empty)|Skul",
+  "fit": false,
+  "frames": 15472,
+  "kind": "observer",
+  "pairs": {
+   "(empty)|Skul": 382,
+   "Alchemist|Skeleton_Shield": 861,
+   "GhostRider|Skeleton_Shield": 22,
+   "Ghoul|Skeleton_Shield": 5652,
+   "Skeleton_Shield|Skul": 1146
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "timing",
+    2
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "(empty)|Skul": 385,
+   "Alchemist|Skeleton_Shield": 872,
+   "GhostRider|Skeleton_Shield": 24,
+   "Ghoul|Skeleton_Shield": 5697,
+   "Skeleton_Shield|Skul": 1156
+  },
+  "trace": "1ada7770b028f13938e58b22c24db1eb16ed43696a4d33019c0a8efc14a9b5bd",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 8134
+ },
+ {
+  "bosses": {
+   "Yggdrasil": 214
+  },
+  "difficulty": -1,
+  "first": "(empty)|Skul",
+  "fit": false,
+  "frames": 8862,
+  "kind": "observer",
+  "pairs": {
+   "(empty)|Skul": 166,
+   "Alchemist|Skeleton_Shield": 842,
+   "GhostRider|Skeleton_Shield": 16,
+   "Ghoul|Skeleton_Shield": 2378,
+   "Skeleton_Shield|Skul": 1179
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "timing",
+    2
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "(empty)|Skul": 169,
+   "Alchemist|Skeleton_Shield": 854,
+   "GhostRider|Skeleton_Shield": 18,
+   "Ghoul|Skeleton_Shield": 2391,
+   "Skeleton_Shield|Skul": 1189
+  },
+  "trace": "4e3fd8239ea15c904937ebb55d4f43ffd11db79fe51ab5bc32baee903149124d",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 4621
+ },
+ {
+  "bosses": {},
+  "difficulty": -1,
+  "first": "(empty)|Skul",
+  "fit": false,
+  "frames": 2909,
+  "kind": "observer",
+  "pairs": {
+   "(empty)|Skul": 174,
+   "Skeleton_Shield|Skul": 1809
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "timing",
+    2
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "(empty)|Skul": 177,
+   "Skeleton_Shield|Skul": 1819
+  },
+  "trace": "8edfc411af98b8139b0b417eb3d9edf435c4ad604d17ade4bb87fd47dcaa5d6f",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 1996
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 243,
+   "Chimera": 282,
+   "LeianaLongHair": 577,
+   "LeianaShortHair": 182,
+   "Yggdrasil": 302
+  },
+  "difficulty": -1,
+  "first": "(empty)|Skul",
+  "fit": false,
+  "frames": 16165,
+  "kind": "observer",
+  "pairs": {
+   "(empty)|Skul": 133,
+   "Alchemist|Skeleton_Shield": 1147,
+   "GhostRider|Skeleton_Shield": 9,
+   "Ghoul|Skeleton_Shield": 8063,
+   "Skeleton_Shield|Skul": 1197
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "timing",
+    2
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "(empty)|Skul": 136,
+   "Alchemist|Skeleton_Shield": 1159,
+   "GhostRider|Skeleton_Shield": 11,
+   "Ghoul|Skeleton_Shield": 8113,
+   "Skeleton_Shield|Skul": 1207
+  },
+  "trace": "29ca3a9f23e0d72630446ce7e5a794da255657dae0891b9b068496f74d170866",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 10626
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 275,
+   "Chimera": 382,
+   "LeianaLongHair": 234,
+   "LeianaShortHair": 648,
+   "Yggdrasil": 199
+  },
+  "difficulty": -1,
+  "first": "(empty)|Skul",
+  "fit": false,
+  "frames": 17549,
+  "kind": "observer",
+  "pairs": {
+   "(empty)|Skul": 272,
+   "Alchemist|Skeleton_Shield": 865,
+   "GhostRider|Skeleton_Shield": 21,
+   "Ghoul|Skeleton_Shield": 9211,
+   "Skeleton_Shield|Skul": 928
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "timing",
+    2
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "(empty)|Skul": 275,
+   "Alchemist|Skeleton_Shield": 877,
+   "GhostRider|Skeleton_Shield": 23,
+   "Ghoul|Skeleton_Shield": 9274,
+   "Skeleton_Shield|Skul": 938
+  },
+  "trace": "e490e1ab9fe48343b94b31600ee41768bccc8ef7a9422e92845d082ab487fdf8",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 11387
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 128,
+   "Chimera": 386,
+   "LeianaLongHair": 407,
+   "LeianaShortHair": 143,
+   "Yggdrasil": 185
+  },
+  "difficulty": -1,
+  "first": "(empty)|Skul",
+  "fit": false,
+  "frames": 17709,
+  "kind": "observer",
+  "pairs": {
+   "(empty)|Skul": 267,
+   "Alchemist|Skeleton_Shield": 915,
+   "GhostRider|Skeleton_Shield": 9,
+   "Ghoul|Skeleton_Shield": 8968,
+   "Skeleton_Shield|Skul": 1257
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "timing",
+    2
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "(empty)|Skul": 270,
+   "Alchemist|Skeleton_Shield": 927,
+   "GhostRider|Skeleton_Shield": 11,
+   "Ghoul|Skeleton_Shield": 9029,
+   "Skeleton_Shield|Skul": 1267
+  },
+  "trace": "08ee3523233d9079d19409880148ba8967aafb2c0b066cf64dac13baa44e3d46",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 11504
+ },
+ {
+  "bosses": {},
+  "difficulty": -1,
+  "first": "(empty)|Skul",
+  "fit": true,
+  "frames": 3259,
+  "kind": "observer",
+  "pairs": {
+   "(empty)|Skul": 171,
+   "Clown|Skeleton_Spear": 760,
+   "Clown|Skul": 632
+  },
+  "roles": [
+   [
+    "defense",
+    1
+   ],
+   [
+    "forecast",
+    "training"
+   ],
+   [
+    "timing",
+    0
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "(empty)|Skul": 174,
+   "Clown|Skeleton_Spear": 764,
+   "Clown|Skul": 642
+  },
+  "trace": "e2aa9ca013afe3f5a3aef4835ed9711950c8524b6270404ef7ad076d7479f410",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 1580
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 130,
+   "Chimera": 362,
+   "LeianaLongHair": 159,
+   "LeianaShortHair": 436,
+   "Yggdrasil": 246
+  },
+  "difficulty": -1,
+  "first": "(empty)|Skul",
+  "fit": true,
+  "frames": 15831,
+  "kind": "observer",
+  "pairs": {
+   "(empty)|Skul": 192,
+   "Alchemist|Skeleton_Shield": 968,
+   "GhostRider|Skeleton_Shield": 8,
+   "Ghoul|Skeleton_Shield": 7564,
+   "Skeleton_Shield|Skul": 972
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "forecast",
+    "training"
+   ],
+   [
+    "timing",
+    2
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "(empty)|Skul": 195,
+   "Alchemist|Skeleton_Shield": 980,
+   "GhostRider|Skeleton_Shield": 10,
+   "Ghoul|Skeleton_Shield": 7620,
+   "Skeleton_Shield|Skul": 982
+  },
+  "trace": "674e8229b8cf3171c961668622ed894a1651acde8c294aef9cc3b6d18230ea24",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 9787
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 129,
+   "Chimera": 282,
+   "LeianaLongHair": 330,
+   "LeianaShortHair": 111,
+   "Yggdrasil": 186
+  },
+  "difficulty": -1,
+  "first": "(empty)|Skul",
+  "fit": true,
+  "frames": 17295,
+  "kind": "observer",
+  "pairs": {
+   "(empty)|Skul": 156,
+   "Alchemist|Skeleton_Shield": 1076,
+   "GhostRider|Skeleton_Shield": 8,
+   "Ghoul|GlacialSkull": 8059,
+   "Ghoul|Skeleton_Shield": 549,
+   "GlacialSkull|Skeleton_Shield": 38,
+   "Skeleton_Shield|Skul": 1047
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "forecast",
+    "training"
+   ],
+   [
+    "timing",
+    2
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "(empty)|Skul": 159,
+   "Alchemist|Skeleton_Shield": 1088,
+   "GhostRider|Skeleton_Shield": 10,
+   "Ghoul|GlacialSkull": 8110,
+   "Ghoul|Skeleton_Shield": 554,
+   "GlacialSkull|Skeleton_Shield": 39,
+   "Skeleton_Shield|Skul": 1057
+  },
+  "trace": "906949810be9e987154cd9ab7ca2e7a3802b82941bc16629220d0fc1698dd0e1",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 11017
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 177,
+   "Chimera": 317,
+   "LeianaLongHair": 124,
+   "LeianaShortHair": 455,
+   "Yggdrasil": 162
+  },
+  "difficulty": -1,
+  "first": "(empty)|Skul",
+  "fit": true,
+  "frames": 15597,
+  "kind": "observer",
+  "pairs": {
+   "(empty)|Skul": 180,
+   "Alchemist|Skeleton_Shield": 837,
+   "GhostRider|Skeleton_Shield": 9,
+   "Ghoul|GlacialSkull": 6900,
+   "Ghoul|Skeleton_Shield": 503,
+   "Skeleton_Shield|Skul": 984
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "forecast",
+    "training"
+   ],
+   [
+    "timing",
+    2
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "(empty)|Skul": 183,
+   "Alchemist|Skeleton_Shield": 849,
+   "GhostRider|Skeleton_Shield": 11,
+   "Ghoul|GlacialSkull": 6951,
+   "Ghoul|Skeleton_Shield": 508,
+   "Skeleton_Shield|Skul": 994
+  },
+  "trace": "7cf87014e2a0e7f7daac5acfb589bd1f7005bbdb763124973b469afd0a5ed795",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 9496
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 133,
+   "Chimera": 119,
+   "LeianaLongHair": 500,
+   "LeianaShortHair": 202,
+   "Yggdrasil": 129
+  },
+  "difficulty": -1,
+  "first": "(empty)|Skul",
+  "fit": false,
+  "frames": 16116,
+  "kind": "observer",
+  "pairs": {
+   "(empty)|Skul": 572,
+   "Ghoul|GlacialSkull": 7685,
+   "Ghoul|Skeleton_Shield": 1357,
+   "Skeleton_Shield|Skul": 226
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "forecast",
+    "validation"
+   ],
+   [
+    "timing",
+    0
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "(empty)|Skul": 576,
+   "Ghoul|GlacialSkull": 7745,
+   "Ghoul|Skeleton_Shield": 1378,
+   "Skeleton_Shield|Skul": 230
+  },
+  "trace": "7a12e035ef4a9d23934f4297a3b3a23e281a85dbc7ee1299fbf046d151dce3d3",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 9929
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 186,
+   "Chimera": 216,
+   "LeianaLongHair": 110,
+   "LeianaShortHair": 449,
+   "Yggdrasil": 131
+  },
+  "difficulty": -1,
+  "first": "(empty)|Skul",
+  "fit": false,
+  "frames": 17946,
+  "kind": "observer",
+  "pairs": {
+   "(empty)|Skul": 119,
+   "Genie|Ghoul": 299,
+   "Genie|Hunter": 281,
+   "Ghoul|Hunter": 37,
+   "Ghoul|Skeleton_Shield": 10428,
+   "Hunter|Skul": 333
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "forecast",
+    "test"
+   ],
+   [
+    "timing",
+    2
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "(empty)|Skul": 121,
+   "Genie|Ghoul": 304,
+   "Genie|Hunter": 284,
+   "Ghoul|Hunter": 38,
+   "Ghoul|Skeleton_Shield": 10509,
+   "Hunter|Skul": 339
+  },
+  "trace": "3ae935a13e2fd21e28a965d86f8fc26cced1fe767f6f0292a46108a690587105",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 11595
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 130,
+   "Chimera": 222,
+   "LeianaLongHair": 159,
+   "LeianaShortHair": 431,
+   "Pope": 472,
+   "Yggdrasil": 85
+  },
+  "difficulty": -1,
+  "first": "(empty)|Skul",
+  "fit": true,
+  "frames": 14698,
+  "kind": "observer",
+  "pairs": {
+   "(empty)|Skul": 293,
+   "ArchLich|BombSkul": 4109,
+   "BombSkul|RockStar": 2317,
+   "RockStar|Yaksha": 625,
+   "Skeleton_Spear|Skul": 505,
+   "Skeleton_Spear|Yaksha": 556,
+   "Warrior|Yaksha": 193
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "forecast",
+    "training"
+   ],
+   [
+    "timing",
+    0
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "(empty)|Skul": 297,
+   "ArchLich|BombSkul": 4140,
+   "BombSkul|RockStar": 2340,
+   "RockStar|Yaksha": 629,
+   "Skeleton_Spear|Skul": 513,
+   "Skeleton_Spear|Yaksha": 568,
+   "Warrior|Yaksha": 196
+  },
+  "trace": "77447fadebce19b28a1d8b838e7de96c6a14f5253fdcf66fa240dbaae5d40521",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 8683
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 48,
+   "Chimera": 133,
+   "LeianaLongHair": 67,
+   "LeianaShortHair": 272,
+   "Pope": 1019,
+   "Yggdrasil": 134
+  },
+  "difficulty": -1,
+  "first": "(empty)|Skul",
+  "fit": false,
+  "frames": 21494,
+  "kind": "observer",
+  "pairs": {
+   "(empty)|Skul": 93,
+   "Genie|Ghoul": 449,
+   "Genie|Hunter": 242,
+   "Genie|Skeleton_Shield": 6,
+   "Ghoul|Skeleton_Shield": 12721,
+   "Hunter|Skul": 327
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "forecast",
+    "test"
+   ],
+   [
+    "timing",
+    2
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "(empty)|Skul": 95,
+   "Genie|Ghoul": 454,
+   "Genie|Hunter": 245,
+   "Genie|Skeleton_Shield": 7,
+   "Ghoul|Skeleton_Shield": 12813,
+   "Hunter|Skul": 333
+  },
+  "trace": "ecaff6faae4b1f7c1f90f06ac13d641202a56896cb5e5457b334ed461c650db3",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 13947
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 153,
+   "Chimera": 156,
+   "LeianaLongHair": 118,
+   "LeianaShortHair": 438,
+   "Pope": 994,
+   "Yggdrasil": 155
+  },
+  "difficulty": -1,
+  "first": "(empty)|Skul",
+  "fit": false,
+  "frames": 17987,
+  "kind": "observer",
+  "pairs": {
+   "(empty)|Skul": 262,
+   "Ghoul|GlacialSkull": 9022,
+   "Ghoul|Skeleton_Shield": 1528,
+   "Skeleton_Shield|Skul": 199
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "forecast",
+    "validation"
+   ],
+   [
+    "timing",
+    0
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "(empty)|Skul": 266,
+   "Ghoul|GlacialSkull": 9094,
+   "Ghoul|Skeleton_Shield": 1548,
+   "Skeleton_Shield|Skul": 203
+  },
+  "trace": "92c348efad57f7d247183b8b2d4f9fa0576fa82d5200a3c823548f7861502a8f",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 11111
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 79,
+   "Chimera": 161,
+   "FirstHero1": 257,
+   "FirstHero2": 155,
+   "FirstHero3": 68,
+   "LeianaLongHair": 108,
+   "LeianaShortHair": 343,
+   "Pope": 782,
+   "Yggdrasil": 117
+  },
+  "difficulty": -1,
+  "first": "(empty)|Skul",
+  "fit": false,
+  "frames": 22378,
+  "kind": "observer",
+  "pairs": {
+   "(empty)|Skul": 77,
+   "Genie|Ghoul": 340,
+   "Genie|Hunter": 236,
+   "Ghoul|Hunter": 40,
+   "Ghoul|Skeleton_Shield": 11339,
+   "Hunter|Skul": 415
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "forecast",
+    "test"
+   ],
+   [
+    "timing",
+    2
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "(empty)|Skul": 79,
+   "Genie|Ghoul": 345,
+   "Genie|Hunter": 239,
+   "Ghoul|Hunter": 41,
+   "Ghoul|Skeleton_Shield": 11437,
+   "Hunter|Skul": 421
+  },
+  "trace": "354e649c4770e676571dd5fd6b03b8e110e2b7492d959cc064087b0c19b385d1",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 12562
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 105,
+   "Chimera": 141,
+   "FirstHero1": 265,
+   "FirstHero2": 240,
+   "FirstHero3": 70,
+   "LeianaLongHair": 128,
+   "LeianaShortHair": 396,
+   "Pope": 765,
+   "Yggdrasil": 152
+  },
+  "difficulty": -1,
+  "first": "(empty)|Skul",
+  "fit": false,
+  "frames": 19546,
+  "kind": "observer",
+  "pairs": {
+   "(empty)|Skul": 436,
+   "Ghoul|GlacialSkull": 8603,
+   "Ghoul|Skeleton_Shield": 1721,
+   "Skeleton_Shield|Skul": 217
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "forecast",
+    "validation"
+   ],
+   [
+    "timing",
+    0
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "(empty)|Skul": 440,
+   "Ghoul|GlacialSkull": 8678,
+   "Ghoul|Skeleton_Shield": 1741,
+   "Skeleton_Shield|Skul": 221
+  },
+  "trace": "bc2c33becc050f6ae0d23d0bb5e5828fbc708d233b0bfad1b0d95249520f2fee",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 11080
+ },
+ {
+  "bosses": {
+   "Yggdrasil": 6933
+  },
+  "difficulty": -1,
+  "first": "(empty)|Skul",
+  "fit": false,
+  "frames": 66590,
+  "kind": "instant",
+  "pairs": {
+   "(empty)|Skul": 55760
+  },
+  "roles": [
+   [
+    "instant",
+    "train"
+   ]
+  ],
+  "signal": {
+   "(empty)|Skul": 55788
+  },
+  "trace": "be333476af0183a39b7d1413056ed0b6dc046521d036a23513cc304233acf588",
+  "traits": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "usable": 55788
+ },
+ {
+  "bosses": {
+   "Yggdrasil": 6592
+  },
+  "difficulty": -1,
+  "first": "(empty)|Skul",
+  "fit": false,
+  "frames": 95444,
+  "kind": "instant",
+  "pairs": {
+   "(empty)|Skul": 83938
+  },
+  "roles": [
+   [
+    "instant",
+    "train"
+   ]
+  ],
+  "signal": {
+   "(empty)|Skul": 83969
+  },
+  "trace": "4c17602239247650d4155e9ce6400afc7821d616ce3e150a6084b6f8a970f7bf",
+  "traits": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "usable": 83969
+ },
+ {
+  "bosses": {
+   "Yggdrasil": 5745
+  },
+  "difficulty": -1,
+  "first": "(empty)|Skul",
+  "fit": false,
+  "frames": 87388,
+  "kind": "instant",
+  "pairs": {
+   "(empty)|Skul": 76608
+  },
+  "roles": [
+   [
+    "instant",
+    "train"
+   ]
+  ],
+  "signal": {
+   "(empty)|Skul": 76641
+  },
+  "trace": "5ad294188f5b07f485b5f71cdee83ce9b8035ffe5cb37a7d1e31a6417e21d399",
+  "traits": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "usable": 76641
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 2999,
+   "LeianaLongHair": 9458,
+   "LeianaShortHair": 5628,
+   "Yggdrasil": 7613
+  },
+  "difficulty": -1,
+  "first": "(empty)|Skul",
+  "fit": false,
+  "frames": 146635,
+  "kind": "instant",
+  "pairs": {
+   "(empty)|Skul": 128779
+  },
+  "roles": [
+   [
+    "instant",
+    "validation"
+   ]
+  ],
+  "signal": {
+   "(empty)|Skul": 128827
+  },
+  "trace": "671955d65201e5e7c6eda72ba9eccf081affb54d5e875b099aae7e23f8075eb3",
+  "traits": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "usable": 128827
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 6187,
+   "LeianaLongHair": 14900,
+   "LeianaShortHair": 7809,
+   "Yggdrasil": 6611
+  },
+  "difficulty": -1,
+  "first": "(empty)|Skul",
+  "fit": false,
+  "frames": 161584,
+  "kind": "instant",
+  "pairs": {
+   "(empty)|Skul": 130759
+  },
+  "roles": [
+   [
+    "instant",
+    "train"
+   ]
+  ],
+  "signal": {
+   "(empty)|Skul": 130811
+  },
+  "trace": "86756d33779b0dd071bcd555adb52cbd46519bf3eece95554c7e1484943bd6ad",
+  "traits": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "usable": 130811
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 2550,
+   "LeianaLongHair": 6147,
+   "LeianaShortHair": 10214,
+   "Yggdrasil": 4100
+  },
+  "difficulty": -1,
+  "first": "(empty)|Skul",
+  "fit": false,
+  "frames": 119265,
+  "kind": "instant",
+  "pairs": {
+   "(empty)|Skul": 90740
+  },
+  "roles": [
+   [
+    "instant",
+    "test"
+   ]
+  ],
+  "signal": {
+   "(empty)|Skul": 90785
+  },
+  "trace": "c5e5dc9ce51595eca9369816b5311b69d0112b4ce8a0be8b84ea74e312409c79",
+  "traits": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "usable": 90785
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 2053,
+   "Chimera": 8473,
+   "LeianaLongHair": 4955,
+   "LeianaShortHair": 8014,
+   "Yggdrasil": 4591
+  },
+  "difficulty": -1,
+  "first": "(empty)|Skul",
+  "fit": false,
+  "frames": 188038,
+  "kind": "instant",
+  "pairs": {
+   "(empty)|Skul": 147793
+  },
+  "roles": [
+   [
+    "instant",
+    "train"
+   ]
+  ],
+  "signal": {
+   "(empty)|Skul": 147863
+  },
+  "trace": "f56ecc37be6f28d22ef395df88430bcc241e44397916f0a164feb702d4059af5",
+  "traits": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "usable": 147863
+ },
+ {
+  "bosses": {
+   "Yggdrasil": 5460
+  },
+  "difficulty": -1,
+  "first": "(empty)|Skul",
+  "fit": false,
+  "frames": 61525,
+  "kind": "instant",
+  "pairs": {
+   "(empty)|Skul": 47689
+  },
+  "roles": [
+   [
+    "instant",
+    "train"
+   ]
+  ],
+  "signal": {
+   "(empty)|Skul": 47714
+  },
+  "trace": "bedb321a07928c0f55378899dc2480d9cba283d3ca5515c4d6b0c30a2688a5fa",
+  "traits": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "usable": 47714
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 3485,
+   "Chimera": 5387,
+   "LeianaLongHair": 5678,
+   "LeianaShortHair": 10088,
+   "Yggdrasil": 4272
+  },
+  "difficulty": -1,
+  "first": "(empty)|Skul",
+  "fit": false,
+  "frames": 171711,
+  "kind": "instant",
+  "pairs": {
+   "(empty)|Skul": 135896
+  },
+  "roles": [
+   [
+    "instant",
+    "test"
+   ]
+  ],
+  "signal": {
+   "(empty)|Skul": 135961
+  },
+  "trace": "734446fd44315675588a0cf87401017fa9b6aaace05dcf6272100d5231618c04",
+  "traits": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "usable": 135961
+ },
+ {
+  "bosses": {
+   "Yggdrasil": 6009
+  },
+  "difficulty": -1,
+  "first": "(empty)|Skul",
+  "fit": false,
+  "frames": 94940,
+  "kind": "instant",
+  "pairs": {
+   "(empty)|Skul": 75396
+  },
+  "roles": [
+   [
+    "instant",
+    "validation"
+   ]
+  ],
+  "signal": {
+   "(empty)|Skul": 75426
+  },
+  "trace": "c6ae7f3b2442835be9bdb994de894625b4f35d2d12a628ba7f693f51310af273",
+  "traits": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "usable": 75426
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 3462,
+   "LeianaLongHair": 7014,
+   "LeianaShortHair": 11479,
+   "Yggdrasil": 5662
+  },
+  "difficulty": -1,
+  "first": "(empty)|Skul",
+  "fit": false,
+  "frames": 125359,
+  "kind": "instant",
+  "pairs": {
+   "(empty)|Skul": 97825
+  },
+  "roles": [
+   [
+    "instant",
+    "train"
+   ]
+  ],
+  "signal": {
+   "(empty)|Skul": 97873
+  },
+  "trace": "03e2fab9c229d1f8d287d37e93420281e94b74f7b1c0629e82bd2ee7703ebc1f",
+  "traits": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "usable": 97873
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 1819,
+   "Chimera": 4569,
+   "LeianaLongHair": 7293,
+   "LeianaShortHair": 4181,
+   "Yggdrasil": 5673
+  },
+  "difficulty": -1,
+  "first": "(empty)|Skul",
+  "fit": false,
+  "frames": 225743,
+  "kind": "instant",
+  "pairs": {
+   "(empty)|Skul": 173876
+  },
+  "roles": [
+   [
+    "instant",
+    "train"
+   ]
+  ],
+  "signal": {
+   "(empty)|Skul": 173957
+  },
+  "trace": "48cb5742200741ac5217e796845be2e71ed670cef2e3376028de045b279f9f0c",
+  "traits": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "usable": 173957
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 218,
+   "Chimera": 194,
+   "LeianaLongHair": 157,
+   "LeianaShortHair": 526,
+   "Pope": 1333,
+   "Yggdrasil": 70
+  },
+  "difficulty": 2,
+  "first": "Skeleton_Shield|Skeleton_Spear",
+  "fit": false,
+  "frames": 23287,
+  "kind": "observer",
+  "pairs": {
+   "Skeleton_Shield|Skeleton_Spear": 15578
+  },
+  "roles": [
+   [
+    "timing",
+    2
+   ]
+  ],
+  "signal": {
+   "Skeleton_Shield|Skeleton_Spear": 15689
+  },
+  "trace": "4315a38dcafd0b54b6b2b9961a31ada33a1aa97a174fe747ac28b80e16bc40fd",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 15689
+ },
+ {
+  "bosses": {},
+  "difficulty": 10,
+  "first": "Alchemist|Skeleton_Shield",
+  "fit": false,
+  "frames": 3128,
+  "kind": "observer",
+  "pairs": {
+   "Alchemist|Skeleton_Shield": 1754
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "timing",
+    0
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Alchemist|Skeleton_Shield": 1758
+  },
+  "trace": "31bcab0e1ad3ef8b5625736120abc8d9f7f3dff908f5698d753aa469ac631501",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 1758
+ },
+ {
+  "bosses": {},
+  "difficulty": 10,
+  "first": "Ghoul|Skeleton_Shield",
+  "fit": false,
+  "frames": 4688,
+  "kind": "observer",
+  "pairs": {
+   "Ghoul|Skeleton_Shield": 3469
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "timing",
+    0
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Ghoul|Skeleton_Shield": 3473
+  },
+  "trace": "4b0463972b42d6c42d7949ed162d1a7fc6fd7a016abba8ccf895f06212d0d07c",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 3473
+ },
+ {
+  "bosses": {},
+  "difficulty": 10,
+  "first": "Ghoul|Skeleton_Shield",
+  "fit": false,
+  "frames": 3978,
+  "kind": "observer",
+  "pairs": {
+   "Ghoul|Skeleton_Shield": 2726
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "timing",
+    0
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Ghoul|Skeleton_Shield": 2730
+  },
+  "trace": "4b8c740ba3e75ed2c54c47faadc5b3a52326c81e15b8a90f1ded824d1de68bea",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 2730
+ },
+ {
+  "bosses": {},
+  "difficulty": 10,
+  "first": "Alchemist|Skeleton_Shield",
+  "fit": false,
+  "frames": 3822,
+  "kind": "observer",
+  "pairs": {
+   "Alchemist|Skeleton_Shield": 2531
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "timing",
+    0
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Alchemist|Skeleton_Shield": 2536
+  },
+  "trace": "50c4ff56726216b00b05450b11b0987cd4eeef8503cdc33924de01183f79fe51",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 2536
+ },
+ {
+  "bosses": {},
+  "difficulty": 10,
+  "first": "Alchemist|Skeleton_Shield",
+  "fit": false,
+  "frames": 5299,
+  "kind": "observer",
+  "pairs": {
+   "Alchemist|Skeleton_Shield": 900,
+   "Minotaurus|Skeleton_Shield": 2061
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "timing",
+    0
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Alchemist|Skeleton_Shield": 907,
+   "Minotaurus|Skeleton_Shield": 2071
+  },
+  "trace": "a23a9abb208e2539bb3b83bef6f4cda8b7caf4e3d3aa2b562ed561c4cec4d973",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 2978
+ },
+ {
+  "bosses": {},
+  "difficulty": 10,
+  "first": "Ghoul|Skeleton_Shield",
+  "fit": false,
+  "frames": 5454,
+  "kind": "observer",
+  "pairs": {
+   "Ghoul|Skeleton_Shield": 3150
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "timing",
+    0
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Ghoul|Skeleton_Shield": 3165
+  },
+  "trace": "437823611a29f9ed1402b9b641158f9df961fb083a67e38115212b9cd9d7b1be",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 3165
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 396,
+   "Chimera": 476,
+   "FirstDarkHero": 919,
+   "FirstHero1": 417,
+   "LeianaLongHair": 266,
+   "LeianaShortHair": 822,
+   "Pope": 1082,
+   "Yggdrasil": 402
+  },
+  "difficulty": 10,
+  "first": "Alchemist|GlacialSkull",
+  "fit": false,
+  "frames": 27128,
+  "kind": "observer",
+  "pairs": {
+   "Alchemist|GlacialSkull": 18675
+  },
+  "roles": [
+   [
+    "defense",
+    2
+   ],
+   [
+    "timing",
+    1
+   ]
+  ],
+  "signal": {
+   "Alchemist|GlacialSkull": 18794
+  },
+  "trace": "b741da0251eb377559cdba6d173265966986e9b405683d4eddcdb85812ed5d22",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 18794
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 228,
+   "Chimera": 269,
+   "FirstDarkHero": 888,
+   "FirstHero1": 436,
+   "LeianaLongHair": 653,
+   "LeianaShortHair": 332,
+   "Pope": 3459,
+   "Yggdrasil": 126
+  },
+  "difficulty": 6,
+  "first": "Skeleton_Shield|Skeleton_Spear",
+  "fit": false,
+  "frames": 38903,
+  "kind": "observer",
+  "pairs": {
+   "Skeleton_Shield|Skeleton_Spear": 27213
+  },
+  "roles": [
+   [
+    "defense",
+    1
+   ],
+   [
+    "timing",
+    0
+   ]
+  ],
+  "signal": {
+   "Skeleton_Shield|Skeleton_Spear": 27348
+  },
+  "trace": "00f00b5437c2d6f33cafe73a048093d41859ae67242d520cb7f599d2ce5465e0",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 27348
+ },
+ {
+  "bosses": {},
+  "difficulty": 6,
+  "first": "Skeleton_Shield|Skeleton_Spear",
+  "fit": false,
+  "frames": 1941,
+  "kind": "observer",
+  "pairs": {
+   "Skeleton_Shield|Skeleton_Spear": 779
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "timing",
+    0
+   ]
+  ],
+  "signal": {
+   "Skeleton_Shield|Skeleton_Spear": 784
+  },
+  "trace": "267b07a9a1168452f83e519d10f4230ab471975c6781fe67d4218cd47e90125c",
+  "traits": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "usable": 784
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 429,
+   "Chimera": 436,
+   "LeianaLongHair": 1150,
+   "LeianaShortHair": 598,
+   "Yggdrasil": 285
+  },
+  "difficulty": 7,
+  "first": "Skeleton_Shield|Skeleton_Spear",
+  "fit": false,
+  "frames": 17715,
+  "kind": "observer",
+  "pairs": {
+   "Fighter|Skeleton_Shield": 10831,
+   "Skeleton_Shield|Skeleton_Spear": 1664
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "timing",
+    0
+   ]
+  ],
+  "signal": {
+   "Fighter|Skeleton_Shield": 10896,
+   "Skeleton_Shield|Skeleton_Spear": 1674
+  },
+  "trace": "2f401c32cee463244906fbf1e4c63c305ccfa5791809b133062b37ef2d97291e",
+  "traits": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "usable": 12570
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 224,
+   "Chimera": 276,
+   "FirstDarkHero": 594,
+   "FirstHero1": 309,
+   "LeianaLongHair": 179,
+   "LeianaShortHair": 554,
+   "Pope": 733,
+   "Yggdrasil": 200
+  },
+  "difficulty": 10,
+  "first": "Alchemist|GlacialSkull",
+  "fit": false,
+  "frames": 24119,
+  "kind": "observer",
+  "pairs": {
+   "Alchemist|GlacialSkull": 16177
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "timing",
+    0
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Alchemist|GlacialSkull": 16314
+  },
+  "trace": "8a5926c3611578e6240dc2eeb8ccd4cb7f5cb5be3aedc004cb2399f9eb94fc0c",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 16314
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 191,
+   "Chimera": 369,
+   "FirstDarkHero": 457,
+   "FirstHero1": 281,
+   "LeianaLongHair": 530,
+   "LeianaShortHair": 169,
+   "Pope": 867,
+   "Yggdrasil": 190
+  },
+  "difficulty": 10,
+  "first": "Alchemist|GlacialSkull",
+  "fit": false,
+  "frames": 23846,
+  "kind": "observer",
+  "pairs": {
+   "Alchemist|GlacialSkull": 15707
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "timing",
+    0
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Alchemist|GlacialSkull": 15815
+  },
+  "trace": "7453bfde82a8ae69f0b18ba8e2fd6b164c4a5a0c7e9d4f4b899478aff8cf65c4",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 15815
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 401,
+   "Chimera": 535,
+   "FirstDarkHero": 1055,
+   "FirstHero1": 587,
+   "LeianaLongHair": 316,
+   "LeianaShortHair": 887,
+   "Pope": 1884,
+   "Yggdrasil": 278
+  },
+  "difficulty": 10,
+  "first": "Alchemist|GlacialSkull",
+  "fit": false,
+  "frames": 23574,
+  "kind": "observer",
+  "pairs": {
+   "Alchemist|GlacialSkull": 871,
+   "Alchemist|Skeleton_Shield": 15154
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "timing",
+    0
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Alchemist|GlacialSkull": 879,
+   "Alchemist|Skeleton_Shield": 15249
+  },
+  "trace": "563799f56d72244830f1ef22c043d6105d43e09d006b7853b626c60b3c8b1199",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 16128
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 236,
+   "Chimera": 309,
+   "FirstDarkHero": 528,
+   "FirstHero1": 333,
+   "LeianaLongHair": 701,
+   "LeianaShortHair": 315,
+   "Pope": 971,
+   "Yggdrasil": 266
+  },
+  "difficulty": 10,
+  "first": "Alchemist|GlacialSkull",
+  "fit": false,
+  "frames": 24785,
+  "kind": "observer",
+  "pairs": {
+   "Alchemist|GlacialSkull": 16793
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "timing",
+    0
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Alchemist|GlacialSkull": 16930
+  },
+  "trace": "82d3f42d639c75cd3ce21156456d3236ca0fa8ac3f4c87b8d3bc500fb4edc261",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 16930
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 168,
+   "Chimera": 351,
+   "FirstDarkHero": 666,
+   "FirstHero1": 287,
+   "LeianaLongHair": 235,
+   "LeianaShortHair": 556,
+   "Pope": 731,
+   "Yggdrasil": 154
+  },
+  "difficulty": 10,
+  "first": "Alchemist|GlacialSkull",
+  "fit": false,
+  "frames": 22985,
+  "kind": "observer",
+  "pairs": {
+   "Alchemist|GlacialSkull": 14793
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "timing",
+    0
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Alchemist|GlacialSkull": 14900
+  },
+  "trace": "caec677dd898bb0f6b3624ebd47f1abbeab1e7fc168444b09c7985ad9fac3a1f",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 14900
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 232,
+   "Chimera": 294,
+   "FirstDarkHero": 908,
+   "FirstHero1": 448,
+   "LeianaLongHair": 178,
+   "LeianaShortHair": 545,
+   "Pope": 1132,
+   "Yggdrasil": 310
+  },
+  "difficulty": 10,
+  "first": "Alchemist|GlacialSkull",
+  "fit": false,
+  "frames": 19908,
+  "kind": "observer",
+  "pairs": {
+   "Alchemist|GlacialSkull": 12871
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "timing",
+    0
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Alchemist|GlacialSkull": 12971
+  },
+  "trace": "93105600fc9a484ed8cbff06f127b1661c80eb4d2c82f1f6d37817e9cbcfe91e",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 12971
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 215,
+   "Chimera": 299,
+   "FirstDarkHero": 734,
+   "FirstHero1": 309,
+   "LeianaLongHair": 331,
+   "LeianaShortHair": 703,
+   "Pope": 925,
+   "Yggdrasil": 216
+  },
+  "difficulty": 10,
+  "first": "Alchemist|GlacialSkull",
+  "fit": false,
+  "frames": 26234,
+  "kind": "observer",
+  "pairs": {
+   "Alchemist|GlacialSkull": 17933
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "timing",
+    0
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Alchemist|GlacialSkull": 18072
+  },
+  "trace": "d9b083fa576ecd800036ffd1611d6e05fd24a6585590ee8183d587e9d009dc4e",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 18072
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 194,
+   "Chimera": 344,
+   "FirstDarkHero": 537,
+   "FirstHero1": 287,
+   "LeianaLongHair": 461,
+   "LeianaShortHair": 128,
+   "Pope": 1265,
+   "Yggdrasil": 190
+  },
+  "difficulty": 10,
+  "first": "Alchemist|GlacialSkull",
+  "fit": false,
+  "frames": 23269,
+  "kind": "observer",
+  "pairs": {
+   "Alchemist|GlacialSkull": 15299
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "timing",
+    0
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Alchemist|GlacialSkull": 15404
+  },
+  "trace": "6239fc732dd725b38fc77fc73c0e644febeefee54f21df606972b9a8f28c69e8",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 15404
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 292,
+   "Chimera": 266,
+   "FirstDarkHero": 828,
+   "FirstHero1": 402,
+   "LeianaLongHair": 260,
+   "LeianaShortHair": 683,
+   "Pope": 1125,
+   "Yggdrasil": 283
+  },
+  "difficulty": 10,
+  "first": "Alchemist|GlacialSkull",
+  "fit": false,
+  "frames": 20623,
+  "kind": "observer",
+  "pairs": {
+   "Alchemist|GlacialSkull": 13247
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "timing",
+    0
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Alchemist|GlacialSkull": 13349
+  },
+  "trace": "8d2d9a7e9813ec7f025ca7912e4d41609a0eaa48b5a09e16c0010df920f574d6",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 13349
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 197,
+   "Chimera": 288,
+   "FirstDarkHero": 586,
+   "FirstHero1": 315,
+   "LeianaLongHair": 189,
+   "LeianaShortHair": 533,
+   "Pope": 776,
+   "Yggdrasil": 210
+  },
+  "difficulty": 10,
+  "first": "Alchemist|GlacialSkull",
+  "fit": false,
+  "frames": 24212,
+  "kind": "observer",
+  "pairs": {
+   "Alchemist|GlacialSkull": 16142
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "timing",
+    0
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Alchemist|GlacialSkull": 16280
+  },
+  "trace": "d62d283001c3e3efc2558094ceb44a95ed0507aa8f69a5d79cda7c29ca135d80",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 16280
+ },
+ {
+  "bosses": {},
+  "difficulty": 10,
+  "first": "Alchemist|GlacialSkull",
+  "fit": false,
+  "frames": 3757,
+  "kind": "observer",
+  "pairs": {
+   "Alchemist|GlacialSkull": 1893
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "timing",
+    0
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Alchemist|GlacialSkull": 1904
+  },
+  "trace": "58fe9cea49145b36b461f8f0561cf6933f067e1076f5b22ab57b0abc1f63a655",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 1904
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 338,
+   "Chimera": 415,
+   "FirstDarkHero": 785,
+   "FirstHero1": 474,
+   "LeianaLongHair": 265,
+   "LeianaShortHair": 758,
+   "Pope": 892,
+   "Yggdrasil": 295
+  },
+  "difficulty": 10,
+  "first": "Alchemist|GlacialSkull",
+  "fit": false,
+  "frames": 21177,
+  "kind": "observer",
+  "pairs": {
+   "Alchemist|GlacialSkull": 13989
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "timing",
+    0
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Alchemist|GlacialSkull": 14090
+  },
+  "trace": "33dc016d9db3a719174b98569bc64ba61cb3ed64bee3f3cb553879992d7d6d9a",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 14090
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 267,
+   "Chimera": 299,
+   "FirstDarkHero": 791,
+   "FirstHero1": 417,
+   "LeianaLongHair": 170,
+   "LeianaShortHair": 576,
+   "Pope": 790,
+   "Yggdrasil": 174
+  },
+  "difficulty": 10,
+  "first": "Alchemist|GlacialSkull",
+  "fit": false,
+  "frames": 19777,
+  "kind": "observer",
+  "pairs": {
+   "Alchemist|GlacialSkull": 12247
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "timing",
+    0
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Alchemist|GlacialSkull": 12351
+  },
+  "trace": "055ad7f0601fe56ce3b4edb360f20553da314637ce3a9f71866dc75cee6a5e6b",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 12351
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 210,
+   "Chimera": 360,
+   "FirstDarkHero": 836,
+   "FirstHero1": 476,
+   "LeianaLongHair": 220,
+   "LeianaShortHair": 612,
+   "Pope": 1600,
+   "Yggdrasil": 190
+  },
+  "difficulty": 10,
+  "first": "Alchemist|GlacialSkull",
+  "fit": false,
+  "frames": 22467,
+  "kind": "observer",
+  "pairs": {
+   "Alchemist|GlacialSkull": 15179
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "timing",
+    1
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Alchemist|GlacialSkull": 15290
+  },
+  "trace": "8b90855c5215a7177d6f6b535d180e7b04616dfa5903b753cd33b42ca6ea1441",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 15290
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 513,
+   "LeianaLongHair": 1155,
+   "LeianaShortHair": 483,
+   "Yggdrasil": 293
+  },
+  "difficulty": 10,
+  "first": "Alchemist|GlacialSkull",
+  "fit": false,
+  "frames": 17418,
+  "kind": "observer",
+  "pairs": {
+   "Alchemist|GlacialSkull": 12747
+  },
+  "roles": [
+   [
+    "defense",
+    2
+   ],
+   [
+    "timing",
+    0
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Alchemist|GlacialSkull": 12804
+  },
+  "trace": "b7401be761baefd92bc3813d6874c4a5f33e476eec94cd09587aa4bc879f61b0",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 12804
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 165,
+   "Chimera": 216,
+   "FirstDarkHero": 803,
+   "FirstHero1": 407,
+   "LeianaLongHair": 426,
+   "LeianaShortHair": 108,
+   "Pope": 702,
+   "Yggdrasil": 242
+  },
+  "difficulty": 10,
+  "first": "Alchemist|GlacialSkull",
+  "fit": false,
+  "frames": 20192,
+  "kind": "observer",
+  "pairs": {
+   "Alchemist|GlacialSkull": 13430
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "timing",
+    0
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Alchemist|GlacialSkull": 13534
+  },
+  "trace": "09b2435229cceac706d0047e30bf140c70d3e974c4d3fc00a24f56811aeb2b39",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 13534
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 281,
+   "LeianaLongHair": 294,
+   "LeianaShortHair": 743,
+   "Yggdrasil": 246
+  },
+  "difficulty": 10,
+  "first": "Alchemist|GlacialSkull",
+  "fit": false,
+  "frames": 13712,
+  "kind": "observer",
+  "pairs": {
+   "Alchemist|GlacialSkull": 8937
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "timing",
+    1
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Alchemist|GlacialSkull": 9000
+  },
+  "trace": "208b70d656fa79f069d0814feda1141e16a420067ea4aae3264b565144a06f04",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 9000
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 442,
+   "Chimera": 497,
+   "FirstDarkHero": 799,
+   "FirstHero1": 363,
+   "LeianaLongHair": 567,
+   "LeianaShortHair": 1167,
+   "Pope": 1018,
+   "Yggdrasil": 331
+  },
+  "difficulty": 10,
+  "first": "Alchemist|GlacialSkull",
+  "fit": false,
+  "frames": 25912,
+  "kind": "observer",
+  "pairs": {
+   "Alchemist|GlacialSkull": 18321
+  },
+  "roles": [
+   [
+    "defense",
+    2
+   ],
+   [
+    "timing",
+    0
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Alchemist|GlacialSkull": 18427
+  },
+  "trace": "8cf11cd393a1bffb796c2e588598d42fb90ca326fe92cdfc2125ca9d10c61f2a",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 18427
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 164,
+   "Chimera": 300,
+   "FirstDarkHero": 510,
+   "FirstHero1": 290,
+   "LeianaLongHair": 161,
+   "LeianaShortHair": 446,
+   "Pope": 1047,
+   "Yggdrasil": 238
+  },
+  "difficulty": 10,
+  "first": "Alchemist|GlacialSkull",
+  "fit": false,
+  "frames": 19991,
+  "kind": "observer",
+  "pairs": {
+   "Alchemist|GlacialSkull": 12646
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "timing",
+    0
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Alchemist|GlacialSkull": 12751
+  },
+  "trace": "7401df07e44607956ff8ea0eae88cbc878ff2d585e9590a1965e479aaf07091c",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 12751
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 228,
+   "Chimera": 375,
+   "FirstDarkHero": 834,
+   "FirstHero1": 361,
+   "LeianaLongHair": 488,
+   "LeianaShortHair": 111,
+   "Pope": 835,
+   "Yggdrasil": 212
+  },
+  "difficulty": 10,
+  "first": "Alchemist|GlacialSkull",
+  "fit": false,
+  "frames": 21173,
+  "kind": "observer",
+  "pairs": {
+   "Alchemist|GlacialSkull": 13674
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "timing",
+    1
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Alchemist|GlacialSkull": 13781
+  },
+  "trace": "32e92ec6a56d63c77eff9c2c0b2ac4d5c2473d437b8ac34fcccc19cdd346db67",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 13781
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 614,
+   "LeianaLongHair": 1263,
+   "LeianaShortHair": 489,
+   "Yggdrasil": 388
+  },
+  "difficulty": 10,
+  "first": "Alchemist|GlacialSkull",
+  "fit": false,
+  "frames": 17423,
+  "kind": "observer",
+  "pairs": {
+   "Alchemist|GlacialSkull": 12942
+  },
+  "roles": [
+   [
+    "defense",
+    2
+   ],
+   [
+    "timing",
+    0
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Alchemist|GlacialSkull": 12995
+  },
+  "trace": "da3fa4e3d42e15896f79bd3bd96f4490132b1294f9127d1c2da41d5b8581a369",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 12995
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 199,
+   "Chimera": 257,
+   "FirstDarkHero": 473,
+   "FirstHero1": 280,
+   "LeianaLongHair": 470,
+   "LeianaShortHair": 186,
+   "Pope": 963,
+   "Yggdrasil": 225
+  },
+  "difficulty": 10,
+  "first": "Alchemist|GlacialSkull",
+  "fit": false,
+  "frames": 22460,
+  "kind": "observer",
+  "pairs": {
+   "Alchemist|GlacialSkull": 15025
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "timing",
+    0
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Alchemist|GlacialSkull": 15134
+  },
+  "trace": "5392e5e49978770e932ebce8c576dd4c07a094633456c97692d33a6a9246dced",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 15134
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 208,
+   "Chimera": 315,
+   "FirstDarkHero": 850,
+   "FirstHero1": 346,
+   "LeianaLongHair": 169,
+   "LeianaShortHair": 527,
+   "Pope": 1170,
+   "Yggdrasil": 174
+  },
+  "difficulty": 10,
+  "first": "Alchemist|GlacialSkull",
+  "fit": false,
+  "frames": 21555,
+  "kind": "observer",
+  "pairs": {
+   "Alchemist|GlacialSkull": 14165
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "timing",
+    1
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Alchemist|GlacialSkull": 14276
+  },
+  "trace": "77eb6070f71838d6ee37a2722ff5949b38bd421a1d286af0db5454425d7ce665",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 14276
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 749,
+   "LeianaLongHair": 1403,
+   "LeianaShortHair": 487,
+   "Yggdrasil": 306
+  },
+  "difficulty": 10,
+  "first": "Alchemist|GlacialSkull",
+  "fit": false,
+  "frames": 19563,
+  "kind": "observer",
+  "pairs": {
+   "Alchemist|GlacialSkull": 14738
+  },
+  "roles": [
+   [
+    "defense",
+    2
+   ],
+   [
+    "timing",
+    0
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Alchemist|GlacialSkull": 14797
+  },
+  "trace": "74e2abd0eb9e72d6a0c182cb48344cb736f114332c4850252703a41c4e16eb7b",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 14797
+ },
+ {
+  "bosses": {
+   "Yggdrasil": 107
+  },
+  "difficulty": 10,
+  "first": "Alchemist|Skeleton_Shield",
+  "fit": false,
+  "frames": 4579,
+  "kind": "observer",
+  "pairs": {
+   "Alchemist|Skeleton_Shield": 2534
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "timing",
+    1
+   ]
+  ],
+  "signal": {
+   "Alchemist|Skeleton_Shield": 2552
+  },
+  "trace": "fdf34fff609e23dbc401f5428259359368fea6b342e7a9dcc2e3fe1ea67af250",
+  "traits": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "usable": 2552
+ },
+ {
+  "bosses": {},
+  "difficulty": 10,
+  "first": "Ghoul|Minotaurus",
+  "fit": false,
+  "frames": 1429,
+  "kind": "observer",
+  "pairs": {
+   "Ghoul|Minotaurus": 349
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "timing",
+    1
+   ]
+  ],
+  "signal": {
+   "Ghoul|Minotaurus": 353
+  },
+  "trace": "b40b04d2b6cda2f701c1ba6990bbd2cb393c477e34058b94ad73d4f2724a190c",
+  "traits": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "usable": 353
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 266,
+   "Chimera": 765,
+   "LeianaLongHair": 312,
+   "LeianaShortHair": 648,
+   "Yggdrasil": 332
+  },
+  "difficulty": 10,
+  "first": "Alchemist|GlacialSkull",
+  "fit": false,
+  "frames": 15794,
+  "kind": "observer",
+  "pairs": {
+   "Alchemist|GlacialSkull": 11061
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "timing",
+    1
+   ]
+  ],
+  "signal": {
+   "Alchemist|GlacialSkull": 11134
+  },
+  "trace": "ee29844fb378e1c6de6fbe7c5e75c7cde0d8a7260bff49746d295595432e6ae1",
+  "traits": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "usable": 11134
+ },
+ {
+  "bosses": {
+   "Yggdrasil": 199
+  },
+  "difficulty": 1,
+  "first": "Skeleton_Shield|Skeleton_Spear",
+  "fit": false,
+  "frames": 3827,
+  "kind": "observer",
+  "pairs": {
+   "Minotaurus|Skeleton_Shield": 2264,
+   "Skeleton_Shield|Skeleton_Spear": 57
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "timing",
+    1
+   ]
+  ],
+  "signal": {
+   "Minotaurus|Skeleton_Shield": 2284,
+   "Skeleton_Shield|Skeleton_Spear": 59
+  },
+  "trace": "789b61c34d369146ed2e0478b054169a00642724081b27222db21cb1f2af16d6",
+  "traits": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "usable": 2343
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 120,
+   "Chimera": 310,
+   "FirstDarkHero": 692,
+   "FirstHero1": 190,
+   "LeianaLongHair": 126,
+   "LeianaShortHair": 360,
+   "Pope": 1231,
+   "Yggdrasil": 91
+  },
+  "difficulty": 0,
+  "first": "(empty)|Skul",
+  "fit": false,
+  "frames": 20525,
+  "kind": "observer",
+  "pairs": {
+   "(empty)|Skul": 101,
+   "Alchemist|Berserker": 5,
+   "Alchemist|Ghoul": 8229,
+   "Alchemist|LivingArmor": 695,
+   "Berserker|Ghoul": 3563,
+   "LivingArmor|Skeleton_Sword": 1830,
+   "LivingArmor|Skul": 365
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "timing",
+    1
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "(empty)|Skul": 103,
+   "Alchemist|Berserker": 6,
+   "Alchemist|Ghoul": 8285,
+   "Alchemist|LivingArmor": 702,
+   "Berserker|Ghoul": 3584,
+   "LivingArmor|Skeleton_Sword": 1846,
+   "LivingArmor|Skul": 370
+  },
+  "trace": "82410c4f8861dbc15627d864c45eaf039f278abebfcc68709d4a75bcc11c0eba",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 14896
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 71,
+   "Chimera": 244,
+   "FirstDarkHero": 568,
+   "FirstHero1": 308,
+   "LeianaLongHair": 60,
+   "LeianaShortHair": 291,
+   "Pope": 754,
+   "Yggdrasil": 60
+  },
+  "difficulty": 1,
+  "first": "Skeleton_Shield|Skeleton_Spear",
+  "fit": false,
+  "frames": 18150,
+  "kind": "observer",
+  "pairs": {
+   "Berserker|Skeleton_Shield": 9464,
+   "Skeleton_Shield|Skeleton_Spear": 2483
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "timing",
+    0
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Berserker|Skeleton_Shield": 9538,
+   "Skeleton_Shield|Skeleton_Spear": 2514
+  },
+  "trace": "650956daf89cf77b58b4603b09b05d15c9e0fcf066ff94b35d4385eca0990a83",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 12052
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 104,
+   "Chimera": 378,
+   "LeianaLongHair": 113,
+   "LeianaShortHair": 384,
+   "Pope": 1349,
+   "Yggdrasil": 61
+  },
+  "difficulty": 2,
+  "first": "Skeleton_Shield|Skeleton_Spear",
+  "fit": false,
+  "frames": 21309,
+  "kind": "observer",
+  "pairs": {
+   "Fighter|Ghoul": 11289,
+   "Fighter|Skeleton_Shield": 3068,
+   "Skeleton_Shield|Skeleton_Spear": 860
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "timing",
+    0
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Fighter|Ghoul": 11353,
+   "Fighter|Skeleton_Shield": 3097,
+   "Skeleton_Shield|Skeleton_Spear": 870
+  },
+  "trace": "29d718b7d099e7255c92c983d987efcf91dd10105133bdd4324ef65c2baceefa",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 15320
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 111,
+   "Chimera": 417,
+   "FirstDarkHero": 787,
+   "FirstHero1": 367,
+   "LeianaLongHair": 173,
+   "LeianaShortHair": 415,
+   "Pope": 1081,
+   "Yggdrasil": 71
+  },
+  "difficulty": 3,
+  "first": "Skeleton_Shield|Skeleton_Spear",
+  "fit": false,
+  "frames": 22723,
+  "kind": "observer",
+  "pairs": {
+   "Ghoul|Skeleton_Shield": 3659,
+   "Minotaurus|Skeleton_Shield": 9601,
+   "Skeleton_Shield|Skeleton_Spear": 2048
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "timing",
+    0
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Ghoul|Skeleton_Shield": 3680,
+   "Minotaurus|Skeleton_Shield": 9676,
+   "Skeleton_Shield|Skeleton_Spear": 2074
+  },
+  "trace": "babc1383544aab6da8a98e021b9b95e6ffef057e555ebf591ea87373697655d3",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 15430
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 169,
+   "Chimera": 467,
+   "FirstDarkHero": 575,
+   "FirstHero1": 253,
+   "LeianaLongHair": 605,
+   "LeianaShortHair": 283,
+   "Pope": 1438,
+   "Yggdrasil": 174
+  },
+  "difficulty": 4,
+  "first": "Skeleton_Shield|Skeleton_Spear",
+  "fit": false,
+  "frames": 27242,
+  "kind": "observer",
+  "pairs": {
+   "Ghoul|Skeleton_Shield": 14234,
+   "Skeleton_Shield|Skeleton_Spear": 5009
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "timing",
+    2
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Ghoul|Skeleton_Shield": 14310,
+   "Skeleton_Shield|Skeleton_Spear": 5054
+  },
+  "trace": "757cb6603e323c4f02edcfca4efa55db14f2fe817a05e2a5f50d2fb6b90793f2",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 19364
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 214,
+   "Chimera": 441,
+   "FirstDarkHero": 820,
+   "FirstHero1": 389,
+   "LeianaLongHair": 388,
+   "LeianaShortHair": 754,
+   "Pope": 1338,
+   "Yggdrasil": 305
+  },
+  "difficulty": 5,
+  "first": "Skeleton_Shield|Skeleton_Spear",
+  "fit": false,
+  "frames": 27041,
+  "kind": "observer",
+  "pairs": {
+   "BombSkul|Skeleton_Spear": 18411,
+   "Skeleton_Shield|Skeleton_Spear": 684
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "timing",
+    1
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "BombSkul|Skeleton_Spear": 18520,
+   "Skeleton_Shield|Skeleton_Spear": 691
+  },
+  "trace": "c308a6c37c92bb605bf712d6577bf5d56f1e6cb9ef0a22f2b9898a30e6634895",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 19211
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 132,
+   "Chimera": 419,
+   "FirstDarkHero": 577,
+   "FirstHero1": 262,
+   "LeianaLongHair": 367,
+   "LeianaShortHair": 153,
+   "Pope": 996,
+   "Yggdrasil": 192
+  },
+  "difficulty": 6,
+  "first": "Skeleton_Shield|Skeleton_Spear",
+  "fit": false,
+  "frames": 20849,
+  "kind": "observer",
+  "pairs": {
+   "Alchemist|Skeleton_Shield": 2688,
+   "Ghoul|Skeleton_Shield": 9631,
+   "Skeleton_Shield|Skeleton_Spear": 1404
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "timing",
+    0
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Alchemist|Skeleton_Shield": 2710,
+   "Ghoul|Skeleton_Shield": 9707,
+   "Skeleton_Shield|Skeleton_Spear": 1417
+  },
+  "trace": "02109cfc3ee195280b917edad0963288a0177a6d7b6b3740f6e58e390755128a",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 13834
+ },
+ {
+  "bosses": {
+   "LeianaLongHair": 349,
+   "LeianaShortHair": 349,
+   "Yggdrasil": 316
+  },
+  "difficulty": 7,
+  "first": "Skeleton_Shield|Skeleton_Spear",
+  "fit": false,
+  "frames": 9217,
+  "kind": "observer",
+  "pairs": {
+   "BombSkul|Ghoul": 2035,
+   "Ghoul|Skeleton_Spear": 2043,
+   "Skeleton_Shield|Skeleton_Spear": 1528
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "timing",
+    2
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "BombSkul|Ghoul": 2047,
+   "Ghoul|Skeleton_Spear": 2055,
+   "Skeleton_Shield|Skeleton_Spear": 1543
+  },
+  "trace": "ee1df65264f2e1aa66165de13f4b0e409def202e6ac6eb5477d83eec401ed854",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 5645
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 139,
+   "Chimera": 549,
+   "FirstDarkHero": 648,
+   "FirstHero1": 325,
+   "LeianaLongHair": 455,
+   "LeianaShortHair": 221,
+   "Pope": 1040,
+   "Yggdrasil": 241
+  },
+  "difficulty": 7,
+  "first": "Skeleton_Shield|Skeleton_Spear",
+  "fit": false,
+  "frames": 27458,
+  "kind": "observer",
+  "pairs": {
+   "Fighter|Skeleton_Shield": 16818,
+   "Skeleton_Shield|Skeleton_Spear": 2368
+  },
+  "roles": [
+   [
+    "defense",
+    1
+   ],
+   [
+    "timing",
+    1
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Fighter|Skeleton_Shield": 16914,
+   "Skeleton_Shield|Skeleton_Spear": 2391
+  },
+  "trace": "2249fc2a60323251e97fd6d5ac2e7f32b915518b35f5ddf7748f18d9e99a1dfd",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 19305
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 149,
+   "Chimera": 309,
+   "FirstDarkHero": 600,
+   "FirstHero1": 342,
+   "LeianaLongHair": 372,
+   "LeianaShortHair": 111,
+   "Pope": 1579,
+   "Yggdrasil": 208
+  },
+  "difficulty": 8,
+  "first": "Alchemist|GlacialSkull",
+  "fit": false,
+  "frames": 22594,
+  "kind": "observer",
+  "pairs": {
+   "Alchemist|GlacialSkull": 15402
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "timing",
+    0
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Alchemist|GlacialSkull": 15507
+  },
+  "trace": "9edc5023ff83f5cc76ff59791fbe44c8d4680eb44c11f100fadf94fe432c927b",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 15507
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 174,
+   "Chimera": 198,
+   "FirstDarkHero": 548,
+   "FirstHero1": 211,
+   "LeianaLongHair": 413,
+   "LeianaShortHair": 102,
+   "Pope": 566,
+   "Yggdrasil": 141
+  },
+  "difficulty": 9,
+  "first": "Alchemist|GlacialSkull",
+  "fit": false,
+  "frames": 21734,
+  "kind": "observer",
+  "pairs": {
+   "Alchemist|GlacialSkull": 14090
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "timing",
+    0
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Alchemist|GlacialSkull": 14212
+  },
+  "trace": "e726041c5fbe50398b385e8eb57625a76b05b832aaa54ebd7c2cf7f9c12bea0e",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 14212
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 137,
+   "Chimera": 163,
+   "FirstHero1": 339,
+   "FirstHero2": 287,
+   "FirstHero3": 116,
+   "LeianaLongHair": 134,
+   "LeianaShortHair": 410,
+   "Pope": 841,
+   "Yggdrasil": 66
+  },
+  "difficulty": -1,
+  "first": "(empty)|Skul",
+  "fit": false,
+  "frames": 20170,
+  "kind": "observer",
+  "pairs": {
+   "(empty)|Skul": 139,
+   "Fighter|Ghoul": 2747,
+   "Fighter|Ninja": 6620,
+   "Genie|Ninja": 762,
+   "Ninja|Recruit": 121,
+   "Ninja|Skeleton_Sword": 995,
+   "Ninja|Skul": 56
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "timing",
+    1
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "(empty)|Skul": 142,
+   "Fighter|Ghoul": 2765,
+   "Fighter|Ninja": 6681,
+   "Genie|Ninja": 767,
+   "Ninja|Recruit": 124,
+   "Ninja|Skeleton_Sword": 1011,
+   "Ninja|Skul": 58
+  },
+  "trace": "81317b044de71c73cb50f39a3f086de8f4146d76bcf26c57bd2cb8815bf72c6d",
+  "traits": [
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2,
+   10,
+   10,
+   2,
+   2
+  ],
+  "usable": 11548
+ },
+ {
+  "bosses": {},
+  "difficulty": 0,
+  "first": "(empty)|Skul",
+  "fit": false,
+  "frames": 812,
+  "kind": "observer",
+  "pairs": {
+   "(empty)|Skul": 213
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "timing",
+    0
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "(empty)|Skul": 216
+  },
+  "trace": "6072bd5d3a071ee200ae5367d983edf3e2a7443efcf87885ff1ebb592cf7aed8",
+  "traits": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "usable": 216
+ },
+ {
+  "bosses": {},
+  "difficulty": 1,
+  "first": "Skeleton_Shield|Skeleton_Spear",
+  "fit": false,
+  "frames": 3288,
+  "kind": "observer",
+  "pairs": {
+   "Minotaurus|Skeleton_Shield": 1954,
+   "Skeleton_Shield|Skeleton_Spear": 53
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "timing",
+    1
+   ]
+  ],
+  "signal": {
+   "Minotaurus|Skeleton_Shield": 1969,
+   "Skeleton_Shield|Skeleton_Spear": 55
+  },
+  "trace": "ab7928327e3f92856155a5f12858df5dda53d776d30dc39b49a029656ac0bd73",
+  "traits": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "usable": 2024
+ },
+ {
+  "bosses": {},
+  "difficulty": 10,
+  "first": "Alchemist|GlacialSkull",
+  "fit": false,
+  "frames": 2685,
+  "kind": "observer",
+  "pairs": {
+   "Alchemist|GlacialSkull": 1272
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "timing",
+    1
+   ],
+   [
+    "transit",
+    "registered"
+   ]
+  ],
+  "signal": {
+   "Alchemist|GlacialSkull": 1282
+  },
+  "trace": "e90b72735d8453e194ff228d4f62a4011637918b1b30d3bc584dd1de96345aa9",
+  "traits": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "usable": 1282
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 209,
+   "Chimera": 323,
+   "FirstDarkHero": 778,
+   "FirstHero1": 383,
+   "LeianaLongHair": 318,
+   "LeianaShortHair": 658,
+   "Pope": 770,
+   "Yggdrasil": 117
+  },
+  "difficulty": 2,
+  "first": "Skeleton_Shield|Skeleton_Spear",
+  "fit": false,
+  "frames": 24110,
+  "kind": "observer",
+  "pairs": {
+   "Ghoul|Skeleton_Shield": 10290,
+   "Skeleton_Shield|Skeleton_Spear": 6060
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "timing",
+    1
+   ]
+  ],
+  "signal": {
+   "Ghoul|Skeleton_Shield": 10357,
+   "Skeleton_Shield|Skeleton_Spear": 6114
+  },
+  "trace": "d5d6e42550576fc030a20115466084f7cd3e172105e584021bcb13dca5b52842",
+  "traits": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "usable": 16471
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 247,
+   "LeianaLongHair": 237,
+   "LeianaShortHair": 635,
+   "Yggdrasil": 165
+  },
+  "difficulty": 3,
+  "first": "Skeleton_Shield|Skeleton_Spear",
+  "fit": false,
+  "frames": 13646,
+  "kind": "observer",
+  "pairs": {
+   "Berserker|Ghoul": 6400,
+   "Berserker|Skeleton_Spear": 3,
+   "Ghoul|Skeleton_Spear": 1672,
+   "Skeleton_Shield|Skeleton_Spear": 1300
+  },
+  "roles": [
+   [
+    "defense",
+    1
+   ],
+   [
+    "timing",
+    2
+   ]
+  ],
+  "signal": {
+   "Berserker|Ghoul": 6433,
+   "Berserker|Skeleton_Spear": 4,
+   "Ghoul|Skeleton_Spear": 1688,
+   "Skeleton_Shield|Skeleton_Spear": 1314
+  },
+  "trace": "86d844c78f5c6b4eb2fa71b2dd6c556ca1944daf13e69af1606e9f3399b48643",
+  "traits": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "usable": 9439
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 255,
+   "LeianaLongHair": 660,
+   "LeianaShortHair": 277,
+   "Yggdrasil": 146
+  },
+  "difficulty": 4,
+  "first": "Skeleton_Shield|Skeleton_Spear",
+  "fit": false,
+  "frames": 12411,
+  "kind": "observer",
+  "pairs": {
+   "Ghoul|Skeleton_Spear": 5907,
+   "Skeleton_Shield|Skeleton_Spear": 2176
+  },
+  "roles": [
+   [
+    "defense",
+    1
+   ],
+   [
+    "timing",
+    2
+   ]
+  ],
+  "signal": {
+   "Ghoul|Skeleton_Spear": 5943,
+   "Skeleton_Shield|Skeleton_Spear": 2204
+  },
+  "trace": "8c2c619deec65efd43f123a835d3f78c0fb1f4d9cc54341e33bf77e3eac91f1c",
+  "traits": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "usable": 8147
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 244,
+   "Chimera": 563,
+   "LeianaLongHair": 813,
+   "LeianaShortHair": 429,
+   "Yggdrasil": 195
+  },
+  "difficulty": 5,
+  "first": "Skeleton_Shield|Skeleton_Spear",
+  "fit": false,
+  "frames": 18699,
+  "kind": "observer",
+  "pairs": {
+   "Skeleton_Shield|Skeleton_Spear": 12922
+  },
+  "roles": [
+   [
+    "defense",
+    1
+   ],
+   [
+    "timing",
+    0
+   ]
+  ],
+  "signal": {
+   "Skeleton_Shield|Skeleton_Spear": 13013
+  },
+  "trace": "397d1b4298f4f4721a338fa4d6b373e734557e2436b0641da466d997e71ffbfe",
+  "traits": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "usable": 13013
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 179,
+   "Chimera": 364,
+   "LeianaLongHair": 114,
+   "LeianaShortHair": 450,
+   "Pope": 1016,
+   "Yggdrasil": 126
+  },
+  "difficulty": 6,
+  "first": "Skeleton_Shield|Skeleton_Spear",
+  "fit": false,
+  "frames": 18834,
+  "kind": "observer",
+  "pairs": {
+   "Minotaurus|Skeleton_Shield": 12044,
+   "Skeleton_Shield|Skeleton_Spear": 1009
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "timing",
+    0
+   ]
+  ],
+  "signal": {
+   "Minotaurus|Skeleton_Shield": 12126,
+   "Skeleton_Shield|Skeleton_Spear": 1024
+  },
+  "trace": "306ee65911368d9ded301a184534b2f2cd110c97aa0ae24f306febd60eb9630f",
+  "traits": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "usable": 13150
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 402,
+   "Chimera": 697,
+   "LeianaLongHair": 603,
+   "LeianaShortHair": 1149,
+   "Pope": 2815,
+   "Yggdrasil": 392
+  },
+  "difficulty": 7,
+  "first": "Skeleton_Shield|Skeleton_Spear",
+  "fit": false,
+  "frames": 24384,
+  "kind": "observer",
+  "pairs": {
+   "Fighter|Skeleton_Shield": 17396,
+   "Skeleton_Shield|Skeleton_Spear": 1506
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "timing",
+    0
+   ]
+  ],
+  "signal": {
+   "Fighter|Skeleton_Shield": 17473,
+   "Skeleton_Shield|Skeleton_Spear": 1516
+  },
+  "trace": "4d98f23e8642c4b096f8c4cdb85d759b4a998fab1bd4391b4ccbe75ca3d36d8f",
+  "traits": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "usable": 18989
+ },
+ {
+  "bosses": {},
+  "difficulty": 8,
+  "first": "Alchemist|GlacialSkull",
+  "fit": false,
+  "frames": 1440,
+  "kind": "observer",
+  "pairs": {
+   "Alchemist|GlacialSkull": 419
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "timing",
+    2
+   ]
+  ],
+  "signal": {
+   "Alchemist|GlacialSkull": 422
+  },
+  "trace": "724f9d3151cf0ea5db146c9d87eb3dcc632e8428863c3c789720e05c3ce6b856",
+  "traits": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "usable": 422
+ },
+ {
+  "bosses": {},
+  "difficulty": 9,
+  "first": "Alchemist|GlacialSkull",
+  "fit": false,
+  "frames": 1939,
+  "kind": "observer",
+  "pairs": {
+   "Alchemist|GlacialSkull": 865
+  },
+  "roles": [
+   [
+    "defense",
+    1
+   ],
+   [
+    "timing",
+    0
+   ]
+  ],
+  "signal": {
+   "Alchemist|GlacialSkull": 870
+  },
+  "trace": "f1b747fd58fbb08d1f5116367e158b5100fb05beab729032adf177973871bb9f",
+  "traits": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "usable": 870
+ },
+ {
+  "bosses": {
+   "AwakenLeiana": 90,
+   "Chimera": 160,
+   "LeianaLongHair": 97,
+   "LeianaShortHair": 358,
+   "Yggdrasil": 50
+  },
+  "difficulty": -1,
+  "first": "(empty)|Skul",
+  "fit": false,
+  "frames": 16878,
+  "kind": "observer",
+  "pairs": {
+   "(empty)|Skul": 71,
+   "Ghoul|Minotaurus": 252,
+   "Minotaurus|Skeleton_Sword": 6602,
+   "Samurai|Skeleton_Sword": 1977,
+   "Samurai|Skul": 902
+  },
+  "roles": [
+   [
+    "defense",
+    0
+   ],
+   [
+    "timing",
+    2
+   ]
+  ],
+  "signal": {
+   "(empty)|Skul": 73,
+   "Ghoul|Minotaurus": 256,
+   "Minotaurus|Skeleton_Sword": 6659,
+   "Samurai|Skeleton_Sword": 2000,
+   "Samurai|Skul": 914
+  },
+  "trace": "22a5c0ba111f77924f9575b110e4c827ab0c7a9b67f082bb1e54e8eb93ba6524",
+  "traits": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "usable": 9902
+ }
+]

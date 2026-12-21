@@ -1,0 +1,913 @@
+{
+ "checks": {
+  "current_train_test": {
+   "overlap": [],
+   "status": "disjoint",
+   "unknown": []
+  },
+  "current_train_valid": {
+   "overlap": [],
+   "status": "disjoint",
+   "unknown": []
+  },
+  "current_valid_test": {
+   "overlap": [],
+   "status": "disjoint",
+   "unknown": []
+  },
+  "development_pool_declared_new_test": {
+   "overlap": [],
+   "status": "disjoint",
+   "unknown": []
+  },
+  "development_pool_declared_new_valid": {
+   "overlap": [],
+   "status": "disjoint",
+   "unknown": []
+  }
+ },
+ "partitions": {
+  "current": {
+   "contrasts": {
+    "test__train": {
+     "left_inherits_right": 0,
+     "profile": {
+      "finding": "disjoint",
+      "left_affected": 0,
+      "right_affected": 0,
+      "shared": 0,
+      "unknown": 0
+     },
+     "right_inherits_left": 0,
+     "root": {
+      "finding": "disjoint",
+      "left_affected": 0,
+      "right_affected": 0,
+      "shared": 0,
+      "unknown": 0
+     },
+     "same_node": 0,
+     "seed": {
+      "finding": "disjoint",
+      "left_affected": 0,
+      "right_affected": 0,
+      "shared": 0,
+      "unknown": 0
+     },
+     "shared_direct_parent": 0,
+     "trace": {
+      "finding": "unknown",
+      "left_affected": 0,
+      "right_affected": 0,
+      "shared": 0,
+      "unknown": 100
+     }
+    },
+    "test__valid": {
+     "left_inherits_right": 0,
+     "profile": {
+      "finding": "disjoint",
+      "left_affected": 0,
+      "right_affected": 0,
+      "shared": 0,
+      "unknown": 0
+     },
+     "right_inherits_left": 0,
+     "root": {
+      "finding": "disjoint",
+      "left_affected": 0,
+      "right_affected": 0,
+      "shared": 0,
+      "unknown": 0
+     },
+     "same_node": 0,
+     "seed": {
+      "finding": "disjoint",
+      "left_affected": 0,
+      "right_affected": 0,
+      "shared": 0,
+      "unknown": 0
+     },
+     "shared_direct_parent": 0,
+     "trace": {
+      "finding": "unknown",
+      "left_affected": 0,
+      "right_affected": 0,
+      "shared": 0,
+      "unknown": 100
+     }
+    },
+    "train__valid": {
+     "left_inherits_right": 0,
+     "profile": {
+      "finding": "disjoint",
+      "left_affected": 0,
+      "right_affected": 0,
+      "shared": 0,
+      "unknown": 0
+     },
+     "right_inherits_left": 0,
+     "root": {
+      "finding": "disjoint",
+      "left_affected": 0,
+      "right_affected": 0,
+      "shared": 0,
+      "unknown": 0
+     },
+     "same_node": 0,
+     "seed": {
+      "finding": "disjoint",
+      "left_affected": 0,
+      "right_affected": 0,
+      "shared": 0,
+      "unknown": 0
+     },
+     "shared_direct_parent": 0,
+     "trace": {
+      "finding": "disjoint",
+      "left_affected": 0,
+      "right_affected": 0,
+      "shared": 0,
+      "unknown": 0
+     }
+    }
+   },
+   "samples": {
+    "test": {
+     "max_depth": 0,
+     "n": 100,
+     "profile": 51,
+     "root": 100,
+     "root_unknown": 0,
+     "seed": 100,
+     "trace": 0
+    },
+    "train": {
+     "max_depth": 39,
+     "n": 41,
+     "profile": 38,
+     "root": 1,
+     "root_unknown": 0,
+     "seed": 14,
+     "trace": 41
+    },
+    "valid": {
+     "max_depth": 0,
+     "n": 24,
+     "profile": 24,
+     "root": 24,
+     "root_unknown": 0,
+     "seed": 24,
+     "trace": 24
+    }
+   }
+  },
+  "defense": {
+   "contrasts": {
+    "test__train": {
+     "left_inherits_right": 20,
+     "profile": {
+      "finding": "overlap",
+      "left_affected": 6,
+      "right_affected": 51,
+      "shared": 1,
+      "unknown": 0
+     },
+     "right_inherits_left": 114,
+     "root": {
+      "finding": "overlap",
+      "left_affected": 20,
+      "right_affected": 116,
+      "shared": 1,
+      "unknown": 0
+     },
+     "same_node": 0,
+     "seed": {
+      "finding": "disjoint",
+      "left_affected": 0,
+      "right_affected": 0,
+      "shared": 0,
+      "unknown": 0
+     },
+     "shared_direct_parent": 1,
+     "trace": {
+      "finding": "disjoint",
+      "left_affected": 0,
+      "right_affected": 0,
+      "shared": 0,
+      "unknown": 0
+     }
+    },
+    "test__valid": {
+     "left_inherits_right": 19,
+     "profile": {
+      "finding": "overlap",
+      "left_affected": 6,
+      "right_affected": 8,
+      "shared": 1,
+      "unknown": 0
+     },
+     "right_inherits_left": 27,
+     "root": {
+      "finding": "overlap",
+      "left_affected": 20,
+      "right_affected": 27,
+      "shared": 1,
+      "unknown": 0
+     },
+     "same_node": 0,
+     "seed": {
+      "finding": "disjoint",
+      "left_affected": 0,
+      "right_affected": 0,
+      "shared": 0,
+      "unknown": 0
+     },
+     "shared_direct_parent": 1,
+     "trace": {
+      "finding": "disjoint",
+      "left_affected": 0,
+      "right_affected": 0,
+      "shared": 0,
+      "unknown": 0
+     }
+    },
+    "train__valid": {
+     "left_inherits_right": 114,
+     "profile": {
+      "finding": "overlap",
+      "left_affected": 51,
+      "right_affected": 8,
+      "shared": 1,
+      "unknown": 0
+     },
+     "right_inherits_left": 27,
+     "root": {
+      "finding": "overlap",
+      "left_affected": 116,
+      "right_affected": 27,
+      "shared": 1,
+      "unknown": 0
+     },
+     "same_node": 0,
+     "seed": {
+      "finding": "disjoint",
+      "left_affected": 0,
+      "right_affected": 0,
+      "shared": 0,
+      "unknown": 0
+     },
+     "shared_direct_parent": 1,
+     "trace": {
+      "finding": "disjoint",
+      "left_affected": 0,
+      "right_affected": 0,
+      "shared": 0,
+      "unknown": 0
+     }
+    }
+   },
+   "samples": {
+    "test": {
+     "max_depth": 41,
+     "n": 20,
+     "profile": 15,
+     "root": 1,
+     "root_unknown": 0,
+     "seed": 11,
+     "trace": 20
+    },
+    "train": {
+     "max_depth": 43,
+     "n": 116,
+     "profile": 66,
+     "root": 1,
+     "root_unknown": 0,
+     "seed": 53,
+     "trace": 116
+    },
+    "valid": {
+     "max_depth": 40,
+     "n": 29,
+     "profile": 21,
+     "root": 3,
+     "root_unknown": 0,
+     "seed": 11,
+     "trace": 29
+    }
+   }
+  },
+  "development_pool": {
+   "contrasts": {
+    "declared__new_test": {
+     "left_inherits_right": 0,
+     "profile": {
+      "finding": "overlap",
+      "left_affected": 7,
+      "right_affected": 50,
+      "shared": 1,
+      "unknown": 12
+     },
+     "right_inherits_left": 0,
+     "root": {
+      "finding": "unknown",
+      "left_affected": 0,
+      "right_affected": 0,
+      "shared": 0,
+      "unknown": 12
+     },
+     "same_node": 0,
+     "seed": {
+      "finding": "disjoint",
+      "left_affected": 0,
+      "right_affected": 0,
+      "shared": 0,
+      "unknown": 0
+     },
+     "shared_direct_parent": 0,
+     "trace": {
+      "finding": "unknown",
+      "left_affected": 0,
+      "right_affected": 0,
+      "shared": 0,
+      "unknown": 100
+     }
+    },
+    "declared__new_valid": {
+     "left_inherits_right": 0,
+     "profile": {
+      "finding": "unknown",
+      "left_affected": 0,
+      "right_affected": 0,
+      "shared": 0,
+      "unknown": 12
+     },
+     "right_inherits_left": 0,
+     "root": {
+      "finding": "unknown",
+      "left_affected": 0,
+      "right_affected": 0,
+      "shared": 0,
+      "unknown": 12
+     },
+     "same_node": 0,
+     "seed": {
+      "finding": "disjoint",
+      "left_affected": 0,
+      "right_affected": 0,
+      "shared": 0,
+      "unknown": 0
+     },
+     "shared_direct_parent": 0,
+     "trace": {
+      "finding": "disjoint",
+      "left_affected": 0,
+      "right_affected": 0,
+      "shared": 0,
+      "unknown": 0
+     }
+    },
+    "new_test__new_valid": {
+     "left_inherits_right": 0,
+     "profile": {
+      "finding": "disjoint",
+      "left_affected": 0,
+      "right_affected": 0,
+      "shared": 0,
+      "unknown": 0
+     },
+     "right_inherits_left": 0,
+     "root": {
+      "finding": "disjoint",
+      "left_affected": 0,
+      "right_affected": 0,
+      "shared": 0,
+      "unknown": 0
+     },
+     "same_node": 0,
+     "seed": {
+      "finding": "disjoint",
+      "left_affected": 0,
+      "right_affected": 0,
+      "shared": 0,
+      "unknown": 0
+     },
+     "shared_direct_parent": 0,
+     "trace": {
+      "finding": "unknown",
+      "left_affected": 0,
+      "right_affected": 0,
+      "shared": 0,
+      "unknown": 100
+     }
+    }
+   },
+   "samples": {
+    "declared": {
+     "max_depth": 43,
+     "n": 195,
+     "profile": 104,
+     "root": 8,
+     "root_unknown": 12,
+     "seed": 97,
+     "trace": 195
+    },
+    "new_test": {
+     "max_depth": 0,
+     "n": 100,
+     "profile": 51,
+     "root": 100,
+     "root_unknown": 0,
+     "seed": 100,
+     "trace": 0
+    },
+    "new_valid": {
+     "max_depth": 0,
+     "n": 24,
+     "profile": 24,
+     "root": 24,
+     "root_unknown": 0,
+     "seed": 24,
+     "trace": 24
+    }
+   }
+  },
+  "forecast": {
+   "contrasts": {
+    "test__train": {
+     "left_inherits_right": 8,
+     "profile": {
+      "finding": "disjoint",
+      "left_affected": 0,
+      "right_affected": 0,
+      "shared": 0,
+      "unknown": 0
+     },
+     "right_inherits_left": 10,
+     "root": {
+      "finding": "overlap",
+      "left_affected": 8,
+      "right_affected": 41,
+      "shared": 1,
+      "unknown": 0
+     },
+     "same_node": 0,
+     "seed": {
+      "finding": "disjoint",
+      "left_affected": 0,
+      "right_affected": 0,
+      "shared": 0,
+      "unknown": 0
+     },
+     "shared_direct_parent": 0,
+     "trace": {
+      "finding": "disjoint",
+      "left_affected": 0,
+      "right_affected": 0,
+      "shared": 0,
+      "unknown": 0
+     }
+    },
+    "test__valid": {
+     "left_inherits_right": 3,
+     "profile": {
+      "finding": "disjoint",
+      "left_affected": 0,
+      "right_affected": 0,
+      "shared": 0,
+      "unknown": 0
+     },
+     "right_inherits_left": 4,
+     "root": {
+      "finding": "overlap",
+      "left_affected": 8,
+      "right_affected": 7,
+      "shared": 1,
+      "unknown": 0
+     },
+     "same_node": 0,
+     "seed": {
+      "finding": "disjoint",
+      "left_affected": 0,
+      "right_affected": 0,
+      "shared": 0,
+      "unknown": 0
+     },
+     "shared_direct_parent": 0,
+     "trace": {
+      "finding": "disjoint",
+      "left_affected": 0,
+      "right_affected": 0,
+      "shared": 0,
+      "unknown": 0
+     }
+    },
+    "train__valid": {
+     "left_inherits_right": 4,
+     "profile": {
+      "finding": "disjoint",
+      "left_affected": 0,
+      "right_affected": 0,
+      "shared": 0,
+      "unknown": 0
+     },
+     "right_inherits_left": 7,
+     "root": {
+      "finding": "overlap",
+      "left_affected": 41,
+      "right_affected": 7,
+      "shared": 1,
+      "unknown": 0
+     },
+     "same_node": 0,
+     "seed": {
+      "finding": "disjoint",
+      "left_affected": 0,
+      "right_affected": 0,
+      "shared": 0,
+      "unknown": 0
+     },
+     "shared_direct_parent": 0,
+     "trace": {
+      "finding": "disjoint",
+      "left_affected": 0,
+      "right_affected": 0,
+      "shared": 0,
+      "unknown": 0
+     }
+    }
+   },
+   "samples": {
+    "test": {
+     "max_depth": 37,
+     "n": 8,
+     "profile": 8,
+     "root": 1,
+     "root_unknown": 0,
+     "seed": 5,
+     "trace": 8
+    },
+    "train": {
+     "max_depth": 39,
+     "n": 41,
+     "profile": 38,
+     "root": 1,
+     "root_unknown": 0,
+     "seed": 14,
+     "trace": 41
+    },
+    "valid": {
+     "max_depth": 40,
+     "n": 7,
+     "profile": 7,
+     "root": 1,
+     "root_unknown": 0,
+     "seed": 4,
+     "trace": 7
+    }
+   }
+  },
+  "instant": {
+   "contrasts": {
+    "test__train": {
+     "left_inherits_right": 0,
+     "profile": {
+      "finding": "unknown",
+      "left_affected": 0,
+      "right_affected": 0,
+      "shared": 0,
+      "unknown": 10
+     },
+     "right_inherits_left": 0,
+     "root": {
+      "finding": "unknown",
+      "left_affected": 0,
+      "right_affected": 0,
+      "shared": 0,
+      "unknown": 10
+     },
+     "same_node": 0,
+     "seed": {
+      "finding": "disjoint",
+      "left_affected": 0,
+      "right_affected": 0,
+      "shared": 0,
+      "unknown": 0
+     },
+     "shared_direct_parent": 0,
+     "trace": {
+      "finding": "disjoint",
+      "left_affected": 0,
+      "right_affected": 0,
+      "shared": 0,
+      "unknown": 0
+     }
+    },
+    "test__valid": {
+     "left_inherits_right": 0,
+     "profile": {
+      "finding": "unknown",
+      "left_affected": 0,
+      "right_affected": 0,
+      "shared": 0,
+      "unknown": 4
+     },
+     "right_inherits_left": 0,
+     "root": {
+      "finding": "unknown",
+      "left_affected": 0,
+      "right_affected": 0,
+      "shared": 0,
+      "unknown": 4
+     },
+     "same_node": 0,
+     "seed": {
+      "finding": "disjoint",
+      "left_affected": 0,
+      "right_affected": 0,
+      "shared": 0,
+      "unknown": 0
+     },
+     "shared_direct_parent": 0,
+     "trace": {
+      "finding": "disjoint",
+      "left_affected": 0,
+      "right_affected": 0,
+      "shared": 0,
+      "unknown": 0
+     }
+    },
+    "train__valid": {
+     "left_inherits_right": 0,
+     "profile": {
+      "finding": "unknown",
+      "left_affected": 0,
+      "right_affected": 0,
+      "shared": 0,
+      "unknown": 10
+     },
+     "right_inherits_left": 0,
+     "root": {
+      "finding": "unknown",
+      "left_affected": 0,
+      "right_affected": 0,
+      "shared": 0,
+      "unknown": 10
+     },
+     "same_node": 0,
+     "seed": {
+      "finding": "disjoint",
+      "left_affected": 0,
+      "right_affected": 0,
+      "shared": 0,
+      "unknown": 0
+     },
+     "shared_direct_parent": 0,
+     "trace": {
+      "finding": "disjoint",
+      "left_affected": 0,
+      "right_affected": 0,
+      "shared": 0,
+      "unknown": 0
+     }
+    }
+   },
+   "samples": {
+    "test": {
+     "max_depth": 0,
+     "n": 2,
+     "profile": 0,
+     "root": 0,
+     "root_unknown": 2,
+     "seed": 2,
+     "trace": 2
+    },
+    "train": {
+     "max_depth": 0,
+     "n": 8,
+     "profile": 0,
+     "root": 0,
+     "root_unknown": 8,
+     "seed": 8,
+     "trace": 8
+    },
+    "valid": {
+     "max_depth": 0,
+     "n": 2,
+     "profile": 0,
+     "root": 0,
+     "root_unknown": 2,
+     "seed": 2,
+     "trace": 2
+    }
+   }
+  },
+  "old_comparator": {
+   "contrasts": {
+    "old_eval__train": {
+     "left_inherits_right": 0,
+     "profile": {
+      "finding": "overlap",
+      "left_affected": 50,
+      "right_affected": 4,
+      "shared": 1,
+      "unknown": 0
+     },
+     "right_inherits_left": 0,
+     "root": {
+      "finding": "disjoint",
+      "left_affected": 0,
+      "right_affected": 0,
+      "shared": 0,
+      "unknown": 0
+     },
+     "same_node": 0,
+     "seed": {
+      "finding": "disjoint",
+      "left_affected": 0,
+      "right_affected": 0,
+      "shared": 0,
+      "unknown": 0
+     },
+     "shared_direct_parent": 0,
+     "trace": {
+      "finding": "unknown",
+      "left_affected": 0,
+      "right_affected": 0,
+      "shared": 0,
+      "unknown": 100
+     }
+    }
+   },
+   "samples": {
+    "old_eval": {
+     "max_depth": 0,
+     "n": 100,
+     "profile": 2,
+     "root": 100,
+     "root_unknown": 0,
+     "seed": 100,
+     "trace": 0
+    },
+    "train": {
+     "max_depth": 39,
+     "n": 41,
+     "profile": 38,
+     "root": 1,
+     "root_unknown": 0,
+     "seed": 14,
+     "trace": 41
+    }
+   }
+  },
+  "timing": {
+   "contrasts": {
+    "test__train": {
+     "left_inherits_right": 37,
+     "profile": {
+      "finding": "overlap",
+      "left_affected": 9,
+      "right_affected": 45,
+      "shared": 1,
+      "unknown": 0
+     },
+     "right_inherits_left": 111,
+     "root": {
+      "finding": "overlap",
+      "left_affected": 37,
+      "right_affected": 112,
+      "shared": 1,
+      "unknown": 0
+     },
+     "same_node": 0,
+     "seed": {
+      "finding": "disjoint",
+      "left_affected": 0,
+      "right_affected": 0,
+      "shared": 0,
+      "unknown": 0
+     },
+     "shared_direct_parent": 1,
+     "trace": {
+      "finding": "disjoint",
+      "left_affected": 0,
+      "right_affected": 0,
+      "shared": 0,
+      "unknown": 0
+     }
+    },
+    "test__valid": {
+     "left_inherits_right": 2,
+     "profile": {
+      "finding": "overlap",
+      "left_affected": 9,
+      "right_affected": 20,
+      "shared": 1,
+      "unknown": 0
+     },
+     "right_inherits_left": 23,
+     "root": {
+      "finding": "overlap",
+      "left_affected": 37,
+      "right_affected": 23,
+      "shared": 1,
+      "unknown": 0
+     },
+     "same_node": 0,
+     "seed": {
+      "finding": "disjoint",
+      "left_affected": 0,
+      "right_affected": 0,
+      "shared": 0,
+      "unknown": 0
+     },
+     "shared_direct_parent": 1,
+     "trace": {
+      "finding": "disjoint",
+      "left_affected": 0,
+      "right_affected": 0,
+      "shared": 0,
+      "unknown": 0
+     }
+    },
+    "train__valid": {
+     "left_inherits_right": 11,
+     "profile": {
+      "finding": "overlap",
+      "left_affected": 49,
+      "right_affected": 22,
+      "shared": 2,
+      "unknown": 0
+     },
+     "right_inherits_left": 23,
+     "root": {
+      "finding": "overlap",
+      "left_affected": 112,
+      "right_affected": 23,
+      "shared": 1,
+      "unknown": 0
+     },
+     "same_node": 0,
+     "seed": {
+      "finding": "disjoint",
+      "left_affected": 0,
+      "right_affected": 0,
+      "shared": 0,
+      "unknown": 0
+     },
+     "shared_direct_parent": 1,
+     "trace": {
+      "finding": "disjoint",
+      "left_affected": 0,
+      "right_affected": 0,
+      "shared": 0,
+      "unknown": 0
+     }
+    }
+   },
+   "samples": {
+    "test": {
+     "max_depth": 42,
+     "n": 37,
+     "profile": 29,
+     "root": 1,
+     "root_unknown": 0,
+     "seed": 18,
+     "trace": 37
+    },
+    "train": {
+     "max_depth": 43,
+     "n": 116,
+     "profile": 69,
+     "root": 5,
+     "root_unknown": 0,
+     "seed": 53,
+     "trace": 116
+    },
+    "valid": {
+     "max_depth": 38,
+     "n": 25,
+     "profile": 5,
+     "root": 3,
+     "root_unknown": 0,
+     "seed": 15,
+     "trace": 25
+    }
+   }
+  },
+  "transit": {
+   "contrasts": {},
+   "samples": {
+    "all_registered": {
+     "max_depth": 43,
+     "n": 146,
+     "profile": 104,
+     "root": 2,
+     "root_unknown": 0,
+     "seed": 61,
+     "trace": 146
+    }
+   }
+  }
+ }
+}

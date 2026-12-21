@@ -1,0 +1,16 @@
+{
+ "commands": [
+  [
+   "crossed_case.py"
+  ]
+ ],
+ "files": {
+  "crossed_case.py": "d4cec3159b9ff11489d5e7f71086d845895ce50b2fb74d322db60bab1fb8bde2",
+  "crossed_precision.py": "a610552d901c86f37e3bd4fa5882922e2259000ee159b520e4c7c3975ced678e",
+  "复核输入.json": "6c6550fd0f405bec694a6fd5415d4bce46ef5934bca3c4a857304ea719980626",
+  "方差估计.json": "d90a3f896fac1d15f02b53a2d077f10bd126bb28d4a960d5ca3f5748fe0d27bd",
+  "精度与成本.md": "181eb6333e91bad899e02f058f61392c9c09641eac4d81011229bd82085ef86e"
+ },
+ "name": "训练和验证的波动分解",
+ "purpose": "配对差矩阵的两维方差与成本敏感性"
+}

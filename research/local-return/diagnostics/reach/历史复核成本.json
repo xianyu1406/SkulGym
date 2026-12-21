@@ -1,0 +1,21 @@
+{
+ "cases": {
+  "full": 100,
+  "no-dodge": 100,
+  "no-neural": 100,
+  "no-time": 100
+ },
+ "completed": "2026-12-21T16:56:00.626313+00:00",
+ "cost": 67.812674899993,
+ "cpu": 39.4375,
+ "new": 400,
+ "read": "60e4421f0f0e675a8858f77ca53091c22f6ec371e0fc9eea7d2e5236904c7ea3",
+ "registration": "28493ef53013c69dbabed96ceba97f122780a322f47534dd56083f6d13e4bc77",
+ "started": "2026-12-21T16:54:52.813640+00:00",
+ "wins": {
+  "full": 30,
+  "no-dodge": 0,
+  "no-neural": 32,
+  "no-time": 6
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "created": "2026-12-21T09:32:31.810196+00:00",
+ "cues": "For sampled validation windows with two skills ready, compare old/fresh 21 and exposure under synthetic zero recent history if identity, stable name, and actual dual-ready are available from exactly the same snapshot tick. Show actual dual-skill comparison counter separately. Report missing coverage even if no such window is identified. Do not backfill skill identity from future frames.",
+ "files": {
+  "Adapt.cs": "ea68f4123117593b5d57e36feac01c1947bd66b4dbf87d2475649991623988a5",
+  "Battle.cs": "db12f76905c738e47ba83f85b93633c19d9723683cc03d5429ea84efa7ada566",
+  "Exchange.cs": "050bbac461f3c15e9e0675b3a331807158dd26e29cfcd7492bd1630abcd64b74",
+  "RoomOptions.cs": "8ea11bbd17da509c37b4878576650ebf558a4c867102651b2b97ea53f1f772e5",
+  "SkillChoice.cs": "718eb76007852bc214ad11431e54f22c09feb806fdd00f6ee747a2d86c78e0be",
+  "Sustain.cs": "e1250c318bc5f6966166ea005e90f7b100c9db3c0a37be33d7d6256400c8ace8",
+  "Timeline.cs": "713e06e7436f14dc7e47c713d959de67b6bb2a8f7f44d5f27f1d83eaeb9225d1"
+ },
+ "guard": "The public direct gate is price-disabled in all nnval01. Require baseline direct score to pass every assessed test as a positive control. Eligibility is conditioned on the recorded action; do not treat filtered events as independent games.",
+ "issue": "9-tick is the only channel in Timeline.Predict direct risk fusion but not the only channel in the program. Skill priority uses harm21 and exposed9, and selected active essence decisions read exposed9. Does a threshold crossing on a recorded state alter even an eligible direct proposal score test?",
+ "model": "4425f7f7e002b442493d1b26fd642387e4fa3c8f42244dbd23169b998fb52194",
+ "presentation": "Keep activation counts separate from constructor tests. Compare NLL by horizon (secondary), 9-tick threshold crossing around 0.085 and 0.17, additional resource cutoffs 0.14 and 0.185, scored and unscored direct commands. Compute the shares of existing direct proposals no longer passing the score-only part after changing only the central 9-tick forecast. Hold original lateral behavior, resource flags, upstream path and earlier action history fixed. New opportunities where previous prerequisites are unknown must not be called gains.",
+ "scope": "Post-code-audit diagnostic. All earlier validation aggregates and the first deployment statuses are known. Read only held validation forecasts for comparisons, and frozen controller sources. Do not change training, allocation, primary or scoring. Static dependence, synthetic switchability, logged exposure and actual causal change are separate.",
+ "source": "1133bad018cb2b7de6e655856ad1fc9c52a4cf6b5de62f36e064f1fbf4393dc6",
+ "witness": "Compile original SkillChoice and Exchange components in isolation using a numerical stub adapter. Synthetic scores test whether each channel can independently change a decision at fixed others. Independently count actual dual-skill comparisons and rejection counts from diagnostic end counters. Known first example summaries included zero two-skill comparisons. Where runtime history is missing do not assert that a changed score would cause a different skill. Record scope and caveats."
+}

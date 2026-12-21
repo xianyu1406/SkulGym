@@ -1,0 +1,141 @@
+{
+ "conditional": {
+  "opportunity": {
+   "affected": [
+    1,
+    2,
+    4,
+    12,
+    15,
+    17,
+    18,
+    19,
+    20,
+    21,
+    24
+   ],
+   "already_direct_at_decline": 14,
+   "down": 226,
+   "either": 2027,
+   "eligible_episodes": 22,
+   "episode_weighted": 0.1451561065197429,
+   "evaluated_sides_at_decline": 140,
+   "lost_dash": 17,
+   "lost_swap": 1,
+   "retained": 121,
+   "risk_branch_lost": 18,
+   "threshold_090": 1149,
+   "threshold_140": 883,
+   "threshold_185": 796,
+   "up": 973
+  },
+  "uniform": {
+   "affected": [
+    1,
+    4,
+    12,
+    14,
+    15,
+    17,
+    19,
+    20,
+    21,
+    24
+   ],
+   "already_direct_at_decline": 14,
+   "down": 225,
+   "either": 2013,
+   "eligible_episodes": 22,
+   "episode_weighted": 0.09919651056014692,
+   "evaluated_sides_at_decline": 141,
+   "lost_dash": 16,
+   "lost_swap": 0,
+   "retained": 123,
+   "risk_branch_lost": 16,
+   "threshold_090": 1139,
+   "threshold_140": 871,
+   "threshold_185": 785,
+   "up": 958
+  }
+ },
+ "horizons": {
+  "all": {
+   "conditions": 24,
+   "n": 114135,
+   "opportunity": 0.06871934835571382,
+   "original": 0.06905174292283907,
+   "uniform": 0.06865517197713172
+  },
+  "exposure9": {
+   "conditions": 24,
+   "n": 107659,
+   "opportunity": 0.0683657732215235,
+   "original": 0.06869880545768045,
+   "uniform": 0.06820477826670912
+  },
+  "first3": {
+   "conditions": 24,
+   "n": 114135,
+   "opportunity": 0.029769595413033874,
+   "original": 0.029776884318393048,
+   "uniform": 0.029755504203249357
+  },
+  "last21": {
+   "conditions": 24,
+   "n": 114135,
+   "opportunity": 0.13278880544917382,
+   "original": 0.1322456305381042,
+   "uniform": 0.13294905599440238
+  }
+ },
+ "summary": {
+  "both_ready": 4,
+  "direct": 417,
+  "direct_evaluable": 139,
+  "exact": 0,
+  "exchange_holds": 0,
+  "n": 114135,
+  "named": 0,
+  "non_starter": 0,
+  "observed_forecast": 344872,
+  "preferred_B": 0,
+  "sides": 2728,
+  "skill_choices": 2,
+  "skill_windows": 1267
+ },
+ "synthetic": {
+  "accept": [
+   true,
+   false
+  ],
+  "changed": [
+   0,
+   0,
+   2275,
+   1450
+  ],
+  "examples": [
+   null,
+   null,
+   {
+    "a": "AssaultShield",
+    "b": "Bonehowl",
+    "changed": 256,
+    "original": 128
+   },
+   {
+    "a": "AssaultShield",
+    "b": "Climax",
+    "changed": 256,
+    "original": 128
+   }
+  ],
+  "held": [],
+  "names": 90,
+  "ordered_pairs": 8010,
+  "scores": [
+   0.247820467,
+   -0.0300440583
+  ]
+ }
+}

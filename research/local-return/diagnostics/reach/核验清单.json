@@ -1,0 +1,30 @@
+{
+ "commands": [
+  [
+   "coverage_report.py"
+  ],
+  [
+   "check_support.py"
+  ]
+ ],
+ "files": {
+  "attrition.py": "44c9f113dec08a1dd5c40b4af1961283aaa29e58dbfed44febe806a0d2bb313d",
+  "check_support.py": "6fa5698120176d0dead99c4979a4f2ef549fdb7f9da774c6dd1b0ef94b66718b",
+  "cohort.json": "efd56cff59f4a2e418f25c25866ff1aba967c7c34a27f3fa6d60ef2d416fd3f8",
+  "coverage.json": "6797f602acd719875c85898999bdca6763b527529a9271bcac81a8fd1ea97570",
+  "coverage_core.py": "daf5bfc372f4bab4bce31e62c5de44536cbb37af2d240e66c101bf4bee27f0d9",
+  "coverage_report.py": "f25caf89a37cf5371e8d48af468c25b4be80a5f0168f9e3472389822c465c321",
+  "reach_check.cjs": "f67e69eb66fae55cf8d4970bb52e7e2046f14290987f62d1968333b2bb33f3e3",
+  "reference.json": "17823f5bfb30882835e0d5028a48fa9f2c3574d9e6a2ef82736ffbddabdf1f6d",
+  "support_protocol.json": "38f650c0cb6bcdf8463e24ea68dda5f6a7a7977e5530b2116c811b730f85b0a3",
+  "traces.json": "1e6daa284e77130df78fee96730a1bf800589c1dc8606c5682691ebe8a6d4b6e",
+  "交互核验.json": "cd97cef6f3d1ea406f7a1da519d534854580f12e98514c0d920e5ee6213c35a4",
+  "到达与击败.html": "1e932c6a50907266c8c0285c822091a3dea1a1ccf541563962291b37eb523e05",
+  "历史复核成本.json": "e74cf3a5b7b39c8431b2d331ac84ce155ad1e2175a44968d51c262a8814dab7f",
+  "开始阅读.md": "430af7bd5e21ac77f2e3e61964855170ce4ae58267da3c644c0c7f088db8ca41",
+  "成本.json": "a1d192936031f0b7e42a50620a1dd22d9d3c0742295c6bc2d6f51e98d3771328",
+  "覆盖与泛化.md": "4087e6362d56fc753a08d5d58bf816687978a03c4095cdc631068e8ad2efe427"
+ },
+ "name": "到达偏差与泛化覆盖",
+ "purpose": "历史 100 个初始条件乘四种处理的配对比较、首领到达与支持范围核验"
+}

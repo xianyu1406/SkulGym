@@ -1,0 +1,2810 @@
+{
+ "all": {
+  "assigned_n": 100,
+  "by_level": {
+   "-1": {
+    "full": {
+     "n": 9,
+     "success": 3
+    },
+    "no-dodge": {
+     "n": 9,
+     "success": 0
+    },
+    "no-neural": {
+     "n": 9,
+     "success": 4
+    },
+    "no-time": {
+     "n": 9,
+     "success": 1
+    }
+   },
+   "0": {
+    "full": {
+     "n": 9,
+     "success": 2
+    },
+    "no-dodge": {
+     "n": 9,
+     "success": 0
+    },
+    "no-neural": {
+     "n": 9,
+     "success": 2
+    },
+    "no-time": {
+     "n": 9,
+     "success": 0
+    }
+   },
+   "1": {
+    "full": {
+     "n": 8,
+     "success": 4
+    },
+    "no-dodge": {
+     "n": 8,
+     "success": 0
+    },
+    "no-neural": {
+     "n": 8,
+     "success": 4
+    },
+    "no-time": {
+     "n": 8,
+     "success": 3
+    }
+   },
+   "10": {
+    "full": {
+     "n": 9,
+     "success": 2
+    },
+    "no-dodge": {
+     "n": 9,
+     "success": 0
+    },
+    "no-neural": {
+     "n": 9,
+     "success": 2
+    },
+    "no-time": {
+     "n": 9,
+     "success": 0
+    }
+   },
+   "2": {
+    "full": {
+     "n": 8,
+     "success": 4
+    },
+    "no-dodge": {
+     "n": 8,
+     "success": 0
+    },
+    "no-neural": {
+     "n": 8,
+     "success": 3
+    },
+    "no-time": {
+     "n": 8,
+     "success": 0
+    }
+   },
+   "3": {
+    "full": {
+     "n": 8,
+     "success": 3
+    },
+    "no-dodge": {
+     "n": 8,
+     "success": 0
+    },
+    "no-neural": {
+     "n": 8,
+     "success": 4
+    },
+    "no-time": {
+     "n": 8,
+     "success": 1
+    }
+   },
+   "4": {
+    "full": {
+     "n": 8,
+     "success": 2
+    },
+    "no-dodge": {
+     "n": 8,
+     "success": 0
+    },
+    "no-neural": {
+     "n": 8,
+     "success": 4
+    },
+    "no-time": {
+     "n": 8,
+     "success": 1
+    }
+   },
+   "5": {
+    "full": {
+     "n": 9,
+     "success": 3
+    },
+    "no-dodge": {
+     "n": 9,
+     "success": 0
+    },
+    "no-neural": {
+     "n": 9,
+     "success": 2
+    },
+    "no-time": {
+     "n": 9,
+     "success": 0
+    }
+   },
+   "6": {
+    "full": {
+     "n": 8,
+     "success": 1
+    },
+    "no-dodge": {
+     "n": 8,
+     "success": 0
+    },
+    "no-neural": {
+     "n": 8,
+     "success": 1
+    },
+    "no-time": {
+     "n": 8,
+     "success": 0
+    }
+   },
+   "7": {
+    "full": {
+     "n": 8,
+     "success": 1
+    },
+    "no-dodge": {
+     "n": 8,
+     "success": 0
+    },
+    "no-neural": {
+     "n": 8,
+     "success": 2
+    },
+    "no-time": {
+     "n": 8,
+     "success": 0
+    }
+   },
+   "8": {
+    "full": {
+     "n": 8,
+     "success": 3
+    },
+    "no-dodge": {
+     "n": 8,
+     "success": 0
+    },
+    "no-neural": {
+     "n": 8,
+     "success": 2
+    },
+    "no-time": {
+     "n": 8,
+     "success": 0
+    }
+   },
+   "9": {
+    "full": {
+     "n": 8,
+     "success": 2
+    },
+    "no-dodge": {
+     "n": 8,
+     "success": 0
+    },
+    "no-neural": {
+     "n": 8,
+     "success": 2
+    },
+    "no-time": {
+     "n": 8,
+     "success": 0
+    }
+   }
+  },
+  "conditions": 100,
+  "groups": {
+   "full": {
+    "assigned": {
+     "all_cross": {
+      "documented": {
+       "assigned": 66,
+       "missing": 0,
+       "rate": 0.3181818181818182,
+       "terminal": 66,
+       "wins": 21
+      },
+      "outside": {
+       "assigned": 34,
+       "missing": 0,
+       "rate": 0.2647058823529412,
+       "terminal": 34,
+       "wins": 9
+      }
+     },
+     "all_talents": {
+      "documented": {
+       "assigned": 66,
+       "missing": 0,
+       "rate": 0.3181818181818182,
+       "terminal": 66,
+       "wins": 21
+      },
+      "outside": {
+       "assigned": 34,
+       "missing": 0,
+       "rate": 0.2647058823529412,
+       "terminal": 34,
+       "wins": 9
+      }
+     },
+     "all_tier": {
+      "documented": {
+       "assigned": 100,
+       "missing": 0,
+       "rate": 0.3,
+       "terminal": 100,
+       "wins": 30
+      }
+     },
+     "fit_cross": {
+      "documented": {
+       "assigned": 6,
+       "missing": 0,
+       "rate": 0.6666666666666666,
+       "terminal": 6,
+       "wins": 4
+      },
+      "outside": {
+       "assigned": 94,
+       "missing": 0,
+       "rate": 0.2765957446808511,
+       "terminal": 94,
+       "wins": 26
+      }
+     },
+     "fit_talents": {
+      "documented": {
+       "assigned": 33,
+       "missing": 0,
+       "rate": 0.6363636363636364,
+       "terminal": 33,
+       "wins": 21
+      },
+      "outside": {
+       "assigned": 67,
+       "missing": 0,
+       "rate": 0.13432835820895522,
+       "terminal": 67,
+       "wins": 9
+      }
+     },
+     "fit_tier": {
+      "documented": {
+       "assigned": 18,
+       "missing": 0,
+       "rate": 0.2777777777777778,
+       "terminal": 18,
+       "wins": 5
+      },
+      "outside": {
+       "assigned": 82,
+       "missing": 0,
+       "rate": 0.3048780487804878,
+       "terminal": 82,
+       "wins": 25
+      }
+     },
+     "talents": {
+      "full": {
+       "assigned": 33,
+       "missing": 0,
+       "rate": 0.6363636363636364,
+       "terminal": 33,
+       "wins": 21
+      },
+      "partial": {
+       "assigned": 34,
+       "missing": 0,
+       "rate": 0.2647058823529412,
+       "terminal": 34,
+       "wins": 9
+      },
+      "zero": {
+       "assigned": 33,
+       "missing": 0,
+       "rate": 0.0,
+       "terminal": 33,
+       "wins": 0
+      }
+     },
+     "tier": {
+      "-1": {
+       "assigned": 9,
+       "missing": 0,
+       "rate": 0.3333333333333333,
+       "terminal": 9,
+       "wins": 3
+      },
+      "0": {
+       "assigned": 9,
+       "missing": 0,
+       "rate": 0.2222222222222222,
+       "terminal": 9,
+       "wins": 2
+      },
+      "1": {
+       "assigned": 8,
+       "missing": 0,
+       "rate": 0.5,
+       "terminal": 8,
+       "wins": 4
+      },
+      "10": {
+       "assigned": 9,
+       "missing": 0,
+       "rate": 0.2222222222222222,
+       "terminal": 9,
+       "wins": 2
+      },
+      "2": {
+       "assigned": 8,
+       "missing": 0,
+       "rate": 0.5,
+       "terminal": 8,
+       "wins": 4
+      },
+      "3": {
+       "assigned": 8,
+       "missing": 0,
+       "rate": 0.375,
+       "terminal": 8,
+       "wins": 3
+      },
+      "4": {
+       "assigned": 8,
+       "missing": 0,
+       "rate": 0.25,
+       "terminal": 8,
+       "wins": 2
+      },
+      "5": {
+       "assigned": 9,
+       "missing": 0,
+       "rate": 0.3333333333333333,
+       "terminal": 9,
+       "wins": 3
+      },
+      "6": {
+       "assigned": 8,
+       "missing": 0,
+       "rate": 0.125,
+       "terminal": 8,
+       "wins": 1
+      },
+      "7": {
+       "assigned": 8,
+       "missing": 0,
+       "rate": 0.125,
+       "terminal": 8,
+       "wins": 1
+      },
+      "8": {
+       "assigned": 8,
+       "missing": 0,
+       "rate": 0.375,
+       "terminal": 8,
+       "wins": 3
+      },
+      "9": {
+       "assigned": 8,
+       "missing": 0,
+       "rate": 0.25,
+       "terminal": 8,
+       "wins": 2
+      }
+     },
+     "wallet": {
+      "fresh": {
+       "assigned": 50,
+       "missing": 0,
+       "rate": 0.22,
+       "terminal": 50,
+       "wins": 11
+      },
+      "selected": {
+       "assigned": 50,
+       "missing": 0,
+       "rate": 0.38,
+       "terminal": 50,
+       "wins": 19
+      }
+     }
+    },
+    "opportunities": {
+     "1": {
+      "achieved": 64,
+      "assigned": 100,
+      "conditional_rate": 0.9696969696969697,
+      "cost_n": 66,
+      "median_cost": 76.0,
+      "not_observed": 34,
+      "pending": 0,
+      "reach_rate": 0.66,
+      "reached": 66,
+      "resolved": 66,
+      "target_seen": 66,
+      "unknown_exposure": 0,
+      "verified_fraction": 0.64
+     },
+     "2": {
+      "achieved": 59,
+      "assigned": 100,
+      "conditional_rate": 1.0,
+      "cost_n": 59,
+      "median_cost": 107.0,
+      "not_observed": 41,
+      "pending": 0,
+      "reach_rate": 0.59,
+      "reached": 59,
+      "resolved": 59,
+      "target_seen": 59,
+      "unknown_exposure": 0,
+      "verified_fraction": 0.59
+     },
+     "3": {
+      "achieved": 55,
+      "assigned": 100,
+      "conditional_rate": 0.9821428571428571,
+      "cost_n": 56,
+      "median_cost": 172.0,
+      "not_observed": 44,
+      "pending": 0,
+      "reach_rate": 0.56,
+      "reached": 56,
+      "resolved": 56,
+      "target_seen": 56,
+      "unknown_exposure": 0,
+      "verified_fraction": 0.55
+     },
+     "4": {
+      "achieved": 33,
+      "assigned": 100,
+      "conditional_rate": 0.75,
+      "cost_n": 44,
+      "median_cost": 478.5,
+      "not_observed": 56,
+      "pending": 0,
+      "reach_rate": 0.44,
+      "reached": 44,
+      "resolved": 44,
+      "target_seen": 44,
+      "unknown_exposure": 0,
+      "verified_fraction": 0.33
+     },
+     "5": {
+      "achieved": 30,
+      "assigned": 100,
+      "conditional_rate": 0.9090909090909091,
+      "cost_n": 33,
+      "median_cost": 526.0,
+      "not_observed": 67,
+      "pending": 0,
+      "reach_rate": 0.33,
+      "reached": 33,
+      "resolved": 33,
+      "target_seen": 33,
+      "unknown_exposure": 0,
+      "verified_fraction": 0.3
+     }
+    },
+    "realized": {
+     "all_any_new": {
+      "no": {
+       "assigned": 62,
+       "missing": 0,
+       "rate": 0.3064516129032258,
+       "terminal": 62,
+       "wins": 19
+      },
+      "unknown": {
+       "assigned": 1,
+       "missing": 0,
+       "rate": 0.0,
+       "terminal": 1,
+       "wins": 0
+      },
+      "yes": {
+       "assigned": 37,
+       "missing": 0,
+       "rate": 0.2972972972972973,
+       "terminal": 37,
+       "wins": 11
+      }
+     },
+     "all_opener": {
+      "documented": {
+       "assigned": 82,
+       "missing": 0,
+       "rate": 0.3048780487804878,
+       "terminal": 82,
+       "wins": 25
+      },
+      "single": {
+       "assigned": 18,
+       "missing": 0,
+       "rate": 0.2777777777777778,
+       "terminal": 18,
+       "wins": 5
+      }
+     },
+     "all_pair_count": {
+      "0": {
+       "assigned": 1,
+       "missing": 0,
+       "rate": 0.0,
+       "terminal": 1,
+       "wins": 0
+      },
+      "1": {
+       "assigned": 39,
+       "missing": 0,
+       "rate": 0.20512820512820512,
+       "terminal": 39,
+       "wins": 8
+      },
+      "2": {
+       "assigned": 25,
+       "missing": 0,
+       "rate": 0.32,
+       "terminal": 25,
+       "wins": 8
+      },
+      "3": {
+       "assigned": 15,
+       "missing": 0,
+       "rate": 0.4666666666666667,
+       "terminal": 15,
+       "wins": 7
+      },
+      "4": {
+       "assigned": 10,
+       "missing": 0,
+       "rate": 0.3,
+       "terminal": 10,
+       "wins": 3
+      },
+      "5": {
+       "assigned": 9,
+       "missing": 0,
+       "rate": 0.3333333333333333,
+       "terminal": 9,
+       "wins": 3
+      },
+      "9": {
+       "assigned": 1,
+       "missing": 0,
+       "rate": 1.0,
+       "terminal": 1,
+       "wins": 1
+      }
+     },
+     "fit_any_new": {
+      "no": {
+       "assigned": 12,
+       "missing": 0,
+       "rate": 0.0,
+       "terminal": 12,
+       "wins": 0
+      },
+      "unknown": {
+       "assigned": 1,
+       "missing": 0,
+       "rate": 0.0,
+       "terminal": 1,
+       "wins": 0
+      },
+      "yes": {
+       "assigned": 87,
+       "missing": 0,
+       "rate": 0.3448275862068966,
+       "terminal": 87,
+       "wins": 30
+      }
+     },
+     "fit_opener": {
+      "documented": {
+       "assigned": 29,
+       "missing": 0,
+       "rate": 0.27586206896551724,
+       "terminal": 29,
+       "wins": 8
+      },
+      "new_combination": {
+       "assigned": 53,
+       "missing": 0,
+       "rate": 0.32075471698113206,
+       "terminal": 53,
+       "wins": 17
+      },
+      "single": {
+       "assigned": 18,
+       "missing": 0,
+       "rate": 0.2777777777777778,
+       "terminal": 18,
+       "wins": 5
+      }
+     },
+     "fit_pair_count": {
+      "0": {
+       "assigned": 1,
+       "missing": 0,
+       "rate": 0.0,
+       "terminal": 1,
+       "wins": 0
+      },
+      "1": {
+       "assigned": 39,
+       "missing": 0,
+       "rate": 0.20512820512820512,
+       "terminal": 39,
+       "wins": 8
+      },
+      "2": {
+       "assigned": 25,
+       "missing": 0,
+       "rate": 0.32,
+       "terminal": 25,
+       "wins": 8
+      },
+      "3": {
+       "assigned": 15,
+       "missing": 0,
+       "rate": 0.4666666666666667,
+       "terminal": 15,
+       "wins": 7
+      },
+      "4": {
+       "assigned": 10,
+       "missing": 0,
+       "rate": 0.3,
+       "terminal": 10,
+       "wins": 3
+      },
+      "5": {
+       "assigned": 9,
+       "missing": 0,
+       "rate": 0.3333333333333333,
+       "terminal": 9,
+       "wins": 3
+      },
+      "9": {
+       "assigned": 1,
+       "missing": 0,
+       "rate": 1.0,
+       "terminal": 1,
+       "wins": 1
+      }
+     }
+    },
+    "total": {
+     "assigned": 100,
+     "missing": 0,
+     "rate": 0.3,
+     "terminal": 100,
+     "wins": 30
+    }
+   },
+   "no-dodge": {
+    "assigned": {
+     "all_cross": {
+      "documented": {
+       "assigned": 66,
+       "missing": 0,
+       "rate": 0.0,
+       "terminal": 66,
+       "wins": 0
+      },
+      "outside": {
+       "assigned": 34,
+       "missing": 0,
+       "rate": 0.0,
+       "terminal": 34,
+       "wins": 0
+      }
+     },
+     "all_talents": {
+      "documented": {
+       "assigned": 66,
+       "missing": 0,
+       "rate": 0.0,
+       "terminal": 66,
+       "wins": 0
+      },
+      "outside": {
+       "assigned": 34,
+       "missing": 0,
+       "rate": 0.0,
+       "terminal": 34,
+       "wins": 0
+      }
+     },
+     "all_tier": {
+      "documented": {
+       "assigned": 100,
+       "missing": 0,
+       "rate": 0.0,
+       "terminal": 100,
+       "wins": 0
+      }
+     },
+     "fit_cross": {
+      "documented": {
+       "assigned": 6,
+       "missing": 0,
+       "rate": 0.0,
+       "terminal": 6,
+       "wins": 0
+      },
+      "outside": {
+       "assigned": 94,
+       "missing": 0,
+       "rate": 0.0,
+       "terminal": 94,
+       "wins": 0
+      }
+     },
+     "fit_talents": {
+      "documented": {
+       "assigned": 33,
+       "missing": 0,
+       "rate": 0.0,
+       "terminal": 33,
+       "wins": 0
+      },
+      "outside": {
+       "assigned": 67,
+       "missing": 0,
+       "rate": 0.0,
+       "terminal": 67,
+       "wins": 0
+      }
+     },
+     "fit_tier": {
+      "documented": {
+       "assigned": 18,
+       "missing": 0,
+       "rate": 0.0,
+       "terminal": 18,
+       "wins": 0
+      },
+      "outside": {
+       "assigned": 82,
+       "missing": 0,
+       "rate": 0.0,
+       "terminal": 82,
+       "wins": 0
+      }
+     },
+     "talents": {
+      "full": {
+       "assigned": 33,
+       "missing": 0,
+       "rate": 0.0,
+       "terminal": 33,
+       "wins": 0
+      },
+      "partial": {
+       "assigned": 34,
+       "missing": 0,
+       "rate": 0.0,
+       "terminal": 34,
+       "wins": 0
+      },
+      "zero": {
+       "assigned": 33,
+       "missing": 0,
+       "rate": 0.0,
+       "terminal": 33,
+       "wins": 0
+      }
+     },
+     "tier": {
+      "-1": {
+       "assigned": 9,
+       "missing": 0,
+       "rate": 0.0,
+       "terminal": 9,
+       "wins": 0
+      },
+      "0": {
+       "assigned": 9,
+       "missing": 0,
+       "rate": 0.0,
+       "terminal": 9,
+       "wins": 0
+      },
+      "1": {
+       "assigned": 8,
+       "missing": 0,
+       "rate": 0.0,
+       "terminal": 8,
+       "wins": 0
+      },
+      "10": {
+       "assigned": 9,
+       "missing": 0,
+       "rate": 0.0,
+       "terminal": 9,
+       "wins": 0
+      },
+      "2": {
+       "assigned": 8,
+       "missing": 0,
+       "rate": 0.0,
+       "terminal": 8,
+       "wins": 0
+      },
+      "3": {
+       "assigned": 8,
+       "missing": 0,
+       "rate": 0.0,
+       "terminal": 8,
+       "wins": 0
+      },
+      "4": {
+       "assigned": 8,
+       "missing": 0,
+       "rate": 0.0,
+       "terminal": 8,
+       "wins": 0
+      },
+      "5": {
+       "assigned": 9,
+       "missing": 0,
+       "rate": 0.0,
+       "terminal": 9,
+       "wins": 0
+      },
+      "6": {
+       "assigned": 8,
+       "missing": 0,
+       "rate": 0.0,
+       "terminal": 8,
+       "wins": 0
+      },
+      "7": {
+       "assigned": 8,
+       "missing": 0,
+       "rate": 0.0,
+       "terminal": 8,
+       "wins": 0
+      },
+      "8": {
+       "assigned": 8,
+       "missing": 0,
+       "rate": 0.0,
+       "terminal": 8,
+       "wins": 0
+      },
+      "9": {
+       "assigned": 8,
+       "missing": 0,
+       "rate": 0.0,
+       "terminal": 8,
+       "wins": 0
+      }
+     },
+     "wallet": {
+      "fresh": {
+       "assigned": 50,
+       "missing": 0,
+       "rate": 0.0,
+       "terminal": 50,
+       "wins": 0
+      },
+      "selected": {
+       "assigned": 50,
+       "missing": 0,
+       "rate": 0.0,
+       "terminal": 50,
+       "wins": 0
+      }
+     }
+    },
+    "opportunities": {
+     "1": {
+      "achieved": 17,
+      "assigned": 100,
+      "conditional_rate": 0.7727272727272727,
+      "cost_n": 22,
+      "median_cost": 144.0,
+      "not_observed": 78,
+      "pending": 0,
+      "reach_rate": 0.22,
+      "reached": 22,
+      "resolved": 22,
+      "target_seen": 22,
+      "unknown_exposure": 0,
+      "verified_fraction": 0.17
+     },
+     "2": {
+      "achieved": 5,
+      "assigned": 100,
+      "conditional_rate": 0.7142857142857143,
+      "cost_n": 7,
+      "median_cost": 207.0,
+      "not_observed": 93,
+      "pending": 0,
+      "reach_rate": 0.07,
+      "reached": 7,
+      "resolved": 7,
+      "target_seen": 7,
+      "unknown_exposure": 0,
+      "verified_fraction": 0.05
+     },
+     "3": {
+      "achieved": 3,
+      "assigned": 100,
+      "conditional_rate": 1.0,
+      "cost_n": 3,
+      "median_cost": 247.0,
+      "not_observed": 97,
+      "pending": 0,
+      "reach_rate": 0.03,
+      "reached": 3,
+      "resolved": 3,
+      "target_seen": 3,
+      "unknown_exposure": 0,
+      "verified_fraction": 0.03
+     },
+     "4": {
+      "achieved": 1,
+      "assigned": 100,
+      "conditional_rate": 1.0,
+      "cost_n": 1,
+      "median_cost": 418.0,
+      "not_observed": 99,
+      "pending": 0,
+      "reach_rate": 0.01,
+      "reached": 1,
+      "resolved": 1,
+      "target_seen": 1,
+      "unknown_exposure": 0,
+      "verified_fraction": 0.01
+     },
+     "5": {
+      "achieved": 0,
+      "assigned": 100,
+      "conditional_rate": 0.0,
+      "cost_n": 1,
+      "median_cost": 663.0,
+      "not_observed": 99,
+      "pending": 0,
+      "reach_rate": 0.01,
+      "reached": 1,
+      "resolved": 1,
+      "target_seen": 1,
+      "unknown_exposure": 0,
+      "verified_fraction": 0.0
+     }
+    },
+    "realized": {
+     "all_any_new": {
+      "no": {
+       "assigned": 77,
+       "missing": 0,
+       "rate": 0.0,
+       "terminal": 77,
+       "wins": 0
+      },
+      "unknown": {
+       "assigned": 8,
+       "missing": 0,
+       "rate": 0.0,
+       "terminal": 8,
+       "wins": 0
+      },
+      "yes": {
+       "assigned": 15,
+       "missing": 0,
+       "rate": 0.0,
+       "terminal": 15,
+       "wins": 0
+      }
+     },
+     "all_opener": {
+      "documented": {
+       "assigned": 82,
+       "missing": 0,
+       "rate": 0.0,
+       "terminal": 82,
+       "wins": 0
+      },
+      "single": {
+       "assigned": 18,
+       "missing": 0,
+       "rate": 0.0,
+       "terminal": 18,
+       "wins": 0
+      }
+     },
+     "all_pair_count": {
+      "0": {
+       "assigned": 8,
+       "missing": 0,
+       "rate": 0.0,
+       "terminal": 8,
+       "wins": 0
+      },
+      "1": {
+       "assigned": 71,
+       "missing": 0,
+       "rate": 0.0,
+       "terminal": 71,
+       "wins": 0
+      },
+      "2": {
+       "assigned": 11,
+       "missing": 0,
+       "rate": 0.0,
+       "terminal": 11,
+       "wins": 0
+      },
+      "3": {
+       "assigned": 5,
+       "missing": 0,
+       "rate": 0.0,
+       "terminal": 5,
+       "wins": 0
+      },
+      "4": {
+       "assigned": 2,
+       "missing": 0,
+       "rate": 0.0,
+       "terminal": 2,
+       "wins": 0
+      },
+      "5": {
+       "assigned": 3,
+       "missing": 0,
+       "rate": 0.0,
+       "terminal": 3,
+       "wins": 0
+      }
+     },
+     "fit_any_new": {
+      "no": {
+       "assigned": 24,
+       "missing": 0,
+       "rate": 0.0,
+       "terminal": 24,
+       "wins": 0
+      },
+      "unknown": {
+       "assigned": 8,
+       "missing": 0,
+       "rate": 0.0,
+       "terminal": 8,
+       "wins": 0
+      },
+      "yes": {
+       "assigned": 68,
+       "missing": 0,
+       "rate": 0.0,
+       "terminal": 68,
+       "wins": 0
+      }
+     },
+     "fit_opener": {
+      "documented": {
+       "assigned": 29,
+       "missing": 0,
+       "rate": 0.0,
+       "terminal": 29,
+       "wins": 0
+      },
+      "new_combination": {
+       "assigned": 53,
+       "missing": 0,
+       "rate": 0.0,
+       "terminal": 53,
+       "wins": 0
+      },
+      "single": {
+       "assigned": 18,
+       "missing": 0,
+       "rate": 0.0,
+       "terminal": 18,
+       "wins": 0
+      }
+     },
+     "fit_pair_count": {
+      "0": {
+       "assigned": 8,
+       "missing": 0,
+       "rate": 0.0,
+       "terminal": 8,
+       "wins": 0
+      },
+      "1": {
+       "assigned": 71,
+       "missing": 0,
+       "rate": 0.0,
+       "terminal": 71,
+       "wins": 0
+      },
+      "2": {
+       "assigned": 11,
+       "missing": 0,
+       "rate": 0.0,
+       "terminal": 11,
+       "wins": 0
+      },
+      "3": {
+       "assigned": 5,
+       "missing": 0,
+       "rate": 0.0,
+       "terminal": 5,
+       "wins": 0
+      },
+      "4": {
+       "assigned": 2,
+       "missing": 0,
+       "rate": 0.0,
+       "terminal": 2,
+       "wins": 0
+      },
+      "5": {
+       "assigned": 3,
+       "missing": 0,
+       "rate": 0.0,
+       "terminal": 3,
+       "wins": 0
+      }
+     }
+    },
+    "total": {
+     "assigned": 100,
+     "missing": 0,
+     "rate": 0.0,
+     "terminal": 100,
+     "wins": 0
+    }
+   },
+   "no-neural": {
+    "assigned": {
+     "all_cross": {
+      "documented": {
+       "assigned": 66,
+       "missing": 0,
+       "rate": 0.3333333333333333,
+       "terminal": 66,
+       "wins": 22
+      },
+      "outside": {
+       "assigned": 34,
+       "missing": 0,
+       "rate": 0.29411764705882354,
+       "terminal": 34,
+       "wins": 10
+      }
+     },
+     "all_talents": {
+      "documented": {
+       "assigned": 66,
+       "missing": 0,
+       "rate": 0.3333333333333333,
+       "terminal": 66,
+       "wins": 22
+      },
+      "outside": {
+       "assigned": 34,
+       "missing": 0,
+       "rate": 0.29411764705882354,
+       "terminal": 34,
+       "wins": 10
+      }
+     },
+     "all_tier": {
+      "documented": {
+       "assigned": 100,
+       "missing": 0,
+       "rate": 0.32,
+       "terminal": 100,
+       "wins": 32
+      }
+     },
+     "fit_cross": {
+      "documented": {
+       "assigned": 6,
+       "missing": 0,
+       "rate": 0.8333333333333334,
+       "terminal": 6,
+       "wins": 5
+      },
+      "outside": {
+       "assigned": 94,
+       "missing": 0,
+       "rate": 0.2872340425531915,
+       "terminal": 94,
+       "wins": 27
+      }
+     },
+     "fit_talents": {
+      "documented": {
+       "assigned": 33,
+       "missing": 0,
+       "rate": 0.6666666666666666,
+       "terminal": 33,
+       "wins": 22
+      },
+      "outside": {
+       "assigned": 67,
+       "missing": 0,
+       "rate": 0.14925373134328357,
+       "terminal": 67,
+       "wins": 10
+      }
+     },
+     "fit_tier": {
+      "documented": {
+       "assigned": 18,
+       "missing": 0,
+       "rate": 0.3333333333333333,
+       "terminal": 18,
+       "wins": 6
+      },
+      "outside": {
+       "assigned": 82,
+       "missing": 0,
+       "rate": 0.3170731707317073,
+       "terminal": 82,
+       "wins": 26
+      }
+     },
+     "talents": {
+      "full": {
+       "assigned": 33,
+       "missing": 0,
+       "rate": 0.6666666666666666,
+       "terminal": 33,
+       "wins": 22
+      },
+      "partial": {
+       "assigned": 34,
+       "missing": 0,
+       "rate": 0.29411764705882354,
+       "terminal": 34,
+       "wins": 10
+      },
+      "zero": {
+       "assigned": 33,
+       "missing": 0,
+       "rate": 0.0,
+       "terminal": 33,
+       "wins": 0
+      }
+     },
+     "tier": {
+      "-1": {
+       "assigned": 9,
+       "missing": 0,
+       "rate": 0.4444444444444444,
+       "terminal": 9,
+       "wins": 4
+      },
+      "0": {
+       "assigned": 9,
+       "missing": 0,
+       "rate": 0.2222222222222222,
+       "terminal": 9,
+       "wins": 2
+      },
+      "1": {
+       "assigned": 8,
+       "missing": 0,
+       "rate": 0.5,
+       "terminal": 8,
+       "wins": 4
+      },
+      "10": {
+       "assigned": 9,
+       "missing": 0,
+       "rate": 0.2222222222222222,
+       "terminal": 9,
+       "wins": 2
+      },
+      "2": {
+       "assigned": 8,
+       "missing": 0,
+       "rate": 0.375,
+       "terminal": 8,
+       "wins": 3
+      },
+      "3": {
+       "assigned": 8,
+       "missing": 0,
+       "rate": 0.5,
+       "terminal": 8,
+       "wins": 4
+      },
+      "4": {
+       "assigned": 8,
+       "missing": 0,
+       "rate": 0.5,
+       "terminal": 8,
+       "wins": 4
+      },
+      "5": {
+       "assigned": 9,
+       "missing": 0,
+       "rate": 0.2222222222222222,
+       "terminal": 9,
+       "wins": 2
+      },
+      "6": {
+       "assigned": 8,
+       "missing": 0,
+       "rate": 0.125,
+       "terminal": 8,
+       "wins": 1
+      },
+      "7": {
+       "assigned": 8,
+       "missing": 0,
+       "rate": 0.25,
+       "terminal": 8,
+       "wins": 2
+      },
+      "8": {
+       "assigned": 8,
+       "missing": 0,
+       "rate": 0.25,
+       "terminal": 8,
+       "wins": 2
+      },
+      "9": {
+       "assigned": 8,
+       "missing": 0,
+       "rate": 0.25,
+       "terminal": 8,
+       "wins": 2
+      }
+     },
+     "wallet": {
+      "fresh": {
+       "assigned": 50,
+       "missing": 0,
+       "rate": 0.2,
+       "terminal": 50,
+       "wins": 10
+      },
+      "selected": {
+       "assigned": 50,
+       "missing": 0,
+       "rate": 0.44,
+       "terminal": 50,
+       "wins": 22
+      }
+     }
+    },
+    "opportunities": {
+     "1": {
+      "achieved": 66,
+      "assigned": 100,
+      "conditional_rate": 0.9850746268656716,
+      "cost_n": 67,
+      "median_cost": 82.0,
+      "not_observed": 33,
+      "pending": 0,
+      "reach_rate": 0.67,
+      "reached": 67,
+      "resolved": 67,
+      "target_seen": 67,
+      "unknown_exposure": 0,
+      "verified_fraction": 0.66
+     },
+     "2": {
+      "achieved": 56,
+      "assigned": 100,
+      "conditional_rate": 0.9824561403508771,
+      "cost_n": 57,
+      "median_cost": 106.0,
+      "not_observed": 43,
+      "pending": 0,
+      "reach_rate": 0.57,
+      "reached": 57,
+      "resolved": 57,
+      "target_seen": 56,
+      "unknown_exposure": 0,
+      "verified_fraction": 0.56
+     },
+     "3": {
+      "achieved": 53,
+      "assigned": 100,
+      "conditional_rate": 0.9814814814814815,
+      "cost_n": 54,
+      "median_cost": 205.5,
+      "not_observed": 46,
+      "pending": 0,
+      "reach_rate": 0.54,
+      "reached": 54,
+      "resolved": 54,
+      "target_seen": 54,
+      "unknown_exposure": 0,
+      "verified_fraction": 0.53
+     },
+     "4": {
+      "achieved": 35,
+      "assigned": 100,
+      "conditional_rate": 0.7291666666666666,
+      "cost_n": 48,
+      "median_cost": 463.5,
+      "not_observed": 52,
+      "pending": 0,
+      "reach_rate": 0.48,
+      "reached": 48,
+      "resolved": 48,
+      "target_seen": 48,
+      "unknown_exposure": 0,
+      "verified_fraction": 0.35
+     },
+     "5": {
+      "achieved": 32,
+      "assigned": 100,
+      "conditional_rate": 0.9142857142857143,
+      "cost_n": 35,
+      "median_cost": 581.0,
+      "not_observed": 65,
+      "pending": 0,
+      "reach_rate": 0.35,
+      "reached": 35,
+      "resolved": 35,
+      "target_seen": 35,
+      "unknown_exposure": 0,
+      "verified_fraction": 0.32
+     }
+    },
+    "realized": {
+     "all_any_new": {
+      "no": {
+       "assigned": 60,
+       "missing": 0,
+       "rate": 0.3,
+       "terminal": 60,
+       "wins": 18
+      },
+      "unknown": {
+       "assigned": 1,
+       "missing": 0,
+       "rate": 0.0,
+       "terminal": 1,
+       "wins": 0
+      },
+      "yes": {
+       "assigned": 39,
+       "missing": 0,
+       "rate": 0.358974358974359,
+       "terminal": 39,
+       "wins": 14
+      }
+     },
+     "all_opener": {
+      "documented": {
+       "assigned": 82,
+       "missing": 0,
+       "rate": 0.3170731707317073,
+       "terminal": 82,
+       "wins": 26
+      },
+      "single": {
+       "assigned": 18,
+       "missing": 0,
+       "rate": 0.3333333333333333,
+       "terminal": 18,
+       "wins": 6
+      }
+     },
+     "all_pair_count": {
+      "0": {
+       "assigned": 1,
+       "missing": 0,
+       "rate": 0.0,
+       "terminal": 1,
+       "wins": 0
+      },
+      "1": {
+       "assigned": 36,
+       "missing": 0,
+       "rate": 0.25,
+       "terminal": 36,
+       "wins": 9
+      },
+      "2": {
+       "assigned": 26,
+       "missing": 0,
+       "rate": 0.3076923076923077,
+       "terminal": 26,
+       "wins": 8
+      },
+      "3": {
+       "assigned": 13,
+       "missing": 0,
+       "rate": 0.38461538461538464,
+       "terminal": 13,
+       "wins": 5
+      },
+      "4": {
+       "assigned": 12,
+       "missing": 0,
+       "rate": 0.3333333333333333,
+       "terminal": 12,
+       "wins": 4
+      },
+      "5": {
+       "assigned": 10,
+       "missing": 0,
+       "rate": 0.4,
+       "terminal": 10,
+       "wins": 4
+      },
+      "6": {
+       "assigned": 1,
+       "missing": 0,
+       "rate": 1.0,
+       "terminal": 1,
+       "wins": 1
+      },
+      "8": {
+       "assigned": 1,
+       "missing": 0,
+       "rate": 1.0,
+       "terminal": 1,
+       "wins": 1
+      }
+     },
+     "fit_any_new": {
+      "no": {
+       "assigned": 10,
+       "missing": 0,
+       "rate": 0.0,
+       "terminal": 10,
+       "wins": 0
+      },
+      "unknown": {
+       "assigned": 1,
+       "missing": 0,
+       "rate": 0.0,
+       "terminal": 1,
+       "wins": 0
+      },
+      "yes": {
+       "assigned": 89,
+       "missing": 0,
+       "rate": 0.3595505617977528,
+       "terminal": 89,
+       "wins": 32
+      }
+     },
+     "fit_opener": {
+      "documented": {
+       "assigned": 29,
+       "missing": 0,
+       "rate": 0.2413793103448276,
+       "terminal": 29,
+       "wins": 7
+      },
+      "new_combination": {
+       "assigned": 53,
+       "missing": 0,
+       "rate": 0.3584905660377358,
+       "terminal": 53,
+       "wins": 19
+      },
+      "single": {
+       "assigned": 18,
+       "missing": 0,
+       "rate": 0.3333333333333333,
+       "terminal": 18,
+       "wins": 6
+      }
+     },
+     "fit_pair_count": {
+      "0": {
+       "assigned": 1,
+       "missing": 0,
+       "rate": 0.0,
+       "terminal": 1,
+       "wins": 0
+      },
+      "1": {
+       "assigned": 36,
+       "missing": 0,
+       "rate": 0.25,
+       "terminal": 36,
+       "wins": 9
+      },
+      "2": {
+       "assigned": 26,
+       "missing": 0,
+       "rate": 0.3076923076923077,
+       "terminal": 26,
+       "wins": 8
+      },
+      "3": {
+       "assigned": 13,
+       "missing": 0,
+       "rate": 0.38461538461538464,
+       "terminal": 13,
+       "wins": 5
+      },
+      "4": {
+       "assigned": 12,
+       "missing": 0,
+       "rate": 0.3333333333333333,
+       "terminal": 12,
+       "wins": 4
+      },
+      "5": {
+       "assigned": 10,
+       "missing": 0,
+       "rate": 0.4,
+       "terminal": 10,
+       "wins": 4
+      },
+      "6": {
+       "assigned": 1,
+       "missing": 0,
+       "rate": 1.0,
+       "terminal": 1,
+       "wins": 1
+      },
+      "8": {
+       "assigned": 1,
+       "missing": 0,
+       "rate": 1.0,
+       "terminal": 1,
+       "wins": 1
+      }
+     }
+    },
+    "total": {
+     "assigned": 100,
+     "missing": 0,
+     "rate": 0.32,
+     "terminal": 100,
+     "wins": 32
+    }
+   },
+   "no-time": {
+    "assigned": {
+     "all_cross": {
+      "documented": {
+       "assigned": 66,
+       "missing": 0,
+       "rate": 0.07575757575757576,
+       "terminal": 66,
+       "wins": 5
+      },
+      "outside": {
+       "assigned": 34,
+       "missing": 0,
+       "rate": 0.029411764705882353,
+       "terminal": 34,
+       "wins": 1
+      }
+     },
+     "all_talents": {
+      "documented": {
+       "assigned": 66,
+       "missing": 0,
+       "rate": 0.07575757575757576,
+       "terminal": 66,
+       "wins": 5
+      },
+      "outside": {
+       "assigned": 34,
+       "missing": 0,
+       "rate": 0.029411764705882353,
+       "terminal": 34,
+       "wins": 1
+      }
+     },
+     "all_tier": {
+      "documented": {
+       "assigned": 100,
+       "missing": 0,
+       "rate": 0.06,
+       "terminal": 100,
+       "wins": 6
+      }
+     },
+     "fit_cross": {
+      "documented": {
+       "assigned": 6,
+       "missing": 0,
+       "rate": 0.16666666666666666,
+       "terminal": 6,
+       "wins": 1
+      },
+      "outside": {
+       "assigned": 94,
+       "missing": 0,
+       "rate": 0.05319148936170213,
+       "terminal": 94,
+       "wins": 5
+      }
+     },
+     "fit_talents": {
+      "documented": {
+       "assigned": 33,
+       "missing": 0,
+       "rate": 0.15151515151515152,
+       "terminal": 33,
+       "wins": 5
+      },
+      "outside": {
+       "assigned": 67,
+       "missing": 0,
+       "rate": 0.014925373134328358,
+       "terminal": 67,
+       "wins": 1
+      }
+     },
+     "fit_tier": {
+      "documented": {
+       "assigned": 18,
+       "missing": 0,
+       "rate": 0.05555555555555555,
+       "terminal": 18,
+       "wins": 1
+      },
+      "outside": {
+       "assigned": 82,
+       "missing": 0,
+       "rate": 0.06097560975609756,
+       "terminal": 82,
+       "wins": 5
+      }
+     },
+     "talents": {
+      "full": {
+       "assigned": 33,
+       "missing": 0,
+       "rate": 0.15151515151515152,
+       "terminal": 33,
+       "wins": 5
+      },
+      "partial": {
+       "assigned": 34,
+       "missing": 0,
+       "rate": 0.029411764705882353,
+       "terminal": 34,
+       "wins": 1
+      },
+      "zero": {
+       "assigned": 33,
+       "missing": 0,
+       "rate": 0.0,
+       "terminal": 33,
+       "wins": 0
+      }
+     },
+     "tier": {
+      "-1": {
+       "assigned": 9,
+       "missing": 0,
+       "rate": 0.1111111111111111,
+       "terminal": 9,
+       "wins": 1
+      },
+      "0": {
+       "assigned": 9,
+       "missing": 0,
+       "rate": 0.0,
+       "terminal": 9,
+       "wins": 0
+      },
+      "1": {
+       "assigned": 8,
+       "missing": 0,
+       "rate": 0.375,
+       "terminal": 8,
+       "wins": 3
+      },
+      "10": {
+       "assigned": 9,
+       "missing": 0,
+       "rate": 0.0,
+       "terminal": 9,
+       "wins": 0
+      },
+      "2": {
+       "assigned": 8,
+       "missing": 0,
+       "rate": 0.0,
+       "terminal": 8,
+       "wins": 0
+      },
+      "3": {
+       "assigned": 8,
+       "missing": 0,
+       "rate": 0.125,
+       "terminal": 8,
+       "wins": 1
+      },
+      "4": {
+       "assigned": 8,
+       "missing": 0,
+       "rate": 0.125,
+       "terminal": 8,
+       "wins": 1
+      },
+      "5": {
+       "assigned": 9,
+       "missing": 0,
+       "rate": 0.0,
+       "terminal": 9,
+       "wins": 0
+      },
+      "6": {
+       "assigned": 8,
+       "missing": 0,
+       "rate": 0.0,
+       "terminal": 8,
+       "wins": 0
+      },
+      "7": {
+       "assigned": 8,
+       "missing": 0,
+       "rate": 0.0,
+       "terminal": 8,
+       "wins": 0
+      },
+      "8": {
+       "assigned": 8,
+       "missing": 0,
+       "rate": 0.0,
+       "terminal": 8,
+       "wins": 0
+      },
+      "9": {
+       "assigned": 8,
+       "missing": 0,
+       "rate": 0.0,
+       "terminal": 8,
+       "wins": 0
+      }
+     },
+     "wallet": {
+      "fresh": {
+       "assigned": 50,
+       "missing": 0,
+       "rate": 0.06,
+       "terminal": 50,
+       "wins": 3
+      },
+      "selected": {
+       "assigned": 50,
+       "missing": 0,
+       "rate": 0.06,
+       "terminal": 50,
+       "wins": 3
+      }
+     }
+    },
+    "opportunities": {
+     "1": {
+      "achieved": 38,
+      "assigned": 100,
+      "conditional_rate": 0.9743589743589743,
+      "cost_n": 39,
+      "median_cost": 152.0,
+      "not_observed": 61,
+      "pending": 0,
+      "reach_rate": 0.39,
+      "reached": 39,
+      "resolved": 39,
+      "target_seen": 39,
+      "unknown_exposure": 0,
+      "verified_fraction": 0.38
+     },
+     "2": {
+      "achieved": 21,
+      "assigned": 100,
+      "conditional_rate": 0.84,
+      "cost_n": 25,
+      "median_cost": 244.0,
+      "not_observed": 75,
+      "pending": 0,
+      "reach_rate": 0.25,
+      "reached": 25,
+      "resolved": 25,
+      "target_seen": 24,
+      "unknown_exposure": 0,
+      "verified_fraction": 0.21
+     },
+     "3": {
+      "achieved": 18,
+      "assigned": 100,
+      "conditional_rate": 1.0,
+      "cost_n": 18,
+      "median_cost": 195.5,
+      "not_observed": 82,
+      "pending": 0,
+      "reach_rate": 0.18,
+      "reached": 18,
+      "resolved": 18,
+      "target_seen": 18,
+      "unknown_exposure": 0,
+      "verified_fraction": 0.18
+     },
+     "4": {
+      "achieved": 9,
+      "assigned": 100,
+      "conditional_rate": 0.75,
+      "cost_n": 12,
+      "median_cost": 406.5,
+      "not_observed": 88,
+      "pending": 0,
+      "reach_rate": 0.12,
+      "reached": 12,
+      "resolved": 12,
+      "target_seen": 12,
+      "unknown_exposure": 0,
+      "verified_fraction": 0.09
+     },
+     "5": {
+      "achieved": 6,
+      "assigned": 100,
+      "conditional_rate": 0.6666666666666666,
+      "cost_n": 9,
+      "median_cost": 934.0,
+      "not_observed": 91,
+      "pending": 0,
+      "reach_rate": 0.09,
+      "reached": 9,
+      "resolved": 9,
+      "target_seen": 9,
+      "unknown_exposure": 0,
+      "verified_fraction": 0.06
+     }
+    },
+    "realized": {
+     "all_any_new": {
+      "no": {
+       "assigned": 69,
+       "missing": 0,
+       "rate": 0.028985507246376812,
+       "terminal": 69,
+       "wins": 2
+      },
+      "unknown": {
+       "assigned": 6,
+       "missing": 0,
+       "rate": 0.0,
+       "terminal": 6,
+       "wins": 0
+      },
+      "yes": {
+       "assigned": 25,
+       "missing": 0,
+       "rate": 0.16,
+       "terminal": 25,
+       "wins": 4
+      }
+     },
+     "all_opener": {
+      "documented": {
+       "assigned": 82,
+       "missing": 0,
+       "rate": 0.06097560975609756,
+       "terminal": 82,
+       "wins": 5
+      },
+      "single": {
+       "assigned": 18,
+       "missing": 0,
+       "rate": 0.05555555555555555,
+       "terminal": 18,
+       "wins": 1
+      }
+     },
+     "all_pair_count": {
+      "0": {
+       "assigned": 6,
+       "missing": 0,
+       "rate": 0.0,
+       "terminal": 6,
+       "wins": 0
+      },
+      "1": {
+       "assigned": 58,
+       "missing": 0,
+       "rate": 0.0,
+       "terminal": 58,
+       "wins": 0
+      },
+      "2": {
+       "assigned": 17,
+       "missing": 0,
+       "rate": 0.17647058823529413,
+       "terminal": 17,
+       "wins": 3
+      },
+      "3": {
+       "assigned": 9,
+       "missing": 0,
+       "rate": 0.2222222222222222,
+       "terminal": 9,
+       "wins": 2
+      },
+      "4": {
+       "assigned": 5,
+       "missing": 0,
+       "rate": 0.0,
+       "terminal": 5,
+       "wins": 0
+      },
+      "5": {
+       "assigned": 3,
+       "missing": 0,
+       "rate": 0.3333333333333333,
+       "terminal": 3,
+       "wins": 1
+      },
+      "6": {
+       "assigned": 2,
+       "missing": 0,
+       "rate": 0.0,
+       "terminal": 2,
+       "wins": 0
+      }
+     },
+     "fit_any_new": {
+      "no": {
+       "assigned": 17,
+       "missing": 0,
+       "rate": 0.0,
+       "terminal": 17,
+       "wins": 0
+      },
+      "unknown": {
+       "assigned": 6,
+       "missing": 0,
+       "rate": 0.0,
+       "terminal": 6,
+       "wins": 0
+      },
+      "yes": {
+       "assigned": 77,
+       "missing": 0,
+       "rate": 0.07792207792207792,
+       "terminal": 77,
+       "wins": 6
+      }
+     },
+     "fit_opener": {
+      "documented": {
+       "assigned": 29,
+       "missing": 0,
+       "rate": 0.10344827586206896,
+       "terminal": 29,
+       "wins": 3
+      },
+      "new_combination": {
+       "assigned": 53,
+       "missing": 0,
+       "rate": 0.03773584905660377,
+       "terminal": 53,
+       "wins": 2
+      },
+      "single": {
+       "assigned": 18,
+       "missing": 0,
+       "rate": 0.05555555555555555,
+       "terminal": 18,
+       "wins": 1
+      }
+     },
+     "fit_pair_count": {
+      "0": {
+       "assigned": 6,
+       "missing": 0,
+       "rate": 0.0,
+       "terminal": 6,
+       "wins": 0
+      },
+      "1": {
+       "assigned": 58,
+       "missing": 0,
+       "rate": 0.0,
+       "terminal": 58,
+       "wins": 0
+      },
+      "2": {
+       "assigned": 17,
+       "missing": 0,
+       "rate": 0.17647058823529413,
+       "terminal": 17,
+       "wins": 3
+      },
+      "3": {
+       "assigned": 9,
+       "missing": 0,
+       "rate": 0.2222222222222222,
+       "terminal": 9,
+       "wins": 2
+      },
+      "4": {
+       "assigned": 5,
+       "missing": 0,
+       "rate": 0.0,
+       "terminal": 5,
+       "wins": 0
+      },
+      "5": {
+       "assigned": 3,
+       "missing": 0,
+       "rate": 0.3333333333333333,
+       "terminal": 3,
+       "wins": 1
+      },
+      "6": {
+       "assigned": 2,
+       "missing": 0,
+       "rate": 0.0,
+       "terminal": 2,
+       "wins": 0
+      }
+     }
+    },
+    "total": {
+     "assigned": 100,
+     "missing": 0,
+     "rate": 0.06,
+     "terminal": 100,
+     "wins": 6
+    }
+   }
+  },
+  "n": 400,
+  "paired": {
+   "all": {
+    "all": {
+     "difference": -0.02,
+     "left": 30,
+     "minus": 7,
+     "n": 100,
+     "plus": 5,
+     "right": 32
+    }
+   },
+   "all_cross": {
+    "documented": {
+     "difference": -0.015151515151515152,
+     "left": 21,
+     "minus": 4,
+     "n": 66,
+     "plus": 3,
+     "right": 22
+    },
+    "outside": {
+     "difference": -0.029411764705882353,
+     "left": 9,
+     "minus": 3,
+     "n": 34,
+     "plus": 2,
+     "right": 10
+    }
+   },
+   "all_talents": {
+    "documented": {
+     "difference": -0.015151515151515152,
+     "left": 21,
+     "minus": 4,
+     "n": 66,
+     "plus": 3,
+     "right": 22
+    },
+    "outside": {
+     "difference": -0.029411764705882353,
+     "left": 9,
+     "minus": 3,
+     "n": 34,
+     "plus": 2,
+     "right": 10
+    }
+   },
+   "all_tier": {
+    "documented": {
+     "difference": -0.02,
+     "left": 30,
+     "minus": 7,
+     "n": 100,
+     "plus": 5,
+     "right": 32
+    }
+   },
+   "fit_cross": {
+    "documented": {
+     "difference": -0.16666666666666666,
+     "left": 4,
+     "minus": 1,
+     "n": 6,
+     "plus": 0,
+     "right": 5
+    },
+    "outside": {
+     "difference": -0.010638297872340425,
+     "left": 26,
+     "minus": 6,
+     "n": 94,
+     "plus": 5,
+     "right": 27
+    }
+   },
+   "fit_talents": {
+    "documented": {
+     "difference": -0.030303030303030304,
+     "left": 21,
+     "minus": 4,
+     "n": 33,
+     "plus": 3,
+     "right": 22
+    },
+    "outside": {
+     "difference": -0.014925373134328358,
+     "left": 9,
+     "minus": 3,
+     "n": 67,
+     "plus": 2,
+     "right": 10
+    }
+   },
+   "fit_tier": {
+    "documented": {
+     "difference": -0.05555555555555555,
+     "left": 5,
+     "minus": 1,
+     "n": 18,
+     "plus": 0,
+     "right": 6
+    },
+    "outside": {
+     "difference": -0.012195121951219513,
+     "left": 25,
+     "minus": 6,
+     "n": 82,
+     "plus": 5,
+     "right": 26
+    }
+   },
+   "talents": {
+    "full": {
+     "difference": -0.030303030303030304,
+     "left": 21,
+     "minus": 4,
+     "n": 33,
+     "plus": 3,
+     "right": 22
+    },
+    "partial": {
+     "difference": -0.029411764705882353,
+     "left": 9,
+     "minus": 3,
+     "n": 34,
+     "plus": 2,
+     "right": 10
+    },
+    "zero": {
+     "difference": 0,
+     "left": 0,
+     "minus": 0,
+     "n": 33,
+     "plus": 0,
+     "right": 0
+    }
+   },
+   "tier": {
+    "-1": {
+     "difference": -0.1111111111111111,
+     "left": 3,
+     "minus": 1,
+     "n": 9,
+     "plus": 0,
+     "right": 4
+    },
+    "0": {
+     "difference": 0,
+     "left": 2,
+     "minus": 0,
+     "n": 9,
+     "plus": 0,
+     "right": 2
+    },
+    "1": {
+     "difference": 0,
+     "left": 4,
+     "minus": 0,
+     "n": 8,
+     "plus": 0,
+     "right": 4
+    },
+    "10": {
+     "difference": 0,
+     "left": 2,
+     "minus": 0,
+     "n": 9,
+     "plus": 0,
+     "right": 2
+    },
+    "2": {
+     "difference": 0.125,
+     "left": 4,
+     "minus": 0,
+     "n": 8,
+     "plus": 1,
+     "right": 3
+    },
+    "3": {
+     "difference": -0.125,
+     "left": 3,
+     "minus": 1,
+     "n": 8,
+     "plus": 0,
+     "right": 4
+    },
+    "4": {
+     "difference": -0.25,
+     "left": 2,
+     "minus": 2,
+     "n": 8,
+     "plus": 0,
+     "right": 4
+    },
+    "5": {
+     "difference": 0.1111111111111111,
+     "left": 3,
+     "minus": 1,
+     "n": 9,
+     "plus": 2,
+     "right": 2
+    },
+    "6": {
+     "difference": 0,
+     "left": 1,
+     "minus": 1,
+     "n": 8,
+     "plus": 1,
+     "right": 1
+    },
+    "7": {
+     "difference": -0.125,
+     "left": 1,
+     "minus": 1,
+     "n": 8,
+     "plus": 0,
+     "right": 2
+    },
+    "8": {
+     "difference": 0.125,
+     "left": 3,
+     "minus": 0,
+     "n": 8,
+     "plus": 1,
+     "right": 2
+    },
+    "9": {
+     "difference": 0,
+     "left": 2,
+     "minus": 0,
+     "n": 8,
+     "plus": 0,
+     "right": 2
+    }
+   },
+   "wallet": {
+    "fresh": {
+     "difference": 0.02,
+     "left": 11,
+     "minus": 2,
+     "n": 50,
+     "plus": 3,
+     "right": 10
+    },
+    "selected": {
+     "difference": -0.06,
+     "left": 19,
+     "minus": 5,
+     "n": 50,
+     "plus": 2,
+     "right": 22
+    }
+   }
+  },
+  "planned": {
+   "all_cross": {
+    "documented": 66,
+    "outside": 34
+   },
+   "all_talents": {
+    "documented": 66,
+    "outside": 34
+   },
+   "all_tier": {
+    "documented": 100
+   },
+   "fit_cross": {
+    "documented": 6,
+    "outside": 94
+   },
+   "fit_talents": {
+    "documented": 33,
+    "outside": 67
+   },
+   "fit_tier": {
+    "documented": 18,
+    "outside": 82
+   },
+   "talents": {
+    "full": 33,
+    "partial": 34,
+    "zero": 33
+   },
+   "tier": {
+    "-1": 9,
+    "0": 9,
+    "1": 8,
+    "10": 9,
+    "2": 8,
+    "3": 8,
+    "4": 8,
+    "5": 9,
+    "6": 8,
+    "7": 8,
+    "8": 8,
+    "9": 8
+   },
+   "wallet": {
+    "fresh": 50,
+    "selected": 50
+   }
+  },
+  "stage_history": {
+   "1": {
+    "all": 194,
+    "fit": 194
+   },
+   "2": {
+    "all": 148,
+    "fit": 148
+   },
+   "3": {
+    "all": 131,
+    "fit": 131
+   },
+   "4": {
+    "all": 105,
+    "fit": 105
+   },
+   "5": {
+    "all": 78,
+    "fit": 0
+   }
+  },
+  "stages": {
+   "paired": 100,
+   "stages": {
+    "1": {
+     "assigned": 100,
+     "milestone": {
+      "common_contribution": -0.01,
+      "difference": -2,
+      "different_reach_contribution": -0.01,
+      "gap": -0.02,
+      "joint": 57,
+      "left_if_reached": 0.9696969696969697,
+      "left_rate": 0.64,
+      "left_reached": 66,
+      "left_success": 64,
+      "minus": 1,
+      "net_both": -1,
+      "net_left": 7,
+      "net_right": -8,
+      "paired_conditional": -0.01694915254237288,
+      "pairs": 100,
+      "plus": 0,
+      "reach_both": 59,
+      "reach_left": 7,
+      "reach_neither": 26,
+      "reach_right": 8,
+      "right_if_reached": 0.9850746268656716,
+      "right_rate": 0.66,
+      "right_reached": 67,
+      "right_success": 66,
+      "separate_conditional": -0.015377657168701875
+     },
+     "target": {
+      "common_contribution": -0.03,
+      "difference": -2,
+      "different_reach_contribution": 0.01,
+      "gap": -0.02,
+      "joint": 25,
+      "left_if_reached": 0.45454545454545453,
+      "left_rate": 0.3,
+      "left_reached": 66,
+      "left_success": 30,
+      "minus": 7,
+      "net_both": -3,
+      "net_left": 1,
+      "net_right": 0,
+      "paired_conditional": -0.05084745762711865,
+      "pairs": 100,
+      "plus": 4,
+      "reach_both": 59,
+      "reach_left": 7,
+      "reach_neither": 26,
+      "reach_right": 8,
+      "right_if_reached": 0.47761194029850745,
+      "right_rate": 0.32,
+      "right_reached": 67,
+      "right_success": 32,
+      "separate_conditional": -0.023066485753052923
+     },
+     "unknown": 0
+    },
+    "2": {
+     "assigned": 100,
+     "milestone": {
+      "common_contribution": 0.0,
+      "difference": 3,
+      "different_reach_contribution": 0.03,
+      "gap": 0.03,
+      "joint": 50,
+      "left_if_reached": 1.0,
+      "left_rate": 0.59,
+      "left_reached": 59,
+      "left_success": 59,
+      "minus": 0,
+      "net_both": 0,
+      "net_left": 9,
+      "net_right": -6,
+      "paired_conditional": 0.0,
+      "pairs": 100,
+      "plus": 0,
+      "reach_both": 50,
+      "reach_left": 9,
+      "reach_neither": 34,
+      "reach_right": 7,
+      "right_if_reached": 0.9824561403508771,
+      "right_rate": 0.56,
+      "right_reached": 57,
+      "right_success": 56,
+      "separate_conditional": 0.01754385964912286
+     },
+     "target": {
+      "common_contribution": -0.03,
+      "difference": -2,
+      "different_reach_contribution": 0.01,
+      "gap": -0.02,
+      "joint": 25,
+      "left_if_reached": 0.5084745762711864,
+      "left_rate": 0.3,
+      "left_reached": 59,
+      "left_success": 30,
+      "minus": 6,
+      "net_both": -3,
+      "net_left": 2,
+      "net_right": -1,
+      "paired_conditional": -0.06,
+      "pairs": 100,
+      "plus": 3,
+      "reach_both": 50,
+      "reach_left": 9,
+      "reach_neither": 34,
+      "reach_right": 7,
+      "right_if_reached": 0.5614035087719298,
+      "right_rate": 0.32,
+      "right_reached": 57,
+      "right_success": 32,
+      "separate_conditional": -0.052928932500743375
+     },
+     "unknown": 0
+    },
+    "3": {
+     "assigned": 100,
+     "milestone": {
+      "common_contribution": -0.01,
+      "difference": 2,
+      "different_reach_contribution": 0.03,
+      "gap": 0.02,
+      "joint": 47,
+      "left_if_reached": 0.9821428571428571,
+      "left_rate": 0.55,
+      "left_reached": 56,
+      "left_success": 55,
+      "minus": 1,
+      "net_both": -1,
+      "net_left": 8,
+      "net_right": -5,
+      "paired_conditional": -0.020833333333333332,
+      "pairs": 100,
+      "plus": 0,
+      "reach_both": 48,
+      "reach_left": 8,
+      "reach_neither": 38,
+      "reach_right": 6,
+      "right_if_reached": 0.9814814814814815,
+      "right_rate": 0.53,
+      "right_reached": 54,
+      "right_success": 53,
+      "separate_conditional": 0.000661375661375585
+     },
+     "target": {
+      "common_contribution": -0.03,
+      "difference": -2,
+      "different_reach_contribution": 0.01,
+      "gap": -0.02,
+      "joint": 25,
+      "left_if_reached": 0.5357142857142857,
+      "left_rate": 0.3,
+      "left_reached": 56,
+      "left_success": 30,
+      "minus": 6,
+      "net_both": -3,
+      "net_left": 2,
+      "net_right": -1,
+      "paired_conditional": -0.0625,
+      "pairs": 100,
+      "plus": 3,
+      "reach_both": 48,
+      "reach_left": 8,
+      "reach_neither": 38,
+      "reach_right": 6,
+      "right_if_reached": 0.5925925925925926,
+      "right_rate": 0.32,
+      "right_reached": 54,
+      "right_success": 32,
+      "separate_conditional": -0.05687830687830686
+     },
+     "unknown": 0
+    },
+    "4": {
+     "assigned": 100,
+     "milestone": {
+      "common_contribution": -0.02,
+      "difference": -2,
+      "different_reach_contribution": 0.0,
+      "gap": -0.02,
+      "joint": 28,
+      "left_if_reached": 0.75,
+      "left_rate": 0.33,
+      "left_reached": 44,
+      "left_success": 33,
+      "minus": 4,
+      "net_both": -2,
+      "net_left": 3,
+      "net_right": -3,
+      "paired_conditional": -0.05263157894736842,
+      "pairs": 100,
+      "plus": 2,
+      "reach_both": 38,
+      "reach_left": 6,
+      "reach_neither": 46,
+      "reach_right": 10,
+      "right_if_reached": 0.7291666666666666,
+      "right_rate": 0.35,
+      "right_reached": 48,
+      "right_success": 35,
+      "separate_conditional": 0.02083333333333337
+     },
+     "target": {
+      "common_contribution": -0.02,
+      "difference": -2,
+      "different_reach_contribution": 0.0,
+      "gap": -0.02,
+      "joint": 25,
+      "left_if_reached": 0.6818181818181818,
+      "left_rate": 0.3,
+      "left_reached": 44,
+      "left_success": 30,
+      "minus": 5,
+      "net_both": -2,
+      "net_left": 2,
+      "net_right": -2,
+      "paired_conditional": -0.05263157894736842,
+      "pairs": 100,
+      "plus": 3,
+      "reach_both": 38,
+      "reach_left": 6,
+      "reach_neither": 46,
+      "reach_right": 10,
+      "right_if_reached": 0.6666666666666666,
+      "right_rate": 0.32,
+      "right_reached": 48,
+      "right_success": 32,
+      "separate_conditional": 0.015151515151515138
+     },
+     "unknown": 0
+    },
+    "5": {
+     "assigned": 100,
+     "milestone": {
+      "common_contribution": 0.01,
+      "difference": -2,
+      "different_reach_contribution": -0.03,
+      "gap": -0.02,
+      "joint": 25,
+      "left_if_reached": 0.9090909090909091,
+      "left_rate": 0.3,
+      "left_reached": 33,
+      "left_success": 30,
+      "minus": 1,
+      "net_both": 1,
+      "net_left": 3,
+      "net_right": -6,
+      "paired_conditional": 0.03571428571428571,
+      "pairs": 100,
+      "plus": 2,
+      "reach_both": 28,
+      "reach_left": 5,
+      "reach_neither": 60,
+      "reach_right": 7,
+      "right_if_reached": 0.9142857142857143,
+      "right_rate": 0.32,
+      "right_reached": 35,
+      "right_success": 32,
+      "separate_conditional": -0.0051948051948051965
+     },
+     "target": {
+      "common_contribution": 0.01,
+      "difference": -2,
+      "different_reach_contribution": -0.03,
+      "gap": -0.02,
+      "joint": 25,
+      "left_if_reached": 0.9090909090909091,
+      "left_rate": 0.3,
+      "left_reached": 33,
+      "left_success": 30,
+      "minus": 1,
+      "net_both": 1,
+      "net_left": 3,
+      "net_right": -6,
+      "paired_conditional": 0.03571428571428571,
+      "pairs": 100,
+      "plus": 2,
+      "reach_both": 28,
+      "reach_left": 5,
+      "reach_neither": 60,
+      "reach_right": 7,
+      "right_if_reached": 0.9142857142857143,
+      "right_rate": 0.32,
+      "right_reached": 35,
+      "right_success": 32,
+      "separate_conditional": -0.0051948051948051965
+     },
+     "unknown": 0
+    }
+   }
+  }
+ }
+}

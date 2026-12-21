@@ -1,0 +1,2405 @@
+[
+ {
+  "case": "s006",
+  "cell": "base",
+  "enter": 7081,
+  "input_profile": "dce9afee46cfcdf10d61a39371cc3ffc601a408827661fb7230f6499d8b18e69",
+  "key": 0,
+  "metric": {
+   "active": 13060,
+   "attack": {
+    "after24": {
+     "censored": 0,
+     "dealt": 4232.0,
+     "gross": 0.0,
+     "hurt": 0,
+     "known": 66
+    },
+    "attack_or_skill": 47,
+    "attempted": 66,
+    "displaced": 0,
+    "emitted": 96,
+    "frames": 356,
+    "no_attack24": {
+     "censored": 0,
+     "dealt": 47.0,
+     "gross": 28.0,
+     "hurt": 2,
+     "known": 11
+    },
+    "no_attempt": 11,
+    "substituted_defense": 0,
+    "visible": 77,
+    "windows": 77
+   },
+   "casting": {
+    "cover": 909,
+    "ready": 10165
+   },
+   "chain": {
+    "actual_veto": 0,
+    "committed_active": 4,
+    "decision_frames": 13060,
+    "direct_bid": 4,
+    "direct_committed": 4,
+    "first_hop_changes": 0,
+    "forecast_frames": 6262,
+    "geometry_move": 30,
+    "graph_comparisons": 105,
+    "guard_bid": 0,
+    "guard_committed": 0,
+    "guard_evaluated": 5512,
+    "guard_over_attack": 0,
+    "guard_over_movement": 0,
+    "opportunities_changed": 0,
+    "post_filter_changes": 0,
+    "prior_to_guard": 2,
+    "risk_frames": 6262,
+    "risk_opened_motion": 1,
+    "steering_changes": 19,
+    "timing_changes": 0,
+    "timing_evaluated": 45,
+    "would_veto": 0
+   },
+   "clock": {
+    "after12": {
+     "censored": 0,
+     "dealt": 0.0,
+     "gross": 0.0,
+     "hurt": 0,
+     "known": 0
+    },
+    "after60": {
+     "censored": 0,
+     "dealt": 0.0,
+     "gross": 0.0,
+     "hurt": 0,
+     "known": 0
+    },
+    "evaluable": 0,
+    "n": 0,
+    "one_tick_match": 0,
+    "read": 0,
+    "responded": 0
+   },
+   "combat": 7358,
+   "dash": {
+    "actual_no_harm": 19,
+    "actual_overlap": 19,
+    "after12": {
+     "censored": 0,
+     "dealt": 143.0,
+     "gross": 0.0,
+     "hurt": 0,
+     "known": 45
+    },
+    "after24": {
+     "censored": 0,
+     "dealt": 682.0,
+     "gross": 0.0,
+     "hurt": 0,
+     "known": 45
+    },
+    "ambiguous": 0,
+    "assessable": 45,
+    "confirmed_key": 45,
+    "covered": 27,
+    "eligible": 45,
+    "executed": 45,
+    "followed": 45,
+    "no_signal_hurt": 0,
+    "no_visible_need": 18,
+    "observed": 45,
+    "paid": 0,
+    "protected": 27,
+    "stamp_without_key": 9,
+    "unclassified": 0,
+    "unexecuted": 0
+   },
+   "direct": {
+    "after12": {
+     "censored": 0,
+     "dealt": 36.0,
+     "gross": 0.0,
+     "hurt": 0,
+     "known": 4
+    },
+    "after60": {
+     "censored": 0,
+     "dealt": 321.0,
+     "gross": 0.0,
+     "hurt": 0,
+     "known": 4
+    },
+    "evaluable": 4,
+    "n": 4,
+    "one_tick_match": 4,
+    "read": 4,
+    "responded": 3
+   },
+   "enabled": 31,
+   "engine_clock_diff": 0,
+   "first_intervention": 13127,
+   "first_network": 8055,
+   "forecast": {
+    "actionable": {
+     "brier_sum": 17.7297045763397,
+     "n": 4384,
+     "nll_sum": 94.93942801784723,
+     "positive": 20,
+     "probability_sum": 42.03775568517449
+    },
+    "all": {
+     "brier_sum": 43.33686851987432,
+     "n": 6253,
+     "nll_sum": 221.13658590785994,
+     "positive": 47,
+     "probability_sum": 85.02412285668834
+    },
+    "boundary": {
+     "brier_sum": 18.423428877776605,
+     "n": 208,
+     "nll_sum": 63.96643561381639,
+     "positive": 22,
+     "probability_sum": 21.684528063982725
+    },
+    "n": 6262,
+    "uncertain": 9
+   },
+   "frames": 22000,
+   "guard": {
+    "after12": {
+     "censored": 0,
+     "dealt": 0.0,
+     "gross": 0.0,
+     "hurt": 0,
+     "known": 0
+    },
+    "after60": {
+     "censored": 0,
+     "dealt": 0.0,
+     "gross": 0.0,
+     "hurt": 0,
+     "known": 0
+    },
+    "evaluable": 0,
+    "n": 0,
+    "one_tick_match": 0,
+    "read": 0,
+    "responded": 0
+   },
+   "layers": {
+    "Forecast": {
+     "calls": 6394,
+     "microseconds": 186693.5,
+     "per_call_median_frame_mean": 26.299999237060547,
+     "ticks": 1866935
+    },
+    "Guard": {
+     "calls": 5512,
+     "microseconds": 74500.2,
+     "per_call_median_frame_mean": 10.899999618530273,
+     "ticks": 745002
+    },
+    "Impact": {
+     "calls": 45,
+     "microseconds": 1757.2,
+     "per_call_median_frame_mean": 21.100000381469727,
+     "ticks": 17572
+    },
+    "Risk": {
+     "calls": 6394,
+     "microseconds": 69928.9,
+     "per_call_median_frame_mean": 10.100000381469727,
+     "ticks": 699289
+    },
+    "Transit": {
+     "calls": 253,
+     "microseconds": 5103.2,
+     "per_call_median_frame_mean": 18.91666603088379,
+     "ticks": 51032
+    }
+   },
+   "ledger": "5bd8984696ecde3f6180fdfe85279082d287d79bd714c7d145e102e543080fc4",
+   "mode": "base",
+   "policy_us": {
+    "median": 114.9000015258789,
+    "n": 13060,
+    "p95": 253.40499877929688,
+    "sum": 1994084.2052760124
+   },
+   "press_bit_mismatch": 0,
+   "press_match": 21999,
+   "press_samples": 21999,
+   "tape": "b72b397ae84dc54855f5eb921797ee4fa257b443e2693cfa79c33adb34999166",
+   "use": {
+    "accepted": 22,
+    "by_frame": 4,
+    "by_wall": 154
+   },
+   "version": 1,
+   "veto": {
+    "after12": {
+     "censored": 0,
+     "dealt": 0.0,
+     "gross": 0.0,
+     "hurt": 0,
+     "known": 0
+    },
+    "after60": {
+     "censored": 0,
+     "dealt": 0.0,
+     "gross": 0.0,
+     "hurt": 0,
+     "known": 0
+    },
+    "evaluable": 0,
+    "n": 0,
+    "one_tick_match": 0,
+    "read": 0,
+    "responded": 0
+   },
+   "wall_clock_s": 55.41786193847656
+  },
+  "name": "nnprobe0-s006-run",
+  "package": "d9e3365303ae4219ac1ba08dc45417087ff5e0889b459aa8201c311ec8179259",
+  "reader": "aae3614a0d9b46eac1c6c75e49c1339cee05cb424cde0f38494c4c50adf09da3",
+  "section": "smoke"
+ },
+ {
+  "case": "s006",
+  "cell": "no-neural",
+  "enter": 7097,
+  "input_profile": "dce9afee46cfcdf10d61a39371cc3ffc601a408827661fb7230f6499d8b18e69",
+  "key": 0,
+  "metric": {
+   "active": 14108,
+   "attack": {
+    "after24": {
+     "censored": 0,
+     "dealt": 3757.0,
+     "gross": 39.0,
+     "hurt": 1,
+     "known": 98
+    },
+    "attack_or_skill": 45,
+    "attempted": 98,
+    "displaced": 0,
+    "emitted": 129,
+    "frames": 515,
+    "no_attack24": {
+     "censored": 0,
+     "dealt": 221.0,
+     "gross": 0.0,
+     "hurt": 0,
+     "known": 17
+    },
+    "no_attempt": 17,
+    "substituted_defense": 0,
+    "visible": 115,
+    "windows": 115
+   },
+   "casting": {
+    "cover": 1031,
+    "ready": 11038
+   },
+   "chain": {
+    "actual_veto": 0,
+    "committed_active": 0,
+    "decision_frames": 14108,
+    "direct_bid": 0,
+    "direct_committed": 0,
+    "first_hop_changes": 0,
+    "forecast_frames": 0,
+    "geometry_move": 40,
+    "graph_comparisons": 0,
+    "guard_bid": 0,
+    "guard_committed": 0,
+    "guard_evaluated": 0,
+    "guard_over_attack": 0,
+    "guard_over_movement": 0,
+    "opportunities_changed": 0,
+    "post_filter_changes": 0,
+    "prior_to_guard": 0,
+    "risk_frames": 0,
+    "risk_opened_motion": 0,
+    "steering_changes": 12,
+    "timing_changes": 0,
+    "timing_evaluated": 0,
+    "would_veto": 0
+   },
+   "clock": {
+    "after12": {
+     "censored": 0,
+     "dealt": 0.0,
+     "gross": 0.0,
+     "hurt": 0,
+     "known": 0
+    },
+    "after60": {
+     "censored": 0,
+     "dealt": 0.0,
+     "gross": 0.0,
+     "hurt": 0,
+     "known": 0
+    },
+    "evaluable": 0,
+    "n": 0,
+    "one_tick_match": 0,
+    "read": 0,
+    "responded": 0
+   },
+   "combat": 7743,
+   "dash": {
+    "actual_no_harm": 18,
+    "actual_overlap": 18,
+    "after12": {
+     "censored": 0,
+     "dealt": 100.0,
+     "gross": 0.0,
+     "hurt": 0,
+     "known": 51
+    },
+    "after24": {
+     "censored": 0,
+     "dealt": 258.0,
+     "gross": 19.0,
+     "hurt": 2,
+     "known": 51
+    },
+    "ambiguous": 0,
+    "assessable": 51,
+    "confirmed_key": 51,
+    "covered": 20,
+    "eligible": 51,
+    "executed": 51,
+    "followed": 51,
+    "no_signal_hurt": 0,
+    "no_visible_need": 31,
+    "observed": 51,
+    "paid": 0,
+    "protected": 20,
+    "stamp_without_key": 6,
+    "unclassified": 0,
+    "unexecuted": 0
+   },
+   "direct": {
+    "after12": {
+     "censored": 0,
+     "dealt": 0.0,
+     "gross": 0.0,
+     "hurt": 0,
+     "known": 0
+    },
+    "after60": {
+     "censored": 0,
+     "dealt": 0.0,
+     "gross": 0.0,
+     "hurt": 0,
+     "known": 0
+    },
+    "evaluable": 0,
+    "n": 0,
+    "one_tick_match": 0,
+    "read": 0,
+    "responded": 0
+   },
+   "enabled": 0,
+   "engine_clock_diff": 0,
+   "first_intervention": null,
+   "first_network": null,
+   "forecast": {
+    "actionable": {
+     "brier_sum": 0.0,
+     "n": 0,
+     "nll_sum": 0.0,
+     "positive": 0,
+     "probability_sum": 0.0
+    },
+    "all": {
+     "brier_sum": 0.0,
+     "n": 0,
+     "nll_sum": 0.0,
+     "positive": 0,
+     "probability_sum": 0.0
+    },
+    "boundary": {
+     "brier_sum": 0.0,
+     "n": 0,
+     "nll_sum": 0.0,
+     "positive": 0,
+     "probability_sum": 0.0
+    },
+    "n": 0,
+    "uncertain": 0
+   },
+   "frames": 22000,
+   "guard": {
+    "after12": {
+     "censored": 0,
+     "dealt": 0.0,
+     "gross": 0.0,
+     "hurt": 0,
+     "known": 0
+    },
+    "after60": {
+     "censored": 0,
+     "dealt": 0.0,
+     "gross": 0.0,
+     "hurt": 0,
+     "known": 0
+    },
+    "evaluable": 0,
+    "n": 0,
+    "one_tick_match": 0,
+    "read": 0,
+    "responded": 0
+   },
+   "layers": {
+    "Forecast": {
+     "calls": 0,
+     "microseconds": 0.0,
+     "per_call_median_frame_mean": null,
+     "ticks": 0
+    },
+    "Guard": {
+     "calls": 0,
+     "microseconds": 0.0,
+     "per_call_median_frame_mean": null,
+     "ticks": 0
+    },
+    "Impact": {
+     "calls": 0,
+     "microseconds": 0.0,
+     "per_call_median_frame_mean": null,
+     "ticks": 0
+    },
+    "Risk": {
+     "calls": 0,
+     "microseconds": 0.0,
+     "per_call_median_frame_mean": null,
+     "ticks": 0
+    },
+    "Transit": {
+     "calls": 0,
+     "microseconds": 0.0,
+     "per_call_median_frame_mean": null,
+     "ticks": 0
+    }
+   },
+   "ledger": "99ca6adf61d942d48e4612002428b75a15c7920f14aa605300ce2f8b1ba5b6b6",
+   "mode": "no-neural",
+   "policy_us": {
+    "median": 69.4000015258789,
+    "n": 14108,
+    "p95": 197.39999389648438,
+    "sum": 1580717.4004688263
+   },
+   "press_bit_mismatch": 0,
+   "press_match": 21999,
+   "press_samples": 21999,
+   "tape": "5a7e830944b4ae1f81263708b7e08fd27ee655ff12afb25bd5b989436052e45a",
+   "use": {
+    "accepted": 22,
+    "by_frame": 4,
+    "by_wall": 132
+   },
+   "version": 1,
+   "veto": {
+    "after12": {
+     "censored": 0,
+     "dealt": 0.0,
+     "gross": 0.0,
+     "hurt": 0,
+     "known": 0
+    },
+    "after60": {
+     "censored": 0,
+     "dealt": 0.0,
+     "gross": 0.0,
+     "hurt": 0,
+     "known": 0
+    },
+    "evaluable": 0,
+    "n": 0,
+    "one_tick_match": 0,
+    "read": 0,
+    "responded": 0
+   },
+   "wall_clock_s": 57.29200744628906
+  },
+  "name": "nnprobe1-s006-run",
+  "package": "2c423ae50c30551d05676789a9316ad57ba9ea4bea60e0a164e6d452d1fa6bed",
+  "reader": "aae3614a0d9b46eac1c6c75e49c1339cee05cb424cde0f38494c4c50adf09da3",
+  "section": "smoke"
+ },
+ {
+  "case": "s006",
+  "cell": "classical",
+  "enter": 7112,
+  "input_profile": "dce9afee46cfcdf10d61a39371cc3ffc601a408827661fb7230f6499d8b18e69",
+  "key": 0,
+  "metric": {
+   "active": 13096,
+   "attack": {
+    "after24": {
+     "censored": 0,
+     "dealt": 2580.0,
+     "gross": 40.0,
+     "hurt": 2,
+     "known": 76
+    },
+    "attack_or_skill": 35,
+    "attempted": 76,
+    "displaced": 0,
+    "emitted": 106,
+    "frames": 296,
+    "no_attack24": {
+     "censored": 0,
+     "dealt": 141.0,
+     "gross": 8.0,
+     "hurt": 1,
+     "known": 10
+    },
+    "no_attempt": 10,
+    "substituted_defense": 0,
+    "visible": 86,
+    "windows": 86
+   },
+   "casting": {
+    "cover": 849,
+    "ready": 10558
+   },
+   "chain": {
+    "actual_veto": 0,
+    "committed_active": 0,
+    "decision_frames": 13096,
+    "direct_bid": 0,
+    "direct_committed": 0,
+    "first_hop_changes": 0,
+    "forecast_frames": 0,
+    "geometry_move": 44,
+    "graph_comparisons": 0,
+    "guard_bid": 0,
+    "guard_committed": 0,
+    "guard_evaluated": 0,
+    "guard_over_attack": 0,
+    "guard_over_movement": 0,
+    "opportunities_changed": 0,
+    "post_filter_changes": 0,
+    "prior_to_guard": 0,
+    "risk_frames": 0,
+    "risk_opened_motion": 0,
+    "steering_changes": 0,
+    "timing_changes": 0,
+    "timing_evaluated": 0,
+    "would_veto": 0
+   },
+   "clock": {
+    "after12": {
+     "censored": 0,
+     "dealt": 0.0,
+     "gross": 0.0,
+     "hurt": 0,
+     "known": 0
+    },
+    "after60": {
+     "censored": 0,
+     "dealt": 0.0,
+     "gross": 0.0,
+     "hurt": 0,
+     "known": 0
+    },
+    "evaluable": 0,
+    "n": 0,
+    "one_tick_match": 0,
+    "read": 0,
+    "responded": 0
+   },
+   "combat": 7103,
+   "dash": {
+    "actual_no_harm": 14,
+    "actual_overlap": 14,
+    "after12": {
+     "censored": 0,
+     "dealt": 241.0,
+     "gross": 0.0,
+     "hurt": 0,
+     "known": 39
+    },
+    "after24": {
+     "censored": 0,
+     "dealt": 628.0,
+     "gross": 17.0,
+     "hurt": 3,
+     "known": 39
+    },
+    "ambiguous": 0,
+    "assessable": 39,
+    "confirmed_key": 39,
+    "covered": 23,
+    "eligible": 39,
+    "executed": 39,
+    "followed": 39,
+    "no_signal_hurt": 0,
+    "no_visible_need": 16,
+    "observed": 39,
+    "paid": 0,
+    "protected": 23,
+    "stamp_without_key": 0,
+    "unclassified": 0,
+    "unexecuted": 0
+   },
+   "direct": {
+    "after12": {
+     "censored": 0,
+     "dealt": 0.0,
+     "gross": 0.0,
+     "hurt": 0,
+     "known": 0
+    },
+    "after60": {
+     "censored": 0,
+     "dealt": 0.0,
+     "gross": 0.0,
+     "hurt": 0,
+     "known": 0
+    },
+    "evaluable": 0,
+    "n": 0,
+    "one_tick_match": 0,
+    "read": 0,
+    "responded": 0
+   },
+   "enabled": 0,
+   "engine_clock_diff": 0,
+   "first_intervention": null,
+   "first_network": null,
+   "forecast": {
+    "actionable": {
+     "brier_sum": 0.0,
+     "n": 0,
+     "nll_sum": 0.0,
+     "positive": 0,
+     "probability_sum": 0.0
+    },
+    "all": {
+     "brier_sum": 0.0,
+     "n": 0,
+     "nll_sum": 0.0,
+     "positive": 0,
+     "probability_sum": 0.0
+    },
+    "boundary": {
+     "brier_sum": 0.0,
+     "n": 0,
+     "nll_sum": 0.0,
+     "positive": 0,
+     "probability_sum": 0.0
+    },
+    "n": 0,
+    "uncertain": 0
+   },
+   "frames": 22000,
+   "guard": {
+    "after12": {
+     "censored": 0,
+     "dealt": 0.0,
+     "gross": 0.0,
+     "hurt": 0,
+     "known": 0
+    },
+    "after60": {
+     "censored": 0,
+     "dealt": 0.0,
+     "gross": 0.0,
+     "hurt": 0,
+     "known": 0
+    },
+    "evaluable": 0,
+    "n": 0,
+    "one_tick_match": 0,
+    "read": 0,
+    "responded": 0
+   },
+   "layers": {
+    "Forecast": {
+     "calls": 0,
+     "microseconds": 0.0,
+     "per_call_median_frame_mean": null,
+     "ticks": 0
+    },
+    "Guard": {
+     "calls": 0,
+     "microseconds": 0.0,
+     "per_call_median_frame_mean": null,
+     "ticks": 0
+    },
+    "Impact": {
+     "calls": 0,
+     "microseconds": 0.0,
+     "per_call_median_frame_mean": null,
+     "ticks": 0
+    },
+    "Risk": {
+     "calls": 0,
+     "microseconds": 0.0,
+     "per_call_median_frame_mean": null,
+     "ticks": 0
+    },
+    "Transit": {
+     "calls": 0,
+     "microseconds": 0.0,
+     "per_call_median_frame_mean": null,
+     "ticks": 0
+    }
+   },
+   "ledger": "8ea40eabad836e9e6558e8f02004c678b95f9c1686476d67043801e41135582a",
+   "mode": "classical",
+   "policy_us": {
+    "median": 55.54999923706055,
+    "n": 13096,
+    "p95": 208.77499389648438,
+    "sum": 1366611.2972927094
+   },
+   "press_bit_mismatch": 0,
+   "press_match": 21999,
+   "press_samples": 21999,
+   "tape": "2401b991bbe6e088e3f435e4fb8cd4824347c77273ad296273fb1db618bc1b22",
+   "use": {
+    "accepted": 22,
+    "by_frame": 4,
+    "by_wall": 135
+   },
+   "version": 1,
+   "veto": {
+    "after12": {
+     "censored": 0,
+     "dealt": 0.0,
+     "gross": 0.0,
+     "hurt": 0,
+     "known": 0
+    },
+    "after60": {
+     "censored": 0,
+     "dealt": 0.0,
+     "gross": 0.0,
+     "hurt": 0,
+     "known": 0
+    },
+    "evaluable": 0,
+    "n": 0,
+    "one_tick_match": 0,
+    "read": 0,
+    "responded": 0
+   },
+   "wall_clock_s": 53.88286590576172
+  },
+  "name": "nnprobe2-s006-run",
+  "package": "7515308bcb940b3077cf51975ba6446f2f74d19e54d194c1a674035276bc1af1",
+  "reader": "aae3614a0d9b46eac1c6c75e49c1339cee05cb424cde0f38494c4c50adf09da3",
+  "section": "smoke"
+ },
+ {
+  "case": "s006",
+  "cell": "risk-out",
+  "enter": 7670,
+  "input_profile": "dce9afee46cfcdf10d61a39371cc3ffc601a408827661fb7230f6499d8b18e69",
+  "key": 0,
+  "metric": {
+   "active": 13096,
+   "attack": {
+    "after24": {
+     "censored": 0,
+     "dealt": 2397.0,
+     "gross": 36.0,
+     "hurt": 2,
+     "known": 102
+    },
+    "attack_or_skill": 51,
+    "attempted": 102,
+    "displaced": 0,
+    "emitted": 126,
+    "frames": 427,
+    "no_attack24": {
+     "censored": 0,
+     "dealt": 22.0,
+     "gross": 0.0,
+     "hurt": 0,
+     "known": 11
+    },
+    "no_attempt": 11,
+    "substituted_defense": 0,
+    "visible": 113,
+    "windows": 113
+   },
+   "casting": {
+    "cover": 1359,
+    "ready": 9458
+   },
+   "chain": {
+    "actual_veto": 0,
+    "committed_active": 7,
+    "decision_frames": 13096,
+    "direct_bid": 5,
+    "direct_committed": 5,
+    "first_hop_changes": 0,
+    "forecast_frames": 5630,
+    "geometry_move": 29,
+    "graph_comparisons": 83,
+    "guard_bid": 2,
+    "guard_committed": 2,
+    "guard_evaluated": 5108,
+    "guard_over_attack": 0,
+    "guard_over_movement": 0,
+    "opportunities_changed": 0,
+    "post_filter_changes": 0,
+    "prior_to_guard": 0,
+    "risk_frames": 5630,
+    "risk_opened_motion": 1,
+    "steering_changes": 18,
+    "timing_changes": 0,
+    "timing_evaluated": 52,
+    "would_veto": 0
+   },
+   "clock": {
+    "after12": {
+     "censored": 0,
+     "dealt": 0.0,
+     "gross": 0.0,
+     "hurt": 0,
+     "known": 0
+    },
+    "after60": {
+     "censored": 0,
+     "dealt": 0.0,
+     "gross": 0.0,
+     "hurt": 0,
+     "known": 0
+    },
+    "evaluable": 0,
+    "n": 0,
+    "one_tick_match": 0,
+    "read": 0,
+    "responded": 0
+   },
+   "combat": 7216,
+   "dash": {
+    "actual_no_harm": 13,
+    "actual_overlap": 13,
+    "after12": {
+     "censored": 0,
+     "dealt": 515.0,
+     "gross": 0.0,
+     "hurt": 0,
+     "known": 51
+    },
+    "after24": {
+     "censored": 0,
+     "dealt": 954.0,
+     "gross": 17.0,
+     "hurt": 2,
+     "known": 51
+    },
+    "ambiguous": 0,
+    "assessable": 51,
+    "confirmed_key": 51,
+    "covered": 13,
+    "eligible": 51,
+    "executed": 51,
+    "followed": 50,
+    "no_signal_hurt": 0,
+    "no_visible_need": 37,
+    "observed": 51,
+    "paid": 0,
+    "protected": 13,
+    "stamp_without_key": 9,
+    "unclassified": 0,
+    "unexecuted": 0
+   },
+   "direct": {
+    "after12": {
+     "censored": 0,
+     "dealt": 0.0,
+     "gross": 0.0,
+     "hurt": 0,
+     "known": 5
+    },
+    "after60": {
+     "censored": 0,
+     "dealt": 58.0,
+     "gross": 0.0,
+     "hurt": 0,
+     "known": 5
+    },
+    "evaluable": 5,
+    "n": 5,
+    "one_tick_match": 5,
+    "read": 5,
+    "responded": 4
+   },
+   "enabled": 30,
+   "engine_clock_diff": 0,
+   "first_intervention": 9330,
+   "first_network": 8756,
+   "forecast": {
+    "actionable": {
+     "brier_sum": 1.4238986300300582,
+     "n": 3687,
+     "nll_sum": 44.40632106466748,
+     "positive": 0,
+     "probability_sum": 43.644051043025684
+    },
+    "all": {
+     "brier_sum": 72.56789662092578,
+     "n": 5630,
+     "nll_sum": 302.6346918661782,
+     "positive": 83,
+     "probability_sum": 124.66171584680524
+    },
+    "boundary": {
+     "brier_sum": 46.69084872469003,
+     "n": 353,
+     "nll_sum": 155.68039773584547,
+     "positive": 54,
+     "probability_sum": 36.786901999264956
+    },
+    "n": 5630,
+    "uncertain": 0
+   },
+   "frames": 22000,
+   "guard": {
+    "after12": {
+     "censored": 0,
+     "dealt": 0.0,
+     "gross": 0.0,
+     "hurt": 0,
+     "known": 2
+    },
+    "after60": {
+     "censored": 0,
+     "dealt": 0.0,
+     "gross": 0.0,
+     "hurt": 0,
+     "known": 2
+    },
+    "evaluable": 1,
+    "n": 2,
+    "one_tick_match": 1,
+    "read": 1,
+    "responded": 1
+   },
+   "layers": {
+    "Forecast": {
+     "calls": 5902,
+     "microseconds": 148166.4,
+     "per_call_median_frame_mean": 23.700000762939453,
+     "ticks": 1481664
+    },
+    "Guard": {
+     "calls": 5108,
+     "microseconds": 59095.0,
+     "per_call_median_frame_mean": 9.800000190734863,
+     "ticks": 590950
+    },
+    "Impact": {
+     "calls": 52,
+     "microseconds": 1398.5,
+     "per_call_median_frame_mean": 16.150001525878906,
+     "ticks": 13985
+    },
+    "Risk": {
+     "calls": 0,
+     "microseconds": 0.0,
+     "per_call_median_frame_mean": null,
+     "ticks": 0
+    },
+    "Transit": {
+     "calls": 247,
+     "microseconds": 4551.2,
+     "per_call_median_frame_mean": 18.0,
+     "ticks": 45512
+    }
+   },
+   "ledger": "6ccd6655bb819a58850e5ae227918f43f2ccb1473e98b6cae0ba84a93a9bc57d",
+   "mode": "risk-out",
+   "policy_us": {
+    "median": 97.69999694824219,
+    "n": 13096,
+    "p95": 235.42498779296875,
+    "sum": 1722198.9981250763
+   },
+   "press_bit_mismatch": 0,
+   "press_match": 21999,
+   "press_samples": 21999,
+   "tape": "42ea3db0b5d43ac30fd0d8267ffcff4dc5f5289f724ab973a29f032d5ddcd6ed",
+   "use": {
+    "accepted": 22,
+    "by_frame": 4,
+    "by_wall": 216
+   },
+   "version": 1,
+   "veto": {
+    "after12": {
+     "censored": 0,
+     "dealt": 0.0,
+     "gross": 0.0,
+     "hurt": 0,
+     "known": 0
+    },
+    "after60": {
+     "censored": 0,
+     "dealt": 0.0,
+     "gross": 0.0,
+     "hurt": 0,
+     "known": 0
+    },
+    "evaluable": 0,
+    "n": 0,
+    "one_tick_match": 0,
+    "read": 0,
+    "responded": 0
+   },
+   "wall_clock_s": 50.9981803894043
+  },
+  "name": "nnprobe3-s006-run",
+  "package": "bfad0a5ac93bdc634e2d3a801f5805a717e08eec8ecb0d7351cab9976a5de6c1",
+  "reader": "aae3614a0d9b46eac1c6c75e49c1339cee05cb424cde0f38494c4c50adf09da3",
+  "section": "smoke"
+ },
+ {
+  "case": "s006",
+  "cell": "forecast-out",
+  "enter": 6784,
+  "input_profile": "dce9afee46cfcdf10d61a39371cc3ffc601a408827661fb7230f6499d8b18e69",
+  "key": 0,
+  "metric": {
+   "active": 14082,
+   "attack": {
+    "after24": {
+     "censored": 0,
+     "dealt": 2914.0,
+     "gross": 10.0,
+     "hurt": 2,
+     "known": 116
+    },
+    "attack_or_skill": 38,
+    "attempted": 116,
+    "displaced": 0,
+    "emitted": 149,
+    "frames": 518,
+    "no_attack24": {
+     "censored": 0,
+     "dealt": 176.0,
+     "gross": 18.0,
+     "hurt": 2,
+     "known": 16
+    },
+    "no_attempt": 16,
+    "substituted_defense": 0,
+    "visible": 132,
+    "windows": 132
+   },
+   "casting": {
+    "cover": 1242,
+    "ready": 10449
+   },
+   "chain": {
+    "actual_veto": 0,
+    "committed_active": 7,
+    "decision_frames": 14082,
+    "direct_bid": 6,
+    "direct_committed": 6,
+    "first_hop_changes": 0,
+    "forecast_frames": 0,
+    "geometry_move": 43,
+    "graph_comparisons": 92,
+    "guard_bid": 1,
+    "guard_committed": 1,
+    "guard_evaluated": 6154,
+    "guard_over_attack": 0,
+    "guard_over_movement": 0,
+    "opportunities_changed": 0,
+    "post_filter_changes": 0,
+    "prior_to_guard": 0,
+    "risk_frames": 6916,
+    "risk_opened_motion": 1,
+    "steering_changes": 22,
+    "timing_changes": 0,
+    "timing_evaluated": 56,
+    "would_veto": 0
+   },
+   "clock": {
+    "after12": {
+     "censored": 0,
+     "dealt": 0.0,
+     "gross": 0.0,
+     "hurt": 0,
+     "known": 0
+    },
+    "after60": {
+     "censored": 0,
+     "dealt": 0.0,
+     "gross": 0.0,
+     "hurt": 0,
+     "known": 0
+    },
+    "evaluable": 0,
+    "n": 0,
+    "one_tick_match": 0,
+    "read": 0,
+    "responded": 0
+   },
+   "combat": 8764,
+   "dash": {
+    "actual_no_harm": 21,
+    "actual_overlap": 21,
+    "after12": {
+     "censored": 0,
+     "dealt": 323.0,
+     "gross": 0.0,
+     "hurt": 0,
+     "known": 58
+    },
+    "after24": {
+     "censored": 0,
+     "dealt": 777.0,
+     "gross": 30.0,
+     "hurt": 3,
+     "known": 58
+    },
+    "ambiguous": 0,
+    "assessable": 58,
+    "confirmed_key": 58,
+    "covered": 28,
+    "eligible": 58,
+    "executed": 58,
+    "followed": 58,
+    "no_signal_hurt": 0,
+    "no_visible_need": 30,
+    "observed": 58,
+    "paid": 0,
+    "protected": 28,
+    "stamp_without_key": 11,
+    "unclassified": 0,
+    "unexecuted": 0
+   },
+   "direct": {
+    "after12": {
+     "censored": 0,
+     "dealt": 209.0,
+     "gross": 0.0,
+     "hurt": 0,
+     "known": 6
+    },
+    "after60": {
+     "censored": 0,
+     "dealt": 669.0,
+     "gross": 0.0,
+     "hurt": 0,
+     "known": 6
+    },
+    "evaluable": 6,
+    "n": 6,
+    "one_tick_match": 6,
+    "read": 6,
+    "responded": 5
+   },
+   "enabled": 29,
+   "engine_clock_diff": 0,
+   "first_intervention": 11395,
+   "first_network": 7576,
+   "forecast": {
+    "actionable": {
+     "brier_sum": 0.0,
+     "n": 0,
+     "nll_sum": 0.0,
+     "positive": 0,
+     "probability_sum": 0.0
+    },
+    "all": {
+     "brier_sum": 0.0,
+     "n": 0,
+     "nll_sum": 0.0,
+     "positive": 0,
+     "probability_sum": 0.0
+    },
+    "boundary": {
+     "brier_sum": 0.0,
+     "n": 0,
+     "nll_sum": 0.0,
+     "positive": 0,
+     "probability_sum": 0.0
+    },
+    "n": 0,
+    "uncertain": 0
+   },
+   "frames": 22000,
+   "guard": {
+    "after12": {
+     "censored": 0,
+     "dealt": 0.0,
+     "gross": 0.0,
+     "hurt": 0,
+     "known": 1
+    },
+    "after60": {
+     "censored": 0,
+     "dealt": 0.0,
+     "gross": 0.0,
+     "hurt": 0,
+     "known": 1
+    },
+    "evaluable": 1,
+    "n": 1,
+    "one_tick_match": 1,
+    "read": 1,
+    "responded": 1
+   },
+   "layers": {
+    "Forecast": {
+     "calls": 0,
+     "microseconds": 0.0,
+     "per_call_median_frame_mean": null,
+     "ticks": 0
+    },
+    "Guard": {
+     "calls": 6154,
+     "microseconds": 74919.1,
+     "per_call_median_frame_mean": 10.100000381469727,
+     "ticks": 749191
+    },
+    "Impact": {
+     "calls": 56,
+     "microseconds": 1899.4,
+     "per_call_median_frame_mean": 18.350000381469727,
+     "ticks": 18994
+    },
+    "Risk": {
+     "calls": 7170,
+     "microseconds": 74376.7,
+     "per_call_median_frame_mean": 9.699999809265137,
+     "ticks": 743767
+    },
+    "Transit": {
+     "calls": 249,
+     "microseconds": 4729.6,
+     "per_call_median_frame_mean": 17.475000381469727,
+     "ticks": 47296
+    }
+   },
+   "ledger": "96aff2f50f046f9c68c91a55a841d4e81d2dc0a04b9dcd60df396d8bfac0a681",
+   "mode": "forecast-out",
+   "policy_us": {
+    "median": 99.80000305175781,
+    "n": 14082,
+    "p95": 228.6750030517578,
+    "sum": 1916823.600855112
+   },
+   "press_bit_mismatch": 0,
+   "press_match": 21999,
+   "press_samples": 21999,
+   "tape": "a18aa6eee3149ea1f015a7e79a9055215087238a18cb1ad14b2104924de9d763",
+   "use": {
+    "accepted": 22,
+    "by_frame": 4,
+    "by_wall": 111
+   },
+   "version": 1,
+   "veto": {
+    "after12": {
+     "censored": 0,
+     "dealt": 0.0,
+     "gross": 0.0,
+     "hurt": 0,
+     "known": 0
+    },
+    "after60": {
+     "censored": 0,
+     "dealt": 0.0,
+     "gross": 0.0,
+     "hurt": 0,
+     "known": 0
+    },
+    "evaluable": 0,
+    "n": 0,
+    "one_tick_match": 0,
+    "read": 0,
+    "responded": 0
+   },
+   "wall_clock_s": 58.01125717163086
+  },
+  "name": "nnprobe4-s006-run",
+  "package": "5885e8b768f99a928f5996eaf06aa9b3a7e63040481200213797cb87dc4bfa29",
+  "reader": "aae3614a0d9b46eac1c6c75e49c1339cee05cb424cde0f38494c4c50adf09da3",
+  "section": "smoke"
+ },
+ {
+  "case": "s006",
+  "cell": "guard-out",
+  "enter": 7385,
+  "input_profile": "dce9afee46cfcdf10d61a39371cc3ffc601a408827661fb7230f6499d8b18e69",
+  "key": 0,
+  "metric": {
+   "active": 13114,
+   "attack": {
+    "after24": {
+     "censored": 0,
+     "dealt": 3080.0,
+     "gross": 19.0,
+     "hurt": 1,
+     "known": 106
+    },
+    "attack_or_skill": 47,
+    "attempted": 106,
+    "displaced": 0,
+    "emitted": 137,
+    "frames": 533,
+    "no_attack24": {
+     "censored": 0,
+     "dealt": 212.0,
+     "gross": 0.0,
+     "hurt": 0,
+     "known": 17
+    },
+    "no_attempt": 17,
+    "substituted_defense": 0,
+    "visible": 123,
+    "windows": 123
+   },
+   "casting": {
+    "cover": 1012,
+    "ready": 9887
+   },
+   "chain": {
+    "actual_veto": 0,
+    "committed_active": 6,
+    "decision_frames": 13114,
+    "direct_bid": 4,
+    "direct_committed": 4,
+    "first_hop_changes": 0,
+    "forecast_frames": 6100,
+    "geometry_move": 28,
+    "graph_comparisons": 101,
+    "guard_bid": 0,
+    "guard_committed": 0,
+    "guard_evaluated": 0,
+    "guard_over_attack": 0,
+    "guard_over_movement": 0,
+    "opportunities_changed": 0,
+    "post_filter_changes": 0,
+    "prior_to_guard": 0,
+    "risk_frames": 6100,
+    "risk_opened_motion": 0,
+    "steering_changes": 18,
+    "timing_changes": 2,
+    "timing_evaluated": 54,
+    "would_veto": 0
+   },
+   "clock": {
+    "after12": {
+     "censored": 0,
+     "dealt": 0.0,
+     "gross": 0.0,
+     "hurt": 0,
+     "known": 2
+    },
+    "after60": {
+     "censored": 0,
+     "dealt": 120.0,
+     "gross": 14.0,
+     "hurt": 2,
+     "known": 2
+    },
+    "evaluable": 0,
+    "n": 2,
+    "one_tick_match": 0,
+    "read": 0,
+    "responded": 0
+   },
+   "combat": 7414,
+   "dash": {
+    "actual_no_harm": 14,
+    "actual_overlap": 14,
+    "after12": {
+     "censored": 0,
+     "dealt": 88.0,
+     "gross": 0.0,
+     "hurt": 0,
+     "known": 52
+    },
+    "after24": {
+     "censored": 0,
+     "dealt": 878.0,
+     "gross": 20.0,
+     "hurt": 3,
+     "known": 52
+    },
+    "ambiguous": 0,
+    "assessable": 52,
+    "confirmed_key": 52,
+    "covered": 16,
+    "eligible": 52,
+    "executed": 52,
+    "followed": 52,
+    "no_signal_hurt": 0,
+    "no_visible_need": 36,
+    "observed": 52,
+    "paid": 0,
+    "protected": 16,
+    "stamp_without_key": 9,
+    "unclassified": 0,
+    "unexecuted": 0
+   },
+   "direct": {
+    "after12": {
+     "censored": 0,
+     "dealt": 0.0,
+     "gross": 0.0,
+     "hurt": 0,
+     "known": 4
+    },
+    "after60": {
+     "censored": 0,
+     "dealt": 219.0,
+     "gross": 0.0,
+     "hurt": 0,
+     "known": 4
+    },
+    "evaluable": 4,
+    "n": 4,
+    "one_tick_match": 4,
+    "read": 4,
+    "responded": 4
+   },
+   "enabled": 27,
+   "engine_clock_diff": 0,
+   "first_intervention": 13200,
+   "first_network": 8360,
+   "forecast": {
+    "actionable": {
+     "brier_sum": 2.328586662255108,
+     "n": 4119,
+     "nll_sum": 44.95148994436117,
+     "positive": 3,
+     "probability_sum": 42.654779029864585
+    },
+    "all": {
+     "brier_sum": 34.59160258944019,
+     "n": 6091,
+     "nll_sum": 198.68028244003253,
+     "positive": 37,
+     "probability_sum": 113.0479878266051
+    },
+    "boundary": {
+     "brier_sum": 15.544423082606462,
+     "n": 308,
+     "nll_sum": 67.20510554610482,
+     "positive": 15,
+     "probability_sum": 30.561566226184368
+    },
+    "n": 6100,
+    "uncertain": 9
+   },
+   "frames": 22000,
+   "guard": {
+    "after12": {
+     "censored": 0,
+     "dealt": 0.0,
+     "gross": 0.0,
+     "hurt": 0,
+     "known": 0
+    },
+    "after60": {
+     "censored": 0,
+     "dealt": 0.0,
+     "gross": 0.0,
+     "hurt": 0,
+     "known": 0
+    },
+    "evaluable": 0,
+    "n": 0,
+    "one_tick_match": 0,
+    "read": 0,
+    "responded": 0
+   },
+   "layers": {
+    "Forecast": {
+     "calls": 6396,
+     "microseconds": 169932.5,
+     "per_call_median_frame_mean": 24.5,
+     "ticks": 1699325
+    },
+    "Guard": {
+     "calls": 0,
+     "microseconds": 0.0,
+     "per_call_median_frame_mean": null,
+     "ticks": 0
+    },
+    "Impact": {
+     "calls": 54,
+     "microseconds": 1600.7,
+     "per_call_median_frame_mean": 16.799999237060547,
+     "ticks": 16007
+    },
+    "Risk": {
+     "calls": 6396,
+     "microseconds": 65759.4,
+     "per_call_median_frame_mean": 9.699999809265137,
+     "ticks": 657594
+    },
+    "Transit": {
+     "calls": 245,
+     "microseconds": 4437.1,
+     "per_call_median_frame_mean": 16.599998474121094,
+     "ticks": 44371
+    }
+   },
+   "ledger": "60772e3f559596cfe0408accb124db47777eaad66922be4566413e599ea1c0f5",
+   "mode": "guard-out",
+   "policy_us": {
+    "median": 106.0,
+    "n": 13114,
+    "p95": 219.43499755859375,
+    "sum": 1836964.8958230019
+   },
+   "press_bit_mismatch": 0,
+   "press_match": 21999,
+   "press_samples": 21999,
+   "tape": "dde3517c66ab29daf39f1c0539d38cc7aed98c94e2dc81efd0a1673162f25c64",
+   "use": {
+    "accepted": 22,
+    "by_frame": 4,
+    "by_wall": 184
+   },
+   "version": 1,
+   "veto": {
+    "after12": {
+     "censored": 0,
+     "dealt": 0.0,
+     "gross": 0.0,
+     "hurt": 0,
+     "known": 0
+    },
+    "after60": {
+     "censored": 0,
+     "dealt": 0.0,
+     "gross": 0.0,
+     "hurt": 0,
+     "known": 0
+    },
+    "evaluable": 0,
+    "n": 0,
+    "one_tick_match": 0,
+    "read": 0,
+    "responded": 0
+   },
+   "wall_clock_s": 54.149593353271484
+  },
+  "name": "nnprobe5-s006-run",
+  "package": "c827f6ec9ff9f1cee5b6fa8483b5577fd546386b7e7d25c8f1cdc9b66d25cffa",
+  "reader": "aae3614a0d9b46eac1c6c75e49c1339cee05cb424cde0f38494c4c50adf09da3",
+  "section": "smoke"
+ },
+ {
+  "case": "s006",
+  "cell": "impact-out",
+  "enter": 7402,
+  "input_profile": "dce9afee46cfcdf10d61a39371cc3ffc601a408827661fb7230f6499d8b18e69",
+  "key": 0,
+  "metric": {
+   "active": 12914,
+   "attack": {
+    "after24": {
+     "censored": 0,
+     "dealt": 2602.0,
+     "gross": 19.0,
+     "hurt": 2,
+     "known": 78
+    },
+    "attack_or_skill": 36,
+    "attempted": 78,
+    "displaced": 0,
+    "emitted": 92,
+    "frames": 228,
+    "no_attack24": {
+     "censored": 0,
+     "dealt": 29.0,
+     "gross": 9.0,
+     "hurt": 1,
+     "known": 10
+    },
+    "no_attempt": 10,
+    "substituted_defense": 0,
+    "visible": 88,
+    "windows": 88
+   },
+   "casting": {
+    "cover": 1094,
+    "ready": 9889
+   },
+   "chain": {
+    "actual_veto": 0,
+    "committed_active": 10,
+    "decision_frames": 12914,
+    "direct_bid": 10,
+    "direct_committed": 10,
+    "first_hop_changes": 0,
+    "forecast_frames": 5778,
+    "geometry_move": 27,
+    "graph_comparisons": 81,
+    "guard_bid": 0,
+    "guard_committed": 0,
+    "guard_evaluated": 5696,
+    "guard_over_attack": 0,
+    "guard_over_movement": 0,
+    "opportunities_changed": 1,
+    "post_filter_changes": 0,
+    "prior_to_guard": 0,
+    "risk_frames": 5778,
+    "risk_opened_motion": 1,
+    "steering_changes": 11,
+    "timing_changes": 0,
+    "timing_evaluated": 0,
+    "would_veto": 0
+   },
+   "clock": {
+    "after12": {
+     "censored": 0,
+     "dealt": 0.0,
+     "gross": 0.0,
+     "hurt": 0,
+     "known": 0
+    },
+    "after60": {
+     "censored": 0,
+     "dealt": 0.0,
+     "gross": 0.0,
+     "hurt": 0,
+     "known": 0
+    },
+    "evaluable": 0,
+    "n": 0,
+    "one_tick_match": 0,
+    "read": 0,
+    "responded": 0
+   },
+   "combat": 7392,
+   "dash": {
+    "actual_no_harm": 16,
+    "actual_overlap": 16,
+    "after12": {
+     "censored": 1,
+     "dealt": 114.0,
+     "gross": 0.0,
+     "hurt": 0,
+     "known": 52
+    },
+    "after24": {
+     "censored": 1,
+     "dealt": 384.0,
+     "gross": 14.0,
+     "hurt": 2,
+     "known": 52
+    },
+    "ambiguous": 0,
+    "assessable": 53,
+    "confirmed_key": 53,
+    "covered": 14,
+    "eligible": 53,
+    "executed": 53,
+    "followed": 52,
+    "no_signal_hurt": 0,
+    "no_visible_need": 38,
+    "observed": 53,
+    "paid": 0,
+    "protected": 14,
+    "stamp_without_key": 5,
+    "unclassified": 0,
+    "unexecuted": 0
+   },
+   "direct": {
+    "after12": {
+     "censored": 0,
+     "dealt": 11.0,
+     "gross": 0.0,
+     "hurt": 0,
+     "known": 10
+    },
+    "after60": {
+     "censored": 0,
+     "dealt": 584.0,
+     "gross": 18.0,
+     "hurt": 1,
+     "known": 10
+    },
+    "evaluable": 10,
+    "n": 10,
+    "one_tick_match": 10,
+    "read": 10,
+    "responded": 10
+   },
+   "enabled": 23,
+   "engine_clock_diff": 0,
+   "first_intervention": 8891,
+   "first_network": 8403,
+   "forecast": {
+    "actionable": {
+     "brier_sum": 10.815100157959424,
+     "n": 4109,
+     "nll_sum": 86.6159270162936,
+     "positive": 9,
+     "probability_sum": 49.94453106293804
+    },
+    "all": {
+     "brier_sum": 44.99195972038419,
+     "n": 5778,
+     "nll_sum": 239.3084352154816,
+     "positive": 50,
+     "probability_sum": 114.59489495356684
+    },
+    "boundary": {
+     "brier_sum": 14.261725058193479,
+     "n": 360,
+     "nll_sum": 66.24470086845267,
+     "positive": 13,
+     "probability_sum": 37.72676782682538
+    },
+    "n": 5778,
+    "uncertain": 0
+   },
+   "frames": 22000,
+   "guard": {
+    "after12": {
+     "censored": 0,
+     "dealt": 0.0,
+     "gross": 0.0,
+     "hurt": 0,
+     "known": 0
+    },
+    "after60": {
+     "censored": 0,
+     "dealt": 0.0,
+     "gross": 0.0,
+     "hurt": 0,
+     "known": 0
+    },
+    "evaluable": 0,
+    "n": 0,
+    "one_tick_match": 0,
+    "read": 0,
+    "responded": 0
+   },
+   "layers": {
+    "Forecast": {
+     "calls": 6118,
+     "microseconds": 178862.2,
+     "per_call_median_frame_mean": 27.5,
+     "ticks": 1788622
+    },
+    "Guard": {
+     "calls": 5696,
+     "microseconds": 69703.6,
+     "per_call_median_frame_mean": 10.100000381469727,
+     "ticks": 697036
+    },
+    "Impact": {
+     "calls": 0,
+     "microseconds": 0.0,
+     "per_call_median_frame_mean": null,
+     "ticks": 0
+    },
+    "Risk": {
+     "calls": 6150,
+     "microseconds": 62898.5,
+     "per_call_median_frame_mean": 9.699999809265137,
+     "ticks": 628985
+    },
+    "Transit": {
+     "calls": 244,
+     "microseconds": 4841.3,
+     "per_call_median_frame_mean": 16.273075103759766,
+     "ticks": 48413
+    }
+   },
+   "ledger": "bead8bc45625864c481737f1ebf035f7ca831f77028341c69e3236c48fb8b313",
+   "mode": "impact-out",
+   "policy_us": {
+    "median": 109.9000015258789,
+    "n": 12914,
+    "p95": 240.5699920654297,
+    "sum": 1884318.795422554
+   },
+   "press_bit_mismatch": 0,
+   "press_match": 21999,
+   "press_samples": 21999,
+   "tape": "5cc29ffb7aa6b49c0af949325fb674c1ad623646eb019e3dc9eb3eb35c46a285",
+   "use": {
+    "accepted": 22,
+    "by_frame": 4,
+    "by_wall": 196
+   },
+   "version": 1,
+   "veto": {
+    "after12": {
+     "censored": 0,
+     "dealt": 0.0,
+     "gross": 0.0,
+     "hurt": 0,
+     "known": 0
+    },
+    "after60": {
+     "censored": 0,
+     "dealt": 0.0,
+     "gross": 0.0,
+     "hurt": 0,
+     "known": 0
+    },
+    "evaluable": 0,
+    "n": 0,
+    "one_tick_match": 0,
+    "read": 0,
+    "responded": 0
+   },
+   "wall_clock_s": 53.24271011352539
+  },
+  "name": "nnprobe6-s006-run",
+  "package": "c7c0cc218566744576860d6e57760c8042c294c2706147758cc3a4dd04e842e1",
+  "reader": "aae3614a0d9b46eac1c6c75e49c1339cee05cb424cde0f38494c4c50adf09da3",
+  "section": "smoke"
+ },
+ {
+  "case": "s006",
+  "cell": "transit-out",
+  "enter": 7403,
+  "input_profile": "dce9afee46cfcdf10d61a39371cc3ffc601a408827661fb7230f6499d8b18e69",
+  "key": 0,
+  "metric": {
+   "active": 12804,
+   "attack": {
+    "after24": {
+     "censored": 0,
+     "dealt": 2339.0,
+     "gross": 0.0,
+     "hurt": 0,
+     "known": 73
+    },
+    "attack_or_skill": 27,
+    "attempted": 73,
+    "displaced": 0,
+    "emitted": 87,
+    "frames": 300,
+    "no_attack24": {
+     "censored": 0,
+     "dealt": 160.0,
+     "gross": 0.0,
+     "hurt": 0,
+     "known": 14
+    },
+    "no_attempt": 14,
+    "substituted_defense": 0,
+    "visible": 87,
+    "windows": 87
+   },
+   "casting": {
+    "cover": 1269,
+    "ready": 9594
+   },
+   "chain": {
+    "actual_veto": 0,
+    "committed_active": 10,
+    "decision_frames": 12804,
+    "direct_bid": 3,
+    "direct_committed": 3,
+    "first_hop_changes": 0,
+    "forecast_frames": 5389,
+    "geometry_move": 26,
+    "graph_comparisons": 0,
+    "guard_bid": 6,
+    "guard_committed": 6,
+    "guard_evaluated": 4976,
+    "guard_over_attack": 2,
+    "guard_over_movement": 2,
+    "opportunities_changed": 2,
+    "post_filter_changes": 0,
+    "prior_to_guard": 1,
+    "risk_frames": 5389,
+    "risk_opened_motion": 3,
+    "steering_changes": 23,
+    "timing_changes": 3,
+    "timing_evaluated": 59,
+    "would_veto": 0
+   },
+   "clock": {
+    "after12": {
+     "censored": 0,
+     "dealt": 39.0,
+     "gross": 0.0,
+     "hurt": 0,
+     "known": 3
+    },
+    "after60": {
+     "censored": 0,
+     "dealt": 230.0,
+     "gross": 5.0,
+     "hurt": 1,
+     "known": 3
+    },
+    "evaluable": 0,
+    "n": 3,
+    "one_tick_match": 0,
+    "read": 0,
+    "responded": 0
+   },
+   "combat": 6977,
+   "dash": {
+    "actual_no_harm": 16,
+    "actual_overlap": 16,
+    "after12": {
+     "censored": 0,
+     "dealt": 499.0,
+     "gross": 0.0,
+     "hurt": 0,
+     "known": 54
+    },
+    "after24": {
+     "censored": 0,
+     "dealt": 1511.0,
+     "gross": 31.0,
+     "hurt": 3,
+     "known": 54
+    },
+    "ambiguous": 0,
+    "assessable": 54,
+    "confirmed_key": 54,
+    "covered": 17,
+    "eligible": 54,
+    "executed": 54,
+    "followed": 54,
+    "no_signal_hurt": 0,
+    "no_visible_need": 37,
+    "observed": 54,
+    "paid": 0,
+    "protected": 17,
+    "stamp_without_key": 11,
+    "unclassified": 0,
+    "unexecuted": 0
+   },
+   "direct": {
+    "after12": {
+     "censored": 0,
+     "dealt": 0.0,
+     "gross": 0.0,
+     "hurt": 0,
+     "known": 3
+    },
+    "after60": {
+     "censored": 0,
+     "dealt": 96.0,
+     "gross": 0.0,
+     "hurt": 0,
+     "known": 3
+    },
+    "evaluable": 3,
+    "n": 3,
+    "one_tick_match": 3,
+    "read": 3,
+    "responded": 3
+   },
+   "enabled": 15,
+   "engine_clock_diff": 0,
+   "first_intervention": 12322,
+   "first_network": 8443,
+   "forecast": {
+    "actionable": {
+     "brier_sum": 14.555442371559073,
+     "n": 3644,
+     "nll_sum": 122.57999410049214,
+     "positive": 14,
+     "probability_sum": 36.17010055248011
+    },
+    "all": {
+     "brier_sum": 49.00223812899927,
+     "n": 5380,
+     "nll_sum": 266.7230233324031,
+     "positive": 48,
+     "probability_sum": 94.94519302125173
+    },
+    "boundary": {
+     "brier_sum": 18.47820241109529,
+     "n": 256,
+     "nll_sum": 71.62233330185069,
+     "positive": 19,
+     "probability_sum": 26.356297954916954
+    },
+    "n": 5389,
+    "uncertain": 9
+   },
+   "frames": 22000,
+   "guard": {
+    "after12": {
+     "censored": 0,
+     "dealt": 26.0,
+     "gross": 0.0,
+     "hurt": 0,
+     "known": 6
+    },
+    "after60": {
+     "censored": 0,
+     "dealt": 535.0,
+     "gross": 10.0,
+     "hurt": 2,
+     "known": 6
+    },
+    "evaluable": 2,
+    "n": 6,
+    "one_tick_match": 2,
+    "read": 2,
+    "responded": 2
+   },
+   "layers": {
+    "Forecast": {
+     "calls": 5633,
+     "microseconds": 148052.0,
+     "per_call_median_frame_mean": 24.600000381469727,
+     "ticks": 1480520
+    },
+    "Guard": {
+     "calls": 4976,
+     "microseconds": 52196.7,
+     "per_call_median_frame_mean": 9.0,
+     "ticks": 521967
+    },
+    "Impact": {
+     "calls": 59,
+     "microseconds": 1624.1,
+     "per_call_median_frame_mean": 17.200000762939453,
+     "ticks": 16241
+    },
+    "Risk": {
+     "calls": 5657,
+     "microseconds": 56552.8,
+     "per_call_median_frame_mean": 9.399999618530273,
+     "ticks": 565528
+    },
+    "Transit": {
+     "calls": 0,
+     "microseconds": 0.0,
+     "per_call_median_frame_mean": null,
+     "ticks": 0
+    }
+   },
+   "ledger": "945a3ce8f3a2998951c5ec5fc3edc5c08ec7a1906b46187d731e1c0218429369",
+   "mode": "transit-out",
+   "policy_us": {
+    "median": 105.0999984741211,
+    "n": 12804,
+    "p95": 246.48500061035156,
+    "sum": 1862827.6977491379
+   },
+   "press_bit_mismatch": 0,
+   "press_match": 21999,
+   "press_samples": 21999,
+   "tape": "3f16cb9f409427d68e491a2f0bff152a715d730c6b42c8e9b3eb5ab138e64ea9",
+   "use": {
+    "accepted": 22,
+    "by_frame": 4,
+    "by_wall": 174
+   },
+   "version": 1,
+   "veto": {
+    "after12": {
+     "censored": 0,
+     "dealt": 0.0,
+     "gross": 0.0,
+     "hurt": 0,
+     "known": 0
+    },
+    "after60": {
+     "censored": 0,
+     "dealt": 0.0,
+     "gross": 0.0,
+     "hurt": 0,
+     "known": 0
+    },
+    "evaluable": 0,
+    "n": 0,
+    "one_tick_match": 0,
+    "read": 0,
+    "responded": 0
+   },
+   "wall_clock_s": 49.37530517578125
+  },
+  "name": "nnprobe7-s006-run",
+  "package": "9a8f9e8957958590cf35c07f216400f9f28dd6cd0d66c6f05eedacd27c24d11b",
+  "reader": "aae3614a0d9b46eac1c6c75e49c1339cee05cb424cde0f38494c4c50adf09da3",
+  "section": "smoke"
+ },
+ {
+  "case": "s006",
+  "cell": "gate",
+  "enter": 6845,
+  "input_profile": "dce9afee46cfcdf10d61a39371cc3ffc601a408827661fb7230f6499d8b18e69",
+  "key": 0,
+  "metric": {
+   "active": 13441,
+   "attack": {
+    "after24": {
+     "censored": 0,
+     "dealt": 1972.0,
+     "gross": 6.0,
+     "hurt": 1,
+     "known": 83
+    },
+    "attack_or_skill": 43,
+    "attempted": 83,
+    "displaced": 1,
+    "emitted": 121,
+    "frames": 428,
+    "no_attack24": {
+     "censored": 0,
+     "dealt": 239.0,
+     "gross": 0.0,
+     "hurt": 0,
+     "known": 15
+    },
+    "no_attempt": 15,
+    "substituted_defense": 0,
+    "visible": 98,
+    "windows": 98
+   },
+   "casting": {
+    "cover": 1251,
+    "ready": 9921
+   },
+   "chain": {
+    "actual_veto": 0,
+    "committed_active": 6,
+    "decision_frames": 13441,
+    "direct_bid": 4,
+    "direct_committed": 4,
+    "first_hop_changes": 0,
+    "forecast_frames": 6076,
+    "geometry_move": 26,
+    "graph_comparisons": 96,
+    "guard_bid": 2,
+    "guard_committed": 2,
+    "guard_evaluated": 5665,
+    "guard_over_attack": 1,
+    "guard_over_movement": 1,
+    "opportunities_changed": 1,
+    "post_filter_changes": 0,
+    "prior_to_guard": 0,
+    "risk_frames": 6076,
+    "risk_opened_motion": 1,
+    "steering_changes": 27,
+    "timing_changes": 0,
+    "timing_evaluated": 65,
+    "would_veto": 0
+   },
+   "clock": {
+    "after12": {
+     "censored": 0,
+     "dealt": 0.0,
+     "gross": 0.0,
+     "hurt": 0,
+     "known": 0
+    },
+    "after60": {
+     "censored": 0,
+     "dealt": 0.0,
+     "gross": 0.0,
+     "hurt": 0,
+     "known": 0
+    },
+    "evaluable": 0,
+    "n": 0,
+    "one_tick_match": 0,
+    "read": 0,
+    "responded": 0
+   },
+   "combat": 7509,
+   "dash": {
+    "actual_no_harm": 19,
+    "actual_overlap": 19,
+    "after12": {
+     "censored": 0,
+     "dealt": 244.0,
+     "gross": 0.0,
+     "hurt": 0,
+     "known": 65
+    },
+    "after24": {
+     "censored": 0,
+     "dealt": 1024.0,
+     "gross": 19.0,
+     "hurt": 2,
+     "known": 65
+    },
+    "ambiguous": 0,
+    "assessable": 65,
+    "confirmed_key": 65,
+    "covered": 26,
+    "eligible": 65,
+    "executed": 65,
+    "followed": 65,
+    "no_signal_hurt": 0,
+    "no_visible_need": 39,
+    "observed": 65,
+    "paid": 0,
+    "protected": 26,
+    "stamp_without_key": 14,
+    "unclassified": 0,
+    "unexecuted": 0
+   },
+   "direct": {
+    "after12": {
+     "censored": 0,
+     "dealt": 0.0,
+     "gross": 0.0,
+     "hurt": 0,
+     "known": 4
+    },
+    "after60": {
+     "censored": 0,
+     "dealt": 68.0,
+     "gross": 0.0,
+     "hurt": 0,
+     "known": 4
+    },
+    "evaluable": 4,
+    "n": 4,
+    "one_tick_match": 4,
+    "read": 4,
+    "responded": 4
+   },
+   "enabled": 31,
+   "engine_clock_diff": 0,
+   "first_intervention": 8543,
+   "first_network": 7681,
+   "forecast": {
+    "actionable": {
+     "brier_sum": 1.605346962469819,
+     "n": 3988,
+     "nll_sum": 46.44730779473936,
+     "positive": 0,
+     "probability_sum": 45.57966530487465
+    },
+    "all": {
+     "brier_sum": 37.13841856690062,
+     "n": 6076,
+     "nll_sum": 197.61582380419816,
+     "positive": 41,
+     "probability_sum": 115.98607040088973
+    },
+    "boundary": {
+     "brier_sum": 15.83290621465332,
+     "n": 310,
+     "nll_sum": 65.09632802965072,
+     "positive": 17,
+     "probability_sum": 34.61992380395532
+    },
+    "n": 6076,
+    "uncertain": 0
+   },
+   "frames": 22000,
+   "guard": {
+    "after12": {
+     "censored": 0,
+     "dealt": 0.0,
+     "gross": 0.0,
+     "hurt": 0,
+     "known": 2
+    },
+    "after60": {
+     "censored": 0,
+     "dealt": 20.0,
+     "gross": 0.0,
+     "hurt": 0,
+     "known": 2
+    },
+    "evaluable": 0,
+    "n": 2,
+    "one_tick_match": 0,
+    "read": 0,
+    "responded": 0
+   },
+   "layers": {
+    "Forecast": {
+     "calls": 6414,
+     "microseconds": 179845.9,
+     "per_call_median_frame_mean": 25.600000381469727,
+     "ticks": 1798459
+    },
+    "Guard": {
+     "calls": 5665,
+     "microseconds": 81124.7,
+     "per_call_median_frame_mean": 11.199999809265137,
+     "ticks": 811247
+    },
+    "Impact": {
+     "calls": 65,
+     "microseconds": 1957.5,
+     "per_call_median_frame_mean": 18.299999237060547,
+     "ticks": 19575
+    },
+    "Risk": {
+     "calls": 6422,
+     "microseconds": 70445.7,
+     "per_call_median_frame_mean": 10.199999809265137,
+     "ticks": 704457
+    },
+    "Transit": {
+     "calls": 242,
+     "microseconds": 5083.5,
+     "per_call_median_frame_mean": 21.299999237060547,
+     "ticks": 50835
+    }
+   },
+   "ledger": "b1f7a6643ea05f75ae88f83f80c4d8a7828308bc0d8f3f1d29eb49698dd69c24",
+   "mode": "gate",
+   "policy_us": {
+    "median": 112.0,
+    "n": 13441,
+    "p95": 245.5,
+    "sum": 2035308.4006471634
+   },
+   "press_bit_mismatch": 0,
+   "press_match": 21999,
+   "press_samples": 21999,
+   "tape": "8d2e61373debd39bc56fca587e9937ac8329e9c9722f1dae36efe065e16e9a6c",
+   "use": {
+    "accepted": 22,
+    "by_frame": 4,
+    "by_wall": 165
+   },
+   "version": 1,
+   "veto": {
+    "after12": {
+     "censored": 0,
+     "dealt": 0.0,
+     "gross": 0.0,
+     "hurt": 0,
+     "known": 0
+    },
+    "after60": {
+     "censored": 0,
+     "dealt": 0.0,
+     "gross": 0.0,
+     "hurt": 0,
+     "known": 0
+    },
+    "evaluable": 0,
+    "n": 0,
+    "one_tick_match": 0,
+    "read": 0,
+    "responded": 0
+   },
+   "wall_clock_s": 59.360755920410156
+  },
+  "name": "nnprobe8-s006-run",
+  "package": "c6cd803927155b18228daeff33513e6ab687c101ca58e3795c3e413cad8b45e8",
+  "reader": "aae3614a0d9b46eac1c6c75e49c1339cee05cb424cde0f38494c4c50adf09da3",
+  "section": "smoke"
+ }
+]

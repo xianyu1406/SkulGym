@@ -1,0 +1,22 @@
+{
+ "analysis": "a5ef5118a536dfa14af6ae1463efaa3fef5b33cdbe53e47c26cc115b02baf4e7",
+ "complete": true,
+ "differences_before_inference": 8,
+ "frames": 198000,
+ "n": 9,
+ "press_samples": 197991,
+ "raw": {
+  "nnprobe0-s006-run": "d9e3365303ae4219ac1ba08dc45417087ff5e0889b459aa8201c311ec8179259",
+  "nnprobe1-s006-run": "2c423ae50c30551d05676789a9316ad57ba9ea4bea60e0a164e6d452d1fa6bed",
+  "nnprobe2-s006-run": "7515308bcb940b3077cf51975ba6446f2f74d19e54d194c1a674035276bc1af1",
+  "nnprobe3-s006-run": "bfad0a5ac93bdc634e2d3a801f5805a717e08eec8ecb0d7351cab9976a5de6c1",
+  "nnprobe4-s006-run": "5885e8b768f99a928f5996eaf06aa9b3a7e63040481200213797cb87dc4bfa29",
+  "nnprobe5-s006-run": "c827f6ec9ff9f1cee5b6fa8483b5577fd546386b7e7d25c8f1cdc9b66d25cffa",
+  "nnprobe6-s006-run": "c7c0cc218566744576860d6e57760c8042c294c2706147758cc3a4dd04e842e1",
+  "nnprobe7-s006-run": "9a8f9e8957958590cf35c07f216400f9f28dd6cd0d66c6f05eedacd27c24d11b",
+  "nnprobe8-s006-run": "c6cd803927155b18228daeff33513e6ab687c101ca58e3795c3e413cad8b45e8"
+ },
+ "reader": "aae3614a0d9b46eac1c6c75e49c1339cee05cb424cde0f38494c4c50adf09da3",
+ "source": "375448d03a9c7bc1c54c6951d1c7e7f31a9720cd81ca0ae5c21fb73357a62b04",
+ "verified_input": 197991
+}

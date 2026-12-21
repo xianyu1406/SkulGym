@@ -1,0 +1,20 @@
+{
+ "started": "2026-12-21T08:11:19.653230+00:00",
+ "split": "20ae2f872fb074ea58c5387d39df85123a7827503327be45e1df143b4853073d",
+ "validation": "f586fea873b9ce273bec65cfdd171c8cfe754b94031792f11024814902e120a3",
+ "engineering": "79fcf9b3c5d230a350d5fcfeb98520f3bfba4537aae859f39c9adc9a5cb9c8e9",
+ "motivation": "A single technical gate check saw six optional neural proposals and no change, so do not assume sufficient experimental dose. The condition is part of validation only.",
+ "scope": "Tune one scalar using only benefit and opportunity of discretionary neural proposals from 24 validation prefixes. Do not use the game outcome, validation seed identity, later damage, future commands or deployment-test information.",
+ "grid": [
+  1.0,
+  1.5,
+  2.0,
+  3.0,
+  4.0,
+  5.0
+ ],
+ "target": 0.15,
+ "choice": "On each validation seed with proposals, compute fraction for which estimated prevented harm is less than multiplier times the opportunity cost. Equal-weight seeds. Select the largest scale not exceeding the fixed 15 percent budget. If the original 1.0 scale already exceeds it, keep 1.0 and report the exception. Fewer than 12 seeds with opportunities also retains 1.0. Existing urgent geometry and critical-HP protections always take priority.",
+ "constraints": "One binary and one scalar for all conditions; only gate and joint can use it to veto. No effort to force a particular number of vetoes on deployment tests. If propagation is negligible, report that limitation. The price is a hypothesis, not causal willingness-to-pay.",
+ "control": "Observe kept vs suppressed proposals under a shadow gate in each arm. Baseline comparison must retain original decision logic and architecture. A gate may veto only a risk-head addition or protection-head override. It cannot order an otherwise absent dash."
+}

@@ -1,0 +1,26 @@
+{
+ "frozen": "2026-12-21T07:45:59.787564+00:00",
+ "split": "20ae2f872fb074ea58c5387d39df85123a7827503327be45e1df143b4853073d",
+ "source": "fabec3d79d5d7368e4542949e050875f05a9ec9d6fc539c1dc6fac795f60d869",
+ "target": "Forecast MLP only. 3/9/21 tick observed gross damage, fourth 9-tick head masks prior protection. Match the original training subset and initialization.",
+ "hypothesis": "Loss focused near actionable decisions may improve useful predictions, or trade off global calibration. Test weights and decision arbitration independently. Neither outcome implies a change in win rate.",
+ "contrast": "Original versus uniform continuation versus opportunity-weighted continuation. Same order, architecture, optimizer, steps, labels and data. No map, enemy name, player identifier, realized ending or future observation as a feature.",
+ "weighting": "1 + 2*dash ready + 1.5*current low health + 1.5*near score boundary + 1*current threat proximity, multiplied by binary exposure mask for fourth output only. No importance weighting by labels. Original historical rows where the frozen approach was evaluated. Historical samples are not guaranteed to represent other action choices.",
+ "selection": "One pass on prospective independent validation seeds. Select lower mean per-seed weighted NLL for the 9-tick channel among the two candidates. Report unweighted NLL, Brier, calibration, downstream threshold crossings, per-seed deltas, variance and both candidates even if neither beats original. If the winner loses on validation, label it a negative selection, still evaluate for attribution. No calibration or selection on deployment-test records.",
+ "dev_distribution": "Original 41 training episodes in 14 seed groups. Use original thinning, at most 52000/sqrt(repetitions) per episode. Cap labels at game scene boundaries.",
+ "epochs": 6,
+ "batch": 3072,
+ "lr": 0.00038,
+ "seed": 170171,
+ "regularization": 0.0035,
+ "shrink": 0.0001,
+ "outputs": [
+  0.36,
+  1,
+  0.44,
+  0.75
+ ],
+ "scales": "No rescaling of input or output. AdamW updates, anchor penalty, CPU BLAS restricted to one thread.",
+ "diagnostics": "All CPU time, elapsed, peak process memory, Python/NumPy versions, best/worst per-seed results. No tuning on test.",
+ "limit": "Only the 9-tick output is consulted by the frozen fusion. A change in other outputs alone is insufficient for action attribution."
+}

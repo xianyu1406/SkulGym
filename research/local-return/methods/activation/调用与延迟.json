@@ -1,0 +1,218 @@
+[
+ {
+  "body": 45,
+  "calls": [
+   6394,
+   6394,
+   5512,
+   45,
+   253
+  ],
+  "first": 8055,
+  "frames": 22000,
+  "inputs": 21999,
+  "key": "base",
+  "latency": [
+   10.937,
+   29.198,
+   13.516,
+   39.049,
+   20.171
+  ],
+  "model_ms": 337.98,
+  "observed": 21999,
+  "requests": 45
+ },
+ {
+  "body": 51,
+  "calls": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "first": null,
+  "frames": 22000,
+  "inputs": 21999,
+  "key": "no-neural",
+  "latency": [
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "model_ms": 0.0,
+  "observed": 21999,
+  "requests": 51
+ },
+ {
+  "body": 39,
+  "calls": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "first": null,
+  "frames": 22000,
+  "inputs": 21999,
+  "key": "classical",
+  "latency": [
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "model_ms": 0.0,
+  "observed": 21999,
+  "requests": 39
+ },
+ {
+  "body": 51,
+  "calls": [
+   0,
+   5902,
+   5108,
+   52,
+   247
+  ],
+  "first": 8756,
+  "frames": 22000,
+  "inputs": 21999,
+  "key": "risk-out",
+  "latency": [
+   null,
+   25.104,
+   11.569,
+   26.894,
+   18.426
+  ],
+  "model_ms": 213.21,
+  "observed": 21999,
+  "requests": 51
+ },
+ {
+  "body": 58,
+  "calls": [
+   7170,
+   0,
+   6154,
+   56,
+   249
+  ],
+  "first": 7576,
+  "frames": 22000,
+  "inputs": 21999,
+  "key": "forecast-out",
+  "latency": [
+   10.373,
+   null,
+   12.174,
+   33.918,
+   18.994
+  ],
+  "model_ms": 155.92,
+  "observed": 21999,
+  "requests": 58
+ },
+ {
+  "body": 52,
+  "calls": [
+   6396,
+   6396,
+   0,
+   54,
+   245
+  ],
+  "first": 8360,
+  "frames": 22000,
+  "inputs": 21999,
+  "key": "guard-out",
+  "latency": [
+   10.281,
+   26.569,
+   null,
+   29.643,
+   18.111
+  ],
+  "model_ms": 241.73,
+  "observed": 21999,
+  "requests": 52
+ },
+ {
+  "body": 53,
+  "calls": [
+   6150,
+   6118,
+   5696,
+   0,
+   244
+  ],
+  "first": 8403,
+  "frames": 22000,
+  "inputs": 21999,
+  "key": "impact-out",
+  "latency": [
+   10.227,
+   29.235,
+   12.237,
+   null,
+   19.841
+  ],
+  "model_ms": 316.31,
+  "observed": 21999,
+  "requests": 53
+ },
+ {
+  "body": 54,
+  "calls": [
+   5657,
+   5633,
+   4976,
+   59,
+   0
+  ],
+  "first": 8443,
+  "frames": 22000,
+  "inputs": 21999,
+  "key": "transit-out",
+  "latency": [
+   9.997,
+   26.283,
+   10.49,
+   27.527,
+   null
+  ],
+  "model_ms": 258.43,
+  "observed": 21999,
+  "requests": 54
+ },
+ {
+  "body": 65,
+  "calls": [
+   6422,
+   6414,
+   5665,
+   65,
+   242
+  ],
+  "first": 7681,
+  "frames": 22000,
+  "inputs": 21999,
+  "key": "gate",
+  "latency": [
+   10.969,
+   28.04,
+   14.32,
+   30.115,
+   21.006
+  ],
+  "model_ms": 338.46,
+  "observed": 21999,
+  "requests": 65
+ }
+]

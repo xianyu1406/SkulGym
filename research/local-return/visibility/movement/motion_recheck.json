@@ -1,0 +1,19 @@
+{
+ "auxiliary": "Report low versus low plus prior harm, collapsed to the original first marker, and on all anchors. Since adding prior harm can cut a spell in the middle, report both the first low-response opportunity overall and the first jointly marked opportunity per spell. Keep dependence of repeated observations, prior exposure to outcomes and the simplified projection explicit. A large signal may still reflect one repeated trap. No claim about the success of replanning.",
+ "cohort": "gen01 uses exactly the original 100 start profiles and seeds. It is a software replication only. ice01 and shield01 share a separate 100 seeds, high difficulty, different prescribed openings, none in abl01 or gen01. No wallet parent was supplied. Report these two groups separately, never call them 200 independent seeds. Aggregate outcomes from an earlier task were known, but the newly declared motion windows were not examined in these panels.",
+ "frozen": {
+  "abl01": "28493ef53013c69dbabed96ceba97f122780a322f47534dd56083f6d13e4bc77",
+  "gen01": "c0385f43a742bf3b787a5df485a2e2f65687cd339e5d8e265aa7876d8120c0f9",
+  "ice01": "21fc1ec78520df3f361a6209eb8df0a5f004bb78bbfc65608ae25772c16a15ba",
+  "shield01": "6bf9071e650c0d2a2202a9afe1adc014ba6ec95920bf554966ddcc899d462a0e"
+ },
+ "intervention": "Only run the identical causal observer on historical state and action streams. No policy changes, fitting or extra launch. Retain the same 180-frame criterion and sensitivity settings as the parent. Preserve partial or missing labels.",
+ "metric": "Main diagnostic in the new-profile pair is next-60-tick injury following a first low-response anchor with prior damage versus a first moving anchor with prior damage, on conditions in which both groups were observed. Calculate rates per episode then average the paired difference within each seed, even when both versions supply usable data. Count usable independent seeds. Report all raw denominators and offer no inferential conclusion if fewer than 20 paired independent starts or if each arm does not show both responses.",
+ "motivation": "The discovery validation run and old complete-policy data were inspected. In the 100 old base games, 79 of 907 low-response anchors were followed by injury. One game accounted for 55. Of 246 first anchors, only eight preceded injury. Restricting to previous injury kept six of eight first events, among twenty flagged anchors. This is a selected discovery observation.",
+ "observer": "d5f09d361d43a7892a5b93bf2b9a8a9a97b765c6eadfcff7e74aa901a3b0e748",
+ "parent": "8bbbbc4547d22afaf065289aa0800532e5efa0d56ac78a7b66d54e8829b6bca3",
+ "question": "Does limited horizontal response add any information about next-60-tick injury beyond the much simpler fact of recent injury? Compare the trigger burden and the first observation of each spell. Do not assign intervention effects.",
+ "reader": "a1ae7e5033587ee35d35c97a1b548932e687dba623055917e511e4d1bce7a272",
+ "registered": "2026-12-21T17:28:53.707917+00:00",
+ "trigger": "95829305dcc5557303ab87cfc6457b43410af10996ba07a3c5b0d1b3fe2bd7da"
+}

@@ -1,0 +1,19 @@
+{
+ "blind": "Within 9 prior ticks ending at t-1 separately require an observed live sparse sensor row with no current immunity or evasion, an available dash or swap, and the old central risk score >=0.085 in a forecast-only diagnostic. 0.085 was originally a mixed policy threshold; here the forecast-only indicator is a fixed-scale sensitivity marker, not a predicted action. Report the additional evaluations per observation and avoid attributing survival to a new score.",
+ "caveat": "All protocols are local diagnostics of an existing validation cohort. Changes to prediction availability or labels may induce distribution shift; compare frequencies, denominators, not ad hoc winner significance. No use of the resulting unchosen model in deployment or inference about full-game wins.",
+ "design": "Use the deployed three candidate files already frozen, including the unused candidate. Report mean over validation seeds of NLL and Brier, candidate minus original. Separate legacy common horizon, horizon-specific sparse, dense observed outcomes on original sampled queries, and offline-only inputs omitted by the controller. All paired evaluations use the same targets for each candidate.",
+ "extraction": "9b3f252d66d4a7c71ba24a76c326c3b88126040aadc702abaef4ca9c8c0cb8c9",
+ "prior": "21a7b4a2456392e61f731ec56e89b4dacc19c32e60ec9fe5e2b190d7374a0b40",
+ "questions": [
+  "Does the ordered loss difference between fixed forecasts survive horizon changes and unknown labels, holding prediction origins fixed?",
+  "At how many of the 117 blind events would there have been a ready input if one evaluated the same frozen predictor at every recorded sparse exposed observation?",
+  "How much forecast accuracy, action authority and additional computation appear on such observations?"
+ ],
+ "scope": "Exploratory follow-up to the 24-case horizon audit. Assess only the same three frozen forecast networks without fitting, reselection, alteration of live decisions, generation of new rollouts or use of final test results for adjustment.",
+ "source": "Recreate each 64-column input from current and past observations, with the same history lookup and frame cadence as the model. Verify original probabilities and the four outputs at every previously scored common-horizon origin and all runtime origins. Reject scope mismatch before reporting new probabilities. No hidden effect estimates.",
+ "source_trace": "1e5eec33267720a966c4209312279d043240b0d5aa92f548521f796a800c02e8",
+ "stamp": "2026-12-21T17:16:33.301381+00:00",
+ "trigger": "814 distinct positive ticks. 672 supported by the original common-horizon labels. 117 had no forecast in the preceding nine ticks. Nine terminal ticks were outside the original support, eight had a preceding sampled prediction.",
+ "unknowns": "For each missing future label use the same unknown binary value in both models, separately minimize and maximize the candidate-minus-reference difference per window. These bounds are conservative sensitivity ranges on a fixed table; adjacent windows can be dependent. Also show a complete-case estimate; do not describe a missing endpoint as an actual miss or an avoided attack.",
+ "version": "1133bad018cb2b7de6e655856ad1fc9c52a4cf6b5de62f36e064f1fbf4393dc6"
+}

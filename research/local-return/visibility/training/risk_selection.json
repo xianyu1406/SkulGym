@@ -1,0 +1,58 @@
+{
+ "architecture": [
+  64,
+  48,
+  24,
+  4
+ ],
+ "codes": {
+  "A": "Original 718828 risk-positive windows and existing thinning, unchanged order.",
+  "B": "Only at those designated positions substitute eligible zero-mark observations from that same trajectory. Keep all other row identities and slots fixed.",
+  "P": "Only permute a designated subset of A within each trajectory by a cyclic shuffle of randomly ordered positions. Same positions as B. No membership change."
+ },
+ "cost": "Single-threaded CPU, 36 small diagnostic fits. No new game session, no paid compute, running at low priority. No sweep based on validation outcomes. An exact check of a sample of the saved models may be repeated for reproducibility and charged separately.",
+ "counts": {
+  "changed": 169422,
+  "n": 718828,
+  "positive_mark": 1085625,
+  "tapes": 41,
+  "training_seeds": 14,
+  "zero_mark": 343405
+ },
+ "draws": [
+  2429352,
+  3894479,
+  2971322,
+  2503350,
+  2195052,
+  3480899,
+  3458538,
+  3638663,
+  3729793,
+  2699031,
+  2358748,
+  2976144
+ ],
+ "epochs": 6,
+ "init": "All 36 fits start at the same unmodified baseline forecast.json. Use the original unweighted continuation algorithm, six epochs, 1404 updates, fixed paired order per draw. Each draw fixes swap positions and sampled replacements within a tape. Only optimization order varies in A. Slot permutations and membership in B also vary by draw. No changes from outcomes.",
+ "kernel": "1f0cde2dabcbeb21b5484c4601beb4c4e2e48f850e0e3e1981eb597d4b5f45ad",
+ "limit": "The validation cohort has been seen and generated the question. New optimizer draws do not make the same 24 episodes a new test set. Training trajectories share a wallet ancestor. No outcomes, inputs or profiles from the live test roster are supplied to these fits. Any promotion requires an independently registered test later.",
+ "matrix": "1e18bf973e1e58d32d883839784a1f80f48d6dc75e1a27ff43fbfd55167739ba",
+ "motivation": "The uniformly continued model had lower mean 9-tick validation NLL at actual queried observations but higher loss on observations with sensors and no central query. These are observed data-dependent strata. Also, re-sorting retained data changed optimization positions in earlier experiments.",
+ "motivation_record": "0260f737b8c564045d19aa9343579baee4243d58d4616d8e531c10df8cb4dc35",
+ "optimizer": "9ababb855422a54f9f51bac55432bdba0c2abceec370309b3d3a84217b14269a",
+ "primary": "Broad minus Original 9-tick NLL on previously unqueried but observable validation origins with known outcomes. Lower is preferable. Within each training draw and validation unit, compare exactly the same outcomes. Equal-weight 24 conditions and 12 paired training seeds. Report sign test across training draws, and both-axis resampling intervals with 10000 draws, resampling seed 381719.",
+ "question": "Does restricting the supervision pool to observations with a positive logged historical risk signal make the predictor worse on available input states the policy previously did not query? Does changing training coverage help or trade this off against accuracy on the former query domain?",
+ "registered": "2026-12-21T17:38:32.832722+00:00",
+ "replace": "For each tape let n be its original kept count, M the number of zero-mark eligible windows, T the total eligible prior to thinning. Replace floor(n*M/T) rows, without replacement. Same retained context length and 21-frame common censor rule for every arm. Same original 64-dimensional feature construction and masks. No risk value or new future variable as a feature. The observed input index lag and exact time lookup differ on 5 pre-thinning histories. Match the frozen reader here and report it.",
+ "sample": "adbdca468ee18a452eb3bb1203f761348ed9cbd05cdf197a3d98413271bf1e76",
+ "secondary": "Also report changes at the original queries, all eligible inputs, and in the untouched common-mask sample. Include Brier, per-case and per-training differences, null row-position control P-A, and B-P. No claim of transfer to novel game states or a win-rate increment. Negative and inconclusive outcomes retained.",
+ "selection": "d6377e3f4d009f307cef140f8440cd484d997ed11ebfa5613fcbf8fdffe9ae94",
+ "selector_seed_offset": 1701,
+ "shuffle_seed_offset": 2913,
+ "source": "fabec3d79d5d7368e4542949e050875f05a9ec9d6fc539c1dc6fac795f60d869",
+ "split": "20ae2f872fb074ea58c5387d39df85123a7827503327be45e1df143b4853073d",
+ "stage": "Exploratory, no effect on deployed policies, no release to live control.",
+ "terms": "The historical selection flag is the original risk > 0 stored by the reader. Zero denotes a previously omitted row. This flag is not a verified model-call counter on old traces. Use actual calls and exposure flags on the validation side. The score-only comparison cannot identify the reward of taking another action.",
+ "updates": 1404
+}

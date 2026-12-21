@@ -1,0 +1,5921 @@
+{
+ "training": [
+  {
+   "21": {
+    "added": 0,
+    "added_positive": 0,
+    "legacy": 1523,
+    "legacy_positive": 50,
+    "n": 1523,
+    "positive": 50
+   },
+   "3": {
+    "added": 12,
+    "added_positive": 0,
+    "legacy": 1523,
+    "legacy_positive": 8,
+    "n": 1535,
+    "positive": 8
+   },
+   "9": {
+    "added": 8,
+    "added_positive": 0,
+    "legacy": 1523,
+    "legacy_positive": 24,
+    "n": 1531,
+    "positive": 24
+   },
+   "case": "train000",
+   "eligible": 1537,
+   "kept": 1523,
+   "kept_positive": 24,
+   "section": "training",
+   "unit": 0
+  },
+  {
+   "21": {
+    "added": 0,
+    "added_positive": 0,
+    "legacy": 15110,
+    "legacy_positive": 643,
+    "n": 15110,
+    "positive": 643
+   },
+   "3": {
+    "added": 63,
+    "added_positive": 1,
+    "legacy": 15110,
+    "legacy_positive": 103,
+    "n": 15173,
+    "positive": 104
+   },
+   "9": {
+    "added": 41,
+    "added_positive": 1,
+    "legacy": 15110,
+    "legacy_positive": 301,
+    "n": 15151,
+    "positive": 302
+   },
+   "case": "train001",
+   "eligible": 15184,
+   "kept": 15110,
+   "kept_positive": 301,
+   "section": "training",
+   "unit": 0
+  },
+  {
+   "21": {
+    "added": 0,
+    "added_positive": 0,
+    "legacy": 15116,
+    "legacy_positive": 952,
+    "n": 15116,
+    "positive": 952
+   },
+   "3": {
+    "added": 108,
+    "added_positive": 0,
+    "legacy": 15116,
+    "legacy_positive": 151,
+    "n": 15224,
+    "positive": 151
+   },
+   "9": {
+    "added": 72,
+    "added_positive": 0,
+    "legacy": 15116,
+    "legacy_positive": 440,
+    "n": 15188,
+    "positive": 440
+   },
+   "case": "train002",
+   "eligible": 15242,
+   "kept": 15116,
+   "kept_positive": 440,
+   "section": "training",
+   "unit": 0
+  },
+  {
+   "21": {
+    "added": 0,
+    "added_positive": 0,
+    "legacy": 4512,
+    "legacy_positive": 306,
+    "n": 4512,
+    "positive": 306
+   },
+   "3": {
+    "added": 28,
+    "added_positive": 0,
+    "legacy": 4512,
+    "legacy_positive": 51,
+    "n": 4540,
+    "positive": 51
+   },
+   "9": {
+    "added": 18,
+    "added_positive": 0,
+    "legacy": 4512,
+    "legacy_positive": 144,
+    "n": 4530,
+    "positive": 144
+   },
+   "case": "train003",
+   "eligible": 4545,
+   "kept": 4512,
+   "kept_positive": 144,
+   "section": "training",
+   "unit": 1
+  },
+  {
+   "21": {
+    "added": 0,
+    "added_positive": 0,
+    "legacy": 7197,
+    "legacy_positive": 395,
+    "n": 7197,
+    "positive": 395
+   },
+   "3": {
+    "added": 48,
+    "added_positive": 0,
+    "legacy": 7197,
+    "legacy_positive": 61,
+    "n": 7245,
+    "positive": 61
+   },
+   "9": {
+    "added": 33,
+    "added_positive": 0,
+    "legacy": 7197,
+    "legacy_positive": 177,
+    "n": 7230,
+    "positive": 177
+   },
+   "case": "train004",
+   "eligible": 7255,
+   "kept": 7197,
+   "kept_positive": 177,
+   "section": "training",
+   "unit": 2
+  },
+  {
+   "21": {
+    "added": 0,
+    "added_positive": 0,
+    "legacy": 7623,
+    "legacy_positive": 633,
+    "n": 7623,
+    "positive": 633
+   },
+   "3": {
+    "added": 30,
+    "added_positive": 1,
+    "legacy": 7623,
+    "legacy_positive": 95,
+    "n": 7653,
+    "positive": 96
+   },
+   "9": {
+    "added": 20,
+    "added_positive": 3,
+    "legacy": 7623,
+    "legacy_positive": 279,
+    "n": 7643,
+    "positive": 282
+   },
+   "case": "train005",
+   "eligible": 7658,
+   "kept": 7623,
+   "kept_positive": 279,
+   "section": "training",
+   "unit": 3
+  },
+  {
+   "21": {
+    "added": 0,
+    "added_positive": 0,
+    "legacy": 39572,
+    "legacy_positive": 2772,
+    "n": 39572,
+    "positive": 2772
+   },
+   "3": {
+    "added": 153,
+    "added_positive": 0,
+    "legacy": 39572,
+    "legacy_positive": 499,
+    "n": 39725,
+    "positive": 499
+   },
+   "9": {
+    "added": 101,
+    "added_positive": 0,
+    "legacy": 39572,
+    "legacy_positive": 1377,
+    "n": 39673,
+    "positive": 1377
+   },
+   "case": "train006",
+   "eligible": 39752,
+   "kept": 17333,
+   "kept_positive": 608,
+   "section": "training",
+   "unit": 1
+  },
+  {
+   "21": {
+    "added": 0,
+    "added_positive": 0,
+    "legacy": 13086,
+    "legacy_positive": 664,
+    "n": 13086,
+    "positive": 664
+   },
+   "3": {
+    "added": 80,
+    "added_positive": 1,
+    "legacy": 13086,
+    "legacy_positive": 111,
+    "n": 13166,
+    "positive": 112
+   },
+   "9": {
+    "added": 52,
+    "added_positive": 3,
+    "legacy": 13086,
+    "legacy_positive": 326,
+    "n": 13138,
+    "positive": 329
+   },
+   "case": "train007",
+   "eligible": 13179,
+   "kept": 13086,
+   "kept_positive": 326,
+   "section": "training",
+   "unit": 2
+  },
+  {
+   "21": {
+    "added": 0,
+    "added_positive": 0,
+    "legacy": 12027,
+    "legacy_positive": 642,
+    "n": 12027,
+    "positive": 642
+   },
+   "3": {
+    "added": 47,
+    "added_positive": 1,
+    "legacy": 12027,
+    "legacy_positive": 99,
+    "n": 12074,
+    "positive": 100
+   },
+   "9": {
+    "added": 31,
+    "added_positive": 1,
+    "legacy": 12027,
+    "legacy_positive": 286,
+    "n": 12058,
+    "positive": 287
+   },
+   "case": "train008",
+   "eligible": 12082,
+   "kept": 12027,
+   "kept_positive": 286,
+   "section": "training",
+   "unit": 3
+  },
+  {
+   "21": {
+    "added": 0,
+    "added_positive": 0,
+    "legacy": 48635,
+    "legacy_positive": 3279,
+    "n": 48635,
+    "positive": 3279
+   },
+   "3": {
+    "added": 169,
+    "added_positive": 2,
+    "legacy": 48635,
+    "legacy_positive": 609,
+    "n": 48804,
+    "positive": 611
+   },
+   "9": {
+    "added": 111,
+    "added_positive": 5,
+    "legacy": 48635,
+    "legacy_positive": 1641,
+    "n": 48746,
+    "positive": 1646
+   },
+   "case": "train009",
+   "eligible": 48836,
+   "kept": 17333,
+   "kept_positive": 593,
+   "section": "training",
+   "unit": 1
+  },
+  {
+   "21": {
+    "added": 0,
+    "added_positive": 0,
+    "legacy": 21299,
+    "legacy_positive": 1013,
+    "n": 21299,
+    "positive": 1013
+   },
+   "3": {
+    "added": 90,
+    "added_positive": 0,
+    "legacy": 21299,
+    "legacy_positive": 161,
+    "n": 21389,
+    "positive": 161
+   },
+   "9": {
+    "added": 60,
+    "added_positive": 0,
+    "legacy": 21299,
+    "legacy_positive": 455,
+    "n": 21359,
+    "positive": 455
+   },
+   "case": "train010",
+   "eligible": 21405,
+   "kept": 21299,
+   "kept_positive": 455,
+   "section": "training",
+   "unit": 3
+  },
+  {
+   "21": {
+    "added": 0,
+    "added_positive": 0,
+    "legacy": 35844,
+    "legacy_positive": 2382,
+    "n": 35844,
+    "positive": 2382
+   },
+   "3": {
+    "added": 130,
+    "added_positive": 2,
+    "legacy": 35844,
+    "legacy_positive": 408,
+    "n": 35974,
+    "positive": 410
+   },
+   "9": {
+    "added": 84,
+    "added_positive": 3,
+    "legacy": 35844,
+    "legacy_positive": 1156,
+    "n": 35928,
+    "positive": 1159
+   },
+   "case": "train011",
+   "eligible": 35997,
+   "kept": 23255,
+   "kept_positive": 756,
+   "section": "training",
+   "unit": 2
+  },
+  {
+   "21": {
+    "added": 0,
+    "added_positive": 0,
+    "legacy": 8950,
+    "legacy_positive": 452,
+    "n": 8950,
+    "positive": 452
+   },
+   "3": {
+    "added": 53,
+    "added_positive": 0,
+    "legacy": 8950,
+    "legacy_positive": 73,
+    "n": 9003,
+    "positive": 73
+   },
+   "9": {
+    "added": 35,
+    "added_positive": 0,
+    "legacy": 8950,
+    "legacy_positive": 205,
+    "n": 8985,
+    "positive": 205
+   },
+   "case": "train012",
+   "eligible": 9012,
+   "kept": 8950,
+   "kept_positive": 205,
+   "section": "training",
+   "unit": 4
+  },
+  {
+   "21": {
+    "added": 0,
+    "added_positive": 0,
+    "legacy": 5795,
+    "legacy_positive": 173,
+    "n": 5795,
+    "positive": 173
+   },
+   "3": {
+    "added": 27,
+    "added_positive": 0,
+    "legacy": 5795,
+    "legacy_positive": 28,
+    "n": 5822,
+    "positive": 28
+   },
+   "9": {
+    "added": 17,
+    "added_positive": 0,
+    "legacy": 5795,
+    "legacy_positive": 79,
+    "n": 5812,
+    "positive": 79
+   },
+   "case": "train013",
+   "eligible": 5827,
+   "kept": 5795,
+   "kept_positive": 79,
+   "section": "training",
+   "unit": 3
+  },
+  {
+   "21": {
+    "added": 0,
+    "added_positive": 0,
+    "legacy": 5515,
+    "legacy_positive": 163,
+    "n": 5515,
+    "positive": 163
+   },
+   "3": {
+    "added": 26,
+    "added_positive": 0,
+    "legacy": 5515,
+    "legacy_positive": 25,
+    "n": 5541,
+    "positive": 25
+   },
+   "9": {
+    "added": 16,
+    "added_positive": 0,
+    "legacy": 5515,
+    "legacy_positive": 71,
+    "n": 5531,
+    "positive": 71
+   },
+   "case": "train014",
+   "eligible": 5546,
+   "kept": 5515,
+   "kept_positive": 71,
+   "section": "training",
+   "unit": 4
+  },
+  {
+   "21": {
+    "added": 0,
+    "added_positive": 0,
+    "legacy": 13830,
+    "legacy_positive": 575,
+    "n": 13830,
+    "positive": 575
+   },
+   "3": {
+    "added": 62,
+    "added_positive": 1,
+    "legacy": 13830,
+    "legacy_positive": 107,
+    "n": 13892,
+    "positive": 108
+   },
+   "9": {
+    "added": 40,
+    "added_positive": 3,
+    "legacy": 13830,
+    "legacy_positive": 289,
+    "n": 13870,
+    "positive": 292
+   },
+   "case": "train015",
+   "eligible": 13903,
+   "kept": 13830,
+   "kept_positive": 289,
+   "section": "training",
+   "unit": 4
+  },
+  {
+   "21": {
+    "added": 0,
+    "added_positive": 0,
+    "legacy": 16010,
+    "legacy_positive": 710,
+    "n": 16010,
+    "positive": 710
+   },
+   "3": {
+    "added": 65,
+    "added_positive": 1,
+    "legacy": 16010,
+    "legacy_positive": 128,
+    "n": 16075,
+    "positive": 129
+   },
+   "9": {
+    "added": 44,
+    "added_positive": 2,
+    "legacy": 16010,
+    "legacy_positive": 352,
+    "n": 16054,
+    "positive": 354
+   },
+   "case": "train016",
+   "eligible": 16088,
+   "kept": 16010,
+   "kept_positive": 352,
+   "section": "training",
+   "unit": 2
+  },
+  {
+   "21": {
+    "added": 0,
+    "added_positive": 0,
+    "legacy": 14592,
+    "legacy_positive": 711,
+    "n": 14592,
+    "positive": 711
+   },
+   "3": {
+    "added": 65,
+    "added_positive": 0,
+    "legacy": 14592,
+    "legacy_positive": 133,
+    "n": 14657,
+    "positive": 133
+   },
+   "9": {
+    "added": 45,
+    "added_positive": 0,
+    "legacy": 14592,
+    "legacy_positive": 374,
+    "n": 14637,
+    "positive": 374
+   },
+   "case": "train017",
+   "eligible": 14665,
+   "kept": 14592,
+   "kept_positive": 374,
+   "section": "training",
+   "unit": 4
+  },
+  {
+   "21": {
+    "added": 0,
+    "added_positive": 0,
+    "legacy": 49325,
+    "legacy_positive": 3840,
+    "n": 49325,
+    "positive": 3840
+   },
+   "3": {
+    "added": 189,
+    "added_positive": 4,
+    "legacy": 49325,
+    "legacy_positive": 733,
+    "n": 49514,
+    "positive": 737
+   },
+   "9": {
+    "added": 128,
+    "added_positive": 4,
+    "legacy": 49325,
+    "legacy_positive": 1948,
+    "n": 49453,
+    "positive": 1952
+   },
+   "case": "train018",
+   "eligible": 49544,
+   "kept": 23255,
+   "kept_positive": 922,
+   "section": "training",
+   "unit": 2
+  },
+  {
+   "21": {
+    "added": 0,
+    "added_positive": 0,
+    "legacy": 57405,
+    "legacy_positive": 3494,
+    "n": 57405,
+    "positive": 3494
+   },
+   "3": {
+    "added": 128,
+    "added_positive": 1,
+    "legacy": 57405,
+    "legacy_positive": 677,
+    "n": 57533,
+    "positive": 678
+   },
+   "9": {
+    "added": 82,
+    "added_positive": 1,
+    "legacy": 57405,
+    "legacy_positive": 1775,
+    "n": 57487,
+    "positive": 1776
+   },
+   "case": "train019",
+   "eligible": 57557,
+   "kept": 17333,
+   "kept_positive": 493,
+   "section": "training",
+   "unit": 1
+  },
+  {
+   "21": {
+    "added": 0,
+    "added_positive": 0,
+    "legacy": 10195,
+    "legacy_positive": 671,
+    "n": 10195,
+    "positive": 671
+   },
+   "3": {
+    "added": 24,
+    "added_positive": 0,
+    "legacy": 10195,
+    "legacy_positive": 114,
+    "n": 10219,
+    "positive": 114
+   },
+   "9": {
+    "added": 16,
+    "added_positive": 0,
+    "legacy": 10195,
+    "legacy_positive": 324,
+    "n": 10211,
+    "positive": 324
+   },
+   "case": "train020",
+   "eligible": 10224,
+   "kept": 10195,
+   "kept_positive": 324,
+   "section": "training",
+   "unit": 5
+  },
+  {
+   "21": {
+    "added": 0,
+    "added_positive": 0,
+    "legacy": 25188,
+    "legacy_positive": 1285,
+    "n": 25188,
+    "positive": 1285
+   },
+   "3": {
+    "added": 72,
+    "added_positive": 3,
+    "legacy": 25188,
+    "legacy_positive": 248,
+    "n": 25260,
+    "positive": 251
+   },
+   "9": {
+    "added": 45,
+    "added_positive": 6,
+    "legacy": 25188,
+    "legacy_positive": 661,
+    "n": 25233,
+    "positive": 667
+   },
+   "case": "train021",
+   "eligible": 25275,
+   "kept": 25188,
+   "kept_positive": 661,
+   "section": "training",
+   "unit": 5
+  },
+  {
+   "21": {
+    "added": 0,
+    "added_positive": 0,
+    "legacy": 49597,
+    "legacy_positive": 2754,
+    "n": 49597,
+    "positive": 2754
+   },
+   "3": {
+    "added": 179,
+    "added_positive": 1,
+    "legacy": 49597,
+    "legacy_positive": 540,
+    "n": 49776,
+    "positive": 541
+   },
+   "9": {
+    "added": 115,
+    "added_positive": 0,
+    "legacy": 49597,
+    "legacy_positive": 1436,
+    "n": 49712,
+    "positive": 1436
+   },
+   "case": "train022",
+   "eligible": 49805,
+   "kept": 30022,
+   "kept_positive": 898,
+   "section": "training",
+   "unit": 6
+  },
+  {
+   "21": {
+    "added": 0,
+    "added_positive": 0,
+    "legacy": 63040,
+    "legacy_positive": 3924,
+    "n": 63040,
+    "positive": 3924
+   },
+   "3": {
+    "added": 205,
+    "added_positive": 0,
+    "legacy": 63040,
+    "legacy_positive": 720,
+    "n": 63245,
+    "positive": 720
+   },
+   "9": {
+    "added": 137,
+    "added_positive": 1,
+    "legacy": 63040,
+    "legacy_positive": 1946,
+    "n": 63177,
+    "positive": 1947
+   },
+   "case": "train023",
+   "eligible": 63280,
+   "kept": 17333,
+   "kept_positive": 517,
+   "section": "training",
+   "unit": 1
+  },
+  {
+   "21": {
+    "added": 0,
+    "added_positive": 0,
+    "legacy": 34376,
+    "legacy_positive": 1802,
+    "n": 34376,
+    "positive": 1802
+   },
+   "3": {
+    "added": 85,
+    "added_positive": 0,
+    "legacy": 34376,
+    "legacy_positive": 318,
+    "n": 34461,
+    "positive": 318
+   },
+   "9": {
+    "added": 52,
+    "added_positive": 0,
+    "legacy": 34376,
+    "legacy_positive": 891,
+    "n": 34428,
+    "positive": 891
+   },
+   "case": "train024",
+   "eligible": 34478,
+   "kept": 26000,
+   "kept_positive": 693,
+   "section": "training",
+   "unit": 5
+  },
+  {
+   "21": {
+    "added": 0,
+    "added_positive": 0,
+    "legacy": 47028,
+    "legacy_positive": 3307,
+    "n": 47028,
+    "positive": 3307
+   },
+   "3": {
+    "added": 145,
+    "added_positive": 1,
+    "legacy": 47028,
+    "legacy_positive": 616,
+    "n": 47173,
+    "positive": 617
+   },
+   "9": {
+    "added": 95,
+    "added_positive": 1,
+    "legacy": 47028,
+    "legacy_positive": 1693,
+    "n": 47123,
+    "positive": 1694
+   },
+   "case": "train025",
+   "eligible": 47197,
+   "kept": 26000,
+   "kept_positive": 943,
+   "section": "training",
+   "unit": 5
+  },
+  {
+   "21": {
+    "added": 0,
+    "added_positive": 0,
+    "legacy": 11408,
+    "legacy_positive": 334,
+    "n": 11408,
+    "positive": 334
+   },
+   "3": {
+    "added": 22,
+    "added_positive": 0,
+    "legacy": 11408,
+    "legacy_positive": 54,
+    "n": 11430,
+    "positive": 54
+   },
+   "9": {
+    "added": 13,
+    "added_positive": 0,
+    "legacy": 11408,
+    "legacy_positive": 153,
+    "n": 11421,
+    "positive": 153
+   },
+   "case": "train026",
+   "eligible": 11435,
+   "kept": 11408,
+   "kept_positive": 153,
+   "section": "training",
+   "unit": 1
+  },
+  {
+   "21": {
+    "added": 0,
+    "added_positive": 0,
+    "legacy": 15732,
+    "legacy_positive": 503,
+    "n": 15732,
+    "positive": 503
+   },
+   "3": {
+    "added": 79,
+    "added_positive": 2,
+    "legacy": 15732,
+    "legacy_positive": 73,
+    "n": 15811,
+    "positive": 75
+   },
+   "9": {
+    "added": 55,
+    "added_positive": 4,
+    "legacy": 15732,
+    "legacy_positive": 227,
+    "n": 15787,
+    "positive": 231
+   },
+   "case": "train027",
+   "eligible": 15823,
+   "kept": 15732,
+   "kept_positive": 227,
+   "section": "training",
+   "unit": 6
+  },
+  {
+   "21": {
+    "added": 0,
+    "added_positive": 0,
+    "legacy": 58756,
+    "legacy_positive": 3612,
+    "n": 58756,
+    "positive": 3612
+   },
+   "3": {
+    "added": 161,
+    "added_positive": 1,
+    "legacy": 58756,
+    "legacy_positive": 654,
+    "n": 58917,
+    "positive": 655
+   },
+   "9": {
+    "added": 106,
+    "added_positive": 1,
+    "legacy": 58756,
+    "legacy_positive": 1785,
+    "n": 58862,
+    "positive": 1786
+   },
+   "case": "train028",
+   "eligible": 58944,
+   "kept": 17333,
+   "kept_positive": 530,
+   "section": "training",
+   "unit": 1
+  },
+  {
+   "21": {
+    "added": 0,
+    "added_positive": 0,
+    "legacy": 53621,
+    "legacy_positive": 4226,
+    "n": 53621,
+    "positive": 4226
+   },
+   "3": {
+    "added": 187,
+    "added_positive": 2,
+    "legacy": 53621,
+    "legacy_positive": 787,
+    "n": 53808,
+    "positive": 789
+   },
+   "9": {
+    "added": 124,
+    "added_positive": 6,
+    "legacy": 53621,
+    "legacy_positive": 2133,
+    "n": 53745,
+    "positive": 2139
+   },
+   "case": "train029",
+   "eligible": 53841,
+   "kept": 17333,
+   "kept_positive": 674,
+   "section": "training",
+   "unit": 1
+  },
+  {
+   "21": {
+    "added": 0,
+    "added_positive": 0,
+    "legacy": 42953,
+    "legacy_positive": 2715,
+    "n": 42953,
+    "positive": 2715
+   },
+   "3": {
+    "added": 189,
+    "added_positive": 2,
+    "legacy": 42953,
+    "legacy_positive": 488,
+    "n": 43142,
+    "positive": 490
+   },
+   "9": {
+    "added": 127,
+    "added_positive": 6,
+    "legacy": 42953,
+    "legacy_positive": 1330,
+    "n": 43080,
+    "positive": 1336
+   },
+   "case": "train030",
+   "eligible": 43173,
+   "kept": 30022,
+   "kept_positive": 903,
+   "section": "training",
+   "unit": 6
+  },
+  {
+   "21": {
+    "added": 0,
+    "added_positive": 0,
+    "legacy": 64156,
+    "legacy_positive": 4860,
+    "n": 64156,
+    "positive": 4860
+   },
+   "3": {
+    "added": 216,
+    "added_positive": 3,
+    "legacy": 64156,
+    "legacy_positive": 867,
+    "n": 64372,
+    "positive": 870
+   },
+   "9": {
+    "added": 142,
+    "added_positive": 5,
+    "legacy": 64156,
+    "legacy_positive": 2395,
+    "n": 64298,
+    "positive": 2400
+   },
+   "case": "train031",
+   "eligible": 64409,
+   "kept": 17333,
+   "kept_positive": 651,
+   "section": "training",
+   "unit": 1
+  },
+  {
+   "21": {
+    "added": 0,
+    "added_positive": 0,
+    "legacy": 11931,
+    "legacy_positive": 702,
+    "n": 11931,
+    "positive": 702
+   },
+   "3": {
+    "added": 17,
+    "added_positive": 1,
+    "legacy": 11931,
+    "legacy_positive": 135,
+    "n": 11948,
+    "positive": 136
+   },
+   "9": {
+    "added": 10,
+    "added_positive": 1,
+    "legacy": 11931,
+    "legacy_positive": 357,
+    "n": 11941,
+    "positive": 358
+   },
+   "case": "train032",
+   "eligible": 11952,
+   "kept": 11931,
+   "kept_positive": 357,
+   "section": "training",
+   "unit": 7
+  },
+  {
+   "21": {
+    "added": 0,
+    "added_positive": 0,
+    "legacy": 54374,
+    "legacy_positive": 2464,
+    "n": 54374,
+    "positive": 2464
+   },
+   "3": {
+    "added": 151,
+    "added_positive": 2,
+    "legacy": 54374,
+    "legacy_positive": 448,
+    "n": 54525,
+    "positive": 450
+   },
+   "9": {
+    "added": 100,
+    "added_positive": 3,
+    "legacy": 54374,
+    "legacy_positive": 1220,
+    "n": 54474,
+    "positive": 1223
+   },
+   "case": "train033",
+   "eligible": 54551,
+   "kept": 52000,
+   "kept_positive": 1166,
+   "section": "training",
+   "unit": 8
+  },
+  {
+   "21": {
+    "added": 0,
+    "added_positive": 0,
+    "legacy": 16570,
+    "legacy_positive": 589,
+    "n": 16570,
+    "positive": 589
+   },
+   "3": {
+    "added": 45,
+    "added_positive": 0,
+    "legacy": 16570,
+    "legacy_positive": 100,
+    "n": 16615,
+    "positive": 100
+   },
+   "9": {
+    "added": 31,
+    "added_positive": 0,
+    "legacy": 16570,
+    "legacy_positive": 291,
+    "n": 16601,
+    "positive": 291
+   },
+   "case": "train034",
+   "eligible": 16625,
+   "kept": 16570,
+   "kept_positive": 291,
+   "section": "training",
+   "unit": 9
+  },
+  {
+   "21": {
+    "added": 0,
+    "added_positive": 0,
+    "legacy": 32875,
+    "legacy_positive": 1706,
+    "n": 32875,
+    "positive": 1706
+   },
+   "3": {
+    "added": 126,
+    "added_positive": 1,
+    "legacy": 32875,
+    "legacy_positive": 338,
+    "n": 33001,
+    "positive": 339
+   },
+   "9": {
+    "added": 84,
+    "added_positive": 3,
+    "legacy": 32875,
+    "legacy_positive": 886,
+    "n": 32959,
+    "positive": 889
+   },
+   "case": "train035",
+   "eligible": 33023,
+   "kept": 32875,
+   "kept_positive": 886,
+   "section": "training",
+   "unit": 10
+  },
+  {
+   "21": {
+    "added": 0,
+    "added_positive": 0,
+    "legacy": 2850,
+    "legacy_positive": 51,
+    "n": 2850,
+    "positive": 51
+   },
+   "3": {
+    "added": 48,
+    "added_positive": 0,
+    "legacy": 2850,
+    "legacy_positive": 11,
+    "n": 2898,
+    "positive": 11
+   },
+   "9": {
+    "added": 30,
+    "added_positive": 0,
+    "legacy": 2850,
+    "legacy_positive": 29,
+    "n": 2880,
+    "positive": 29
+   },
+   "case": "train036",
+   "eligible": 2908,
+   "kept": 2850,
+   "kept_positive": 29,
+   "section": "training",
+   "unit": 11
+  },
+  {
+   "21": {
+    "added": 0,
+    "added_positive": 0,
+    "legacy": 24201,
+    "legacy_positive": 924,
+    "n": 24201,
+    "positive": 924
+   },
+   "3": {
+    "added": 211,
+    "added_positive": 1,
+    "legacy": 24201,
+    "legacy_positive": 168,
+    "n": 24412,
+    "positive": 169
+   },
+   "9": {
+    "added": 134,
+    "added_positive": 3,
+    "legacy": 24201,
+    "legacy_positive": 446,
+    "n": 24335,
+    "positive": 449
+   },
+   "case": "train037",
+   "eligible": 24452,
+   "kept": 24201,
+   "kept_positive": 446,
+   "section": "training",
+   "unit": 12
+  },
+  {
+   "21": {
+    "added": 0,
+    "added_positive": 0,
+    "legacy": 23111,
+    "legacy_positive": 798,
+    "n": 23111,
+    "positive": 798
+   },
+   "3": {
+    "added": 283,
+    "added_positive": 2,
+    "legacy": 23111,
+    "legacy_positive": 147,
+    "n": 23394,
+    "positive": 149
+   },
+   "9": {
+    "added": 182,
+    "added_positive": 3,
+    "legacy": 23111,
+    "legacy_positive": 400,
+    "n": 23293,
+    "positive": 403
+   },
+   "case": "train038",
+   "eligible": 23446,
+   "kept": 23111,
+   "kept_positive": 400,
+   "section": "training",
+   "unit": 12
+  },
+  {
+   "21": {
+    "added": 0,
+    "added_positive": 0,
+    "legacy": 20940,
+    "legacy_positive": 986,
+    "n": 20940,
+    "positive": 986
+   },
+   "3": {
+    "added": 250,
+    "added_positive": 3,
+    "legacy": 20940,
+    "legacy_positive": 194,
+    "n": 21190,
+    "positive": 197
+   },
+   "9": {
+    "added": 167,
+    "added_positive": 4,
+    "legacy": 20940,
+    "legacy_positive": 500,
+    "n": 21107,
+    "positive": 504
+   },
+   "case": "train039",
+   "eligible": 21236,
+   "kept": 20940,
+   "kept_positive": 500,
+   "section": "training",
+   "unit": 12
+  },
+  {
+   "21": {
+    "added": 0,
+    "added_positive": 0,
+    "legacy": 29757,
+    "legacy_positive": 1238,
+    "n": 29757,
+    "positive": 1238
+   },
+   "3": {
+    "added": 258,
+    "added_positive": 3,
+    "legacy": 29757,
+    "legacy_positive": 212,
+    "n": 30015,
+    "positive": 215
+   },
+   "9": {
+    "added": 174,
+    "added_positive": 5,
+    "legacy": 29757,
+    "legacy_positive": 584,
+    "n": 29931,
+    "positive": 589
+   },
+   "case": "train040",
+   "eligible": 30056,
+   "kept": 29757,
+   "kept_positive": 584,
+   "section": "training",
+   "unit": 13
+  }
+ ],
+ "validation": [
+  {
+   "case": "s001",
+   "common_check": {
+    "dense_not_visible": 0,
+    "disagrees": 0
+   },
+   "course": {
+    "common": {
+     "bounds": [
+      0.010704312752094321,
+      0.016909711448960595
+     ],
+     "brier": 0.009978642578027684,
+     "mean_p": 0.02203133917403875,
+     "n": 6406,
+     "nll": 0.04657594856742848,
+     "origins": 6446,
+     "positive": 69,
+     "rate": 0.010771152044957853,
+     "unknown": 40
+    },
+    "dense_all": {
+     "bounds": [
+      0.010683539051965564,
+      0.010683539051965564
+     ],
+     "brier": 0.00959917245941849,
+     "mean_p": 0.021852849013688273,
+     "n": 19282,
+     "nll": 0.045581764704441044,
+     "origins": 19282,
+     "positive": 206,
+     "rate": 0.010683539051965564,
+     "unknown": 0
+    },
+    "dense_sampled": {
+     "bounds": [
+      0.011014582686937635,
+      0.011014582686937635
+     ],
+     "brier": 0.010095517507635968,
+     "mean_p": 0.022060948393980255,
+     "n": 6446,
+     "nll": 0.046810694598391586,
+     "origins": 6446,
+     "positive": 71,
+     "rate": 0.011014582686937635,
+     "unknown": 0
+    },
+    "specific": {
+     "bounds": [
+      0.010704312752094321,
+      0.013341607198262488
+     ],
+     "brier": 0.009946701373709156,
+     "mean_p": 0.02202169268262483,
+     "n": 6429,
+     "nll": 0.04648051224201866,
+     "origins": 6446,
+     "positive": 69,
+     "rate": 0.010732617825478302,
+     "unknown": 17
+    }
+   },
+   "cross": {
+    "exposed_score": 26,
+    "has_score": 26,
+    "issued_defense": 9,
+    "physical_cue": 14,
+    "ready_forecast": 11,
+    "unpredicted": 3
+   },
+   "dense_extra": {
+    "bounds": [
+     0.11764705882352941,
+     0.11764705882352941
+    ],
+    "brier": 0.06637427780266428,
+    "mean_p": 0.03690653476480614,
+    "n": 17,
+    "nll": 0.1716778927820097,
+    "origins": 17,
+    "positive": 2,
+    "rate": 0.11764705882352941,
+    "unknown": 0
+   },
+   "events": {
+    "amount": 363.0,
+    "categories": {
+     "absent": {
+      "ending": 0,
+      "events": 3,
+      "gross": 43.0
+     },
+     "boundary": {
+      "ending": 0,
+      "events": 0,
+      "gross": 0.0
+     },
+     "common": {
+      "ending": 0,
+      "events": 25,
+      "gross": 314.0
+     },
+     "different_stride": {
+      "ending": 0,
+      "events": 0,
+      "gross": 0.0
+     },
+     "observed_positive": {
+      "ending": 0,
+      "events": 1,
+      "gross": 6.0
+     },
+     "shorter": {
+      "ending": 0,
+      "events": 0,
+      "gross": 0.0
+     }
+    },
+    "decreases": 0,
+    "n": 29,
+    "terminal_events": 0
+   },
+   "last_tick": 48000,
+   "new_short": {
+    "bounds": [
+     0.0,
+     0.0
+    ],
+    "brier": 0.0010503815969921063,
+    "mean_p": 0.01933493511751294,
+    "n": 23,
+    "nll": 0.019899420912658356,
+    "origins": 23,
+    "positive": 0,
+    "rate": 0.0,
+    "unknown": 0
+   },
+   "original": {
+    "bounds": [
+     0.010704312752094321,
+     0.016909711448960595
+    ],
+    "brier": 0.00997864258363831,
+    "mean_p": 0.022031339563595518,
+    "n": 6406,
+    "nll": 0.04657594934990424,
+    "origins": 6446,
+    "positive": 69,
+    "rate": 0.010771152044957853,
+    "unknown": 40
+   },
+   "reconstruction": {
+    "21": {
+     "added": 0,
+     "added_positive": 0,
+     "legacy": 6406,
+     "legacy_positive": 155,
+     "n": 6406,
+     "positive": 155
+    },
+    "3": {
+     "added": 34,
+     "added_positive": 0,
+     "legacy": 6406,
+     "legacy_positive": 25,
+     "n": 6440,
+     "positive": 25
+    },
+    "9": {
+     "added": 23,
+     "added_positive": 0,
+     "legacy": 6406,
+     "legacy_positive": 69,
+     "n": 6429,
+     "positive": 69
+    },
+    "case": "s001",
+    "eligible": 6446,
+    "kept": 6406,
+    "kept_positive": 69,
+    "section": "validation",
+    "unit": "s001"
+   },
+   "reset_ticks": 0,
+   "specific_check": {
+    "dense_not_visible": 0,
+    "disagrees": 0
+   },
+   "status": "limit"
+  },
+  {
+   "case": "s002",
+   "common_check": {
+    "dense_not_visible": 0,
+    "disagrees": 0
+   },
+   "course": {
+    "common": {
+     "bounds": [
+      0.020166320166320167,
+      0.027442827442827444
+     ],
+     "brier": 0.017589168483082847,
+     "mean_p": 0.023531928246186228,
+     "n": 4775,
+     "nll": 0.07489269480653904,
+     "origins": 4810,
+     "positive": 97,
+     "rate": 0.02031413612565445,
+     "unknown": 35
+    },
+    "dense_all": {
+     "bounds": [
+      0.021041666666666667,
+      0.021041666666666667
+     ],
+     "brier": 0.01823408875918947,
+     "mean_p": 0.023677986109753166,
+     "n": 14400,
+     "nll": 0.0773715169161074,
+     "origins": 14400,
+     "positive": 303,
+     "rate": 0.021041666666666667,
+     "unknown": 0
+    },
+    "dense_sampled": {
+     "bounds": [
+      0.020997920997921,
+      0.020997920997921
+     ],
+     "brier": 0.018000936996429216,
+     "mean_p": 0.023886971773787617,
+     "n": 4810,
+     "nll": 0.07584755322221706,
+     "origins": 4810,
+     "positive": 101,
+     "rate": 0.020997920997921,
+     "unknown": 0
+    },
+    "specific": {
+     "bounds": [
+      0.020374220374220375,
+      0.023492723492723494
+     ],
+     "brier": 0.017708752018595602,
+     "mean_p": 0.023768090622612967,
+     "n": 4795,
+     "nll": 0.07519233899885325,
+     "origins": 4810,
+     "positive": 98,
+     "rate": 0.020437956204379562,
+     "unknown": 15
+    }
+   },
+   "cross": {
+    "exposed_score": 37,
+    "has_score": 37,
+    "issued_defense": 4,
+    "physical_cue": 21,
+    "ready_forecast": 12,
+    "unpredicted": 6
+   },
+   "dense_extra": {
+    "bounds": [
+     0.2,
+     0.2
+    ],
+    "brier": 0.1114027349105742,
+    "mean_p": 0.061889313099284964,
+    "n": 15,
+    "nll": 0.2852976999575157,
+    "origins": 15,
+    "positive": 3,
+    "rate": 0.2,
+    "unknown": 0
+   },
+   "events": {
+    "amount": 468.0,
+    "categories": {
+     "absent": {
+      "ending": 0,
+      "events": 6,
+      "gross": 48.0
+     },
+     "boundary": {
+      "ending": 0,
+      "events": 0,
+      "gross": 0.0
+     },
+     "common": {
+      "ending": 0,
+      "events": 36,
+      "gross": 393.0
+     },
+     "different_stride": {
+      "ending": 0,
+      "events": 0,
+      "gross": 0.0
+     },
+     "observed_positive": {
+      "ending": 1,
+      "events": 1,
+      "gross": 27.0
+     },
+     "shorter": {
+      "ending": 0,
+      "events": 0,
+      "gross": 0.0
+     }
+    },
+    "decreases": 0,
+    "n": 43,
+    "terminal_events": 1
+   },
+   "last_tick": 35429,
+   "new_short": {
+    "bounds": [
+     0.05,
+     0.05
+    ],
+    "brier": 0.04625932112226656,
+    "mean_p": 0.08015185799449683,
+    "n": 20,
+    "nll": 0.14673238991387255,
+    "origins": 20,
+    "positive": 1,
+    "rate": 0.05,
+    "unknown": 0
+   },
+   "original": {
+    "bounds": [
+     0.020166320166320167,
+     0.027442827442827444
+    ],
+    "brier": 0.0175891684236677,
+    "mean_p": 0.023531928632490054,
+    "n": 4775,
+    "nll": 0.07489269462345602,
+    "origins": 4810,
+    "positive": 97,
+    "rate": 0.02031413612565445,
+    "unknown": 35
+   },
+   "reconstruction": {
+    "21": {
+     "added": 0,
+     "added_positive": 0,
+     "legacy": 4775,
+     "legacy_positive": 213,
+     "n": 4775,
+     "positive": 213
+    },
+    "3": {
+     "added": 30,
+     "added_positive": 1,
+     "legacy": 4775,
+     "legacy_positive": 33,
+     "n": 4805,
+     "positive": 34
+    },
+    "9": {
+     "added": 20,
+     "added_positive": 1,
+     "legacy": 4775,
+     "legacy_positive": 97,
+     "n": 4795,
+     "positive": 98
+    },
+    "case": "s002",
+    "eligible": 4810,
+    "kept": 4775,
+    "kept_positive": 97,
+    "section": "validation",
+    "unit": "s002"
+   },
+   "reset_ticks": 0,
+   "specific_check": {
+    "dense_not_visible": 0,
+    "disagrees": 0
+   },
+   "status": "death"
+  },
+  {
+   "case": "s003",
+   "common_check": {
+    "dense_not_visible": 0,
+    "disagrees": 0
+   },
+   "course": {
+    "common": {
+     "bounds": [
+      0.03196859226023556,
+      0.039820527201346045
+     ],
+     "brier": 0.02848432584336619,
+     "mean_p": 0.02831484133601766,
+     "n": 1769,
+     "nll": 0.11321327051548936,
+     "origins": 1783,
+     "positive": 57,
+     "rate": 0.0322215941209723,
+     "unknown": 14
+    },
+    "dense_all": {
+     "bounds": [
+      0.03409726103968697,
+      0.03409726103968697
+     ],
+     "brier": 0.0302947860939805,
+     "mean_p": 0.028920601650924235,
+     "n": 5367,
+     "nll": 0.11838858501165105,
+     "origins": 5367,
+     "positive": 183,
+     "rate": 0.03409726103968697,
+     "unknown": 0
+    },
+    "dense_sampled": {
+     "bounds": [
+      0.03365114974761638,
+      0.03365114974761638
+     ],
+     "brier": 0.029641086714922212,
+     "mean_p": 0.02851092756661421,
+     "n": 1783,
+     "nll": 0.11640550016703514,
+     "origins": 1783,
+     "positive": 60,
+     "rate": 0.03365114974761638,
+     "unknown": 0
+    },
+    "specific": {
+     "bounds": [
+      0.03196859226023556,
+      0.035333707234997194
+     ],
+     "brier": 0.028383262354352883,
+     "mean_p": 0.028406764055418587,
+     "n": 1777,
+     "nll": 0.11293848373609142,
+     "origins": 1783,
+     "positive": 57,
+     "rate": 0.032076533483398985,
+     "unknown": 6
+    }
+   },
+   "cross": {
+    "exposed_score": 24,
+    "has_score": 24,
+    "physical_cue": 16,
+    "ready_forecast": 10,
+    "unpredicted": 2
+   },
+   "dense_extra": {
+    "bounds": [
+     0.5,
+     0.5
+    ],
+    "brier": 0.4021667348368712,
+    "mean_p": 0.0593606874657174,
+    "n": 6,
+    "nll": 1.143220199798203,
+    "origins": 6,
+    "positive": 3,
+    "rate": 0.5,
+    "unknown": 0
+   },
+   "events": {
+    "amount": 259.0,
+    "categories": {
+     "absent": {
+      "ending": 0,
+      "events": 2,
+      "gross": 21.0
+     },
+     "boundary": {
+      "ending": 0,
+      "events": 0,
+      "gross": 0.0
+     },
+     "common": {
+      "ending": 0,
+      "events": 21,
+      "gross": 208.0
+     },
+     "different_stride": {
+      "ending": 0,
+      "events": 2,
+      "gross": 12.0
+     },
+     "observed_positive": {
+      "ending": 1,
+      "events": 1,
+      "gross": 18.0
+     },
+     "shorter": {
+      "ending": 0,
+      "events": 0,
+      "gross": 0.0
+     }
+    },
+    "decreases": 0,
+    "n": 26,
+    "terminal_events": 1
+   },
+   "last_tick": 16723,
+   "new_short": {
+    "bounds": [
+     0.0,
+     0.0
+    ],
+    "brier": 0.006035598346285154,
+    "mean_p": 0.04873317538294941,
+    "n": 8,
+    "nll": 0.052176257141721354,
+    "origins": 8,
+    "positive": 0,
+    "rate": 0.0,
+    "unknown": 0
+   },
+   "original": {
+    "bounds": [
+     0.03196859226023556,
+     0.039820527201346045
+    ],
+    "brier": 0.028484326117768934,
+    "mean_p": 0.02831484206198877,
+    "n": 1769,
+    "nll": 0.11321327140935879,
+    "origins": 1783,
+    "positive": 57,
+    "rate": 0.0322215941209723,
+    "unknown": 14
+   },
+   "reconstruction": {
+    "21": {
+     "added": 0,
+     "added_positive": 0,
+     "legacy": 1769,
+     "legacy_positive": 114,
+     "n": 1769,
+     "positive": 114
+    },
+    "3": {
+     "added": 12,
+     "added_positive": 0,
+     "legacy": 1769,
+     "legacy_positive": 21,
+     "n": 1781,
+     "positive": 21
+    },
+    "9": {
+     "added": 8,
+     "added_positive": 0,
+     "legacy": 1769,
+     "legacy_positive": 57,
+     "n": 1777,
+     "positive": 57
+    },
+    "case": "s003",
+    "eligible": 1783,
+    "kept": 1769,
+    "kept_positive": 57,
+    "section": "validation",
+    "unit": "s003"
+   },
+   "reset_ticks": 0,
+   "specific_check": {
+    "dense_not_visible": 0,
+    "disagrees": 0
+   },
+   "status": "death"
+  },
+  {
+   "case": "s004",
+   "common_check": {
+    "dense_not_visible": 0,
+    "disagrees": 0
+   },
+   "course": {
+    "common": {
+     "bounds": [
+      0.014275814275814275,
+      0.018156618156618155
+     ],
+     "brier": 0.011762291385766984,
+     "mean_p": 0.02118630913866722,
+     "n": 7187,
+     "nll": 0.05319270330084407,
+     "origins": 7215,
+     "positive": 103,
+     "rate": 0.014331431751774036,
+     "unknown": 28
+    },
+    "dense_all": {
+     "bounds": [
+      0.014141787595896108,
+      0.014141787595896108
+     ],
+     "brier": 0.011801426703797687,
+     "mean_p": 0.020819765863997843,
+     "n": 21638,
+     "nll": 0.053449246688753047,
+     "origins": 21638,
+     "positive": 306,
+     "rate": 0.014141787595896108,
+     "unknown": 0
+    },
+    "dense_sampled": {
+     "bounds": [
+      0.014275814275814275,
+      0.014275814275814275
+     ],
+     "brier": 0.011716966779243995,
+     "mean_p": 0.021132902578177733,
+     "n": 7215,
+     "nll": 0.05301524898281158,
+     "origins": 7215,
+     "positive": 103,
+     "rate": 0.014275814275814275,
+     "unknown": 0
+    },
+    "specific": {
+     "bounds": [
+      0.014275814275814275,
+      0.016077616077616076
+     ],
+     "brier": 0.011737958446078452,
+     "mean_p": 0.021157141514356544,
+     "n": 7202,
+     "nll": 0.05309695746292646,
+     "origins": 7215,
+     "positive": 103,
+     "rate": 0.014301582893640655,
+     "unknown": 13
+    }
+   },
+   "cross": {
+    "exposed_score": 39,
+    "has_score": 39,
+    "issued_defense": 5,
+    "physical_cue": 26,
+    "ready_forecast": 12,
+    "unpredicted": 4
+   },
+   "dense_extra": {
+    "bounds": [
+     0.0,
+     0.0
+    ],
+    "brier": 8.758335295500843e-05,
+    "mean_p": 0.007704531935115273,
+    "n": 13,
+    "nll": 0.007748750999169018,
+    "origins": 13,
+    "positive": 0,
+    "rate": 0.0,
+    "unknown": 0
+   },
+   "events": {
+    "amount": 391.0,
+    "categories": {
+     "absent": {
+      "ending": 0,
+      "events": 4,
+      "gross": 20.0
+     },
+     "boundary": {
+      "ending": 0,
+      "events": 0,
+      "gross": 0.0
+     },
+     "common": {
+      "ending": 0,
+      "events": 39,
+      "gross": 371.0
+     },
+     "different_stride": {
+      "ending": 0,
+      "events": 0,
+      "gross": 0.0
+     },
+     "observed_positive": {
+      "ending": 0,
+      "events": 0,
+      "gross": 0.0
+     },
+     "shorter": {
+      "ending": 0,
+      "events": 0,
+      "gross": 0.0
+     }
+    },
+    "decreases": 0,
+    "n": 43,
+    "terminal_events": 0
+   },
+   "last_tick": 48000,
+   "new_short": {
+    "bounds": [
+     0.0,
+     0.0
+    ],
+    "brier": 7.923594331259788e-05,
+    "mean_p": 0.007181960452968875,
+    "n": 15,
+    "nll": 0.007221934988669564,
+    "origins": 15,
+    "positive": 0,
+    "rate": 0.0,
+    "unknown": 0
+   },
+   "original": {
+    "bounds": [
+     0.014275814275814275,
+     0.018156618156618155
+    ],
+    "brier": 0.011762291428920055,
+    "mean_p": 0.021186309592957482,
+    "n": 7187,
+    "nll": 0.053192703550457764,
+    "origins": 7215,
+    "positive": 103,
+    "rate": 0.014331431751774036,
+    "unknown": 28
+   },
+   "reconstruction": {
+    "21": {
+     "added": 0,
+     "added_positive": 0,
+     "legacy": 7187,
+     "legacy_positive": 212,
+     "n": 7187,
+     "positive": 212
+    },
+    "3": {
+     "added": 23,
+     "added_positive": 0,
+     "legacy": 7187,
+     "legacy_positive": 38,
+     "n": 7210,
+     "positive": 38
+    },
+    "9": {
+     "added": 15,
+     "added_positive": 0,
+     "legacy": 7187,
+     "legacy_positive": 103,
+     "n": 7202,
+     "positive": 103
+    },
+    "case": "s004",
+    "eligible": 7215,
+    "kept": 7187,
+    "kept_positive": 103,
+    "section": "validation",
+    "unit": "s004"
+   },
+   "reset_ticks": 0,
+   "specific_check": {
+    "dense_not_visible": 0,
+    "disagrees": 0
+   },
+   "status": "limit"
+  },
+  {
+   "case": "s005",
+   "common_check": {
+    "dense_not_visible": 0,
+    "disagrees": 0
+   },
+   "course": {
+    "common": {
+     "bounds": [
+      0.015197060788243153,
+      0.021209084836339345
+     ],
+     "brier": 0.014447388001478167,
+     "mean_p": 0.02138711204976436,
+     "n": 5952,
+     "nll": 0.069957137445968,
+     "origins": 5988,
+     "positive": 91,
+     "rate": 0.015288978494623656,
+     "unknown": 36
+    },
+    "dense_all": {
+     "bounds": [
+      0.015033407572383074,
+      0.015033407572383074
+     ],
+     "brier": 0.014474744099310686,
+     "mean_p": 0.021460861017395597,
+     "n": 17960,
+     "nll": 0.06976796729769233,
+     "origins": 17960,
+     "positive": 270,
+     "rate": 0.015033407572383074,
+     "unknown": 0
+    },
+    "dense_sampled": {
+     "bounds": [
+      0.015197060788243153,
+      0.015197060788243153
+     ],
+     "brier": 0.01436205286641912,
+     "mean_p": 0.021335082994639085,
+     "n": 5988,
+     "nll": 0.0696138789638407,
+     "origins": 5988,
+     "positive": 91,
+     "rate": 0.015197060788243153,
+     "unknown": 0
+    },
+    "specific": {
+     "bounds": [
+      0.015197060788243153,
+      0.017702070808283232
+     ],
+     "brier": 0.014397657127345455,
+     "mean_p": 0.021360399155355137,
+     "n": 5973,
+     "nll": 0.06976020285452518,
+     "origins": 5988,
+     "positive": 91,
+     "rate": 0.015235225179976561,
+     "unknown": 15
+    }
+   },
+   "cross": {
+    "exposed_score": 33,
+    "has_score": 33,
+    "physical_cue": 12,
+    "ready_forecast": 10,
+    "unpredicted": 2
+   },
+   "dense_extra": {
+    "bounds": [
+     0.0,
+     0.0
+    ],
+    "brier": 0.0001844361655533189,
+    "mean_p": 0.01125418779750665,
+    "n": 15,
+    "nll": 0.011347705693279652,
+    "origins": 15,
+    "positive": 0,
+    "rate": 0.0,
+    "unknown": 0
+   },
+   "events": {
+    "amount": 341.0,
+    "categories": {
+     "absent": {
+      "ending": 0,
+      "events": 2,
+      "gross": 17.0
+     },
+     "boundary": {
+      "ending": 0,
+      "events": 0,
+      "gross": 0.0
+     },
+     "common": {
+      "ending": 0,
+      "events": 32,
+      "gross": 319.0
+     },
+     "different_stride": {
+      "ending": 0,
+      "events": 1,
+      "gross": 5.0
+     },
+     "observed_positive": {
+      "ending": 0,
+      "events": 0,
+      "gross": 0.0
+     },
+     "shorter": {
+      "ending": 0,
+      "events": 0,
+      "gross": 0.0
+     }
+    },
+    "decreases": 0,
+    "n": 35,
+    "terminal_events": 0
+   },
+   "last_tick": 48000,
+   "new_short": {
+    "bounds": [
+     0.0,
+     0.0
+    ],
+    "brier": 0.00030250651601745437,
+    "mean_p": 0.013789201654227716,
+    "n": 21,
+    "nll": 0.013943312937016492,
+    "origins": 21,
+    "positive": 0,
+    "rate": 0.0,
+    "unknown": 0
+   },
+   "original": {
+    "bounds": [
+     0.015197060788243153,
+     0.021209084836339345
+    ],
+    "brier": 0.01444738784890087,
+    "mean_p": 0.0213871124907501,
+    "n": 5952,
+    "nll": 0.0699571366428077,
+    "origins": 5988,
+    "positive": 91,
+    "rate": 0.015288978494623656,
+    "unknown": 36
+   },
+   "reconstruction": {
+    "21": {
+     "added": 0,
+     "added_positive": 0,
+     "legacy": 5952,
+     "legacy_positive": 196,
+     "n": 5952,
+     "positive": 196
+    },
+    "3": {
+     "added": 31,
+     "added_positive": 0,
+     "legacy": 5952,
+     "legacy_positive": 32,
+     "n": 5983,
+     "positive": 32
+    },
+    "9": {
+     "added": 21,
+     "added_positive": 0,
+     "legacy": 5952,
+     "legacy_positive": 91,
+     "n": 5973,
+     "positive": 91
+    },
+    "case": "s005",
+    "eligible": 5988,
+    "kept": 5952,
+    "kept_positive": 91,
+    "section": "validation",
+    "unit": "s005"
+   },
+   "reset_ticks": 0,
+   "specific_check": {
+    "dense_not_visible": 0,
+    "disagrees": 0
+   },
+   "status": "limit"
+  },
+  {
+   "case": "s006",
+   "common_check": {
+    "dense_not_visible": 0,
+    "disagrees": 0
+   },
+   "course": {
+    "common": {
+     "bounds": [
+      0.008600469116497263,
+      0.016810007818608287
+     ],
+     "brier": 0.00893438930511052,
+     "mean_p": 0.0151589515227082,
+     "n": 5074,
+     "nll": 0.0499643451785051,
+     "origins": 5116,
+     "positive": 44,
+     "rate": 0.008671659440283799,
+     "unknown": 42
+    },
+    "dense_all": {
+     "bounds": [
+      0.009497170363624536,
+      0.009497170363624536
+     ],
+     "brier": 0.00963481810796184,
+     "mean_p": 0.015194377540412031,
+     "n": 15373,
+     "nll": 0.05242433899759376,
+     "origins": 15373,
+     "positive": 146,
+     "rate": 0.009497170363624536,
+     "unknown": 0
+    },
+    "dense_sampled": {
+     "bounds": [
+      0.008991399530883503,
+      0.008991399530883503
+     ],
+     "brier": 0.00922184090919464,
+     "mean_p": 0.015140509496007804,
+     "n": 5116,
+     "nll": 0.050936419599962625,
+     "origins": 5116,
+     "positive": 46,
+     "rate": 0.008991399530883503,
+     "unknown": 0
+    },
+    "specific": {
+     "bounds": [
+      0.008600469116497263,
+      0.012705238467552775
+     ],
+     "brier": 0.008898447264653112,
+     "mean_p": 0.015145598128161524,
+     "n": 5095,
+     "nll": 0.04980798270213824,
+     "origins": 5116,
+     "positive": 44,
+     "rate": 0.008635917566241413,
+     "unknown": 21
+    }
+   },
+   "cross": {
+    "exposed_score": 18,
+    "has_score": 18,
+    "physical_cue": 4,
+    "ready_forecast": 14,
+    "unpredicted": 6
+   },
+   "dense_extra": {
+    "bounds": [
+     0.09523809523809523,
+     0.09523809523809523
+    ],
+    "brier": 0.08768329895391287,
+    "mean_p": 0.013905910409188696,
+    "n": 21,
+    "nll": 0.32471670504830746,
+    "origins": 21,
+    "positive": 2,
+    "rate": 0.09523809523809523,
+    "unknown": 0
+   },
+   "events": {
+    "amount": 241.0,
+    "categories": {
+     "absent": {
+      "ending": 0,
+      "events": 6,
+      "gross": 63.0
+     },
+     "boundary": {
+      "ending": 0,
+      "events": 0,
+      "gross": 0.0
+     },
+     "common": {
+      "ending": 0,
+      "events": 16,
+      "gross": 168.0
+     },
+     "different_stride": {
+      "ending": 0,
+      "events": 1,
+      "gross": 6.0
+     },
+     "observed_positive": {
+      "ending": 0,
+      "events": 1,
+      "gross": 4.0
+     },
+     "shorter": {
+      "ending": 0,
+      "events": 0,
+      "gross": 0.0
+     }
+    },
+    "decreases": 0,
+    "n": 24,
+    "terminal_events": 0
+   },
+   "last_tick": 48000,
+   "new_short": {
+    "bounds": [
+     0.0,
+     0.0
+    ],
+    "brier": 0.00021416567984890901,
+    "mean_p": 0.011919163655312289,
+    "n": 21,
+    "nll": 0.012027830079021298,
+    "origins": 21,
+    "positive": 0,
+    "rate": 0.0,
+    "unknown": 0
+   },
+   "original": {
+    "bounds": [
+     0.008600469116497263,
+     0.016810007818608287
+    ],
+    "brier": 0.008934389312269043,
+    "mean_p": 0.015158951784507881,
+    "n": 5074,
+    "nll": 0.04996434534502217,
+    "origins": 5116,
+    "positive": 44,
+    "rate": 0.008671659440283799,
+    "unknown": 42
+   },
+   "reconstruction": {
+    "21": {
+     "added": 0,
+     "added_positive": 0,
+     "legacy": 5074,
+     "legacy_positive": 102,
+     "n": 5074,
+     "positive": 102
+    },
+    "3": {
+     "added": 35,
+     "added_positive": 1,
+     "legacy": 5074,
+     "legacy_positive": 15,
+     "n": 5109,
+     "positive": 16
+    },
+    "9": {
+     "added": 21,
+     "added_positive": 0,
+     "legacy": 5074,
+     "legacy_positive": 44,
+     "n": 5095,
+     "positive": 44
+    },
+    "case": "s006",
+    "eligible": 5116,
+    "kept": 5074,
+    "kept_positive": 44,
+    "section": "validation",
+    "unit": "s006"
+   },
+   "reset_ticks": 0,
+   "specific_check": {
+    "dense_not_visible": 0,
+    "disagrees": 0
+   },
+   "status": "limit"
+  },
+  {
+   "case": "s007",
+   "common_check": {
+    "dense_not_visible": 0,
+    "disagrees": 0
+   },
+   "course": {
+    "common": {
+     "bounds": [
+      0.0124804992199688,
+      0.0171606864274571
+     ],
+     "brier": 0.01088138064871554,
+     "mean_p": 0.02238300176938871,
+     "n": 3190,
+     "nll": 0.04815418037820848,
+     "origins": 3205,
+     "positive": 40,
+     "rate": 0.012539184952978056,
+     "unknown": 15
+    },
+    "dense_all": {
+     "bounds": [
+      0.012851072650015546,
+      0.012851072650015546
+     ],
+     "brier": 0.010985771423716977,
+     "mean_p": 0.02235401410866517,
+     "n": 9649,
+     "nll": 0.04856169060532275,
+     "origins": 9649,
+     "positive": 124,
+     "rate": 0.012851072650015546,
+     "unknown": 0
+    },
+    "dense_sampled": {
+     "bounds": [
+      0.0124804992199688,
+      0.0124804992199688
+     ],
+     "brier": 0.010830581551061154,
+     "mean_p": 0.022301392237585534,
+     "n": 3205,
+     "nll": 0.04795202106984531,
+     "origins": 3205,
+     "positive": 40,
+     "rate": 0.0124804992199688,
+     "unknown": 0
+    },
+    "specific": {
+     "bounds": [
+      0.0124804992199688,
+      0.014664586583463339
+     ],
+     "brier": 0.010854204159304446,
+     "mean_p": 0.02233710614735849,
+     "n": 3198,
+     "nll": 0.048043838572392486,
+     "origins": 3205,
+     "positive": 40,
+     "rate": 0.012507817385866166,
+     "unknown": 7
+    }
+   },
+   "cross": {
+    "exposed_score": 15,
+    "has_score": 15,
+    "issued_defense": 5,
+    "physical_cue": 10,
+    "ready_forecast": 6,
+    "terminal_unpredicted": 1,
+    "unpredicted": 43
+   },
+   "dense_extra": {
+    "bounds": [
+     0.0,
+     0.0
+    ],
+    "brier": 3.842424219760837e-05,
+    "mean_p": 0.005985237458454711,
+    "n": 7,
+    "nll": 0.006004539191863971,
+    "origins": 7,
+    "positive": 0,
+    "rate": 0.0,
+    "unknown": 0
+   },
+   "events": {
+    "amount": 344.0,
+    "categories": {
+     "absent": {
+      "ending": 1,
+      "events": 43,
+      "gross": 220.0
+     },
+     "boundary": {
+      "ending": 0,
+      "events": 0,
+      "gross": 0.0
+     },
+     "common": {
+      "ending": 0,
+      "events": 14,
+      "gross": 118.0
+     },
+     "different_stride": {
+      "ending": 0,
+      "events": 1,
+      "gross": 6.0
+     },
+     "observed_positive": {
+      "ending": 0,
+      "events": 0,
+      "gross": 0.0
+     },
+     "shorter": {
+      "ending": 0,
+      "events": 0,
+      "gross": 0.0
+     }
+    },
+    "decreases": 0,
+    "n": 58,
+    "terminal_events": 1
+   },
+   "last_tick": 34192,
+   "new_short": {
+    "bounds": [
+     0.0,
+     0.0
+    ],
+    "brier": 1.7579006631035248e-05,
+    "mean_p": 0.0040362268628086895,
+    "n": 8,
+    "nll": 0.004045043503262778,
+    "origins": 8,
+    "positive": 0,
+    "rate": 0.0,
+    "unknown": 0
+   },
+   "original": {
+    "bounds": [
+     0.0124804992199688,
+     0.0171606864274571
+    ],
+    "brier": 0.01088138049409143,
+    "mean_p": 0.022383002356364614,
+    "n": 3190,
+    "nll": 0.048154180167422074,
+    "origins": 3205,
+    "positive": 40,
+    "rate": 0.012539184952978056,
+    "unknown": 15
+   },
+   "reconstruction": {
+    "21": {
+     "added": 0,
+     "added_positive": 0,
+     "legacy": 3190,
+     "legacy_positive": 95,
+     "n": 3190,
+     "positive": 95
+    },
+    "3": {
+     "added": 12,
+     "added_positive": 0,
+     "legacy": 3190,
+     "legacy_positive": 13,
+     "n": 3202,
+     "positive": 13
+    },
+    "9": {
+     "added": 8,
+     "added_positive": 0,
+     "legacy": 3190,
+     "legacy_positive": 40,
+     "n": 3198,
+     "positive": 40
+    },
+    "case": "s007",
+    "eligible": 3205,
+    "kept": 3190,
+    "kept_positive": 40,
+    "section": "validation",
+    "unit": "s007"
+   },
+   "reset_ticks": 0,
+   "specific_check": {
+    "dense_not_visible": 0,
+    "disagrees": 0
+   },
+   "status": "death"
+  },
+  {
+   "case": "s008",
+   "common_check": {
+    "dense_not_visible": 0,
+    "disagrees": 0
+   },
+   "course": {
+    "common": {
+     "bounds": [
+      0.01554726368159204,
+      0.025652985074626867
+     ],
+     "brier": 0.013399000625997184,
+     "mean_p": 0.022797956905356527,
+     "n": 6367,
+     "nll": 0.06006432653666013,
+     "origins": 6432,
+     "positive": 100,
+     "rate": 0.01570598397989634,
+     "unknown": 65
+    },
+    "dense_all": {
+     "bounds": [
+      0.01549624254988339,
+      0.01549624254988339
+     ],
+     "brier": 0.013394990908786958,
+     "mean_p": 0.02274552020484026,
+     "n": 19295,
+     "nll": 0.060029164250074186,
+     "origins": 19295,
+     "positive": 299,
+     "rate": 0.01549624254988339,
+     "unknown": 0
+    },
+    "dense_sampled": {
+     "bounds": [
+      0.01554726368159204,
+      0.01554726368159204
+     ],
+     "brier": 0.013267873095583076,
+     "mean_p": 0.022692160526237806,
+     "n": 6432,
+     "nll": 0.059584172943973064,
+     "origins": 6432,
+     "positive": 100,
+     "rate": 0.01554726368159204,
+     "unknown": 0
+    },
+    "specific": {
+     "bounds": [
+      0.01554726368159204,
+      0.02005597014925373
+     ],
+     "brier": 0.013325316020055935,
+     "mean_p": 0.022734666845315117,
+     "n": 6403,
+     "nll": 0.05979236056873525,
+     "origins": 6432,
+     "positive": 100,
+     "rate": 0.015617679212868968,
+     "unknown": 29
+    }
+   },
+   "cross": {
+    "exposed_score": 38,
+    "has_score": 38,
+    "physical_cue": 26,
+    "ready_forecast": 6,
+    "unpredicted": 6
+   },
+   "dense_extra": {
+    "bounds": [
+     0.0,
+     0.0
+    ],
+    "brier": 0.0005848715300754102,
+    "mean_p": 0.0133070584209957,
+    "n": 29,
+    "nll": 0.013617781173206552,
+    "origins": 29,
+    "positive": 0,
+    "rate": 0.0,
+    "unknown": 0
+   },
+   "events": {
+    "amount": 309.0,
+    "categories": {
+     "absent": {
+      "ending": 0,
+      "events": 6,
+      "gross": 42.0
+     },
+     "boundary": {
+      "ending": 0,
+      "events": 0,
+      "gross": 0.0
+     },
+     "common": {
+      "ending": 0,
+      "events": 38,
+      "gross": 267.0
+     },
+     "different_stride": {
+      "ending": 0,
+      "events": 0,
+      "gross": 0.0
+     },
+     "observed_positive": {
+      "ending": 0,
+      "events": 0,
+      "gross": 0.0
+     },
+     "shorter": {
+      "ending": 0,
+      "events": 0,
+      "gross": 0.0
+     }
+    },
+    "decreases": 0,
+    "n": 44,
+    "terminal_events": 0
+   },
+   "last_tick": 48000,
+   "new_short": {
+    "bounds": [
+     0.0,
+     0.0
+    ],
+    "brier": 0.0002933747415023298,
+    "mean_p": 0.011541116504102118,
+    "n": 36,
+    "nll": 0.011692157297132222,
+    "origins": 36,
+    "positive": 0,
+    "rate": 0.0,
+    "unknown": 0
+   },
+   "original": {
+    "bounds": [
+     0.01554726368159204,
+     0.025652985074626867
+    ],
+    "brier": 0.013399000678360532,
+    "mean_p": 0.022797957065613293,
+    "n": 6367,
+    "nll": 0.060064326683130415,
+    "origins": 6432,
+    "positive": 100,
+    "rate": 0.01570598397989634,
+    "unknown": 65
+   },
+   "reconstruction": {
+    "21": {
+     "added": 0,
+     "added_positive": 0,
+     "legacy": 6367,
+     "legacy_positive": 208,
+     "n": 6367,
+     "positive": 208
+    },
+    "3": {
+     "added": 55,
+     "added_positive": 0,
+     "legacy": 6367,
+     "legacy_positive": 38,
+     "n": 6422,
+     "positive": 38
+    },
+    "9": {
+     "added": 36,
+     "added_positive": 0,
+     "legacy": 6367,
+     "legacy_positive": 100,
+     "n": 6403,
+     "positive": 100
+    },
+    "case": "s008",
+    "eligible": 6432,
+    "kept": 6367,
+    "kept_positive": 100,
+    "section": "validation",
+    "unit": "s008"
+   },
+   "reset_ticks": 0,
+   "specific_check": {
+    "dense_not_visible": 0,
+    "disagrees": 0
+   },
+   "status": "limit"
+  },
+  {
+   "case": "s009",
+   "common_check": {
+    "dense_not_visible": 0,
+    "disagrees": 0
+   },
+   "course": {
+    "common": {
+     "bounds": [
+      0.006449631449631449,
+      0.010595823095823095
+     ],
+     "brier": 0.0057812308547397105,
+     "mean_p": 0.019145967875114186,
+     "n": 6485,
+     "nll": 0.033009574062871305,
+     "origins": 6512,
+     "positive": 42,
+     "rate": 0.006476484194294526,
+     "unknown": 27
+    },
+    "dense_all": {
+     "bounds": [
+      0.006347581264397236,
+      0.006347581264397236
+     ],
+     "brier": 0.0056640938353125165,
+     "mean_p": 0.01906083655620024,
+     "n": 19535,
+     "nll": 0.032595552799376634,
+     "origins": 19535,
+     "positive": 124,
+     "rate": 0.006347581264397236,
+     "unknown": 0
+    },
+    "dense_sampled": {
+     "bounds": [
+      0.006449631449631449,
+      0.006449631449631449
+     ],
+     "brier": 0.005765562232476673,
+     "mean_p": 0.019160563137884577,
+     "n": 6512,
+     "nll": 0.03297124868375172,
+     "origins": 6512,
+     "positive": 42,
+     "rate": 0.006449631449631449,
+     "unknown": 0
+    },
+    "specific": {
+     "bounds": [
+      0.006449631449631449,
+      0.008292383292383292
+     ],
+     "brier": 0.005769356348428658,
+     "mean_p": 0.019137694787883307,
+     "n": 6500,
+     "nll": 0.03297007337310958,
+     "origins": 6512,
+     "positive": 42,
+     "rate": 0.006461538461538461,
+     "unknown": 12
+    }
+   },
+   "cross": {
+    "exposed_score": 15,
+    "has_score": 15,
+    "physical_cue": 9,
+    "ready_forecast": 4,
+    "unpredicted": 1
+   },
+   "dense_extra": {
+    "bounds": [
+     0.0,
+     0.0
+    ],
+    "brier": 0.003710416091817391,
+    "mean_p": 0.03154758605523966,
+    "n": 12,
+    "nll": 0.0336078752815771,
+    "origins": 12,
+    "positive": 0,
+    "rate": 0.0,
+    "unknown": 0
+   },
+   "events": {
+    "amount": 251.0,
+    "categories": {
+     "absent": {
+      "ending": 0,
+      "events": 1,
+      "gross": 9.0
+     },
+     "boundary": {
+      "ending": 0,
+      "events": 0,
+      "gross": 0.0
+     },
+     "common": {
+      "ending": 0,
+      "events": 15,
+      "gross": 242.0
+     },
+     "different_stride": {
+      "ending": 0,
+      "events": 0,
+      "gross": 0.0
+     },
+     "observed_positive": {
+      "ending": 0,
+      "events": 0,
+      "gross": 0.0
+     },
+     "shorter": {
+      "ending": 0,
+      "events": 0,
+      "gross": 0.0
+     }
+    },
+    "decreases": 0,
+    "n": 16,
+    "terminal_events": 0
+   },
+   "last_tick": 48000,
+   "new_short": {
+    "bounds": [
+     0.0,
+     0.0
+    ],
+    "brier": 0.0006356114532839165,
+    "mean_p": 0.015560963408400614,
+    "n": 15,
+    "nll": 0.015892608499458706,
+    "origins": 15,
+    "positive": 0,
+    "rate": 0.0,
+    "unknown": 0
+   },
+   "original": {
+    "bounds": [
+     0.006449631449631449,
+     0.010595823095823095
+    ],
+    "brier": 0.005781230876161821,
+    "mean_p": 0.019145968171454905,
+    "n": 6485,
+    "nll": 0.033009574037308156,
+    "origins": 6512,
+    "positive": 42,
+    "rate": 0.006476484194294526,
+    "unknown": 27
+   },
+   "reconstruction": {
+    "21": {
+     "added": 0,
+     "added_positive": 0,
+     "legacy": 6485,
+     "legacy_positive": 92,
+     "n": 6485,
+     "positive": 92
+    },
+    "3": {
+     "added": 23,
+     "added_positive": 0,
+     "legacy": 6485,
+     "legacy_positive": 15,
+     "n": 6508,
+     "positive": 15
+    },
+    "9": {
+     "added": 15,
+     "added_positive": 0,
+     "legacy": 6485,
+     "legacy_positive": 42,
+     "n": 6500,
+     "positive": 42
+    },
+    "case": "s009",
+    "eligible": 6512,
+    "kept": 6485,
+    "kept_positive": 42,
+    "section": "validation",
+    "unit": "s009"
+   },
+   "reset_ticks": 0,
+   "specific_check": {
+    "dense_not_visible": 0,
+    "disagrees": 0
+   },
+   "status": "limit"
+  },
+  {
+   "case": "s010",
+   "common_check": {
+    "dense_not_visible": 0,
+    "disagrees": 0
+   },
+   "course": {
+    "common": {
+     "bounds": [
+      0.021636876763875823,
+      0.031044214487300093
+     ],
+     "brier": 0.01888598038525256,
+     "mean_p": 0.029709899434776702,
+     "n": 2106,
+     "nll": 0.07924219251394794,
+     "origins": 2126,
+     "positive": 46,
+     "rate": 0.02184235517568851,
+     "unknown": 20
+    },
+    "dense_all": {
+     "bounds": [
+      0.022866092404072044,
+      0.022866092404072044
+     ],
+     "brier": 0.01955833964769676,
+     "mean_p": 0.029495068199274103,
+     "n": 6385,
+     "nll": 0.08078762944541296,
+     "origins": 6385,
+     "positive": 146,
+     "rate": 0.022866092404072044,
+     "unknown": 0
+    },
+    "dense_sampled": {
+     "bounds": [
+      0.022577610536218252,
+      0.022577610536218252
+     ],
+     "brier": 0.01951605343682907,
+     "mean_p": 0.029666068500919997,
+     "n": 2126,
+     "nll": 0.08110261718252845,
+     "origins": 2126,
+     "positive": 48,
+     "rate": 0.022577610536218252,
+     "unknown": 0
+    },
+    "specific": {
+     "bounds": [
+      0.021636876763875823,
+      0.02539981185324553
+     ],
+     "brier": 0.01878212601745782,
+     "mean_p": 0.02965576199019777,
+     "n": 2118,
+     "nll": 0.07890902772254865,
+     "origins": 2126,
+     "positive": 46,
+     "rate": 0.021718602455146365,
+     "unknown": 8
+    }
+   },
+   "cross": {
+    "exposed_score": 19,
+    "has_score": 19,
+    "issued_defense": 1,
+    "physical_cue": 16,
+    "ready_forecast": 3,
+    "unpredicted": 1
+   },
+   "dense_extra": {
+    "bounds": [
+     0.25,
+     0.25
+    ],
+    "brier": 0.21382333771536785,
+    "mean_p": 0.032394717214629054,
+    "n": 8,
+    "nll": 0.6618554267121816,
+    "origins": 8,
+    "positive": 2,
+    "rate": 0.25,
+    "unknown": 0
+   },
+   "events": {
+    "amount": 167.0,
+    "categories": {
+     "absent": {
+      "ending": 0,
+      "events": 1,
+      "gross": 7.0
+     },
+     "boundary": {
+      "ending": 0,
+      "events": 0,
+      "gross": 0.0
+     },
+     "common": {
+      "ending": 0,
+      "events": 17,
+      "gross": 139.0
+     },
+     "different_stride": {
+      "ending": 0,
+      "events": 1,
+      "gross": 10.0
+     },
+     "observed_positive": {
+      "ending": 1,
+      "events": 1,
+      "gross": 11.0
+     },
+     "shorter": {
+      "ending": 0,
+      "events": 0,
+      "gross": 0.0
+     }
+    },
+    "decreases": 0,
+    "n": 20,
+    "terminal_events": 1
+   },
+   "last_tick": 19439,
+   "new_short": {
+    "bounds": [
+     0.0,
+     0.0
+    ],
+    "brier": 0.0005556844694818026,
+    "mean_p": 0.02015464046659569,
+    "n": 12,
+    "nll": 0.020438606831972933,
+    "origins": 12,
+    "positive": 0,
+    "rate": 0.0,
+    "unknown": 0
+   },
+   "original": {
+    "bounds": [
+     0.021636876763875823,
+     0.031044214487300093
+    ],
+    "brier": 0.018885980576007697,
+    "mean_p": 0.029709899999053817,
+    "n": 2106,
+    "nll": 0.07924219331864703,
+    "origins": 2126,
+    "positive": 46,
+    "rate": 0.02184235517568851,
+    "unknown": 20
+   },
+   "reconstruction": {
+    "21": {
+     "added": 0,
+     "added_positive": 0,
+     "legacy": 2106,
+     "legacy_positive": 90,
+     "n": 2106,
+     "positive": 90
+    },
+    "3": {
+     "added": 17,
+     "added_positive": 0,
+     "legacy": 2106,
+     "legacy_positive": 17,
+     "n": 2123,
+     "positive": 17
+    },
+    "9": {
+     "added": 12,
+     "added_positive": 0,
+     "legacy": 2106,
+     "legacy_positive": 46,
+     "n": 2118,
+     "positive": 46
+    },
+    "case": "s010",
+    "eligible": 2126,
+    "kept": 2106,
+    "kept_positive": 46,
+    "section": "validation",
+    "unit": "s010"
+   },
+   "reset_ticks": 0,
+   "specific_check": {
+    "dense_not_visible": 0,
+    "disagrees": 0
+   },
+   "status": "death"
+  },
+  {
+   "case": "s011",
+   "common_check": {
+    "dense_not_visible": 0,
+    "disagrees": 0
+   },
+   "course": {
+    "common": {
+     "bounds": [
+      0.012609314622737441,
+      0.027659141753101486
+     ],
+     "brier": 0.010583914908551423,
+     "mean_p": 0.014533637961625236,
+     "n": 4843,
+     "nll": 0.04895421782775771,
+     "origins": 4917,
+     "positive": 62,
+     "rate": 0.012801982242411728,
+     "unknown": 74
+    },
+    "dense_all": {
+     "bounds": [
+      0.012672811059907835,
+      0.013892653835727839
+     ],
+     "brier": 0.010523609681788592,
+     "mean_p": 0.014429603018433067,
+     "n": 14738,
+     "nll": 0.048335946417054305,
+     "origins": 14756,
+     "positive": 187,
+     "rate": 0.012688288777310354,
+     "unknown": 18
+    },
+    "dense_sampled": {
+     "bounds": [
+      0.012609314622737441,
+      0.013829570876550743
+     ],
+     "brier": 0.01043782215265677,
+     "mean_p": 0.014396919533203338,
+     "n": 4911,
+     "nll": 0.04834112619701086,
+     "origins": 4917,
+     "positive": 62,
+     "rate": 0.012624720016289961,
+     "unknown": 6
+    },
+    "specific": {
+     "bounds": [
+      0.012609314622737441,
+      0.019320724018710596
+     ],
+     "brier": 0.010495251535588302,
+     "mean_p": 0.014446559701274413,
+     "n": 4884,
+     "nll": 0.048578280517204,
+     "origins": 4917,
+     "positive": 62,
+     "rate": 0.012694512694512694,
+     "unknown": 33
+    }
+   },
+   "cross": {
+    "exposed_score": 21,
+    "has_score": 21,
+    "issued_defense": 2,
+    "physical_cue": 13,
+    "ready_forecast": 9,
+    "unpredicted": 1
+   },
+   "dense_extra": {
+    "bounds": [
+     0.0,
+     0.0
+    ],
+    "brier": 4.948488459719237e-05,
+    "mean_p": 0.0054175646865688674,
+    "n": 27,
+    "nll": 0.005442544722071705,
+    "origins": 27,
+    "positive": 0,
+    "rate": 0.0,
+    "unknown": 0
+   },
+   "events": {
+    "amount": 174.0,
+    "categories": {
+     "absent": {
+      "ending": 0,
+      "events": 1,
+      "gross": 5.0
+     },
+     "boundary": {
+      "ending": 0,
+      "events": 0,
+      "gross": 0.0
+     },
+     "common": {
+      "ending": 0,
+      "events": 21,
+      "gross": 169.0
+     },
+     "different_stride": {
+      "ending": 0,
+      "events": 0,
+      "gross": 0.0
+     },
+     "observed_positive": {
+      "ending": 0,
+      "events": 0,
+      "gross": 0.0
+     },
+     "shorter": {
+      "ending": 0,
+      "events": 0,
+      "gross": 0.0
+     }
+    },
+    "decreases": 0,
+    "n": 22,
+    "terminal_events": 0
+   },
+   "last_tick": 48000,
+   "new_short": {
+    "bounds": [
+     0.0,
+     0.0
+    ],
+    "brier": 2.216091948112815e-05,
+    "mean_p": 0.004160705679834525,
+    "n": 41,
+    "nll": 0.004171831858383685,
+    "origins": 41,
+    "positive": 0,
+    "rate": 0.0,
+    "unknown": 0
+   },
+   "original": {
+    "bounds": [
+     0.012609314622737441,
+     0.027659141753101486
+    ],
+    "brier": 0.010583914786569896,
+    "mean_p": 0.014533638171380937,
+    "n": 4843,
+    "nll": 0.048954216844916305,
+    "origins": 4917,
+    "positive": 62,
+    "rate": 0.012801982242411728,
+    "unknown": 74
+   },
+   "reconstruction": {
+    "21": {
+     "added": 0,
+     "added_positive": 0,
+     "legacy": 4843,
+     "legacy_positive": 134,
+     "n": 4843,
+     "positive": 134
+    },
+    "3": {
+     "added": 63,
+     "added_positive": 0,
+     "legacy": 4843,
+     "legacy_positive": 21,
+     "n": 4906,
+     "positive": 21
+    },
+    "9": {
+     "added": 41,
+     "added_positive": 0,
+     "legacy": 4843,
+     "legacy_positive": 62,
+     "n": 4884,
+     "positive": 62
+    },
+    "case": "s011",
+    "eligible": 4917,
+    "kept": 4843,
+    "kept_positive": 62,
+    "section": "validation",
+    "unit": "s011"
+   },
+   "reset_ticks": 0,
+   "specific_check": {
+    "dense_not_visible": 0,
+    "disagrees": 0
+   },
+   "status": "limit"
+  },
+  {
+   "case": "s012",
+   "common_check": {
+    "dense_not_visible": 0,
+    "disagrees": 0
+   },
+   "course": {
+    "common": {
+     "bounds": [
+      0.012080750278175172,
+      0.01796216817676045
+     ],
+     "brier": 0.011957886864980885,
+     "mean_p": 0.02030125068843811,
+     "n": 6254,
+     "nll": 0.0574327635895428,
+     "origins": 6291,
+     "positive": 76,
+     "rate": 0.012152222577550368,
+     "unknown": 37
+    },
+    "dense_all": {
+     "bounds": [
+      0.012077550587986015,
+      0.01250132429282763
+     ],
+     "brier": 0.011845755488618003,
+     "mean_p": 0.020342504754880524,
+     "n": 18870,
+     "nll": 0.05726729688426029,
+     "origins": 18878,
+     "positive": 228,
+     "rate": 0.012082670906200318,
+     "unknown": 8
+    },
+    "dense_sampled": {
+     "bounds": [
+      0.012080750278175172,
+      0.01239866475917978
+     ],
+     "brier": 0.011892442003232456,
+     "mean_p": 0.020254071539794007,
+     "n": 6289,
+     "nll": 0.057179497580819784,
+     "origins": 6291,
+     "positive": 76,
+     "rate": 0.012084592145015106,
+     "unknown": 2
+    },
+    "specific": {
+     "bounds": [
+      0.012080750278175172,
+      0.01494198060721666
+     ],
+     "brier": 0.01192244910739077,
+     "mean_p": 0.020280519660576927,
+     "n": 6273,
+     "nll": 0.05729996345951449,
+     "origins": 6291,
+     "positive": 76,
+     "rate": 0.012115415271799776,
+     "unknown": 18
+    }
+   },
+   "cross": {
+    "exposed_score": 31,
+    "has_score": 31,
+    "physical_cue": 16,
+    "ready_forecast": 10,
+    "unpredicted": 3
+   },
+   "dense_extra": {
+    "bounds": [
+     0.0,
+     0.0
+    ],
+    "brier": 0.00012778172916228702,
+    "mean_p": 0.0098847551853396,
+    "n": 16,
+    "nll": 0.009949344015081817,
+    "origins": 16,
+    "positive": 0,
+    "rate": 0.0,
+    "unknown": 0
+   },
+   "events": {
+    "amount": 302.0,
+    "categories": {
+     "absent": {
+      "ending": 0,
+      "events": 3,
+      "gross": 46.0
+     },
+     "boundary": {
+      "ending": 0,
+      "events": 0,
+      "gross": 0.0
+     },
+     "common": {
+      "ending": 0,
+      "events": 30,
+      "gross": 251.0
+     },
+     "different_stride": {
+      "ending": 0,
+      "events": 1,
+      "gross": 5.0
+     },
+     "observed_positive": {
+      "ending": 0,
+      "events": 0,
+      "gross": 0.0
+     },
+     "shorter": {
+      "ending": 0,
+      "events": 0,
+      "gross": 0.0
+     }
+    },
+    "decreases": 0,
+    "n": 34,
+    "terminal_events": 0
+   },
+   "last_tick": 48000,
+   "new_short": {
+    "bounds": [
+     0.0,
+     0.0
+    ],
+    "brier": 0.0002578314248339335,
+    "mean_p": 0.013456738174059674,
+    "n": 19,
+    "nll": 0.013587752238613339,
+    "origins": 19,
+    "positive": 0,
+    "rate": 0.0,
+    "unknown": 0
+   },
+   "original": {
+    "bounds": [
+     0.012080750278175172,
+     0.01796216817676045
+    ],
+    "brier": 0.011957886836418524,
+    "mean_p": 0.020301250735794658,
+    "n": 6254,
+    "nll": 0.05743276324318707,
+    "origins": 6291,
+    "positive": 76,
+    "rate": 0.012152222577550368,
+    "unknown": 37
+   },
+   "reconstruction": {
+    "21": {
+     "added": 0,
+     "added_positive": 0,
+     "legacy": 6254,
+     "legacy_positive": 166,
+     "n": 6254,
+     "positive": 166
+    },
+    "3": {
+     "added": 31,
+     "added_positive": 0,
+     "legacy": 6254,
+     "legacy_positive": 29,
+     "n": 6285,
+     "positive": 29
+    },
+    "9": {
+     "added": 19,
+     "added_positive": 0,
+     "legacy": 6254,
+     "legacy_positive": 76,
+     "n": 6273,
+     "positive": 76
+    },
+    "case": "s012",
+    "eligible": 6291,
+    "kept": 6254,
+    "kept_positive": 76,
+    "section": "validation",
+    "unit": "s012"
+   },
+   "reset_ticks": 0,
+   "specific_check": {
+    "dense_not_visible": 0,
+    "disagrees": 0
+   },
+   "status": "limit"
+  },
+  {
+   "case": "s013",
+   "common_check": {
+    "dense_not_visible": 0,
+    "disagrees": 0
+   },
+   "course": {
+    "common": {
+     "bounds": [
+      0.019664967225054626,
+      0.02858703568827385
+     ],
+     "brier": 0.016436825388683726,
+     "mean_p": 0.020665811843661036,
+     "n": 5443,
+     "nll": 0.07484184078391888,
+     "origins": 5492,
+     "positive": 108,
+     "rate": 0.01984199889766673,
+     "unknown": 49
+    },
+    "dense_all": {
+     "bounds": [
+      0.019229602669093116,
+      0.019229602669093116
+     ],
+     "brier": 0.01624130781685165,
+     "mean_p": 0.02061868030070457,
+     "n": 16485,
+     "nll": 0.07307401647895914,
+     "origins": 16485,
+     "positive": 317,
+     "rate": 0.019229602669093116,
+     "unknown": 0
+    },
+    "dense_sampled": {
+     "bounds": [
+      0.019664967225054626,
+      0.019664967225054626
+     ],
+     "brier": 0.01629050308764658,
+     "mean_p": 0.020530308774218808,
+     "n": 5492,
+     "nll": 0.07422314050363613,
+     "origins": 5492,
+     "positive": 108,
+     "rate": 0.019664967225054626,
+     "unknown": 0
+    },
+    "specific": {
+     "bounds": [
+      0.019664967225054626,
+      0.02348871085214858
+     ],
+     "brier": 0.016352856984003385,
+     "mean_p": 0.020586327046582333,
+     "n": 5471,
+     "nll": 0.07448516589585397,
+     "origins": 5492,
+     "positive": 108,
+     "rate": 0.019740449643575214,
+     "unknown": 21
+    }
+   },
+   "cross": {
+    "exposed_score": 38,
+    "has_score": 38,
+    "issued_defense": 9,
+    "physical_cue": 19,
+    "ready_forecast": 19,
+    "unpredicted": 1
+   },
+   "dense_extra": {
+    "bounds": [
+     0.0,
+     0.0
+    ],
+    "brier": 4.582847011876482e-05,
+    "mean_p": 0.005936215055130777,
+    "n": 21,
+    "nll": 0.005959287131075507,
+    "origins": 21,
+    "positive": 0,
+    "rate": 0.0,
+    "unknown": 0
+   },
+   "events": {
+    "amount": 365.0,
+    "categories": {
+     "absent": {
+      "ending": 0,
+      "events": 1,
+      "gross": 3.0
+     },
+     "boundary": {
+      "ending": 0,
+      "events": 0,
+      "gross": 0.0
+     },
+     "common": {
+      "ending": 0,
+      "events": 38,
+      "gross": 362.0
+     },
+     "different_stride": {
+      "ending": 0,
+      "events": 0,
+      "gross": 0.0
+     },
+     "observed_positive": {
+      "ending": 0,
+      "events": 0,
+      "gross": 0.0
+     },
+     "shorter": {
+      "ending": 0,
+      "events": 0,
+      "gross": 0.0
+     }
+    },
+    "decreases": 0,
+    "n": 39,
+    "terminal_events": 0
+   },
+   "last_tick": 48000,
+   "new_short": {
+    "bounds": [
+     0.0,
+     0.0
+    ],
+    "brier": 2.9998888464636876e-05,
+    "mean_p": 0.00513505024303283,
+    "n": 28,
+    "nll": 0.005150115333803976,
+    "origins": 28,
+    "positive": 0,
+    "rate": 0.0,
+    "unknown": 0
+   },
+   "original": {
+    "bounds": [
+     0.019664967225054626,
+     0.02858703568827385
+    ],
+    "brier": 0.016436825332854735,
+    "mean_p": 0.020665811877242996,
+    "n": 5443,
+    "nll": 0.07484184160624156,
+    "origins": 5492,
+    "positive": 108,
+    "rate": 0.01984199889766673,
+    "unknown": 49
+   },
+   "reconstruction": {
+    "21": {
+     "added": 0,
+     "added_positive": 0,
+     "legacy": 5443,
+     "legacy_positive": 220,
+     "n": 5443,
+     "positive": 220
+    },
+    "3": {
+     "added": 42,
+     "added_positive": 0,
+     "legacy": 5443,
+     "legacy_positive": 37,
+     "n": 5485,
+     "positive": 37
+    },
+    "9": {
+     "added": 28,
+     "added_positive": 0,
+     "legacy": 5443,
+     "legacy_positive": 108,
+     "n": 5471,
+     "positive": 108
+    },
+    "case": "s013",
+    "eligible": 5492,
+    "kept": 5443,
+    "kept_positive": 108,
+    "section": "validation",
+    "unit": "s013"
+   },
+   "reset_ticks": 0,
+   "specific_check": {
+    "dense_not_visible": 0,
+    "disagrees": 0
+   },
+   "status": "limit"
+  },
+  {
+   "case": "s014",
+   "common_check": {
+    "dense_not_visible": 0,
+    "disagrees": 0
+   },
+   "course": {
+    "common": {
+     "bounds": [
+      0.012743125419181758,
+      0.019450033534540577
+     ],
+     "brier": 0.01154939281268266,
+     "mean_p": 0.02305920587622082,
+     "n": 4443,
+     "nll": 0.05076234961107335,
+     "origins": 4473,
+     "positive": 57,
+     "rate": 0.012829169480081027,
+     "unknown": 30
+    },
+    "dense_all": {
+     "bounds": [
+      0.012594083016618228,
+      0.012594083016618228
+     ],
+     "brier": 0.011283642560749636,
+     "mean_p": 0.022997763892354892,
+     "n": 13419,
+     "nll": 0.049941422227844014,
+     "origins": 13419,
+     "positive": 169,
+     "rate": 0.012594083016618228,
+     "unknown": 0
+    },
+    "dense_sampled": {
+     "bounds": [
+      0.012743125419181758,
+      0.012743125419181758
+     ],
+     "brier": 0.011486117572026179,
+     "mean_p": 0.02304303889487135,
+     "n": 4473,
+     "nll": 0.050568281123100155,
+     "origins": 4473,
+     "positive": 57,
+     "rate": 0.012743125419181758,
+     "unknown": 0
+    },
+    "specific": {
+     "bounds": [
+      0.012743125419181758,
+      0.014755197853789403
+     ],
+     "brier": 0.011501406970167374,
+     "mean_p": 0.023040761647954277,
+     "n": 4464,
+     "nll": 0.05061699511395102,
+     "origins": 4473,
+     "positive": 57,
+     "rate": 0.012768817204301076,
+     "unknown": 9
+    }
+   },
+   "cross": {
+    "exposed_score": 21,
+    "has_score": 21,
+    "issued_defense": 1,
+    "physical_cue": 12,
+    "ready_forecast": 5,
+    "unpredicted": 1
+   },
+   "dense_extra": {
+    "bounds": [
+     0.0,
+     0.0
+    ],
+    "brier": 0.003902576093994101,
+    "mean_p": 0.024172553365739684,
+    "n": 9,
+    "nll": 0.026406141661073447,
+    "origins": 9,
+    "positive": 0,
+    "rate": 0.0,
+    "unknown": 0
+   },
+   "events": {
+    "amount": 171.0,
+    "categories": {
+     "absent": {
+      "ending": 0,
+      "events": 1,
+      "gross": 10.0
+     },
+     "boundary": {
+      "ending": 0,
+      "events": 0,
+      "gross": 0.0
+     },
+     "common": {
+      "ending": 0,
+      "events": 21,
+      "gross": 161.0
+     },
+     "different_stride": {
+      "ending": 0,
+      "events": 0,
+      "gross": 0.0
+     },
+     "observed_positive": {
+      "ending": 0,
+      "events": 0,
+      "gross": 0.0
+     },
+     "shorter": {
+      "ending": 0,
+      "events": 0,
+      "gross": 0.0
+     }
+    },
+    "decreases": 0,
+    "n": 22,
+    "terminal_events": 0
+   },
+   "last_tick": 48000,
+   "new_short": {
+    "bounds": [
+     0.0,
+     0.0
+    ],
+    "brier": 0.0013489737180044422,
+    "mean_p": 0.019138489924703857,
+    "n": 21,
+    "nll": 0.01986413650849609,
+    "origins": 21,
+    "positive": 0,
+    "rate": 0.0,
+    "unknown": 0
+   },
+   "original": {
+    "bounds": [
+     0.012743125419181758,
+     0.019450033534540577
+    ],
+    "brier": 0.011549392950920145,
+    "mean_p": 0.023059206539857182,
+    "n": 4443,
+    "nll": 0.05076234958720744,
+    "origins": 4473,
+    "positive": 57,
+    "rate": 0.012829169480081027,
+    "unknown": 30
+   },
+   "reconstruction": {
+    "21": {
+     "added": 0,
+     "added_positive": 0,
+     "legacy": 4443,
+     "legacy_positive": 111,
+     "n": 4443,
+     "positive": 111
+    },
+    "3": {
+     "added": 27,
+     "added_positive": 0,
+     "legacy": 4443,
+     "legacy_positive": 21,
+     "n": 4470,
+     "positive": 21
+    },
+    "9": {
+     "added": 21,
+     "added_positive": 0,
+     "legacy": 4443,
+     "legacy_positive": 57,
+     "n": 4464,
+     "positive": 57
+    },
+    "case": "s014",
+    "eligible": 4473,
+    "kept": 4443,
+    "kept_positive": 57,
+    "section": "validation",
+    "unit": "s014"
+   },
+   "reset_ticks": 0,
+   "specific_check": {
+    "dense_not_visible": 0,
+    "disagrees": 0
+   },
+   "status": "limit"
+  },
+  {
+   "case": "s015",
+   "common_check": {
+    "dense_not_visible": 0,
+    "disagrees": 0
+   },
+   "course": {
+    "common": {
+     "bounds": [
+      0.030976965845909452,
+      0.04209690230341541
+     ],
+     "brier": 0.024985202692588665,
+     "mean_p": 0.0312262385735292,
+     "n": 1245,
+     "nll": 0.1054656087059446,
+     "origins": 1259,
+     "positive": 39,
+     "rate": 0.03132530120481928,
+     "unknown": 14
+    },
+    "dense_all": {
+     "bounds": [
+      0.03184713375796178,
+      0.03184713375796178
+     ],
+     "brier": 0.025929936228077956,
+     "mean_p": 0.03074192922284175,
+     "n": 3768,
+     "nll": 0.11117632742745212,
+     "origins": 3768,
+     "positive": 120,
+     "rate": 0.03184713375796178,
+     "unknown": 0
+    },
+    "dense_sampled": {
+     "bounds": [
+      0.03335980937251787,
+      0.03335980937251787
+     ],
+     "brier": 0.027050368956676802,
+     "mean_p": 0.030972054372388112,
+     "n": 1259,
+     "nll": 0.1157073116161407,
+     "origins": 1259,
+     "positive": 42,
+     "rate": 0.03335980937251787,
+     "unknown": 0
+    },
+    "specific": {
+     "bounds": [
+      0.030976965845909452,
+      0.035742652899126294
+     ],
+     "brier": 0.024826441294175952,
+     "mean_p": 0.031087325049290345,
+     "n": 1253,
+     "nll": 0.104853085246828,
+     "origins": 1259,
+     "positive": 39,
+     "rate": 0.03112529928172386,
+     "unknown": 6
+    }
+   },
+   "cross": {
+    "exposed_score": 17,
+    "has_score": 17,
+    "issued_defense": 1,
+    "physical_cue": 10,
+    "ready_forecast": 4,
+    "unpredicted": 2
+   },
+   "dense_extra": {
+    "bounds": [
+     0.5,
+     0.5
+    ],
+    "brier": 0.49148059580893855,
+    "mean_p": 0.006899694679304957,
+    "n": 6,
+    "nll": 2.382431585074273,
+    "origins": 6,
+    "positive": 3,
+    "rate": 0.5,
+    "unknown": 0
+   },
+   "events": {
+    "amount": 172.0,
+    "categories": {
+     "absent": {
+      "ending": 0,
+      "events": 2,
+      "gross": 24.0
+     },
+     "boundary": {
+      "ending": 0,
+      "events": 0,
+      "gross": 0.0
+     },
+     "common": {
+      "ending": 0,
+      "events": 15,
+      "gross": 134.0
+     },
+     "different_stride": {
+      "ending": 0,
+      "events": 1,
+      "gross": 9.0
+     },
+     "observed_positive": {
+      "ending": 1,
+      "events": 1,
+      "gross": 5.0
+     },
+     "shorter": {
+      "ending": 0,
+      "events": 0,
+      "gross": 0.0
+     }
+    },
+    "decreases": 0,
+    "n": 19,
+    "terminal_events": 1
+   },
+   "last_tick": 14928,
+   "new_short": {
+    "bounds": [
+     0.0,
+     0.0
+    ],
+    "brier": 0.00011919866619663317,
+    "mean_p": 0.009468907839618623,
+    "n": 8,
+    "nll": 0.009529121921810189,
+    "origins": 8,
+    "positive": 0,
+    "rate": 0.0,
+    "unknown": 0
+   },
+   "original": {
+    "bounds": [
+     0.030976965845909452,
+     0.04209690230341541
+    ],
+    "brier": 0.024985202312077955,
+    "mean_p": 0.031226239436732448,
+    "n": 1245,
+    "nll": 0.10546560640360053,
+    "origins": 1259,
+    "positive": 39,
+    "rate": 0.03132530120481928,
+    "unknown": 14
+   },
+   "reconstruction": {
+    "21": {
+     "added": 0,
+     "added_positive": 0,
+     "legacy": 1245,
+     "legacy_positive": 66,
+     "n": 1245,
+     "positive": 66
+    },
+    "3": {
+     "added": 12,
+     "added_positive": 0,
+     "legacy": 1245,
+     "legacy_positive": 15,
+     "n": 1257,
+     "positive": 15
+    },
+    "9": {
+     "added": 8,
+     "added_positive": 0,
+     "legacy": 1245,
+     "legacy_positive": 39,
+     "n": 1253,
+     "positive": 39
+    },
+    "case": "s015",
+    "eligible": 1259,
+    "kept": 1245,
+    "kept_positive": 39,
+    "section": "validation",
+    "unit": "s015"
+   },
+   "reset_ticks": 0,
+   "specific_check": {
+    "dense_not_visible": 0,
+    "disagrees": 0
+   },
+   "status": "death"
+  },
+  {
+   "case": "s016",
+   "common_check": {
+    "dense_not_visible": 0,
+    "disagrees": 0
+   },
+   "course": {
+    "common": {
+     "bounds": [
+      0.019054878048780487,
+      0.032583841463414635
+     ],
+     "brier": 0.01602606522546353,
+     "mean_p": 0.015669453936937378,
+     "n": 5177,
+     "nll": 0.06940751686308481,
+     "origins": 5248,
+     "positive": 100,
+     "rate": 0.019316206297083253,
+     "unknown": 71
+    },
+    "dense_all": {
+     "bounds": [
+      0.019814556077734028,
+      0.020386129810745585
+     ],
+     "brier": 0.01652144474519066,
+     "mean_p": 0.015615060375035267,
+     "n": 15737,
+     "nll": 0.07092674020068548,
+     "origins": 15746,
+     "positive": 312,
+     "rate": 0.019825888034568216,
+     "unknown": 9
+    },
+    "dense_sampled": {
+     "bounds": [
+      0.019626524390243903,
+      0.020198170731707318
+     ],
+     "brier": 0.016379363418725874,
+     "mean_p": 0.015558623224754969,
+     "n": 5245,
+     "nll": 0.07120423815851196,
+     "origins": 5248,
+     "positive": 103,
+     "rate": 0.01963775023832221,
+     "unknown": 3
+    },
+    "specific": {
+     "bounds": [
+      0.019626524390243903,
+      0.02534298780487805
+     ],
+     "brier": 0.01646361448742556,
+     "mean_p": 0.015600952766061738,
+     "n": 5218,
+     "nll": 0.07153424597497672,
+     "origins": 5248,
+     "positive": 103,
+     "rate": 0.019739363740896895,
+     "unknown": 30
+    }
+   },
+   "cross": {
+    "exposed_score": 43,
+    "has_score": 43,
+    "issued_defense": 1,
+    "physical_cue": 23,
+    "ready_forecast": 20,
+    "unpredicted": 6
+   },
+   "dense_extra": {
+    "bounds": [
+     0.0,
+     0.0
+    ],
+    "brier": 9.70642900235359e-05,
+    "mean_p": 0.007378047427024554,
+    "n": 27,
+    "nll": 0.007427171998767445,
+    "origins": 27,
+    "positive": 0,
+    "rate": 0.0,
+    "unknown": 0
+   },
+   "events": {
+    "amount": 336.0,
+    "categories": {
+     "absent": {
+      "ending": 0,
+      "events": 6,
+      "gross": 38.0
+     },
+     "boundary": {
+      "ending": 0,
+      "events": 0,
+      "gross": 0.0
+     },
+     "common": {
+      "ending": 0,
+      "events": 39,
+      "gross": 265.0
+     },
+     "different_stride": {
+      "ending": 0,
+      "events": 3,
+      "gross": 24.0
+     },
+     "observed_positive": {
+      "ending": 0,
+      "events": 0,
+      "gross": 0.0
+     },
+     "shorter": {
+      "ending": 0,
+      "events": 1,
+      "gross": 9.0
+     }
+    },
+    "decreases": 0,
+    "n": 49,
+    "terminal_events": 0
+   },
+   "last_tick": 48000,
+   "new_short": {
+    "bounds": [
+     0.07317073170731707,
+     0.07317073170731707
+    ],
+    "brier": 0.07171221276004576,
+    "mean_p": 0.006951426872813211,
+    "n": 41,
+    "nll": 0.3400726999326455,
+    "origins": 41,
+    "positive": 3,
+    "rate": 0.07317073170731707,
+    "unknown": 0
+   },
+   "original": {
+    "bounds": [
+     0.019054878048780487,
+     0.032583841463414635
+    ],
+    "brier": 0.016026065505973852,
+    "mean_p": 0.015669454082405845,
+    "n": 5177,
+    "nll": 0.06940751754887388,
+    "origins": 5248,
+    "positive": 100,
+    "rate": 0.019316206297083253,
+    "unknown": 71
+   },
+   "reconstruction": {
+    "21": {
+     "added": 0,
+     "added_positive": 0,
+     "legacy": 5177,
+     "legacy_positive": 214,
+     "n": 5177,
+     "positive": 214
+    },
+    "3": {
+     "added": 61,
+     "added_positive": 1,
+     "legacy": 5177,
+     "legacy_positive": 39,
+     "n": 5238,
+     "positive": 40
+    },
+    "9": {
+     "added": 41,
+     "added_positive": 3,
+     "legacy": 5177,
+     "legacy_positive": 100,
+     "n": 5218,
+     "positive": 103
+    },
+    "case": "s016",
+    "eligible": 5248,
+    "kept": 5177,
+    "kept_positive": 100,
+    "section": "validation",
+    "unit": "s016"
+   },
+   "reset_ticks": 0,
+   "specific_check": {
+    "dense_not_visible": 0,
+    "disagrees": 0
+   },
+   "status": "limit"
+  },
+  {
+   "case": "s017",
+   "common_check": {
+    "dense_not_visible": 0,
+    "disagrees": 0
+   },
+   "course": {
+    "common": {
+     "bounds": [
+      0.01791044776119403,
+      0.024875621890547265
+     ],
+     "brier": 0.016421672054608837,
+     "mean_p": 0.02399774540207604,
+     "n": 5988,
+     "nll": 0.07429618315115905,
+     "origins": 6030,
+     "positive": 108,
+     "rate": 0.018036072144288578,
+     "unknown": 42
+    },
+    "dense_all": {
+     "bounds": [
+      0.01815967224006201,
+      0.01815967224006201
+     ],
+     "brier": 0.01664296775164425,
+     "mean_p": 0.023869786780145213,
+     "n": 18062,
+     "nll": 0.07479680968777361,
+     "origins": 18062,
+     "positive": 328,
+     "rate": 0.01815967224006201,
+     "unknown": 0
+    },
+    "dense_sampled": {
+     "bounds": [
+      0.01791044776119403,
+      0.01791044776119403
+     ],
+     "brier": 0.016307632980079874,
+     "mean_p": 0.02387229580001459,
+     "n": 6030,
+     "nll": 0.07382056771905825,
+     "origins": 6030,
+     "positive": 108,
+     "rate": 0.01791044776119403,
+     "unknown": 0
+    },
+    "specific": {
+     "bounds": [
+      0.01791044776119403,
+      0.020895522388059702
+     ],
+     "brier": 0.016356310737141083,
+     "mean_p": 0.023924509342018212,
+     "n": 6012,
+     "nll": 0.07402225281017101,
+     "origins": 6030,
+     "positive": 108,
+     "rate": 0.017964071856287425,
+     "unknown": 18
+    }
+   },
+   "cross": {
+    "exposed_score": 40,
+    "has_score": 40,
+    "issued_defense": 4,
+    "physical_cue": 17,
+    "ready_forecast": 14,
+    "unpredicted": 3
+   },
+   "dense_extra": {
+    "bounds": [
+     0.0,
+     0.0
+    ],
+    "brier": 4.926212163473384e-05,
+    "mean_p": 0.0064329727708051605,
+    "n": 18,
+    "nll": 0.006457747287393516,
+    "origins": 18,
+    "positive": 0,
+    "rate": 0.0,
+    "unknown": 0
+   },
+   "events": {
+    "amount": 468.0,
+    "categories": {
+     "absent": {
+      "ending": 0,
+      "events": 3,
+      "gross": 40.0
+     },
+     "boundary": {
+      "ending": 0,
+      "events": 0,
+      "gross": 0.0
+     },
+     "common": {
+      "ending": 0,
+      "events": 39,
+      "gross": 424.0
+     },
+     "different_stride": {
+      "ending": 0,
+      "events": 1,
+      "gross": 4.0
+     },
+     "observed_positive": {
+      "ending": 0,
+      "events": 0,
+      "gross": 0.0
+     },
+     "shorter": {
+      "ending": 0,
+      "events": 0,
+      "gross": 0.0
+     }
+    },
+    "decreases": 0,
+    "n": 43,
+    "terminal_events": 0
+   },
+   "last_tick": 48000,
+   "new_short": {
+    "bounds": [
+     0.0,
+     0.0
+    ],
+    "brier": 4.866202893681774e-05,
+    "mean_p": 0.005652112357590037,
+    "n": 24,
+    "nll": 0.005676632733658202,
+    "origins": 24,
+    "positive": 0,
+    "rate": 0.0,
+    "unknown": 0
+   },
+   "original": {
+    "bounds": [
+     0.01791044776119403,
+     0.024875621890547265
+    ],
+    "brier": 0.01642167204322289,
+    "mean_p": 0.023997745883113077,
+    "n": 5988,
+    "nll": 0.07429618402700118,
+    "origins": 6030,
+    "positive": 108,
+    "rate": 0.018036072144288578,
+    "unknown": 42
+   },
+   "reconstruction": {
+    "21": {
+     "added": 0,
+     "added_positive": 0,
+     "legacy": 5988,
+     "legacy_positive": 238,
+     "n": 5988,
+     "positive": 238
+    },
+    "3": {
+     "added": 36,
+     "added_positive": 0,
+     "legacy": 5988,
+     "legacy_positive": 38,
+     "n": 6024,
+     "positive": 38
+    },
+    "9": {
+     "added": 24,
+     "added_positive": 0,
+     "legacy": 5988,
+     "legacy_positive": 108,
+     "n": 6012,
+     "positive": 108
+    },
+    "case": "s017",
+    "eligible": 6030,
+    "kept": 5988,
+    "kept_positive": 108,
+    "section": "validation",
+    "unit": "s017"
+   },
+   "reset_ticks": 0,
+   "specific_check": {
+    "dense_not_visible": 0,
+    "disagrees": 0
+   },
+   "status": "limit"
+  },
+  {
+   "case": "s018",
+   "common_check": {
+    "dense_not_visible": 0,
+    "disagrees": 0
+   },
+   "course": {
+    "common": {
+     "bounds": [
+      0.020242914979757085,
+      0.027972027972027972
+     ],
+     "brier": 0.015034504195028551,
+     "mean_p": 0.025013450398179374,
+     "n": 2696,
+     "nll": 0.06079511625507836,
+     "origins": 2717,
+     "positive": 55,
+     "rate": 0.02040059347181009,
+     "unknown": 21
+    },
+    "dense_all": {
+     "bounds": [
+      0.021386430678466076,
+      0.021386430678466076
+     ],
+     "brier": 0.01613119208125472,
+     "mean_p": 0.025032270888978744,
+     "n": 8136,
+     "nll": 0.06465521247824609,
+     "origins": 8136,
+     "positive": 174,
+     "rate": 0.021386430678466076,
+     "unknown": 0
+    },
+    "dense_sampled": {
+     "bounds": [
+      0.021347073978652927,
+      0.021347073978652927
+     ],
+     "brier": 0.015955070170446412,
+     "mean_p": 0.024925806225597723,
+     "n": 2717,
+     "nll": 0.06421813549866896,
+     "origins": 2717,
+     "positive": 58,
+     "rate": 0.021347073978652927,
+     "unknown": 0
+    },
+    "specific": {
+     "bounds": [
+      0.020242914979757085,
+      0.023555391976444608
+     ],
+     "brier": 0.01496873459411067,
+     "mean_p": 0.02495627499097503,
+     "n": 2708,
+     "nll": 0.06057981317736083,
+     "origins": 2717,
+     "positive": 55,
+     "rate": 0.02031019202363368,
+     "unknown": 9
+    }
+   },
+   "cross": {
+    "exposed_score": 20,
+    "has_score": 20,
+    "issued_defense": 2,
+    "physical_cue": 15,
+    "ready_forecast": 5,
+    "unpredicted": 1
+   },
+   "dense_extra": {
+    "bounds": [
+     0.3333333333333333,
+     0.3333333333333333
+    ],
+    "brier": 0.3127324858056896,
+    "mean_p": 0.01575809326540265,
+    "n": 9,
+    "nll": 1.1589488961767194,
+    "origins": 9,
+    "positive": 3,
+    "rate": 0.3333333333333333,
+    "unknown": 0
+   },
+   "events": {
+    "amount": 219.0,
+    "categories": {
+     "absent": {
+      "ending": 0,
+      "events": 1,
+      "gross": 27.0
+     },
+     "boundary": {
+      "ending": 0,
+      "events": 0,
+      "gross": 0.0
+     },
+     "common": {
+      "ending": 0,
+      "events": 19,
+      "gross": 166.0
+     },
+     "different_stride": {
+      "ending": 0,
+      "events": 0,
+      "gross": 0.0
+     },
+     "observed_positive": {
+      "ending": 1,
+      "events": 1,
+      "gross": 26.0
+     },
+     "shorter": {
+      "ending": 0,
+      "events": 0,
+      "gross": 0.0
+     }
+    },
+    "decreases": 0,
+    "n": 21,
+    "terminal_events": 1
+   },
+   "last_tick": 20037,
+   "new_short": {
+    "bounds": [
+     0.0,
+     0.0
+    ],
+    "brier": 0.00019249758789327098,
+    "mean_p": 0.012110866839066148,
+    "n": 12,
+    "nll": 0.012208388383489492,
+    "origins": 12,
+    "positive": 0,
+    "rate": 0.0,
+    "unknown": 0
+   },
+   "original": {
+    "bounds": [
+     0.020242914979757085,
+     0.027972027972027972
+    ],
+    "brier": 0.015034504276942522,
+    "mean_p": 0.025013451557280443,
+    "n": 2696,
+    "nll": 0.060795117148338934,
+    "origins": 2717,
+    "positive": 55,
+    "rate": 0.02040059347181009,
+    "unknown": 21
+   },
+   "reconstruction": {
+    "21": {
+     "added": 0,
+     "added_positive": 0,
+     "legacy": 2696,
+     "legacy_positive": 126,
+     "n": 2696,
+     "positive": 126
+    },
+    "3": {
+     "added": 18,
+     "added_positive": 0,
+     "legacy": 2696,
+     "legacy_positive": 19,
+     "n": 2714,
+     "positive": 19
+    },
+    "9": {
+     "added": 12,
+     "added_positive": 0,
+     "legacy": 2696,
+     "legacy_positive": 55,
+     "n": 2708,
+     "positive": 55
+    },
+    "case": "s018",
+    "eligible": 2717,
+    "kept": 2696,
+    "kept_positive": 55,
+    "section": "validation",
+    "unit": "s018"
+   },
+   "reset_ticks": 0,
+   "specific_check": {
+    "dense_not_visible": 0,
+    "disagrees": 0
+   },
+   "status": "death"
+  },
+  {
+   "case": "s019",
+   "common_check": {
+    "dense_not_visible": 0,
+    "disagrees": 0
+   },
+   "course": {
+    "common": {
+     "bounds": [
+      0.024463007159904536,
+      0.030031821797931582
+     ],
+     "brier": 0.020369810402882167,
+     "mean_p": 0.026931051715087962,
+     "n": 5000,
+     "nll": 0.08378554632087701,
+     "origins": 5028,
+     "positive": 123,
+     "rate": 0.0246,
+     "unknown": 28
+    },
+    "dense_all": {
+     "bounds": [
+      0.02401486002388218,
+      0.02401486002388218
+     ],
+     "brier": 0.019975512095632548,
+     "mean_p": 0.026802975653029037,
+     "n": 15074,
+     "nll": 0.08258591295878168,
+     "origins": 15074,
+     "positive": 362,
+     "rate": 0.02401486002388218,
+     "unknown": 0
+    },
+    "dense_sampled": {
+     "bounds": [
+      0.025059665871121718,
+      0.025059665871121718
+     ],
+     "brier": 0.020813741439424667,
+     "mean_p": 0.02687020960886723,
+     "n": 5028,
+     "nll": 0.08544057176401156,
+     "origins": 5028,
+     "positive": 126,
+     "rate": 0.025059665871121718,
+     "unknown": 0
+    },
+    "specific": {
+     "bounds": [
+      0.024463007159904536,
+      0.02684964200477327
+     ],
+     "brier": 0.0203061251777432,
+     "mean_p": 0.026896702110440655,
+     "n": 5016,
+     "nll": 0.08357050133983633,
+     "origins": 5028,
+     "positive": 123,
+     "rate": 0.02452153110047847,
+     "unknown": 12
+    }
+   },
+   "cross": {
+    "exposed_score": 46,
+    "has_score": 46,
+    "issued_defense": 3,
+    "physical_cue": 23,
+    "ready_forecast": 9,
+    "unpredicted": 2
+   },
+   "dense_extra": {
+    "bounds": [
+     0.25,
+     0.25
+    ],
+    "brier": 0.23299733882227672,
+    "mean_p": 0.01579634395117561,
+    "n": 12,
+    "nll": 0.8671300090692556,
+    "origins": 12,
+    "positive": 3,
+    "rate": 0.25,
+    "unknown": 0
+   },
+   "events": {
+    "amount": 499.0,
+    "categories": {
+     "absent": {
+      "ending": 0,
+      "events": 2,
+      "gross": 20.0
+     },
+     "boundary": {
+      "ending": 0,
+      "events": 0,
+      "gross": 0.0
+     },
+     "common": {
+      "ending": 0,
+      "events": 44,
+      "gross": 449.0
+     },
+     "different_stride": {
+      "ending": 0,
+      "events": 1,
+      "gross": 7.0
+     },
+     "observed_positive": {
+      "ending": 1,
+      "events": 1,
+      "gross": 23.0
+     },
+     "shorter": {
+      "ending": 0,
+      "events": 0,
+      "gross": 0.0
+     }
+    },
+    "decreases": 0,
+    "n": 48,
+    "terminal_events": 1
+   },
+   "last_tick": 33860,
+   "new_short": {
+    "bounds": [
+     0.0,
+     0.0
+    ],
+    "brier": 0.00040449232181648953,
+    "mean_p": 0.016162450658157468,
+    "n": 16,
+    "nll": 0.01636894476462575,
+    "origins": 16,
+    "positive": 0,
+    "rate": 0.0,
+    "unknown": 0
+   },
+   "original": {
+    "bounds": [
+     0.024463007159904536,
+     0.030031821797931582
+    ],
+    "brier": 0.020369810286290924,
+    "mean_p": 0.026931051971638226,
+    "n": 5000,
+    "nll": 0.08378554581356018,
+    "origins": 5028,
+    "positive": 123,
+    "rate": 0.0246,
+    "unknown": 28
+   },
+   "reconstruction": {
+    "21": {
+     "added": 0,
+     "added_positive": 0,
+     "legacy": 5000,
+     "legacy_positive": 268,
+     "n": 5000,
+     "positive": 268
+    },
+    "3": {
+     "added": 24,
+     "added_positive": 0,
+     "legacy": 5000,
+     "legacy_positive": 44,
+     "n": 5024,
+     "positive": 44
+    },
+    "9": {
+     "added": 16,
+     "added_positive": 0,
+     "legacy": 5000,
+     "legacy_positive": 123,
+     "n": 5016,
+     "positive": 123
+    },
+    "case": "s019",
+    "eligible": 5028,
+    "kept": 5000,
+    "kept_positive": 123,
+    "section": "validation",
+    "unit": "s019"
+   },
+   "reset_ticks": 0,
+   "specific_check": {
+    "dense_not_visible": 0,
+    "disagrees": 0
+   },
+   "status": "death"
+  },
+  {
+   "case": "s020",
+   "common_check": {
+    "dense_not_visible": 0,
+    "disagrees": 0
+   },
+   "course": {
+    "common": {
+     "bounds": [
+      0.017142857142857144,
+      0.022337662337662337
+     ],
+     "brier": 0.014816262589049868,
+     "mean_p": 0.025879261975466947,
+     "n": 7660,
+     "nll": 0.06299567124640065,
+     "origins": 7700,
+     "positive": 132,
+     "rate": 0.01723237597911227,
+     "unknown": 40
+    },
+    "dense_all": {
+     "bounds": [
+      0.016935204435204434,
+      0.017281704781704783
+     ],
+     "brier": 0.014549219147967309,
+     "mean_p": 0.025716169422376728,
+     "n": 23080,
+     "nll": 0.06217869589066913,
+     "origins": 23088,
+     "positive": 391,
+     "rate": 0.016941074523396882,
+     "unknown": 8
+    },
+    "dense_sampled": {
+     "bounds": [
+      0.017142857142857144,
+      0.017402597402597402
+     ],
+     "brier": 0.01474367101543842,
+     "mean_p": 0.025795889374892373,
+     "n": 7698,
+     "nll": 0.06272935528223969,
+     "origins": 7700,
+     "positive": 132,
+     "rate": 0.0171473109898675,
+     "unknown": 2
+    },
+    "specific": {
+     "bounds": [
+      0.017142857142857144,
+      0.01948051948051948
+     ],
+     "brier": 0.014774092003458928,
+     "mean_p": 0.025828693328382047,
+     "n": 7682,
+     "nll": 0.06283893878566857,
+     "origins": 7700,
+     "positive": 132,
+     "rate": 0.017183025253840144,
+     "unknown": 18
+    }
+   },
+   "cross": {
+    "exposed_score": 50,
+    "has_score": 50,
+    "issued_defense": 15,
+    "physical_cue": 35,
+    "ready_forecast": 22,
+    "unpredicted": 5
+   },
+   "dense_extra": {
+    "bounds": [
+     0.0,
+     0.0
+    ],
+    "brier": 0.00013779414209172354,
+    "mean_p": 0.010045891205663793,
+    "n": 16,
+    "nll": 0.010115575698449179,
+    "origins": 16,
+    "positive": 0,
+    "rate": 0.0,
+    "unknown": 0
+   },
+   "events": {
+    "amount": 476.0,
+    "categories": {
+     "absent": {
+      "ending": 0,
+      "events": 5,
+      "gross": 46.0
+     },
+     "boundary": {
+      "ending": 0,
+      "events": 0,
+      "gross": 0.0
+     },
+     "common": {
+      "ending": 0,
+      "events": 50,
+      "gross": 430.0
+     },
+     "different_stride": {
+      "ending": 0,
+      "events": 0,
+      "gross": 0.0
+     },
+     "observed_positive": {
+      "ending": 0,
+      "events": 0,
+      "gross": 0.0
+     },
+     "shorter": {
+      "ending": 0,
+      "events": 0,
+      "gross": 0.0
+     }
+    },
+    "decreases": 0,
+    "n": 55,
+    "terminal_events": 0
+   },
+   "last_tick": 48000,
+   "new_short": {
+    "bounds": [
+     0.0,
+     0.0
+    ],
+    "brier": 9.106083861352881e-05,
+    "mean_p": 0.008221609843365679,
+    "n": 22,
+    "nll": 0.008267545639857599,
+    "origins": 22,
+    "positive": 0,
+    "rate": 0.0,
+    "unknown": 0
+   },
+   "original": {
+    "bounds": [
+     0.017142857142857144,
+     0.022337662337662337
+    ],
+    "brier": 0.014816262717644326,
+    "mean_p": 0.02587926258209754,
+    "n": 7660,
+    "nll": 0.06299567219502755,
+    "origins": 7700,
+    "positive": 132,
+    "rate": 0.01723237597911227,
+    "unknown": 40
+   },
+   "reconstruction": {
+    "21": {
+     "added": 0,
+     "added_positive": 0,
+     "legacy": 7660,
+     "legacy_positive": 288,
+     "n": 7660,
+     "positive": 288
+    },
+    "3": {
+     "added": 34,
+     "added_positive": 0,
+     "legacy": 7660,
+     "legacy_positive": 49,
+     "n": 7694,
+     "positive": 49
+    },
+    "9": {
+     "added": 22,
+     "added_positive": 0,
+     "legacy": 7660,
+     "legacy_positive": 132,
+     "n": 7682,
+     "positive": 132
+    },
+    "case": "s020",
+    "eligible": 7700,
+    "kept": 7660,
+    "kept_positive": 132,
+    "section": "validation",
+    "unit": "s020"
+   },
+   "reset_ticks": 0,
+   "specific_check": {
+    "dense_not_visible": 0,
+    "disagrees": 0
+   },
+   "status": "limit"
+  },
+  {
+   "case": "s021",
+   "common_check": {
+    "dense_not_visible": 0,
+    "disagrees": 0
+   },
+   "course": {
+    "common": {
+     "bounds": [
+      0.018691588785046728,
+      0.028435076555975342
+     ],
+     "brier": 0.015384873366582143,
+     "mean_p": 0.01750348395674877,
+     "n": 4980,
+     "nll": 0.06646732750147899,
+     "origins": 5029,
+     "positive": 94,
+     "rate": 0.01887550200803213,
+     "unknown": 49
+    },
+    "dense_all": {
+     "bounds": [
+      0.018612969464131948,
+      0.018612969464131948
+     ],
+     "brier": 0.015270705442983968,
+     "mean_p": 0.01734974733926578,
+     "n": 15097,
+     "nll": 0.06603543272075249,
+     "origins": 15097,
+     "positive": 281,
+     "rate": 0.018612969464131948,
+     "unknown": 0
+    },
+    "dense_sampled": {
+     "bounds": [
+      0.018691588785046728,
+      0.018691588785046728
+     ],
+     "brier": 0.015235195206275741,
+     "mean_p": 0.01737259466442265,
+     "n": 5029,
+     "nll": 0.06585947222237967,
+     "origins": 5029,
+     "positive": 94,
+     "rate": 0.018691588785046728,
+     "unknown": 0
+    },
+    "specific": {
+     "bounds": [
+      0.018691588785046728,
+      0.02286736925830185
+     ],
+     "brier": 0.015298971360539277,
+     "mean_p": 0.017426946063804058,
+     "n": 5008,
+     "nll": 0.06611708821019947,
+     "origins": 5029,
+     "positive": 94,
+     "rate": 0.018769968051118212,
+     "unknown": 21
+    }
+   },
+   "cross": {
+    "exposed_score": 34,
+    "has_score": 34,
+    "issued_defense": 2,
+    "physical_cue": 18,
+    "ready_forecast": 11,
+    "unpredicted": 3
+   },
+   "dense_extra": {
+    "bounds": [
+     0.0,
+     0.0
+    ],
+    "brier": 2.6100894285687208e-05,
+    "mean_p": 0.00441107999289497,
+    "n": 21,
+    "nll": 0.004424192841351898,
+    "origins": 21,
+    "positive": 0,
+    "rate": 0.0,
+    "unknown": 0
+   },
+   "events": {
+    "amount": 260.0,
+    "categories": {
+     "absent": {
+      "ending": 0,
+      "events": 3,
+      "gross": 17.0
+     },
+     "boundary": {
+      "ending": 0,
+      "events": 0,
+      "gross": 0.0
+     },
+     "common": {
+      "ending": 0,
+      "events": 34,
+      "gross": 243.0
+     },
+     "different_stride": {
+      "ending": 0,
+      "events": 0,
+      "gross": 0.0
+     },
+     "observed_positive": {
+      "ending": 0,
+      "events": 0,
+      "gross": 0.0
+     },
+     "shorter": {
+      "ending": 0,
+      "events": 0,
+      "gross": 0.0
+     }
+    },
+    "decreases": 0,
+    "n": 37,
+    "terminal_events": 0
+   },
+   "last_tick": 48000,
+   "new_short": {
+    "bounds": [
+     0.0,
+     0.0
+    ],
+    "brier": 2.0686000058536876e-05,
+    "mean_p": 0.003814135104351278,
+    "n": 28,
+    "nll": 0.003824528546913475,
+    "origins": 28,
+    "positive": 0,
+    "rate": 0.0,
+    "unknown": 0
+   },
+   "original": {
+    "bounds": [
+     0.018691588785046728,
+     0.028435076555975342
+    ],
+    "brier": 0.015384873369378669,
+    "mean_p": 0.017503484213590076,
+    "n": 4980,
+    "nll": 0.06646732760147273,
+    "origins": 5029,
+    "positive": 94,
+    "rate": 0.01887550200803213,
+    "unknown": 49
+   },
+   "reconstruction": {
+    "21": {
+     "added": 0,
+     "added_positive": 0,
+     "legacy": 4980,
+     "legacy_positive": 186,
+     "n": 4980,
+     "positive": 186
+    },
+    "3": {
+     "added": 42,
+     "added_positive": 0,
+     "legacy": 4980,
+     "legacy_positive": 34,
+     "n": 5022,
+     "positive": 34
+    },
+    "9": {
+     "added": 28,
+     "added_positive": 0,
+     "legacy": 4980,
+     "legacy_positive": 94,
+     "n": 5008,
+     "positive": 94
+    },
+    "case": "s021",
+    "eligible": 5029,
+    "kept": 4980,
+    "kept_positive": 94,
+    "section": "validation",
+    "unit": "s021"
+   },
+   "reset_ticks": 0,
+   "specific_check": {
+    "dense_not_visible": 0,
+    "disagrees": 0
+   },
+   "status": "limit"
+  },
+  {
+   "case": "s022",
+   "common_check": {
+    "dense_not_visible": 0,
+    "disagrees": 0
+   },
+   "course": {
+    "common": {
+     "bounds": [
+      0.014906303236797274,
+      0.016396933560477
+     ],
+     "brier": 0.014856834838494176,
+     "mean_p": 0.024724083039261234,
+     "n": 4689,
+     "nll": 0.07397717179218817,
+     "origins": 4696,
+     "positive": 70,
+     "rate": 0.014928556195350821,
+     "unknown": 7
+    },
+    "dense_all": {
+     "bounds": [
+      0.015268801931680988,
+      0.015268801931680988
+     ],
+     "brier": 0.01496964197813244,
+     "mean_p": 0.02467008191829289,
+     "n": 14081,
+     "nll": 0.07392736722991387,
+     "origins": 14081,
+     "positive": 215,
+     "rate": 0.015268801931680988,
+     "unknown": 0
+    },
+    "dense_sampled": {
+     "bounds": [
+      0.015545144804088586,
+      0.015545144804088586
+     ],
+     "brier": 0.015237854814425234,
+     "mean_p": 0.02485220177939116,
+     "n": 4696,
+     "nll": 0.07493335912616558,
+     "origins": 4696,
+     "positive": 73,
+     "rate": 0.015545144804088586,
+     "unknown": 0
+    },
+    "specific": {
+     "bounds": [
+      0.014906303236797274,
+      0.015545144804088586
+     ],
+     "brier": 0.014845726090700636,
+     "mean_p": 0.024733755440368377,
+     "n": 4693,
+     "nll": 0.07394567564460071,
+     "origins": 4696,
+     "positive": 70,
+     "rate": 0.014915832090347326,
+     "unknown": 3
+    }
+   },
+   "cross": {
+    "exposed_score": 26,
+    "has_score": 26,
+    "issued_defense": 1,
+    "physical_cue": 10,
+    "ready_forecast": 9,
+    "unpredicted": 8
+   },
+   "dense_extra": {
+    "bounds": [
+     1.0,
+     1.0
+    ],
+    "brier": 0.6286578882942663,
+    "mean_p": 0.2101417581240336,
+    "n": 3,
+    "nll": 1.6199995521208068,
+    "origins": 3,
+    "positive": 3,
+    "rate": 1.0,
+    "unknown": 0
+   },
+   "events": {
+    "amount": 375.0,
+    "categories": {
+     "absent": {
+      "ending": 0,
+      "events": 8,
+      "gross": 102.0
+     },
+     "boundary": {
+      "ending": 0,
+      "events": 0,
+      "gross": 0.0
+     },
+     "common": {
+      "ending": 0,
+      "events": 25,
+      "gross": 255.0
+     },
+     "different_stride": {
+      "ending": 0,
+      "events": 0,
+      "gross": 0.0
+     },
+     "observed_positive": {
+      "ending": 1,
+      "events": 1,
+      "gross": 18.0
+     },
+     "shorter": {
+      "ending": 0,
+      "events": 0,
+      "gross": 0.0
+     }
+    },
+    "decreases": 0,
+    "n": 34,
+    "terminal_events": 1
+   },
+   "last_tick": 31842,
+   "new_short": {
+    "bounds": [
+     0.0,
+     0.0
+    ],
+    "brier": 0.0018234964897276074,
+    "mean_p": 0.03607222763821483,
+    "n": 4,
+    "nll": 0.03702431663521272,
+    "origins": 4,
+    "positive": 0,
+    "rate": 0.0,
+    "unknown": 0
+   },
+   "original": {
+    "bounds": [
+     0.014906303236797274,
+     0.016396933560477
+    ],
+    "brier": 0.014856835006452941,
+    "mean_p": 0.024724083547527764,
+    "n": 4689,
+    "nll": 0.07397717212923932,
+    "origins": 4696,
+    "positive": 70,
+    "rate": 0.014928556195350821,
+    "unknown": 7
+   },
+   "reconstruction": {
+    "21": {
+     "added": 0,
+     "added_positive": 0,
+     "legacy": 4689,
+     "legacy_positive": 149,
+     "n": 4689,
+     "positive": 149
+    },
+    "3": {
+     "added": 6,
+     "added_positive": 0,
+     "legacy": 4689,
+     "legacy_positive": 24,
+     "n": 4695,
+     "positive": 24
+    },
+    "9": {
+     "added": 4,
+     "added_positive": 0,
+     "legacy": 4689,
+     "legacy_positive": 70,
+     "n": 4693,
+     "positive": 70
+    },
+    "case": "s022",
+    "eligible": 4696,
+    "kept": 4689,
+    "kept_positive": 70,
+    "section": "validation",
+    "unit": "s022"
+   },
+   "reset_ticks": 0,
+   "specific_check": {
+    "dense_not_visible": 0,
+    "disagrees": 0
+   },
+   "status": "death"
+  },
+  {
+   "case": "s023",
+   "common_check": {
+    "dense_not_visible": 0,
+    "disagrees": 0
+   },
+   "course": {
+    "common": {
+     "bounds": [
+      0.03511705685618729,
+      0.046822742474916385
+     ],
+     "brier": 0.03113463198135399,
+     "mean_p": 0.019304382176879697,
+     "n": 1182,
+     "nll": 0.1425083795264628,
+     "origins": 1196,
+     "positive": 42,
+     "rate": 0.03553299492385787,
+     "unknown": 14
+    },
+    "dense_all": {
+     "bounds": [
+      0.03753127606338615,
+      0.03753127606338615
+     ],
+     "brier": 0.03298284940342394,
+     "mean_p": 0.018965476099607227,
+     "n": 3597,
+     "nll": 0.1531894393899218,
+     "origins": 3597,
+     "positive": 135,
+     "rate": 0.03753127606338615,
+     "unknown": 0
+    },
+    "dense_sampled": {
+     "bounds": [
+      0.03762541806020067,
+      0.03762541806020067
+     ],
+     "brier": 0.03325329168476033,
+     "mean_p": 0.01914828623109945,
+     "n": 1196,
+     "nll": 0.15412070131724534,
+     "origins": 1196,
+     "positive": 45,
+     "rate": 0.03762541806020067,
+     "unknown": 0
+    },
+    "specific": {
+     "bounds": [
+      0.03511705685618729,
+      0.04013377926421405
+     ],
+     "brier": 0.03092561441157716,
+     "mean_p": 0.01921307749402056,
+     "n": 1190,
+     "nll": 0.14158895903000526,
+     "origins": 1196,
+     "positive": 42,
+     "rate": 0.03529411764705882,
+     "unknown": 6
+    }
+   },
+   "cross": {
+    "exposed_score": 16,
+    "has_score": 16,
+    "issued_defense": 2,
+    "physical_cue": 4,
+    "ready_forecast": 5,
+    "unpredicted": 1
+   },
+   "dense_extra": {
+    "bounds": [
+     0.5,
+     0.5
+    ],
+    "brier": 0.49490928419942387,
+    "mean_p": 0.0062980190850794315,
+    "n": 6,
+    "nll": 2.6395829216198616,
+    "origins": 6,
+    "positive": 3,
+    "rate": 0.5,
+    "unknown": 0
+   },
+   "events": {
+    "amount": 171.0,
+    "categories": {
+     "absent": {
+      "ending": 0,
+      "events": 1,
+      "gross": 10.0
+     },
+     "boundary": {
+      "ending": 0,
+      "events": 0,
+      "gross": 0.0
+     },
+     "common": {
+      "ending": 0,
+      "events": 15,
+      "gross": 151.0
+     },
+     "different_stride": {
+      "ending": 0,
+      "events": 0,
+      "gross": 0.0
+     },
+     "observed_positive": {
+      "ending": 1,
+      "events": 1,
+      "gross": 10.0
+     },
+     "shorter": {
+      "ending": 0,
+      "events": 0,
+      "gross": 0.0
+     }
+    },
+    "decreases": 0,
+    "n": 17,
+    "terminal_events": 1
+   },
+   "last_tick": 11937,
+   "new_short": {
+    "bounds": [
+     0.0,
+     0.0
+    ],
+    "brier": 4.326847704985234e-05,
+    "mean_p": 0.005722810601582751,
+    "n": 8,
+    "nll": 0.005744580678403198,
+    "origins": 8,
+    "positive": 0,
+    "rate": 0.0,
+    "unknown": 0
+   },
+   "original": {
+    "bounds": [
+     0.03511705685618729,
+     0.046822742474916385
+    ],
+    "brier": 0.031134632301465445,
+    "mean_p": 0.019304382502217186,
+    "n": 1182,
+    "nll": 0.14250837847943462,
+    "origins": 1196,
+    "positive": 42,
+    "rate": 0.03553299492385787,
+    "unknown": 14
+   },
+   "reconstruction": {
+    "21": {
+     "added": 0,
+     "added_positive": 0,
+     "legacy": 1182,
+     "legacy_positive": 96,
+     "n": 1182,
+     "positive": 96
+    },
+    "3": {
+     "added": 12,
+     "added_positive": 0,
+     "legacy": 1182,
+     "legacy_positive": 14,
+     "n": 1194,
+     "positive": 14
+    },
+    "9": {
+     "added": 8,
+     "added_positive": 0,
+     "legacy": 1182,
+     "legacy_positive": 42,
+     "n": 1190,
+     "positive": 42
+    },
+    "case": "s023",
+    "eligible": 1196,
+    "kept": 1182,
+    "kept_positive": 42,
+    "section": "validation",
+    "unit": "s023"
+   },
+   "reset_ticks": 0,
+   "specific_check": {
+    "dense_not_visible": 0,
+    "disagrees": 0
+   },
+   "status": "death"
+  },
+  {
+   "case": "s024",
+   "common_check": {
+    "dense_not_visible": 0,
+    "disagrees": 0
+   },
+   "course": {
+    "common": {
+     "bounds": [
+      0.01520045601368041,
+      0.02261067832034961
+     ],
+     "brier": 0.013010743939676498,
+     "mean_p": 0.022699031944909465,
+     "n": 5224,
+     "nll": 0.057285761279732506,
+     "origins": 5263,
+     "positive": 80,
+     "rate": 0.015313935681470138,
+     "unknown": 39
+    },
+    "dense_all": {
+     "bounds": [
+      0.014999050692994115,
+      0.015505347762799822
+     ],
+     "brier": 0.012596687007489931,
+     "mean_p": 0.022737080225054655,
+     "n": 15793,
+     "nll": 0.05600697156565531,
+     "origins": 15801,
+     "positive": 237,
+     "rate": 0.015006648515164946,
+     "unknown": 8
+    },
+    "dense_sampled": {
+     "bounds": [
+      0.01520045601368041,
+      0.015580467414022421
+     ],
+     "brier": 0.012921247758378607,
+     "mean_p": 0.022621952044482568,
+     "n": 5261,
+     "nll": 0.056966464269853315,
+     "origins": 5263,
+     "positive": 80,
+     "rate": 0.015206234556168029,
+     "unknown": 2
+    },
+    "specific": {
+     "bounds": [
+      0.01520045601368041,
+      0.018620558616758504
+     ],
+     "brier": 0.012959724515716985,
+     "mean_p": 0.02265384095493568,
+     "n": 5245,
+     "nll": 0.05710264111103081,
+     "origins": 5263,
+     "positive": 80,
+     "rate": 0.015252621544327931,
+     "unknown": 18
+    }
+   },
+   "cross": {
+    "exposed_score": 30,
+    "has_score": 30,
+    "issued_defense": 2,
+    "physical_cue": 23,
+    "ready_forecast": 7,
+    "unpredicted": 6
+   },
+   "dense_extra": {
+    "bounds": [
+     0.0,
+     0.0
+    ],
+    "brier": 0.00030808574339178144,
+    "mean_p": 0.012168368586571887,
+    "n": 16,
+    "nll": 0.012325993521354066,
+    "origins": 16,
+    "positive": 0,
+    "rate": 0.0,
+    "unknown": 0
+   },
+   "events": {
+    "amount": 255.0,
+    "categories": {
+     "absent": {
+      "ending": 0,
+      "events": 6,
+      "gross": 41.0
+     },
+     "boundary": {
+      "ending": 0,
+      "events": 0,
+      "gross": 0.0
+     },
+     "common": {
+      "ending": 0,
+      "events": 29,
+      "gross": 209.0
+     },
+     "different_stride": {
+      "ending": 0,
+      "events": 1,
+      "gross": 5.0
+     },
+     "observed_positive": {
+      "ending": 0,
+      "events": 0,
+      "gross": 0.0
+     },
+     "shorter": {
+      "ending": 0,
+      "events": 0,
+      "gross": 0.0
+     }
+    },
+    "decreases": 0,
+    "n": 36,
+    "terminal_events": 0
+   },
+   "last_tick": 48000,
+   "new_short": {
+    "bounds": [
+     0.0,
+     0.0
+    ],
+    "brier": 0.0002680354316928579,
+    "mean_p": 0.011412044210980335,
+    "n": 21,
+    "nll": 0.011549319144474346,
+    "origins": 21,
+    "positive": 0,
+    "rate": 0.0,
+    "unknown": 0
+   },
+   "original": {
+    "bounds": [
+     0.01520045601368041,
+     0.02261067832034961
+    ],
+    "brier": 0.013010744157813902,
+    "mean_p": 0.022699032057461873,
+    "n": 5224,
+    "nll": 0.05728576239252182,
+    "origins": 5263,
+    "positive": 80,
+    "rate": 0.015313935681470138,
+    "unknown": 39
+   },
+   "reconstruction": {
+    "21": {
+     "added": 0,
+     "added_positive": 0,
+     "legacy": 5224,
+     "legacy_positive": 165,
+     "n": 5224,
+     "positive": 165
+    },
+    "3": {
+     "added": 33,
+     "added_positive": 0,
+     "legacy": 5224,
+     "legacy_positive": 29,
+     "n": 5257,
+     "positive": 29
+    },
+    "9": {
+     "added": 21,
+     "added_positive": 0,
+     "legacy": 5224,
+     "legacy_positive": 80,
+     "n": 5245,
+     "positive": 80
+    },
+    "case": "s024",
+    "eligible": 5263,
+    "kept": 5224,
+    "kept_positive": 80,
+    "section": "validation",
+    "unit": "s024"
+   },
+   "reset_ticks": 0,
+   "specific_check": {
+    "dense_not_visible": 0,
+    "disagrees": 0
+   },
+   "status": "limit"
+  }
+ ]
+}

@@ -1,0 +1,575 @@
+{
+ "additional": 31628,
+ "max_error": 3.8743019104003906e-07,
+ "missed": {
+  "eligible_but_not_ready": {
+   "amount": 80.0,
+   "cases": 7,
+   "fatal": 0,
+   "n": 9
+  },
+  "no_visible_input": {
+   "amount": 218.0,
+   "cases": 15,
+   "fatal": 0,
+   "n": 25
+  },
+  "ready_above_marker": {
+   "amount": 327.0,
+   "cases": 12,
+   "fatal": 1,
+   "n": 57
+  },
+  "ready_below_marker": {
+   "amount": 294.0,
+   "cases": 13,
+   "fatal": 0,
+   "n": 26
+  }
+ },
+ "predictions": {
+  "all": {
+   "opportunity": {
+    "brier": {
+     "active": 24,
+     "assigned": 24,
+     "cases_better": 11,
+     "episode_interval": [
+      -6.525852352024348e-05,
+      0.00022756368065180574
+     ],
+     "estimate": 7.973395990447675e-05,
+     "known": 146028,
+     "label_interval": [
+      7.937232176985138e-05,
+      8.400753274384606e-05
+     ],
+     "observed_units": 24,
+     "positive": 2173,
+     "windows": 146600
+    },
+    "nll": {
+     "active": 24,
+     "assigned": 24,
+     "cases_better": 14,
+     "episode_interval": [
+      -0.0006873545798079011,
+      0.0004223134738062342
+     ],
+     "estimate": -0.00014368856114131928,
+     "known": 146028,
+     "label_interval": [
+      -0.00014703153618685983,
+      0.0018227259936027145
+     ],
+     "observed_units": 24,
+     "positive": 2173,
+     "windows": 146600
+    }
+   },
+   "uniform": {
+    "brier": {
+     "active": 24,
+     "assigned": 24,
+     "cases_better": 11,
+     "episode_interval": [
+      -8.052863260912578e-05,
+      0.00021176640734560417
+     ],
+     "estimate": 6.427529659423073e-05,
+     "known": 146028,
+     "label_interval": [
+      6.400921654104476e-05,
+      6.842631734596025e-05
+     ],
+     "observed_units": 24,
+     "positive": 2173,
+     "windows": 146600
+    },
+    "nll": {
+     "active": 24,
+     "assigned": 24,
+     "cases_better": 12,
+     "episode_interval": [
+      -0.0007452454053171521,
+      0.0003833949562092281
+     ],
+     "estimate": -0.00019173354474941355,
+     "known": 146028,
+     "label_interval": [
+      -0.00019407668727333582,
+      0.0017676536601538239
+     ],
+     "observed_units": 24,
+     "positive": 2173,
+     "windows": 146600
+    }
+   }
+  },
+  "common": {
+   "opportunity": {
+    "brier": {
+     "active": 24,
+     "assigned": 24,
+     "cases_better": 11,
+     "episode_interval": [
+      -9.091984426811782e-05,
+      0.0002349153957544723
+     ],
+     "estimate": 7.326573461705143e-05,
+     "known": 114135,
+     "label_interval": [
+      4.498311294576164e-05,
+      0.00010509877542805548
+     ],
+     "observed_units": 24,
+     "positive": 1835,
+     "windows": 114972
+    },
+    "nll": {
+     "active": 24,
+     "assigned": 24,
+     "cases_better": 14,
+     "episode_interval": [
+      -0.0009673170339894004,
+      0.00031038524508464116
+     ],
+     "estimate": -0.00033239456712524907,
+     "known": 114135,
+     "label_interval": [
+      -0.0005759947204568031,
+      0.0016366579110789735
+     ],
+     "observed_units": 24,
+     "positive": 1835,
+     "windows": 114972
+    }
+   },
+   "uniform": {
+    "brier": {
+     "active": 24,
+     "assigned": 24,
+     "cases_better": 11,
+     "episode_interval": [
+      -0.0001139623806103278,
+      0.00022261638695609694
+     ],
+     "estimate": 5.5541362892806106e-05,
+     "known": 114135,
+     "label_interval": [
+      3.1451467935195475e-05,
+      8.602215462600725e-05
+     ],
+     "observed_units": 24,
+     "positive": 1835,
+     "windows": 114972
+    },
+    "nll": {
+     "active": 24,
+     "assigned": 24,
+     "cases_better": 13,
+     "episode_interval": [
+      -0.0010477693409958718,
+      0.0002709590077649938
+     ],
+     "estimate": -0.00039657094570733103,
+     "known": 114135,
+     "label_interval": [
+      -0.0006051823024566221,
+      0.0016620161150960229
+     ],
+     "observed_units": 24,
+     "positive": 1835,
+     "windows": 114972
+    }
+   }
+  },
+  "observed": {
+   "opportunity": {
+    "brier": {
+     "active": 24,
+     "assigned": 24,
+     "cases_better": 11,
+     "episode_interval": [
+      -9.845631322078783e-05,
+      0.000224459571762096
+     ],
+     "estimate": 6.39667969092126e-05,
+     "known": 114957,
+     "label_interval": [
+      6.390649935325777e-05,
+      6.417220880340291e-05
+     ],
+     "observed_units": 24,
+     "positive": 1866,
+     "windows": 114972
+    },
+    "nll": {
+     "active": 24,
+     "assigned": 24,
+     "cases_better": 14,
+     "episode_interval": [
+      -0.0009556393198573354,
+      0.00034711795320700403
+     ],
+     "estimate": -0.00032179066882424346,
+     "known": 114957,
+     "label_interval": [
+      -0.00032400549351203846,
+      -0.0002757567920969208
+     ],
+     "observed_units": 24,
+     "positive": 1866,
+     "windows": 114972
+    }
+   },
+   "uniform": {
+    "brier": {
+     "active": 24,
+     "assigned": 24,
+     "cases_better": 11,
+     "episode_interval": [
+      -0.0001186298255386143,
+      0.0002124719484737342
+     ],
+     "estimate": 4.7787245417012276e-05,
+     "known": 114957,
+     "label_interval": [
+      4.777110366705322e-05,
+      4.7992914133084574e-05
+     ],
+     "observed_units": 24,
+     "positive": 1866,
+     "windows": 114972
+    },
+    "nll": {
+     "active": 24,
+     "assigned": 24,
+     "cases_better": 13,
+     "episode_interval": [
+      -0.0010304910041439392,
+      0.0003161938282280431
+     ],
+     "estimate": -0.0003762201400665497,
+     "known": 114957,
+     "label_interval": [
+      -0.0003770642843736769,
+      -0.00033070347486070757
+     ],
+     "observed_units": 24,
+     "positive": 1866,
+     "windows": 114972
+    }
+   }
+  },
+  "specific": {
+   "opportunity": {
+    "brier": {
+     "active": 24,
+     "assigned": 24,
+     "cases_better": 11,
+     "episode_interval": [
+      -8.689959520149705e-05,
+      0.00023590045164262547
+     ],
+     "estimate": 7.577753036401643e-05,
+     "known": 114607,
+     "label_interval": [
+      5.819577765061122e-05,
+      8.954955013173108e-05
+     ],
+     "observed_units": 24,
+     "positive": 1839,
+     "windows": 114972
+    },
+    "nll": {
+     "active": 24,
+     "assigned": 24,
+     "cases_better": 14,
+     "episode_interval": [
+      -0.0009573601738404247,
+      0.0003093715653612049
+     ],
+     "estimate": -0.0003277378191560537,
+     "known": 114607,
+     "label_interval": [
+      -0.00046589922070803315,
+      0.0005082815752611566
+     ],
+     "observed_units": 24,
+     "positive": 1839,
+     "windows": 114972
+    }
+   },
+   "uniform": {
+    "brier": {
+     "active": 24,
+     "assigned": 24,
+     "cases_better": 11,
+     "episode_interval": [
+      -0.0001103948970738366,
+      0.00022316992188619429
+     ],
+     "estimate": 5.748631857502624e-05,
+     "known": 114607,
+     "label_interval": [
+      4.2129234793138094e-05,
+      7.110905256828362e-05
+     ],
+     "observed_units": 24,
+     "positive": 1839,
+     "windows": 114972
+    },
+    "nll": {
+     "active": 24,
+     "assigned": 24,
+     "cases_better": 13,
+     "episode_interval": [
+      -0.0010426675410826357,
+      0.0002668194874885521
+     ],
+     "estimate": -0.0003943636339758391,
+     "known": 114607,
+     "label_interval": [
+      -0.0005146166465776129,
+      0.0004841492794926855
+     ],
+     "observed_units": 24,
+     "positive": 1839,
+     "windows": 114972
+    }
+   }
+  },
+  "unused": {
+   "opportunity": {
+    "brier": {
+     "active": 24,
+     "assigned": 24,
+     "cases_better": 8,
+     "episode_interval": [
+      1.9775183943273502e-05,
+      0.00031010978394948485
+     ],
+     "estimate": 0.00015206990958446435,
+     "known": 31071,
+     "label_interval": [
+      0.00014980237344969224,
+      0.0001728661561380867
+     ],
+     "observed_units": 24,
+     "positive": 307,
+     "windows": 31628
+    },
+    "nll": {
+     "active": 24,
+     "assigned": 24,
+     "cases_better": 8,
+     "episode_interval": [
+      -5.652311592934823e-05,
+      0.001011397478975144
+     ],
+     "estimate": 0.0004334218840467057,
+     "known": 31071,
+     "label_interval": [
+      0.00041603530952629737,
+      0.010346437568069607
+     ],
+     "observed_units": 24,
+     "positive": 307,
+     "windows": 31628
+    }
+   },
+   "uniform": {
+    "brier": {
+     "active": 24,
+     "assigned": 24,
+     "cases_better": 8,
+     "episode_interval": [
+      3.067605144333913e-05,
+      0.0002802178882882884
+     ],
+     "estimate": 0.00014721941916816188,
+     "known": 31071,
+     "label_interval": [
+      0.00014481154633285686,
+      0.00016688294722071412
+     ],
+     "observed_units": 24,
+     "positive": 307,
+     "windows": 31628
+    },
+    "nll": {
+     "active": 24,
+     "assigned": 24,
+     "cases_better": 8,
+     "episode_interval": [
+      5.076840528194625e-05,
+      0.0009184794002958297
+     ],
+     "estimate": 0.00046083763917125506,
+     "known": 31071,
+     "label_interval": [
+      0.00044103118076676217,
+      0.010334039917698552
+     ],
+     "observed_units": 24,
+     "positive": 307,
+     "windows": 31628
+    }
+   }
+  },
+  "unused_ready": {
+   "opportunity": {
+    "brier": {
+     "active": 24,
+     "assigned": 24,
+     "cases_better": 8,
+     "episode_interval": [
+      2.602113634724448e-05,
+      0.0002925357872210907
+     ],
+     "estimate": 0.0001430742963868416,
+     "known": 29481,
+     "label_interval": [
+      0.00014091178481587187,
+      0.00016554756800611487
+     ],
+     "observed_units": 24,
+     "positive": 248,
+     "windows": 30038
+    },
+    "nll": {
+     "active": 24,
+     "assigned": 24,
+     "cases_better": 10,
+     "episode_interval": [
+      -2.894626589427177e-05,
+      0.001243980893545945
+     ],
+     "estimate": 0.0005965924840648403,
+     "known": 29481,
+     "label_interval": [
+      0.00057313660632399,
+      0.01122146735091454
+     ],
+     "observed_units": 24,
+     "positive": 248,
+     "windows": 30038
+    }
+   },
+   "uniform": {
+    "brier": {
+     "active": 24,
+     "assigned": 24,
+     "cases_better": 7,
+     "episode_interval": [
+      2.3855608298836413e-05,
+      0.0002539114818929721
+     ],
+     "estimate": 0.0001299919634448681,
+     "known": 29481,
+     "label_interval": [
+      0.00012782835963422092,
+      0.00015142414786266479
+     ],
+     "observed_units": 24,
+     "positive": 248,
+     "windows": 30038
+    },
+    "nll": {
+     "active": 24,
+     "assigned": 24,
+     "cases_better": 10,
+     "episode_interval": [
+      3.200771454015986e-05,
+      0.001152289974113547
+     ],
+     "estimate": 0.0005844966045671224,
+     "known": 29481,
+     "label_interval": [
+      0.0005591465609629289,
+      0.011174816881162007
+     ],
+     "observed_units": 24,
+     "positive": 248,
+     "windows": 30038
+    }
+   }
+  }
+ },
+ "regions": {
+  "all": {
+   "average": 0.020572361953366577,
+   "brier": 0.014653955503042238,
+   "high": 6535,
+   "joint": 1119,
+   "n_units": 24,
+   "nll": 0.0649048645471074,
+   "observed": 146028,
+   "pos": 2173,
+   "rate": 0.01699238087627568,
+   "windows": 146600
+  },
+  "common": {
+   "average": 0.022381475286546527,
+   "brier": 0.015529684175992214,
+   "high": 5639,
+   "joint": 942,
+   "n_units": 24,
+   "nll": 0.06905174292283907,
+   "observed": 114135,
+   "pos": 1835,
+   "rate": 0.017972911307694076,
+   "windows": 114972
+  },
+  "observed": {
+   "average": 0.02233757455205421,
+   "brier": 0.015850949800371657,
+   "high": 5662,
+   "joint": 955,
+   "n_units": 24,
+   "nll": 0.07039798248323006,
+   "observed": 114957,
+   "pos": 1866,
+   "rate": 0.01832628258906451,
+   "windows": 114972
+  },
+  "specific": {
+   "average": 0.02235004881192927,
+   "brier": 0.015491712551572898,
+   "high": 5646,
+   "joint": 943,
+   "n_units": 24,
+   "nll": 0.06892189112157186,
+   "observed": 114607,
+   "pos": 1839,
+   "rate": 0.017921695336351542,
+   "windows": 114972
+  },
+  "unused": {
+   "average": 0.011497937919375681,
+   "brier": 0.008273727677834877,
+   "high": 873,
+   "joint": 164,
+   "n_units": 24,
+   "nll": 0.03852105213934515,
+   "observed": 31071,
+   "pos": 307,
+   "rate": 0.009125999305233194,
+   "windows": 31628
+  },
+  "unused_ready": {
+   "average": 0.009776610097582237,
+   "brier": 0.0067000290975938095,
+   "high": 736,
+   "joint": 140,
+   "n_units": 24,
+   "nll": 0.03270034377775137,
+   "observed": 29481,
+   "pos": 248,
+   "rate": 0.007416404144615101,
+   "windows": 30038
+  }
+ },
+ "rows": 114972
+}

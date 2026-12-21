@@ -1,0 +1,26 @@
+{
+ "budget": 50,
+ "calibration": "Use unthinned risk=0 training observations with the existing contiguous 21-tick requirement, no pre-existing immunity, and dash or swap ready. Each rule takes its empirical upper 1/B score quantile from these 41 historical training records without using damage labels. Use exact empirical tie mass, released with a deterministic carry initialized at one half. Do not recalibrate from the 24 validation trajectories.",
+ "caveat": "All scorers need an input vector and may spend computation even at locations that do not produce alarms. Equal alarm capacity does not imply equal CPU usage. The number of active slots is defined by the logged original behavior and cannot be predicted when actions change.",
+ "created": "2026-12-21T18:16:24.472637+00:00",
+ "frozen": "1133bad018cb2b7de6e655856ad1fc9c52a4cf6b5de62f36e064f1fbf4393dc6",
+ "identity": "d6377e3f4d009f307cef140f8440cd484d997ed11ebfa5613fcbf8fdffe9ae94",
+ "inputs": "Take every retained 3-tick unqueried, nonimmune sensor observation with either swap or dash cooldown ready, chronological within each episode. Keep observations with unknown later outcomes, including incomplete windows. No scene-specific name or future value enters the selector. Budget starts fresh at each deployment episode, never at a scene switch.",
+ "labels": "0260f737b8c564045d19aa9343579baee4243d58d4616d8e531c10df8cb4dc35",
+ "maximum_lead": 9,
+ "maximum_time_steps": 9,
+ "methods": "Online rule takes the first score over cutoff or admitted tie per consecutive block of B eligible observations, and the last observation of a full block if no score crosses. An incomplete block never gets forced. Use a noncausal first-maximum in each block as a ranking diagnostic only. Uniform control is the average over all B fixed periodic phases. Include clairvoyant maximum matching under the same block limit. A block allows only one alarm; an alarm and a target event each earn credit at most once.",
+ "minimum_lead": 3,
+ "other_budgets": [
+  25,
+  100
+ ],
+ "outcome": "Start with all 117 previously uncovered recorded harm increments. For each event, use the certified earlier input indices in the same active interval. Require 3..9 ticks of lead and readiness at query. Maximum-cardinality bipartite matching between alarms and eligible previously uncovered incidents; also compute the matching limit between blocks and incidents. Coverage of all 117, alarms used and confirmed target matches per issued alarm reported together. An unmatched alert is not necessarily a false alarm. Censoring, another prior prediction, late warning, duplicate matching or a known executed action may explain it.",
+ "primary": "Original minus geometry mean online distinct matches per episode including all zeros at B=50. Equal weight, describe 10000 paired resamples of the 24 starts with seed 90717. Show B=25 and 100 and one-tick lead as sensitivity only. No controller adoption or claim of avoiding a hit.",
+ "problem": "With one extra alarm per 50 eligible observations, does the original learned forecast more often identify a distinct previously uncovered incident at least three ticks ahead than a cheap geometric cue? Does an improvement in the prediction loss give the same ranking at a constrained event budget?",
+ "reason": "A repeated input sequence in validation s007 had no forecast even before fatal damage. A post-hoc count of 57 events above a raw marker did not account for false alerts, time to respond, or clustered predictions. This is a test of selection for review, not a dodge policy.",
+ "scope": "Offline event detection only. No new parameters, changes to deployment, simulated wins or interventions. The evidence unit is a logged validation episode. Same 24 early validation starts already studied; all comparisons exploratory.",
+ "score": "Original, uniform and opportunity are frozen 9-tick head values, no fusion. Geometry is max of the existing interaction-proximity score max(x34,x32*x33) and the projectile proximity timing product x7*x8. Feature indices are zero-based. Geometry is an inexpensive comparator, not the entire conventional agent.",
+ "seed_conditions": "20ae2f872fb074ea58c5387d39df85123a7827503327be45e1df143b4853073d",
+ "training": "adbdca468ee18a452eb3bb1203f761348ed9cbd05cdf197a3d98413271bf1e76"
+}

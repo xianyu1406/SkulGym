@@ -1,0 +1,9806 @@
+{
+ "100/1": [
+  {
+   "block": 100,
+   "key": "s001",
+   "lead": 1,
+   "limits": {
+    "available": 2,
+    "blocks": 16,
+    "hits": 3,
+    "maximum": 2
+   },
+   "n": 1532,
+   "outputs": {
+    "geometry": {
+     "count": 15,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 15,
+     "covered": 1,
+     "lead": 3,
+     "terminal": 0
+    },
+    "original": {
+     "count": 15,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 15.32,
+     "covered": 0.04,
+     "lead": 0.18,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 16,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 16,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 16,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 16,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 15,
+     "covered": 1,
+     "lead": 3,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 100,
+   "key": "s002",
+   "lead": 1,
+   "limits": {
+    "available": 4,
+    "blocks": 7,
+    "hits": 6,
+    "maximum": 2
+   },
+   "n": 619,
+   "outputs": {
+    "geometry": {
+     "count": 6,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 7,
+     "covered": 1,
+     "lead": 1,
+     "terminal": 0
+    },
+    "original": {
+     "count": 7,
+     "covered": 1,
+     "lead": 1,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 6.19,
+     "covered": 0.09,
+     "lead": 0.41,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 7,
+     "covered": 1,
+     "lead": 1,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 7,
+     "covered": 1,
+     "lead": 1,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 7,
+     "covered": 1,
+     "lead": 1,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 7,
+     "covered": 1,
+     "lead": 1,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 6,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 100,
+   "key": "s003",
+   "lead": 1,
+   "limits": {
+    "available": 0,
+    "blocks": 2,
+    "hits": 2,
+    "maximum": 0
+   },
+   "n": 118,
+   "outputs": {
+    "geometry": {
+     "count": 1,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 2,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "original": {
+     "count": 2,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 1.18,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 2,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 2,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 2,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 2,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 2,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 100,
+   "key": "s004",
+   "lead": 1,
+   "limits": {
+    "available": 0,
+    "blocks": 15,
+    "hits": 4,
+    "maximum": 0
+   },
+   "n": 1456,
+   "outputs": {
+    "geometry": {
+     "count": 15,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 14,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "original": {
+     "count": 14,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 14.56,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 15,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 15,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 15,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 15,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 14,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 100,
+   "key": "s005",
+   "lead": 1,
+   "limits": {
+    "available": 1,
+    "blocks": 21,
+    "hits": 2,
+    "maximum": 1
+   },
+   "n": 2042,
+   "outputs": {
+    "geometry": {
+     "count": 20,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 20,
+     "covered": 1,
+     "lead": 4,
+     "terminal": 0
+    },
+    "original": {
+     "count": 20,
+     "covered": 1,
+     "lead": 4,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 20.42,
+     "covered": 0.02,
+     "lead": 0.05,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 21,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 21,
+     "covered": 1,
+     "lead": 4,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 21,
+     "covered": 1,
+     "lead": 4,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 21,
+     "covered": 1,
+     "lead": 4,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 20,
+     "covered": 1,
+     "lead": 4,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 100,
+   "key": "s006",
+   "lead": 1,
+   "limits": {
+    "available": 4,
+    "blocks": 14,
+    "hits": 6,
+    "maximum": 3
+   },
+   "n": 1302,
+   "outputs": {
+    "geometry": {
+     "count": 13,
+     "covered": 1,
+     "lead": 5,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 13,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "original": {
+     "count": 13,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 13.02,
+     "covered": 0.11,
+     "lead": 0.58,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 14,
+     "covered": 1,
+     "lead": 5,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 14,
+     "covered": 1,
+     "lead": 6,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 14,
+     "covered": 1,
+     "lead": 6,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 14,
+     "covered": 1,
+     "lead": 6,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 13,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 100,
+   "key": "s007",
+   "lead": 1,
+   "limits": {
+    "available": 41,
+    "blocks": 26,
+    "hits": 43,
+    "maximum": 16
+   },
+   "n": 2568,
+   "outputs": {
+    "geometry": {
+     "count": 25,
+     "covered": 1,
+     "lead": 3,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 26,
+     "covered": 3,
+     "lead": 16,
+     "terminal": 0
+    },
+    "original": {
+     "count": 26,
+     "covered": 4,
+     "lead": 20,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 25.68,
+     "covered": 1.01,
+     "lead": 4.62,
+     "terminal": 0.03
+    },
+    "top_geometry": {
+     "count": 26,
+     "covered": 8,
+     "lead": 16,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 26,
+     "covered": 10,
+     "lead": 48,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 26,
+     "covered": 8,
+     "lead": 29,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 26,
+     "covered": 10,
+     "lead": 42,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 26,
+     "covered": 3,
+     "lead": 16,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 100,
+   "key": "s008",
+   "lead": 1,
+   "limits": {
+    "available": 3,
+    "blocks": 18,
+    "hits": 6,
+    "maximum": 3
+   },
+   "n": 1765,
+   "outputs": {
+    "geometry": {
+     "count": 17,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 17,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "original": {
+     "count": 17,
+     "covered": 1,
+     "lead": 2,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 17.65,
+     "covered": 0.09,
+     "lead": 0.48,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 18,
+     "covered": 1,
+     "lead": 5,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 18,
+     "covered": 1,
+     "lead": 2,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 18,
+     "covered": 1,
+     "lead": 2,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 18,
+     "covered": 1,
+     "lead": 2,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 17,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 100,
+   "key": "s009",
+   "lead": 1,
+   "limits": {
+    "available": 1,
+    "blocks": 11,
+    "hits": 1,
+    "maximum": 1
+   },
+   "n": 1012,
+   "outputs": {
+    "geometry": {
+     "count": 10,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 10,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "original": {
+     "count": 10,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 10.12,
+     "covered": 0.03,
+     "lead": 0.18,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 11,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 11,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 11,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 11,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 10,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 100,
+   "key": "s010",
+   "lead": 1,
+   "limits": {
+    "available": 0,
+    "blocks": 3,
+    "hits": 1,
+    "maximum": 0
+   },
+   "n": 238,
+   "outputs": {
+    "geometry": {
+     "count": 2,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 2,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "original": {
+     "count": 2,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 2.38,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 3,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 3,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 3,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 3,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 2,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 100,
+   "key": "s011",
+   "lead": 1,
+   "limits": {
+    "available": 1,
+    "blocks": 12,
+    "hits": 1,
+    "maximum": 1
+   },
+   "n": 1155,
+   "outputs": {
+    "geometry": {
+     "count": 11,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 11,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "original": {
+     "count": 11,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 11.55,
+     "covered": 0.03,
+     "lead": 0.12,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 12,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 12,
+     "covered": 1,
+     "lead": 1,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 12,
+     "covered": 1,
+     "lead": 1,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 12,
+     "covered": 1,
+     "lead": 1,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 11,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 100,
+   "key": "s012",
+   "lead": 1,
+   "limits": {
+    "available": 2,
+    "blocks": 21,
+    "hits": 3,
+    "maximum": 2
+   },
+   "n": 2039,
+   "outputs": {
+    "geometry": {
+     "count": 20,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 20,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "original": {
+     "count": 20,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 20.39,
+     "covered": 0.04,
+     "lead": 0.16,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 21,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 21,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 21,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 21,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 20,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 100,
+   "key": "s013",
+   "lead": 1,
+   "limits": {
+    "available": 1,
+    "blocks": 15,
+    "hits": 1,
+    "maximum": 1
+   },
+   "n": 1440,
+   "outputs": {
+    "geometry": {
+     "count": 14,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 14,
+     "covered": 1,
+     "lead": 9,
+     "terminal": 0
+    },
+    "original": {
+     "count": 14,
+     "covered": 1,
+     "lead": 9,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 14.4,
+     "covered": 0.03,
+     "lead": 0.18,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 15,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 15,
+     "covered": 1,
+     "lead": 6,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 15,
+     "covered": 1,
+     "lead": 6,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 15,
+     "covered": 1,
+     "lead": 6,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 14,
+     "covered": 1,
+     "lead": 9,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 100,
+   "key": "s014",
+   "lead": 1,
+   "limits": {
+    "available": 1,
+    "blocks": 12,
+    "hits": 1,
+    "maximum": 1
+   },
+   "n": 1106,
+   "outputs": {
+    "geometry": {
+     "count": 11,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 11,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "original": {
+     "count": 11,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 11.06,
+     "covered": 0.03,
+     "lead": 0.12,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 12,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 12,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 12,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 12,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 11,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 100,
+   "key": "s015",
+   "lead": 1,
+   "limits": {
+    "available": 0,
+    "blocks": 2,
+    "hits": 2,
+    "maximum": 0
+   },
+   "n": 139,
+   "outputs": {
+    "geometry": {
+     "count": 2,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 2,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "original": {
+     "count": 2,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 1.39,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 2,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 2,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 2,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 2,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 2,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 100,
+   "key": "s016",
+   "lead": 1,
+   "limits": {
+    "available": 3,
+    "blocks": 22,
+    "hits": 6,
+    "maximum": 2
+   },
+   "n": 2168,
+   "outputs": {
+    "geometry": {
+     "count": 21,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 22,
+     "covered": 1,
+     "lead": 2,
+     "terminal": 0
+    },
+    "original": {
+     "count": 21,
+     "covered": 1,
+     "lead": 2,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 21.68,
+     "covered": 0.09,
+     "lead": 0.42,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 22,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 22,
+     "covered": 1,
+     "lead": 7,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 22,
+     "covered": 1,
+     "lead": 7,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 22,
+     "covered": 1,
+     "lead": 7,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 22,
+     "covered": 1,
+     "lead": 2,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 100,
+   "key": "s017",
+   "lead": 1,
+   "limits": {
+    "available": 2,
+    "blocks": 21,
+    "hits": 3,
+    "maximum": 2
+   },
+   "n": 2047,
+   "outputs": {
+    "geometry": {
+     "count": 20,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 20,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "original": {
+     "count": 20,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 20.47,
+     "covered": 0.06,
+     "lead": 0.3,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 21,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 21,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 21,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 21,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 20,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 100,
+   "key": "s018",
+   "lead": 1,
+   "limits": {
+    "available": 1,
+    "blocks": 5,
+    "hits": 1,
+    "maximum": 1
+   },
+   "n": 412,
+   "outputs": {
+    "geometry": {
+     "count": 4,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 4,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "original": {
+     "count": 4,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 4.12,
+     "covered": 0.03,
+     "lead": 0.12,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 5,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 5,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 5,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 5,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 4,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 100,
+   "key": "s019",
+   "lead": 1,
+   "limits": {
+    "available": 2,
+    "blocks": 9,
+    "hits": 2,
+    "maximum": 1
+   },
+   "n": 871,
+   "outputs": {
+    "geometry": {
+     "count": 9,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 9,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "original": {
+     "count": 9,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 8.71,
+     "covered": 0.06,
+     "lead": 0.24,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 9,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 9,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 9,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 9,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 9,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 100,
+   "key": "s020",
+   "lead": 1,
+   "limits": {
+    "available": 4,
+    "blocks": 11,
+    "hits": 5,
+    "maximum": 4
+   },
+   "n": 1064,
+   "outputs": {
+    "geometry": {
+     "count": 10,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 10,
+     "covered": 1,
+     "lead": 9,
+     "terminal": 0
+    },
+    "original": {
+     "count": 10,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 10.64,
+     "covered": 0.11,
+     "lead": 0.54,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 11,
+     "covered": 1,
+     "lead": 3,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 11,
+     "covered": 1,
+     "lead": 6,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 11,
+     "covered": 1,
+     "lead": 6,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 11,
+     "covered": 1,
+     "lead": 6,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 10,
+     "covered": 1,
+     "lead": 9,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 100,
+   "key": "s021",
+   "lead": 1,
+   "limits": {
+    "available": 3,
+    "blocks": 20,
+    "hits": 3,
+    "maximum": 3
+   },
+   "n": 1991,
+   "outputs": {
+    "geometry": {
+     "count": 19,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 19,
+     "covered": 1,
+     "lead": 9,
+     "terminal": 0
+    },
+    "original": {
+     "count": 19,
+     "covered": 1,
+     "lead": 9,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 19.91,
+     "covered": 0.07,
+     "lead": 0.34,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 20,
+     "covered": 1,
+     "lead": 3,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 20,
+     "covered": 3,
+     "lead": 12,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 20,
+     "covered": 2,
+     "lead": 10,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 20,
+     "covered": 3,
+     "lead": 12,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 19,
+     "covered": 1,
+     "lead": 9,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 100,
+   "key": "s022",
+   "lead": 1,
+   "limits": {
+    "available": 4,
+    "blocks": 9,
+    "hits": 8,
+    "maximum": 2
+   },
+   "n": 888,
+   "outputs": {
+    "geometry": {
+     "count": 9,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 9,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "original": {
+     "count": 9,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 8.88,
+     "covered": 0.12,
+     "lead": 0.63,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 9,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 9,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 9,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 9,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 8,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 100,
+   "key": "s023",
+   "lead": 1,
+   "limits": {
+    "available": 1,
+    "blocks": 3,
+    "hits": 1,
+    "maximum": 1
+   },
+   "n": 233,
+   "outputs": {
+    "geometry": {
+     "count": 3,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 2,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "original": {
+     "count": 2,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 2.33,
+     "covered": 0.03,
+     "lead": 0.15,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 3,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 3,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 3,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 3,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 2,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 100,
+   "key": "s024",
+   "lead": 1,
+   "limits": {
+    "available": 2,
+    "blocks": 19,
+    "hits": 6,
+    "maximum": 2
+   },
+   "n": 1833,
+   "outputs": {
+    "geometry": {
+     "count": 18,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 18,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "original": {
+     "count": 18,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 18.33,
+     "covered": 0.06,
+     "lead": 0.33,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 19,
+     "covered": 1,
+     "lead": 2,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 19,
+     "covered": 1,
+     "lead": 5,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 19,
+     "covered": 1,
+     "lead": 8,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 19,
+     "covered": 1,
+     "lead": 8,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 18,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    }
+   }
+  }
+ ],
+ "100/3": [
+  {
+   "block": 100,
+   "key": "s001",
+   "lead": 3,
+   "limits": {
+    "available": 2,
+    "blocks": 16,
+    "hits": 3,
+    "maximum": 2
+   },
+   "n": 1532,
+   "outputs": {
+    "geometry": {
+     "count": 15,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 15,
+     "covered": 1,
+     "lead": 3,
+     "terminal": 0
+    },
+    "original": {
+     "count": 15,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 15.32,
+     "covered": 0.04,
+     "lead": 0.18,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 16,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 16,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 16,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 16,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 15,
+     "covered": 1,
+     "lead": 3,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 100,
+   "key": "s002",
+   "lead": 3,
+   "limits": {
+    "available": 4,
+    "blocks": 7,
+    "hits": 6,
+    "maximum": 2
+   },
+   "n": 619,
+   "outputs": {
+    "geometry": {
+     "count": 6,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 7,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "original": {
+     "count": 7,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 6.19,
+     "covered": 0.06,
+     "lead": 0.38,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 7,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 7,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 7,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 7,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 6,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 100,
+   "key": "s003",
+   "lead": 3,
+   "limits": {
+    "available": 0,
+    "blocks": 2,
+    "hits": 2,
+    "maximum": 0
+   },
+   "n": 118,
+   "outputs": {
+    "geometry": {
+     "count": 1,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 2,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "original": {
+     "count": 2,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 1.18,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 2,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 2,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 2,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 2,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 2,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 100,
+   "key": "s004",
+   "lead": 3,
+   "limits": {
+    "available": 0,
+    "blocks": 15,
+    "hits": 4,
+    "maximum": 0
+   },
+   "n": 1456,
+   "outputs": {
+    "geometry": {
+     "count": 15,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 14,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "original": {
+     "count": 14,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 14.56,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 15,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 15,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 15,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 15,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 14,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 100,
+   "key": "s005",
+   "lead": 3,
+   "limits": {
+    "available": 1,
+    "blocks": 21,
+    "hits": 2,
+    "maximum": 1
+   },
+   "n": 2042,
+   "outputs": {
+    "geometry": {
+     "count": 20,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 20,
+     "covered": 1,
+     "lead": 4,
+     "terminal": 0
+    },
+    "original": {
+     "count": 20,
+     "covered": 1,
+     "lead": 4,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 20.42,
+     "covered": 0.01,
+     "lead": 0.04,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 21,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 21,
+     "covered": 1,
+     "lead": 4,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 21,
+     "covered": 1,
+     "lead": 4,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 21,
+     "covered": 1,
+     "lead": 4,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 20,
+     "covered": 1,
+     "lead": 4,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 100,
+   "key": "s006",
+   "lead": 3,
+   "limits": {
+    "available": 4,
+    "blocks": 14,
+    "hits": 6,
+    "maximum": 3
+   },
+   "n": 1302,
+   "outputs": {
+    "geometry": {
+     "count": 13,
+     "covered": 1,
+     "lead": 5,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 13,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "original": {
+     "count": 13,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 13.02,
+     "covered": 0.09,
+     "lead": 0.54,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 14,
+     "covered": 1,
+     "lead": 5,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 14,
+     "covered": 1,
+     "lead": 6,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 14,
+     "covered": 1,
+     "lead": 6,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 14,
+     "covered": 1,
+     "lead": 6,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 13,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 100,
+   "key": "s007",
+   "lead": 3,
+   "limits": {
+    "available": 41,
+    "blocks": 26,
+    "hits": 43,
+    "maximum": 15
+   },
+   "n": 2568,
+   "outputs": {
+    "geometry": {
+     "count": 25,
+     "covered": 1,
+     "lead": 5,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 26,
+     "covered": 2,
+     "lead": 16,
+     "terminal": 0
+    },
+    "original": {
+     "count": 26,
+     "covered": 3,
+     "lead": 20,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 25.68,
+     "covered": 0.8,
+     "lead": 4.72,
+     "terminal": 0.02
+    },
+    "top_geometry": {
+     "count": 26,
+     "covered": 4,
+     "lead": 17,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 26,
+     "covered": 7,
+     "lead": 45,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 26,
+     "covered": 3,
+     "lead": 20,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 26,
+     "covered": 6,
+     "lead": 37,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 26,
+     "covered": 2,
+     "lead": 16,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 100,
+   "key": "s008",
+   "lead": 3,
+   "limits": {
+    "available": 3,
+    "blocks": 18,
+    "hits": 6,
+    "maximum": 3
+   },
+   "n": 1765,
+   "outputs": {
+    "geometry": {
+     "count": 17,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 17,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "original": {
+     "count": 17,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 17.65,
+     "covered": 0.07,
+     "lead": 0.44,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 18,
+     "covered": 1,
+     "lead": 5,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 18,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 18,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 18,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 17,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 100,
+   "key": "s009",
+   "lead": 3,
+   "limits": {
+    "available": 1,
+    "blocks": 11,
+    "hits": 1,
+    "maximum": 1
+   },
+   "n": 1012,
+   "outputs": {
+    "geometry": {
+     "count": 10,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 10,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "original": {
+     "count": 10,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 10.12,
+     "covered": 0.03,
+     "lead": 0.18,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 11,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 11,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 11,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 11,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 10,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 100,
+   "key": "s010",
+   "lead": 3,
+   "limits": {
+    "available": 0,
+    "blocks": 3,
+    "hits": 1,
+    "maximum": 0
+   },
+   "n": 238,
+   "outputs": {
+    "geometry": {
+     "count": 2,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 2,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "original": {
+     "count": 2,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 2.38,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 3,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 3,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 3,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 3,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 2,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 100,
+   "key": "s011",
+   "lead": 3,
+   "limits": {
+    "available": 1,
+    "blocks": 12,
+    "hits": 1,
+    "maximum": 1
+   },
+   "n": 1155,
+   "outputs": {
+    "geometry": {
+     "count": 11,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 11,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "original": {
+     "count": 11,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 11.55,
+     "covered": 0.02,
+     "lead": 0.11,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 12,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 12,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 12,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 12,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 11,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 100,
+   "key": "s012",
+   "lead": 3,
+   "limits": {
+    "available": 1,
+    "blocks": 21,
+    "hits": 3,
+    "maximum": 1
+   },
+   "n": 2039,
+   "outputs": {
+    "geometry": {
+     "count": 20,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 20,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "original": {
+     "count": 20,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 20.39,
+     "covered": 0.02,
+     "lead": 0.13,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 21,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 21,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 21,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 21,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 20,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 100,
+   "key": "s013",
+   "lead": 3,
+   "limits": {
+    "available": 1,
+    "blocks": 15,
+    "hits": 1,
+    "maximum": 1
+   },
+   "n": 1440,
+   "outputs": {
+    "geometry": {
+     "count": 14,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 14,
+     "covered": 1,
+     "lead": 9,
+     "terminal": 0
+    },
+    "original": {
+     "count": 14,
+     "covered": 1,
+     "lead": 9,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 14.4,
+     "covered": 0.03,
+     "lead": 0.18,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 15,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 15,
+     "covered": 1,
+     "lead": 6,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 15,
+     "covered": 1,
+     "lead": 6,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 15,
+     "covered": 1,
+     "lead": 6,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 14,
+     "covered": 1,
+     "lead": 9,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 100,
+   "key": "s014",
+   "lead": 3,
+   "limits": {
+    "available": 1,
+    "blocks": 12,
+    "hits": 1,
+    "maximum": 1
+   },
+   "n": 1106,
+   "outputs": {
+    "geometry": {
+     "count": 11,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 11,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "original": {
+     "count": 11,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 11.06,
+     "covered": 0.02,
+     "lead": 0.11,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 12,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 12,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 12,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 12,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 11,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 100,
+   "key": "s015",
+   "lead": 3,
+   "limits": {
+    "available": 0,
+    "blocks": 2,
+    "hits": 2,
+    "maximum": 0
+   },
+   "n": 139,
+   "outputs": {
+    "geometry": {
+     "count": 2,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 2,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "original": {
+     "count": 2,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 1.39,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 2,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 2,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 2,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 2,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 2,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 100,
+   "key": "s016",
+   "lead": 3,
+   "limits": {
+    "available": 3,
+    "blocks": 22,
+    "hits": 6,
+    "maximum": 2
+   },
+   "n": 2168,
+   "outputs": {
+    "geometry": {
+     "count": 21,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 22,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "original": {
+     "count": 21,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 21.68,
+     "covered": 0.06,
+     "lead": 0.37,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 22,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 22,
+     "covered": 1,
+     "lead": 7,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 22,
+     "covered": 1,
+     "lead": 7,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 22,
+     "covered": 1,
+     "lead": 7,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 22,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 100,
+   "key": "s017",
+   "lead": 3,
+   "limits": {
+    "available": 2,
+    "blocks": 21,
+    "hits": 3,
+    "maximum": 2
+   },
+   "n": 2047,
+   "outputs": {
+    "geometry": {
+     "count": 20,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 20,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "original": {
+     "count": 20,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 20.47,
+     "covered": 0.04,
+     "lead": 0.26,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 21,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 21,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 21,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 21,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 20,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 100,
+   "key": "s018",
+   "lead": 3,
+   "limits": {
+    "available": 1,
+    "blocks": 5,
+    "hits": 1,
+    "maximum": 1
+   },
+   "n": 412,
+   "outputs": {
+    "geometry": {
+     "count": 4,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 4,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "original": {
+     "count": 4,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 4.12,
+     "covered": 0.02,
+     "lead": 0.11,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 5,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 5,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 5,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 5,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 4,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 100,
+   "key": "s019",
+   "lead": 3,
+   "limits": {
+    "available": 2,
+    "blocks": 9,
+    "hits": 2,
+    "maximum": 1
+   },
+   "n": 871,
+   "outputs": {
+    "geometry": {
+     "count": 9,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 9,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "original": {
+     "count": 9,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 8.71,
+     "covered": 0.04,
+     "lead": 0.22,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 9,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 9,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 9,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 9,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 9,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 100,
+   "key": "s020",
+   "lead": 3,
+   "limits": {
+    "available": 4,
+    "blocks": 11,
+    "hits": 5,
+    "maximum": 4
+   },
+   "n": 1064,
+   "outputs": {
+    "geometry": {
+     "count": 10,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 10,
+     "covered": 1,
+     "lead": 9,
+     "terminal": 0
+    },
+    "original": {
+     "count": 10,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 10.64,
+     "covered": 0.09,
+     "lead": 0.51,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 11,
+     "covered": 1,
+     "lead": 3,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 11,
+     "covered": 1,
+     "lead": 6,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 11,
+     "covered": 1,
+     "lead": 6,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 11,
+     "covered": 1,
+     "lead": 6,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 10,
+     "covered": 1,
+     "lead": 9,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 100,
+   "key": "s021",
+   "lead": 3,
+   "limits": {
+    "available": 2,
+    "blocks": 20,
+    "hits": 3,
+    "maximum": 2
+   },
+   "n": 1991,
+   "outputs": {
+    "geometry": {
+     "count": 19,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 19,
+     "covered": 1,
+     "lead": 9,
+     "terminal": 0
+    },
+    "original": {
+     "count": 19,
+     "covered": 1,
+     "lead": 9,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 19.91,
+     "covered": 0.05,
+     "lead": 0.31,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 20,
+     "covered": 1,
+     "lead": 3,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 20,
+     "covered": 1,
+     "lead": 9,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 20,
+     "covered": 1,
+     "lead": 9,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 20,
+     "covered": 1,
+     "lead": 9,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 19,
+     "covered": 1,
+     "lead": 9,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 100,
+   "key": "s022",
+   "lead": 3,
+   "limits": {
+    "available": 4,
+    "blocks": 9,
+    "hits": 8,
+    "maximum": 2
+   },
+   "n": 888,
+   "outputs": {
+    "geometry": {
+     "count": 9,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 9,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "original": {
+     "count": 9,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 8.88,
+     "covered": 0.1,
+     "lead": 0.6,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 9,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 9,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 9,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 9,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 8,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 100,
+   "key": "s023",
+   "lead": 3,
+   "limits": {
+    "available": 1,
+    "blocks": 3,
+    "hits": 1,
+    "maximum": 1
+   },
+   "n": 233,
+   "outputs": {
+    "geometry": {
+     "count": 3,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 2,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "original": {
+     "count": 2,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 2.33,
+     "covered": 0.02,
+     "lead": 0.13,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 3,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 3,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 3,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 3,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 2,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 100,
+   "key": "s024",
+   "lead": 3,
+   "limits": {
+    "available": 2,
+    "blocks": 19,
+    "hits": 6,
+    "maximum": 2
+   },
+   "n": 1833,
+   "outputs": {
+    "geometry": {
+     "count": 18,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 18,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "original": {
+     "count": 18,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 18.33,
+     "covered": 0.05,
+     "lead": 0.31,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 19,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 19,
+     "covered": 1,
+     "lead": 5,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 19,
+     "covered": 1,
+     "lead": 8,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 19,
+     "covered": 1,
+     "lead": 8,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 18,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    }
+   }
+  }
+ ],
+ "25/1": [
+  {
+   "block": 25,
+   "key": "s001",
+   "lead": 1,
+   "limits": {
+    "available": 2,
+    "blocks": 62,
+    "hits": 3,
+    "maximum": 2
+   },
+   "n": 1532,
+   "outputs": {
+    "geometry": {
+     "count": 61,
+     "covered": 1,
+     "lead": 6,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 61,
+     "covered": 1,
+     "lead": 6,
+     "terminal": 0
+    },
+    "original": {
+     "count": 61,
+     "covered": 2,
+     "lead": 12,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 61.28,
+     "covered": 0.16,
+     "lead": 0.72,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 62,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 62,
+     "covered": 2,
+     "lead": 6,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 62,
+     "covered": 1,
+     "lead": 3,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 62,
+     "covered": 2,
+     "lead": 6,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 61,
+     "covered": 1,
+     "lead": 6,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 25,
+   "key": "s002",
+   "lead": 1,
+   "limits": {
+    "available": 4,
+    "blocks": 25,
+    "hits": 6,
+    "maximum": 3
+   },
+   "n": 619,
+   "outputs": {
+    "geometry": {
+     "count": 25,
+     "covered": 2,
+     "lead": 14,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 25,
+     "covered": 1,
+     "lead": 9,
+     "terminal": 0
+    },
+    "original": {
+     "count": 25,
+     "covered": 1,
+     "lead": 9,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 24.76,
+     "covered": 0.36,
+     "lead": 1.64,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 25,
+     "covered": 2,
+     "lead": 6,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 25,
+     "covered": 2,
+     "lead": 3,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 25,
+     "covered": 2,
+     "lead": 3,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 25,
+     "covered": 2,
+     "lead": 6,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 25,
+     "covered": 1,
+     "lead": 9,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 25,
+   "key": "s003",
+   "lead": 1,
+   "limits": {
+    "available": 0,
+    "blocks": 5,
+    "hits": 2,
+    "maximum": 0
+   },
+   "n": 118,
+   "outputs": {
+    "geometry": {
+     "count": 5,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 5,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "original": {
+     "count": 5,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 4.72,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 5,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 5,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 5,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 5,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 5,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 25,
+   "key": "s004",
+   "lead": 1,
+   "limits": {
+    "available": 0,
+    "blocks": 59,
+    "hits": 4,
+    "maximum": 0
+   },
+   "n": 1456,
+   "outputs": {
+    "geometry": {
+     "count": 58,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 58,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "original": {
+     "count": 58,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 58.24,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 59,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 59,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 59,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 59,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 58,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 25,
+   "key": "s005",
+   "lead": 1,
+   "limits": {
+    "available": 1,
+    "blocks": 82,
+    "hits": 2,
+    "maximum": 1
+   },
+   "n": 2042,
+   "outputs": {
+    "geometry": {
+     "count": 81,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 81,
+     "covered": 1,
+     "lead": 4,
+     "terminal": 0
+    },
+    "original": {
+     "count": 81,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 81.68,
+     "covered": 0.08,
+     "lead": 0.2,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 82,
+     "covered": 1,
+     "lead": 4,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 82,
+     "covered": 1,
+     "lead": 4,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 82,
+     "covered": 1,
+     "lead": 4,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 82,
+     "covered": 1,
+     "lead": 4,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 81,
+     "covered": 1,
+     "lead": 4,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 25,
+   "key": "s006",
+   "lead": 1,
+   "limits": {
+    "available": 4,
+    "blocks": 53,
+    "hits": 6,
+    "maximum": 4
+   },
+   "n": 1302,
+   "outputs": {
+    "geometry": {
+     "count": 52,
+     "covered": 2,
+     "lead": 14,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 52,
+     "covered": 2,
+     "lead": 8,
+     "terminal": 0
+    },
+    "original": {
+     "count": 52,
+     "covered": 2,
+     "lead": 11,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 52.08,
+     "covered": 0.44,
+     "lead": 2.32,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 53,
+     "covered": 2,
+     "lead": 8,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 53,
+     "covered": 2,
+     "lead": 11,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 53,
+     "covered": 2,
+     "lead": 11,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 53,
+     "covered": 2,
+     "lead": 11,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 52,
+     "covered": 2,
+     "lead": 8,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 25,
+   "key": "s007",
+   "lead": 1,
+   "limits": {
+    "available": 41,
+    "blocks": 103,
+    "hits": 43,
+    "maximum": 26
+   },
+   "n": 2568,
+   "outputs": {
+    "geometry": {
+     "count": 103,
+     "covered": 21,
+     "lead": 95,
+     "terminal": 1
+    },
+    "opportunity": {
+     "count": 103,
+     "covered": 3,
+     "lead": 11,
+     "terminal": 0
+    },
+    "original": {
+     "count": 103,
+     "covered": 3,
+     "lead": 11,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 102.72,
+     "covered": 4.04,
+     "lead": 18.48,
+     "terminal": 0.12
+    },
+    "top_geometry": {
+     "count": 103,
+     "covered": 19,
+     "lead": 37,
+     "terminal": 1
+    },
+    "top_opportunity": {
+     "count": 103,
+     "covered": 19,
+     "lead": 92,
+     "terminal": 1
+    },
+    "top_original": {
+     "count": 103,
+     "covered": 17,
+     "lead": 75,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 103,
+     "covered": 19,
+     "lead": 86,
+     "terminal": 1
+    },
+    "uniform": {
+     "count": 103,
+     "covered": 3,
+     "lead": 11,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 25,
+   "key": "s008",
+   "lead": 1,
+   "limits": {
+    "available": 3,
+    "blocks": 71,
+    "hits": 6,
+    "maximum": 3
+   },
+   "n": 1765,
+   "outputs": {
+    "geometry": {
+     "count": 70,
+     "covered": 1,
+     "lead": 5,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 70,
+     "covered": 1,
+     "lead": 2,
+     "terminal": 0
+    },
+    "original": {
+     "count": 70,
+     "covered": 1,
+     "lead": 2,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 70.6,
+     "covered": 0.36,
+     "lead": 1.92,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 71,
+     "covered": 1,
+     "lead": 5,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 71,
+     "covered": 1,
+     "lead": 2,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 71,
+     "covered": 1,
+     "lead": 2,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 71,
+     "covered": 1,
+     "lead": 2,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 70,
+     "covered": 1,
+     "lead": 2,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 25,
+   "key": "s009",
+   "lead": 1,
+   "limits": {
+    "available": 1,
+    "blocks": 41,
+    "hits": 1,
+    "maximum": 1
+   },
+   "n": 1012,
+   "outputs": {
+    "geometry": {
+     "count": 40,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 40,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "original": {
+     "count": 40,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 40.48,
+     "covered": 0.12,
+     "lead": 0.72,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 41,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 41,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 41,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 41,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 40,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 25,
+   "key": "s010",
+   "lead": 1,
+   "limits": {
+    "available": 0,
+    "blocks": 10,
+    "hits": 1,
+    "maximum": 0
+   },
+   "n": 238,
+   "outputs": {
+    "geometry": {
+     "count": 10,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 9,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "original": {
+     "count": 10,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 9.52,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 10,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 10,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 10,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 10,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 9,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 25,
+   "key": "s011",
+   "lead": 1,
+   "limits": {
+    "available": 1,
+    "blocks": 47,
+    "hits": 1,
+    "maximum": 1
+   },
+   "n": 1155,
+   "outputs": {
+    "geometry": {
+     "count": 46,
+     "covered": 1,
+     "lead": 4,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 46,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "original": {
+     "count": 46,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 46.2,
+     "covered": 0.12,
+     "lead": 0.48,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 47,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 47,
+     "covered": 1,
+     "lead": 1,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 47,
+     "covered": 1,
+     "lead": 1,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 47,
+     "covered": 1,
+     "lead": 1,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 46,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 25,
+   "key": "s012",
+   "lead": 1,
+   "limits": {
+    "available": 2,
+    "blocks": 82,
+    "hits": 3,
+    "maximum": 2
+   },
+   "n": 2039,
+   "outputs": {
+    "geometry": {
+     "count": 82,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 82,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "original": {
+     "count": 82,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 81.56,
+     "covered": 0.16,
+     "lead": 0.64,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 82,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 82,
+     "covered": 1,
+     "lead": 1,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 82,
+     "covered": 1,
+     "lead": 1,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 82,
+     "covered": 1,
+     "lead": 1,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 82,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 25,
+   "key": "s013",
+   "lead": 1,
+   "limits": {
+    "available": 1,
+    "blocks": 58,
+    "hits": 1,
+    "maximum": 1
+   },
+   "n": 1440,
+   "outputs": {
+    "geometry": {
+     "count": 57,
+     "covered": 1,
+     "lead": 6,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 57,
+     "covered": 1,
+     "lead": 9,
+     "terminal": 0
+    },
+    "original": {
+     "count": 57,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 57.6,
+     "covered": 0.12,
+     "lead": 0.72,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 58,
+     "covered": 1,
+     "lead": 3,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 58,
+     "covered": 1,
+     "lead": 6,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 58,
+     "covered": 1,
+     "lead": 6,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 58,
+     "covered": 1,
+     "lead": 6,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 57,
+     "covered": 1,
+     "lead": 9,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 25,
+   "key": "s014",
+   "lead": 1,
+   "limits": {
+    "available": 1,
+    "blocks": 45,
+    "hits": 1,
+    "maximum": 1
+   },
+   "n": 1106,
+   "outputs": {
+    "geometry": {
+     "count": 44,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 44,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "original": {
+     "count": 44,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 44.24,
+     "covered": 0.12,
+     "lead": 0.48,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 45,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 45,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 45,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 45,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 44,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 25,
+   "key": "s015",
+   "lead": 1,
+   "limits": {
+    "available": 0,
+    "blocks": 6,
+    "hits": 2,
+    "maximum": 0
+   },
+   "n": 139,
+   "outputs": {
+    "geometry": {
+     "count": 6,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 6,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "original": {
+     "count": 6,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 5.56,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 6,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 6,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 6,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 6,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 6,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 25,
+   "key": "s016",
+   "lead": 1,
+   "limits": {
+    "available": 3,
+    "blocks": 87,
+    "hits": 6,
+    "maximum": 3
+   },
+   "n": 2168,
+   "outputs": {
+    "geometry": {
+     "count": 86,
+     "covered": 1,
+     "lead": 4,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 86,
+     "covered": 1,
+     "lead": 5,
+     "terminal": 0
+    },
+    "original": {
+     "count": 86,
+     "covered": 1,
+     "lead": 8,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 86.72,
+     "covered": 0.36,
+     "lead": 1.68,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 87,
+     "covered": 1,
+     "lead": 1,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 87,
+     "covered": 2,
+     "lead": 9,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 87,
+     "covered": 2,
+     "lead": 9,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 87,
+     "covered": 2,
+     "lead": 9,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 86,
+     "covered": 1,
+     "lead": 5,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 25,
+   "key": "s017",
+   "lead": 1,
+   "limits": {
+    "available": 2,
+    "blocks": 82,
+    "hits": 3,
+    "maximum": 2
+   },
+   "n": 2047,
+   "outputs": {
+    "geometry": {
+     "count": 81,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 81,
+     "covered": 1,
+     "lead": 2,
+     "terminal": 0
+    },
+    "original": {
+     "count": 81,
+     "covered": 1,
+     "lead": 2,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 81.88,
+     "covered": 0.24,
+     "lead": 1.2,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 82,
+     "covered": 1,
+     "lead": 2,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 82,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 82,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 82,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 81,
+     "covered": 1,
+     "lead": 2,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 25,
+   "key": "s018",
+   "lead": 1,
+   "limits": {
+    "available": 1,
+    "blocks": 17,
+    "hits": 1,
+    "maximum": 1
+   },
+   "n": 412,
+   "outputs": {
+    "geometry": {
+     "count": 16,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 16,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "original": {
+     "count": 16,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 16.48,
+     "covered": 0.12,
+     "lead": 0.48,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 17,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 17,
+     "covered": 1,
+     "lead": 4,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 17,
+     "covered": 1,
+     "lead": 4,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 17,
+     "covered": 1,
+     "lead": 4,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 16,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 25,
+   "key": "s019",
+   "lead": 1,
+   "limits": {
+    "available": 2,
+    "blocks": 35,
+    "hits": 2,
+    "maximum": 2
+   },
+   "n": 871,
+   "outputs": {
+    "geometry": {
+     "count": 35,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 35,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "original": {
+     "count": 35,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 34.84,
+     "covered": 0.24,
+     "lead": 0.96,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 35,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 35,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 35,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 35,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 35,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 25,
+   "key": "s020",
+   "lead": 1,
+   "limits": {
+    "available": 4,
+    "blocks": 43,
+    "hits": 5,
+    "maximum": 4
+   },
+   "n": 1064,
+   "outputs": {
+    "geometry": {
+     "count": 42,
+     "covered": 3,
+     "lead": 11,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 42,
+     "covered": 1,
+     "lead": 3,
+     "terminal": 0
+    },
+    "original": {
+     "count": 42,
+     "covered": 1,
+     "lead": 3,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 42.56,
+     "covered": 0.44,
+     "lead": 2.16,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 43,
+     "covered": 3,
+     "lead": 12,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 43,
+     "covered": 1,
+     "lead": 6,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 43,
+     "covered": 1,
+     "lead": 6,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 43,
+     "covered": 1,
+     "lead": 6,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 42,
+     "covered": 1,
+     "lead": 3,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 25,
+   "key": "s021",
+   "lead": 1,
+   "limits": {
+    "available": 3,
+    "blocks": 80,
+    "hits": 3,
+    "maximum": 3
+   },
+   "n": 1991,
+   "outputs": {
+    "geometry": {
+     "count": 79,
+     "covered": 1,
+     "lead": 2,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 79,
+     "covered": 1,
+     "lead": 8,
+     "terminal": 0
+    },
+    "original": {
+     "count": 79,
+     "covered": 1,
+     "lead": 8,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 79.64,
+     "covered": 0.28,
+     "lead": 1.36,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 80,
+     "covered": 3,
+     "lead": 6,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 80,
+     "covered": 3,
+     "lead": 12,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 80,
+     "covered": 2,
+     "lead": 10,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 80,
+     "covered": 3,
+     "lead": 12,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 79,
+     "covered": 1,
+     "lead": 8,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 25,
+   "key": "s022",
+   "lead": 1,
+   "limits": {
+    "available": 4,
+    "blocks": 36,
+    "hits": 8,
+    "maximum": 3
+   },
+   "n": 888,
+   "outputs": {
+    "geometry": {
+     "count": 36,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 36,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "original": {
+     "count": 36,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 35.52,
+     "covered": 0.48,
+     "lead": 2.52,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 36,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 36,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 36,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 36,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 36,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 25,
+   "key": "s023",
+   "lead": 1,
+   "limits": {
+    "available": 1,
+    "blocks": 10,
+    "hits": 1,
+    "maximum": 1
+   },
+   "n": 233,
+   "outputs": {
+    "geometry": {
+     "count": 9,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 9,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "original": {
+     "count": 9,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 9.32,
+     "covered": 0.12,
+     "lead": 0.6,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 10,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 10,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 10,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 10,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 9,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 25,
+   "key": "s024",
+   "lead": 1,
+   "limits": {
+    "available": 2,
+    "blocks": 74,
+    "hits": 6,
+    "maximum": 2
+   },
+   "n": 1833,
+   "outputs": {
+    "geometry": {
+     "count": 74,
+     "covered": 1,
+     "lead": 5,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 73,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "original": {
+     "count": 73,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 73.32,
+     "covered": 0.24,
+     "lead": 1.32,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 74,
+     "covered": 1,
+     "lead": 2,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 74,
+     "covered": 1,
+     "lead": 5,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 74,
+     "covered": 1,
+     "lead": 8,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 74,
+     "covered": 1,
+     "lead": 8,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 73,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    }
+   }
+  }
+ ],
+ "25/3": [
+  {
+   "block": 25,
+   "key": "s001",
+   "lead": 3,
+   "limits": {
+    "available": 2,
+    "blocks": 62,
+    "hits": 3,
+    "maximum": 2
+   },
+   "n": 1532,
+   "outputs": {
+    "geometry": {
+     "count": 61,
+     "covered": 1,
+     "lead": 6,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 61,
+     "covered": 1,
+     "lead": 6,
+     "terminal": 0
+    },
+    "original": {
+     "count": 61,
+     "covered": 2,
+     "lead": 12,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 61.28,
+     "covered": 0.16,
+     "lead": 0.72,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 62,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 62,
+     "covered": 2,
+     "lead": 6,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 62,
+     "covered": 1,
+     "lead": 3,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 62,
+     "covered": 2,
+     "lead": 6,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 61,
+     "covered": 1,
+     "lead": 6,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 25,
+   "key": "s002",
+   "lead": 3,
+   "limits": {
+    "available": 4,
+    "blocks": 25,
+    "hits": 6,
+    "maximum": 3
+   },
+   "n": 619,
+   "outputs": {
+    "geometry": {
+     "count": 25,
+     "covered": 2,
+     "lead": 14,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 25,
+     "covered": 1,
+     "lead": 9,
+     "terminal": 0
+    },
+    "original": {
+     "count": 25,
+     "covered": 1,
+     "lead": 9,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 24.76,
+     "covered": 0.24,
+     "lead": 1.52,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 25,
+     "covered": 1,
+     "lead": 5,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 25,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 25,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 25,
+     "covered": 1,
+     "lead": 5,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 25,
+     "covered": 1,
+     "lead": 9,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 25,
+   "key": "s003",
+   "lead": 3,
+   "limits": {
+    "available": 0,
+    "blocks": 5,
+    "hits": 2,
+    "maximum": 0
+   },
+   "n": 118,
+   "outputs": {
+    "geometry": {
+     "count": 5,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 5,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "original": {
+     "count": 5,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 4.72,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 5,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 5,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 5,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 5,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 5,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 25,
+   "key": "s004",
+   "lead": 3,
+   "limits": {
+    "available": 0,
+    "blocks": 59,
+    "hits": 4,
+    "maximum": 0
+   },
+   "n": 1456,
+   "outputs": {
+    "geometry": {
+     "count": 58,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 58,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "original": {
+     "count": 58,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 58.24,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 59,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 59,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 59,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 59,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 58,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 25,
+   "key": "s005",
+   "lead": 3,
+   "limits": {
+    "available": 1,
+    "blocks": 82,
+    "hits": 2,
+    "maximum": 1
+   },
+   "n": 2042,
+   "outputs": {
+    "geometry": {
+     "count": 81,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 81,
+     "covered": 1,
+     "lead": 4,
+     "terminal": 0
+    },
+    "original": {
+     "count": 81,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 81.68,
+     "covered": 0.04,
+     "lead": 0.16,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 82,
+     "covered": 1,
+     "lead": 4,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 82,
+     "covered": 1,
+     "lead": 4,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 82,
+     "covered": 1,
+     "lead": 4,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 82,
+     "covered": 1,
+     "lead": 4,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 81,
+     "covered": 1,
+     "lead": 4,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 25,
+   "key": "s006",
+   "lead": 3,
+   "limits": {
+    "available": 4,
+    "blocks": 53,
+    "hits": 6,
+    "maximum": 4
+   },
+   "n": 1302,
+   "outputs": {
+    "geometry": {
+     "count": 52,
+     "covered": 2,
+     "lead": 14,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 52,
+     "covered": 1,
+     "lead": 6,
+     "terminal": 0
+    },
+    "original": {
+     "count": 52,
+     "covered": 2,
+     "lead": 11,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 52.08,
+     "covered": 0.36,
+     "lead": 2.16,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 53,
+     "covered": 2,
+     "lead": 8,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 53,
+     "covered": 2,
+     "lead": 11,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 53,
+     "covered": 2,
+     "lead": 11,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 53,
+     "covered": 2,
+     "lead": 11,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 52,
+     "covered": 1,
+     "lead": 6,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 25,
+   "key": "s007",
+   "lead": 3,
+   "limits": {
+    "available": 41,
+    "blocks": 103,
+    "hits": 43,
+    "maximum": 24
+   },
+   "n": 2568,
+   "outputs": {
+    "geometry": {
+     "count": 103,
+     "covered": 18,
+     "lead": 94,
+     "terminal": 1
+    },
+    "opportunity": {
+     "count": 103,
+     "covered": 1,
+     "lead": 8,
+     "terminal": 0
+    },
+    "original": {
+     "count": 103,
+     "covered": 1,
+     "lead": 8,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 102.72,
+     "covered": 3.2,
+     "lead": 18.88,
+     "terminal": 0.08
+    },
+    "top_geometry": {
+     "count": 103,
+     "covered": 7,
+     "lead": 30,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 103,
+     "covered": 15,
+     "lead": 91,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 103,
+     "covered": 11,
+     "lead": 64,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 103,
+     "covered": 14,
+     "lead": 83,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 103,
+     "covered": 1,
+     "lead": 8,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 25,
+   "key": "s008",
+   "lead": 3,
+   "limits": {
+    "available": 3,
+    "blocks": 71,
+    "hits": 6,
+    "maximum": 3
+   },
+   "n": 1765,
+   "outputs": {
+    "geometry": {
+     "count": 70,
+     "covered": 1,
+     "lead": 5,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 70,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "original": {
+     "count": 70,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 70.6,
+     "covered": 0.28,
+     "lead": 1.76,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 71,
+     "covered": 1,
+     "lead": 5,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 71,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 71,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 71,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 70,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 25,
+   "key": "s009",
+   "lead": 3,
+   "limits": {
+    "available": 1,
+    "blocks": 41,
+    "hits": 1,
+    "maximum": 1
+   },
+   "n": 1012,
+   "outputs": {
+    "geometry": {
+     "count": 40,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 40,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "original": {
+     "count": 40,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 40.48,
+     "covered": 0.12,
+     "lead": 0.72,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 41,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 41,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 41,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 41,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 40,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 25,
+   "key": "s010",
+   "lead": 3,
+   "limits": {
+    "available": 0,
+    "blocks": 10,
+    "hits": 1,
+    "maximum": 0
+   },
+   "n": 238,
+   "outputs": {
+    "geometry": {
+     "count": 10,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 9,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "original": {
+     "count": 10,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 9.52,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 10,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 10,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 10,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 10,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 9,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 25,
+   "key": "s011",
+   "lead": 3,
+   "limits": {
+    "available": 1,
+    "blocks": 47,
+    "hits": 1,
+    "maximum": 1
+   },
+   "n": 1155,
+   "outputs": {
+    "geometry": {
+     "count": 46,
+     "covered": 1,
+     "lead": 4,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 46,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "original": {
+     "count": 46,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 46.2,
+     "covered": 0.08,
+     "lead": 0.44,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 47,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 47,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 47,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 47,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 46,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 25,
+   "key": "s012",
+   "lead": 3,
+   "limits": {
+    "available": 1,
+    "blocks": 82,
+    "hits": 3,
+    "maximum": 1
+   },
+   "n": 2039,
+   "outputs": {
+    "geometry": {
+     "count": 82,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 82,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "original": {
+     "count": 82,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 81.56,
+     "covered": 0.08,
+     "lead": 0.52,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 82,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 82,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 82,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 82,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 82,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 25,
+   "key": "s013",
+   "lead": 3,
+   "limits": {
+    "available": 1,
+    "blocks": 58,
+    "hits": 1,
+    "maximum": 1
+   },
+   "n": 1440,
+   "outputs": {
+    "geometry": {
+     "count": 57,
+     "covered": 1,
+     "lead": 6,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 57,
+     "covered": 1,
+     "lead": 9,
+     "terminal": 0
+    },
+    "original": {
+     "count": 57,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 57.6,
+     "covered": 0.12,
+     "lead": 0.72,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 58,
+     "covered": 1,
+     "lead": 3,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 58,
+     "covered": 1,
+     "lead": 6,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 58,
+     "covered": 1,
+     "lead": 6,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 58,
+     "covered": 1,
+     "lead": 6,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 57,
+     "covered": 1,
+     "lead": 9,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 25,
+   "key": "s014",
+   "lead": 3,
+   "limits": {
+    "available": 1,
+    "blocks": 45,
+    "hits": 1,
+    "maximum": 1
+   },
+   "n": 1106,
+   "outputs": {
+    "geometry": {
+     "count": 44,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 44,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "original": {
+     "count": 44,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 44.24,
+     "covered": 0.08,
+     "lead": 0.44,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 45,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 45,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 45,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 45,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 44,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 25,
+   "key": "s015",
+   "lead": 3,
+   "limits": {
+    "available": 0,
+    "blocks": 6,
+    "hits": 2,
+    "maximum": 0
+   },
+   "n": 139,
+   "outputs": {
+    "geometry": {
+     "count": 6,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 6,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "original": {
+     "count": 6,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 5.56,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 6,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 6,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 6,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 6,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 6,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 25,
+   "key": "s016",
+   "lead": 3,
+   "limits": {
+    "available": 3,
+    "blocks": 87,
+    "hits": 6,
+    "maximum": 3
+   },
+   "n": 2168,
+   "outputs": {
+    "geometry": {
+     "count": 86,
+     "covered": 1,
+     "lead": 4,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 86,
+     "covered": 1,
+     "lead": 5,
+     "terminal": 0
+    },
+    "original": {
+     "count": 86,
+     "covered": 1,
+     "lead": 8,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 86.72,
+     "covered": 0.24,
+     "lead": 1.48,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 87,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 87,
+     "covered": 1,
+     "lead": 7,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 87,
+     "covered": 1,
+     "lead": 7,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 87,
+     "covered": 1,
+     "lead": 7,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 86,
+     "covered": 1,
+     "lead": 5,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 25,
+   "key": "s017",
+   "lead": 3,
+   "limits": {
+    "available": 2,
+    "blocks": 82,
+    "hits": 3,
+    "maximum": 2
+   },
+   "n": 2047,
+   "outputs": {
+    "geometry": {
+     "count": 81,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 81,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "original": {
+     "count": 81,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 81.88,
+     "covered": 0.16,
+     "lead": 1.04,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 82,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 82,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 82,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 82,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 81,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 25,
+   "key": "s018",
+   "lead": 3,
+   "limits": {
+    "available": 1,
+    "blocks": 17,
+    "hits": 1,
+    "maximum": 1
+   },
+   "n": 412,
+   "outputs": {
+    "geometry": {
+     "count": 16,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 16,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "original": {
+     "count": 16,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 16.48,
+     "covered": 0.08,
+     "lead": 0.44,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 17,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 17,
+     "covered": 1,
+     "lead": 4,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 17,
+     "covered": 1,
+     "lead": 4,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 17,
+     "covered": 1,
+     "lead": 4,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 16,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 25,
+   "key": "s019",
+   "lead": 3,
+   "limits": {
+    "available": 2,
+    "blocks": 35,
+    "hits": 2,
+    "maximum": 2
+   },
+   "n": 871,
+   "outputs": {
+    "geometry": {
+     "count": 35,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 35,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "original": {
+     "count": 35,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 34.84,
+     "covered": 0.16,
+     "lead": 0.88,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 35,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 35,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 35,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 35,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 35,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 25,
+   "key": "s020",
+   "lead": 3,
+   "limits": {
+    "available": 4,
+    "blocks": 43,
+    "hits": 5,
+    "maximum": 4
+   },
+   "n": 1064,
+   "outputs": {
+    "geometry": {
+     "count": 42,
+     "covered": 3,
+     "lead": 11,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 42,
+     "covered": 1,
+     "lead": 3,
+     "terminal": 0
+    },
+    "original": {
+     "count": 42,
+     "covered": 1,
+     "lead": 3,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 42.56,
+     "covered": 0.36,
+     "lead": 2.04,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 43,
+     "covered": 2,
+     "lead": 10,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 43,
+     "covered": 1,
+     "lead": 6,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 43,
+     "covered": 1,
+     "lead": 6,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 43,
+     "covered": 1,
+     "lead": 6,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 42,
+     "covered": 1,
+     "lead": 3,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 25,
+   "key": "s021",
+   "lead": 3,
+   "limits": {
+    "available": 2,
+    "blocks": 80,
+    "hits": 3,
+    "maximum": 2
+   },
+   "n": 1991,
+   "outputs": {
+    "geometry": {
+     "count": 79,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 79,
+     "covered": 1,
+     "lead": 8,
+     "terminal": 0
+    },
+    "original": {
+     "count": 79,
+     "covered": 1,
+     "lead": 8,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 79.64,
+     "covered": 0.2,
+     "lead": 1.24,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 80,
+     "covered": 1,
+     "lead": 3,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 80,
+     "covered": 1,
+     "lead": 9,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 80,
+     "covered": 1,
+     "lead": 9,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 80,
+     "covered": 1,
+     "lead": 9,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 79,
+     "covered": 1,
+     "lead": 8,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 25,
+   "key": "s022",
+   "lead": 3,
+   "limits": {
+    "available": 4,
+    "blocks": 36,
+    "hits": 8,
+    "maximum": 3
+   },
+   "n": 888,
+   "outputs": {
+    "geometry": {
+     "count": 36,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 36,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "original": {
+     "count": 36,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 35.52,
+     "covered": 0.4,
+     "lead": 2.4,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 36,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 36,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 36,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 36,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 36,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 25,
+   "key": "s023",
+   "lead": 3,
+   "limits": {
+    "available": 1,
+    "blocks": 10,
+    "hits": 1,
+    "maximum": 1
+   },
+   "n": 233,
+   "outputs": {
+    "geometry": {
+     "count": 9,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 9,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "original": {
+     "count": 9,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 9.32,
+     "covered": 0.08,
+     "lead": 0.52,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 10,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 10,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 10,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 10,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 9,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 25,
+   "key": "s024",
+   "lead": 3,
+   "limits": {
+    "available": 2,
+    "blocks": 74,
+    "hits": 6,
+    "maximum": 2
+   },
+   "n": 1833,
+   "outputs": {
+    "geometry": {
+     "count": 74,
+     "covered": 1,
+     "lead": 5,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 73,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "original": {
+     "count": 73,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 73.32,
+     "covered": 0.2,
+     "lead": 1.24,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 74,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 74,
+     "covered": 1,
+     "lead": 5,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 74,
+     "covered": 1,
+     "lead": 8,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 74,
+     "covered": 1,
+     "lead": 8,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 73,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    }
+   }
+  }
+ ],
+ "50/1": [
+  {
+   "block": 50,
+   "key": "s001",
+   "lead": 1,
+   "limits": {
+    "available": 2,
+    "blocks": 31,
+    "hits": 3,
+    "maximum": 2
+   },
+   "n": 1532,
+   "outputs": {
+    "geometry": {
+     "count": 30,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 30,
+     "covered": 1,
+     "lead": 6,
+     "terminal": 0
+    },
+    "original": {
+     "count": 30,
+     "covered": 1,
+     "lead": 6,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 30.64,
+     "covered": 0.08,
+     "lead": 0.36,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 31,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 31,
+     "covered": 2,
+     "lead": 6,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 31,
+     "covered": 1,
+     "lead": 3,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 31,
+     "covered": 2,
+     "lead": 6,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 30,
+     "covered": 1,
+     "lead": 6,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 50,
+   "key": "s002",
+   "lead": 1,
+   "limits": {
+    "available": 4,
+    "blocks": 13,
+    "hits": 6,
+    "maximum": 3
+   },
+   "n": 619,
+   "outputs": {
+    "geometry": {
+     "count": 13,
+     "covered": 1,
+     "lead": 3,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 13,
+     "covered": 1,
+     "lead": 6,
+     "terminal": 0
+    },
+    "original": {
+     "count": 13,
+     "covered": 1,
+     "lead": 9,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 12.38,
+     "covered": 0.18,
+     "lead": 0.82,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 13,
+     "covered": 1,
+     "lead": 1,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 13,
+     "covered": 1,
+     "lead": 1,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 13,
+     "covered": 1,
+     "lead": 1,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 13,
+     "covered": 1,
+     "lead": 1,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 13,
+     "covered": 1,
+     "lead": 6,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 50,
+   "key": "s003",
+   "lead": 1,
+   "limits": {
+    "available": 0,
+    "blocks": 3,
+    "hits": 2,
+    "maximum": 0
+   },
+   "n": 118,
+   "outputs": {
+    "geometry": {
+     "count": 3,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 3,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "original": {
+     "count": 3,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 2.36,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 3,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 3,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 3,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 3,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 3,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 50,
+   "key": "s004",
+   "lead": 1,
+   "limits": {
+    "available": 0,
+    "blocks": 30,
+    "hits": 4,
+    "maximum": 0
+   },
+   "n": 1456,
+   "outputs": {
+    "geometry": {
+     "count": 29,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 29,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "original": {
+     "count": 29,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 29.12,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 30,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 30,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 30,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 30,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 29,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 50,
+   "key": "s005",
+   "lead": 1,
+   "limits": {
+    "available": 1,
+    "blocks": 41,
+    "hits": 2,
+    "maximum": 1
+   },
+   "n": 2042,
+   "outputs": {
+    "geometry": {
+     "count": 40,
+     "covered": 1,
+     "lead": 4,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 40,
+     "covered": 1,
+     "lead": 4,
+     "terminal": 0
+    },
+    "original": {
+     "count": 40,
+     "covered": 1,
+     "lead": 4,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 40.84,
+     "covered": 0.04,
+     "lead": 0.1,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 41,
+     "covered": 1,
+     "lead": 4,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 41,
+     "covered": 1,
+     "lead": 4,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 41,
+     "covered": 1,
+     "lead": 4,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 41,
+     "covered": 1,
+     "lead": 4,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 40,
+     "covered": 1,
+     "lead": 4,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 50,
+   "key": "s006",
+   "lead": 1,
+   "limits": {
+    "available": 4,
+    "blocks": 27,
+    "hits": 6,
+    "maximum": 3
+   },
+   "n": 1302,
+   "outputs": {
+    "geometry": {
+     "count": 26,
+     "covered": 2,
+     "lead": 8,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 26,
+     "covered": 1,
+     "lead": 6,
+     "terminal": 0
+    },
+    "original": {
+     "count": 26,
+     "covered": 1,
+     "lead": 6,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 26.04,
+     "covered": 0.22,
+     "lead": 1.16,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 27,
+     "covered": 2,
+     "lead": 8,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 27,
+     "covered": 1,
+     "lead": 6,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 27,
+     "covered": 2,
+     "lead": 11,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 27,
+     "covered": 1,
+     "lead": 6,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 26,
+     "covered": 1,
+     "lead": 6,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 50,
+   "key": "s007",
+   "lead": 1,
+   "limits": {
+    "available": 41,
+    "blocks": 52,
+    "hits": 43,
+    "maximum": 22
+   },
+   "n": 2568,
+   "outputs": {
+    "geometry": {
+     "count": 52,
+     "covered": 13,
+     "lead": 21,
+     "terminal": 1
+    },
+    "opportunity": {
+     "count": 52,
+     "covered": 2,
+     "lead": 11,
+     "terminal": 0
+    },
+    "original": {
+     "count": 52,
+     "covered": 2,
+     "lead": 11,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 51.36,
+     "covered": 2.02,
+     "lead": 9.24,
+     "terminal": 0.06
+    },
+    "top_geometry": {
+     "count": 52,
+     "covered": 13,
+     "lead": 26,
+     "terminal": 1
+    },
+    "top_opportunity": {
+     "count": 52,
+     "covered": 16,
+     "lead": 70,
+     "terminal": 1
+    },
+    "top_original": {
+     "count": 52,
+     "covered": 14,
+     "lead": 56,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 52,
+     "covered": 17,
+     "lead": 72,
+     "terminal": 1
+    },
+    "uniform": {
+     "count": 52,
+     "covered": 2,
+     "lead": 11,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 50,
+   "key": "s008",
+   "lead": 1,
+   "limits": {
+    "available": 3,
+    "blocks": 36,
+    "hits": 6,
+    "maximum": 3
+   },
+   "n": 1765,
+   "outputs": {
+    "geometry": {
+     "count": 35,
+     "covered": 1,
+     "lead": 5,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 35,
+     "covered": 1,
+     "lead": 2,
+     "terminal": 0
+    },
+    "original": {
+     "count": 35,
+     "covered": 1,
+     "lead": 2,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 35.3,
+     "covered": 0.18,
+     "lead": 0.96,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 36,
+     "covered": 1,
+     "lead": 5,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 36,
+     "covered": 1,
+     "lead": 2,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 36,
+     "covered": 1,
+     "lead": 2,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 36,
+     "covered": 1,
+     "lead": 2,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 35,
+     "covered": 1,
+     "lead": 2,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 50,
+   "key": "s009",
+   "lead": 1,
+   "limits": {
+    "available": 1,
+    "blocks": 21,
+    "hits": 1,
+    "maximum": 1
+   },
+   "n": 1012,
+   "outputs": {
+    "geometry": {
+     "count": 20,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 20,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "original": {
+     "count": 20,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 20.24,
+     "covered": 0.06,
+     "lead": 0.36,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 21,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 21,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 21,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 21,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 20,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 50,
+   "key": "s010",
+   "lead": 1,
+   "limits": {
+    "available": 0,
+    "blocks": 5,
+    "hits": 1,
+    "maximum": 0
+   },
+   "n": 238,
+   "outputs": {
+    "geometry": {
+     "count": 5,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 4,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "original": {
+     "count": 4,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 4.76,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 5,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 5,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 5,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 5,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 4,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 50,
+   "key": "s011",
+   "lead": 1,
+   "limits": {
+    "available": 1,
+    "blocks": 24,
+    "hits": 1,
+    "maximum": 1
+   },
+   "n": 1155,
+   "outputs": {
+    "geometry": {
+     "count": 23,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 23,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "original": {
+     "count": 23,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 23.1,
+     "covered": 0.06,
+     "lead": 0.24,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 24,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 24,
+     "covered": 1,
+     "lead": 1,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 24,
+     "covered": 1,
+     "lead": 1,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 24,
+     "covered": 1,
+     "lead": 1,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 23,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 50,
+   "key": "s012",
+   "lead": 1,
+   "limits": {
+    "available": 2,
+    "blocks": 41,
+    "hits": 3,
+    "maximum": 2
+   },
+   "n": 2039,
+   "outputs": {
+    "geometry": {
+     "count": 41,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 41,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "original": {
+     "count": 41,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 40.78,
+     "covered": 0.08,
+     "lead": 0.32,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 41,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 41,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 41,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 41,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 41,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 50,
+   "key": "s013",
+   "lead": 1,
+   "limits": {
+    "available": 1,
+    "blocks": 29,
+    "hits": 1,
+    "maximum": 1
+   },
+   "n": 1440,
+   "outputs": {
+    "geometry": {
+     "count": 28,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 28,
+     "covered": 1,
+     "lead": 9,
+     "terminal": 0
+    },
+    "original": {
+     "count": 28,
+     "covered": 1,
+     "lead": 9,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 28.8,
+     "covered": 0.06,
+     "lead": 0.36,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 29,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 29,
+     "covered": 1,
+     "lead": 6,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 29,
+     "covered": 1,
+     "lead": 6,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 29,
+     "covered": 1,
+     "lead": 6,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 28,
+     "covered": 1,
+     "lead": 9,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 50,
+   "key": "s014",
+   "lead": 1,
+   "limits": {
+    "available": 1,
+    "blocks": 23,
+    "hits": 1,
+    "maximum": 1
+   },
+   "n": 1106,
+   "outputs": {
+    "geometry": {
+     "count": 22,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 22,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "original": {
+     "count": 22,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 22.12,
+     "covered": 0.06,
+     "lead": 0.24,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 23,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 23,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 23,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 23,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 22,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 50,
+   "key": "s015",
+   "lead": 1,
+   "limits": {
+    "available": 0,
+    "blocks": 3,
+    "hits": 2,
+    "maximum": 0
+   },
+   "n": 139,
+   "outputs": {
+    "geometry": {
+     "count": 3,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 3,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "original": {
+     "count": 3,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 2.78,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 3,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 3,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 3,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 3,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 3,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 50,
+   "key": "s016",
+   "lead": 1,
+   "limits": {
+    "available": 3,
+    "blocks": 44,
+    "hits": 6,
+    "maximum": 3
+   },
+   "n": 2168,
+   "outputs": {
+    "geometry": {
+     "count": 43,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 43,
+     "covered": 2,
+     "lead": 12,
+     "terminal": 0
+    },
+    "original": {
+     "count": 43,
+     "covered": 1,
+     "lead": 5,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 43.36,
+     "covered": 0.18,
+     "lead": 0.84,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 44,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 44,
+     "covered": 2,
+     "lead": 9,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 44,
+     "covered": 2,
+     "lead": 9,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 44,
+     "covered": 2,
+     "lead": 9,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 43,
+     "covered": 2,
+     "lead": 9,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 50,
+   "key": "s017",
+   "lead": 1,
+   "limits": {
+    "available": 2,
+    "blocks": 41,
+    "hits": 3,
+    "maximum": 2
+   },
+   "n": 2047,
+   "outputs": {
+    "geometry": {
+     "count": 40,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 40,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "original": {
+     "count": 40,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 40.94,
+     "covered": 0.12,
+     "lead": 0.6,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 41,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 41,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 41,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 41,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 40,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 50,
+   "key": "s018",
+   "lead": 1,
+   "limits": {
+    "available": 1,
+    "blocks": 9,
+    "hits": 1,
+    "maximum": 1
+   },
+   "n": 412,
+   "outputs": {
+    "geometry": {
+     "count": 8,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 8,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "original": {
+     "count": 8,
+     "covered": 1,
+     "lead": 4,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 8.24,
+     "covered": 0.06,
+     "lead": 0.24,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 9,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 9,
+     "covered": 1,
+     "lead": 4,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 9,
+     "covered": 1,
+     "lead": 4,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 9,
+     "covered": 1,
+     "lead": 4,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 8,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 50,
+   "key": "s019",
+   "lead": 1,
+   "limits": {
+    "available": 2,
+    "blocks": 18,
+    "hits": 2,
+    "maximum": 1
+   },
+   "n": 871,
+   "outputs": {
+    "geometry": {
+     "count": 18,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 18,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "original": {
+     "count": 18,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 17.42,
+     "covered": 0.12,
+     "lead": 0.48,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 18,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 18,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 18,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 18,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 18,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 50,
+   "key": "s020",
+   "lead": 1,
+   "limits": {
+    "available": 4,
+    "blocks": 22,
+    "hits": 5,
+    "maximum": 4
+   },
+   "n": 1064,
+   "outputs": {
+    "geometry": {
+     "count": 21,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 21,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "original": {
+     "count": 21,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 21.28,
+     "covered": 0.22,
+     "lead": 1.08,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 22,
+     "covered": 1,
+     "lead": 3,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 22,
+     "covered": 1,
+     "lead": 6,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 22,
+     "covered": 1,
+     "lead": 6,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 22,
+     "covered": 1,
+     "lead": 6,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 21,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 50,
+   "key": "s021",
+   "lead": 1,
+   "limits": {
+    "available": 3,
+    "blocks": 40,
+    "hits": 3,
+    "maximum": 3
+   },
+   "n": 1991,
+   "outputs": {
+    "geometry": {
+     "count": 39,
+     "covered": 1,
+     "lead": 3,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 39,
+     "covered": 2,
+     "lead": 17,
+     "terminal": 0
+    },
+    "original": {
+     "count": 39,
+     "covered": 1,
+     "lead": 8,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 39.82,
+     "covered": 0.14,
+     "lead": 0.68,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 40,
+     "covered": 2,
+     "lead": 5,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 40,
+     "covered": 3,
+     "lead": 12,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 40,
+     "covered": 2,
+     "lead": 10,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 40,
+     "covered": 3,
+     "lead": 12,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 39,
+     "covered": 1,
+     "lead": 8,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 50,
+   "key": "s022",
+   "lead": 1,
+   "limits": {
+    "available": 4,
+    "blocks": 18,
+    "hits": 8,
+    "maximum": 3
+   },
+   "n": 888,
+   "outputs": {
+    "geometry": {
+     "count": 18,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 18,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "original": {
+     "count": 18,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 17.76,
+     "covered": 0.24,
+     "lead": 1.26,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 18,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 18,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 18,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 18,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 18,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 50,
+   "key": "s023",
+   "lead": 1,
+   "limits": {
+    "available": 1,
+    "blocks": 5,
+    "hits": 1,
+    "maximum": 1
+   },
+   "n": 233,
+   "outputs": {
+    "geometry": {
+     "count": 5,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 4,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "original": {
+     "count": 4,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 4.66,
+     "covered": 0.06,
+     "lead": 0.3,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 5,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 5,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 5,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 5,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 4,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 50,
+   "key": "s024",
+   "lead": 1,
+   "limits": {
+    "available": 2,
+    "blocks": 37,
+    "hits": 6,
+    "maximum": 2
+   },
+   "n": 1833,
+   "outputs": {
+    "geometry": {
+     "count": 36,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 36,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "original": {
+     "count": 36,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 36.66,
+     "covered": 0.12,
+     "lead": 0.66,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 37,
+     "covered": 1,
+     "lead": 2,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 37,
+     "covered": 1,
+     "lead": 5,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 37,
+     "covered": 1,
+     "lead": 8,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 37,
+     "covered": 1,
+     "lead": 8,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 36,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    }
+   }
+  }
+ ],
+ "50/3": [
+  {
+   "block": 50,
+   "key": "s001",
+   "lead": 3,
+   "limits": {
+    "available": 2,
+    "blocks": 31,
+    "hits": 3,
+    "maximum": 2
+   },
+   "n": 1532,
+   "outputs": {
+    "geometry": {
+     "count": 30,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 30,
+     "covered": 1,
+     "lead": 6,
+     "terminal": 0
+    },
+    "original": {
+     "count": 30,
+     "covered": 1,
+     "lead": 6,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 30.64,
+     "covered": 0.08,
+     "lead": 0.36,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 31,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 31,
+     "covered": 2,
+     "lead": 6,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 31,
+     "covered": 1,
+     "lead": 3,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 31,
+     "covered": 2,
+     "lead": 6,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 30,
+     "covered": 1,
+     "lead": 6,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 50,
+   "key": "s002",
+   "lead": 3,
+   "limits": {
+    "available": 4,
+    "blocks": 13,
+    "hits": 6,
+    "maximum": 3
+   },
+   "n": 619,
+   "outputs": {
+    "geometry": {
+     "count": 13,
+     "covered": 1,
+     "lead": 4,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 13,
+     "covered": 1,
+     "lead": 7,
+     "terminal": 0
+    },
+    "original": {
+     "count": 13,
+     "covered": 1,
+     "lead": 9,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 12.38,
+     "covered": 0.12,
+     "lead": 0.76,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 13,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 13,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 13,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 13,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 13,
+     "covered": 1,
+     "lead": 7,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 50,
+   "key": "s003",
+   "lead": 3,
+   "limits": {
+    "available": 0,
+    "blocks": 3,
+    "hits": 2,
+    "maximum": 0
+   },
+   "n": 118,
+   "outputs": {
+    "geometry": {
+     "count": 3,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 3,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "original": {
+     "count": 3,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 2.36,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 3,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 3,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 3,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 3,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 3,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 50,
+   "key": "s004",
+   "lead": 3,
+   "limits": {
+    "available": 0,
+    "blocks": 30,
+    "hits": 4,
+    "maximum": 0
+   },
+   "n": 1456,
+   "outputs": {
+    "geometry": {
+     "count": 29,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 29,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "original": {
+     "count": 29,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 29.12,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 30,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 30,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 30,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 30,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 29,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 50,
+   "key": "s005",
+   "lead": 3,
+   "limits": {
+    "available": 1,
+    "blocks": 41,
+    "hits": 2,
+    "maximum": 1
+   },
+   "n": 2042,
+   "outputs": {
+    "geometry": {
+     "count": 40,
+     "covered": 1,
+     "lead": 4,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 40,
+     "covered": 1,
+     "lead": 4,
+     "terminal": 0
+    },
+    "original": {
+     "count": 40,
+     "covered": 1,
+     "lead": 4,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 40.84,
+     "covered": 0.02,
+     "lead": 0.08,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 41,
+     "covered": 1,
+     "lead": 4,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 41,
+     "covered": 1,
+     "lead": 4,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 41,
+     "covered": 1,
+     "lead": 4,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 41,
+     "covered": 1,
+     "lead": 4,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 40,
+     "covered": 1,
+     "lead": 4,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 50,
+   "key": "s006",
+   "lead": 3,
+   "limits": {
+    "available": 4,
+    "blocks": 27,
+    "hits": 6,
+    "maximum": 3
+   },
+   "n": 1302,
+   "outputs": {
+    "geometry": {
+     "count": 26,
+     "covered": 2,
+     "lead": 8,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 26,
+     "covered": 1,
+     "lead": 6,
+     "terminal": 0
+    },
+    "original": {
+     "count": 26,
+     "covered": 1,
+     "lead": 6,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 26.04,
+     "covered": 0.18,
+     "lead": 1.08,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 27,
+     "covered": 2,
+     "lead": 8,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 27,
+     "covered": 1,
+     "lead": 6,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 27,
+     "covered": 2,
+     "lead": 11,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 27,
+     "covered": 1,
+     "lead": 6,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 26,
+     "covered": 1,
+     "lead": 6,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 50,
+   "key": "s007",
+   "lead": 3,
+   "limits": {
+    "available": 41,
+    "blocks": 52,
+    "hits": 43,
+    "maximum": 21
+   },
+   "n": 2568,
+   "outputs": {
+    "geometry": {
+     "count": 52,
+     "covered": 4,
+     "lead": 20,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 52,
+     "covered": 1,
+     "lead": 9,
+     "terminal": 0
+    },
+    "original": {
+     "count": 52,
+     "covered": 1,
+     "lead": 9,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 51.36,
+     "covered": 1.6,
+     "lead": 9.44,
+     "terminal": 0.04
+    },
+    "top_geometry": {
+     "count": 52,
+     "covered": 6,
+     "lead": 27,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 52,
+     "covered": 11,
+     "lead": 68,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 52,
+     "covered": 8,
+     "lead": 46,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 52,
+     "covered": 11,
+     "lead": 68,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 52,
+     "covered": 1,
+     "lead": 9,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 50,
+   "key": "s008",
+   "lead": 3,
+   "limits": {
+    "available": 3,
+    "blocks": 36,
+    "hits": 6,
+    "maximum": 3
+   },
+   "n": 1765,
+   "outputs": {
+    "geometry": {
+     "count": 35,
+     "covered": 1,
+     "lead": 5,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 35,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "original": {
+     "count": 35,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 35.3,
+     "covered": 0.14,
+     "lead": 0.88,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 36,
+     "covered": 1,
+     "lead": 5,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 36,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 36,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 36,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 35,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 50,
+   "key": "s009",
+   "lead": 3,
+   "limits": {
+    "available": 1,
+    "blocks": 21,
+    "hits": 1,
+    "maximum": 1
+   },
+   "n": 1012,
+   "outputs": {
+    "geometry": {
+     "count": 20,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 20,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "original": {
+     "count": 20,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 20.24,
+     "covered": 0.06,
+     "lead": 0.36,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 21,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 21,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 21,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 21,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 20,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 50,
+   "key": "s010",
+   "lead": 3,
+   "limits": {
+    "available": 0,
+    "blocks": 5,
+    "hits": 1,
+    "maximum": 0
+   },
+   "n": 238,
+   "outputs": {
+    "geometry": {
+     "count": 5,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 4,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "original": {
+     "count": 4,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 4.76,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 5,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 5,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 5,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 5,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 4,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 50,
+   "key": "s011",
+   "lead": 3,
+   "limits": {
+    "available": 1,
+    "blocks": 24,
+    "hits": 1,
+    "maximum": 1
+   },
+   "n": 1155,
+   "outputs": {
+    "geometry": {
+     "count": 23,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 23,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "original": {
+     "count": 23,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 23.1,
+     "covered": 0.04,
+     "lead": 0.22,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 24,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 24,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 24,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 24,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 23,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 50,
+   "key": "s012",
+   "lead": 3,
+   "limits": {
+    "available": 1,
+    "blocks": 41,
+    "hits": 3,
+    "maximum": 1
+   },
+   "n": 2039,
+   "outputs": {
+    "geometry": {
+     "count": 41,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 41,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "original": {
+     "count": 41,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 40.78,
+     "covered": 0.04,
+     "lead": 0.26,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 41,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 41,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 41,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 41,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 41,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 50,
+   "key": "s013",
+   "lead": 3,
+   "limits": {
+    "available": 1,
+    "blocks": 29,
+    "hits": 1,
+    "maximum": 1
+   },
+   "n": 1440,
+   "outputs": {
+    "geometry": {
+     "count": 28,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 28,
+     "covered": 1,
+     "lead": 9,
+     "terminal": 0
+    },
+    "original": {
+     "count": 28,
+     "covered": 1,
+     "lead": 9,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 28.8,
+     "covered": 0.06,
+     "lead": 0.36,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 29,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 29,
+     "covered": 1,
+     "lead": 6,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 29,
+     "covered": 1,
+     "lead": 6,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 29,
+     "covered": 1,
+     "lead": 6,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 28,
+     "covered": 1,
+     "lead": 9,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 50,
+   "key": "s014",
+   "lead": 3,
+   "limits": {
+    "available": 1,
+    "blocks": 23,
+    "hits": 1,
+    "maximum": 1
+   },
+   "n": 1106,
+   "outputs": {
+    "geometry": {
+     "count": 22,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 22,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "original": {
+     "count": 22,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 22.12,
+     "covered": 0.04,
+     "lead": 0.22,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 23,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 23,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 23,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 23,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 22,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 50,
+   "key": "s015",
+   "lead": 3,
+   "limits": {
+    "available": 0,
+    "blocks": 3,
+    "hits": 2,
+    "maximum": 0
+   },
+   "n": 139,
+   "outputs": {
+    "geometry": {
+     "count": 3,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 3,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "original": {
+     "count": 3,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 2.78,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 3,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 3,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 3,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 3,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 3,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 50,
+   "key": "s016",
+   "lead": 3,
+   "limits": {
+    "available": 3,
+    "blocks": 44,
+    "hits": 6,
+    "maximum": 3
+   },
+   "n": 2168,
+   "outputs": {
+    "geometry": {
+     "count": 43,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 43,
+     "covered": 2,
+     "lead": 12,
+     "terminal": 0
+    },
+    "original": {
+     "count": 43,
+     "covered": 1,
+     "lead": 5,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 43.36,
+     "covered": 0.12,
+     "lead": 0.74,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 44,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 44,
+     "covered": 1,
+     "lead": 7,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 44,
+     "covered": 1,
+     "lead": 7,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 44,
+     "covered": 1,
+     "lead": 7,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 43,
+     "covered": 1,
+     "lead": 7,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 50,
+   "key": "s017",
+   "lead": 3,
+   "limits": {
+    "available": 2,
+    "blocks": 41,
+    "hits": 3,
+    "maximum": 2
+   },
+   "n": 2047,
+   "outputs": {
+    "geometry": {
+     "count": 40,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 40,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "original": {
+     "count": 40,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 40.94,
+     "covered": 0.08,
+     "lead": 0.52,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 41,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 41,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 41,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 41,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 40,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 50,
+   "key": "s018",
+   "lead": 3,
+   "limits": {
+    "available": 1,
+    "blocks": 9,
+    "hits": 1,
+    "maximum": 1
+   },
+   "n": 412,
+   "outputs": {
+    "geometry": {
+     "count": 8,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 8,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "original": {
+     "count": 8,
+     "covered": 1,
+     "lead": 4,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 8.24,
+     "covered": 0.04,
+     "lead": 0.22,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 9,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 9,
+     "covered": 1,
+     "lead": 4,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 9,
+     "covered": 1,
+     "lead": 4,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 9,
+     "covered": 1,
+     "lead": 4,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 8,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 50,
+   "key": "s019",
+   "lead": 3,
+   "limits": {
+    "available": 2,
+    "blocks": 18,
+    "hits": 2,
+    "maximum": 1
+   },
+   "n": 871,
+   "outputs": {
+    "geometry": {
+     "count": 18,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 18,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "original": {
+     "count": 18,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 17.42,
+     "covered": 0.08,
+     "lead": 0.44,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 18,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 18,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 18,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 18,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 18,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 50,
+   "key": "s020",
+   "lead": 3,
+   "limits": {
+    "available": 4,
+    "blocks": 22,
+    "hits": 5,
+    "maximum": 4
+   },
+   "n": 1064,
+   "outputs": {
+    "geometry": {
+     "count": 21,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 21,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "original": {
+     "count": 21,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 21.28,
+     "covered": 0.18,
+     "lead": 1.02,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 22,
+     "covered": 1,
+     "lead": 3,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 22,
+     "covered": 1,
+     "lead": 6,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 22,
+     "covered": 1,
+     "lead": 6,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 22,
+     "covered": 1,
+     "lead": 6,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 21,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 50,
+   "key": "s021",
+   "lead": 3,
+   "limits": {
+    "available": 2,
+    "blocks": 40,
+    "hits": 3,
+    "maximum": 2
+   },
+   "n": 1991,
+   "outputs": {
+    "geometry": {
+     "count": 39,
+     "covered": 1,
+     "lead": 3,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 39,
+     "covered": 2,
+     "lead": 17,
+     "terminal": 0
+    },
+    "original": {
+     "count": 39,
+     "covered": 1,
+     "lead": 8,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 39.82,
+     "covered": 0.1,
+     "lead": 0.62,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 40,
+     "covered": 1,
+     "lead": 3,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 40,
+     "covered": 1,
+     "lead": 9,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 40,
+     "covered": 1,
+     "lead": 9,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 40,
+     "covered": 1,
+     "lead": 9,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 39,
+     "covered": 1,
+     "lead": 8,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 50,
+   "key": "s022",
+   "lead": 3,
+   "limits": {
+    "available": 4,
+    "blocks": 18,
+    "hits": 8,
+    "maximum": 3
+   },
+   "n": 888,
+   "outputs": {
+    "geometry": {
+     "count": 18,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 18,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "original": {
+     "count": 18,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 17.76,
+     "covered": 0.2,
+     "lead": 1.2,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 18,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 18,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 18,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 18,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 18,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 50,
+   "key": "s023",
+   "lead": 3,
+   "limits": {
+    "available": 1,
+    "blocks": 5,
+    "hits": 1,
+    "maximum": 1
+   },
+   "n": 233,
+   "outputs": {
+    "geometry": {
+     "count": 5,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 4,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "original": {
+     "count": 4,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 4.66,
+     "covered": 0.04,
+     "lead": 0.26,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 5,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 5,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 5,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 5,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 4,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    }
+   }
+  },
+  {
+   "block": 50,
+   "key": "s024",
+   "lead": 3,
+   "limits": {
+    "available": 2,
+    "blocks": 37,
+    "hits": 6,
+    "maximum": 2
+   },
+   "n": 1833,
+   "outputs": {
+    "geometry": {
+     "count": 36,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "opportunity": {
+     "count": 36,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "original": {
+     "count": 36,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "periodic": {
+     "count": 36.66,
+     "covered": 0.1,
+     "lead": 0.62,
+     "terminal": 0
+    },
+    "top_geometry": {
+     "count": 37,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    },
+    "top_opportunity": {
+     "count": 37,
+     "covered": 1,
+     "lead": 5,
+     "terminal": 0
+    },
+    "top_original": {
+     "count": 37,
+     "covered": 1,
+     "lead": 8,
+     "terminal": 0
+    },
+    "top_uniform": {
+     "count": 37,
+     "covered": 1,
+     "lead": 8,
+     "terminal": 0
+    },
+    "uniform": {
+     "count": 36,
+     "covered": 0,
+     "lead": 0,
+     "terminal": 0
+    }
+   }
+  }
+ ]
+}

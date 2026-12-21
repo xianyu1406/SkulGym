@@ -1,0 +1,14 @@
+{
+ "calibration": "4608bc4bec6d0f6b1b5710df9daf2bede95030aa7bc84cbf99d985764b9123ea",
+ "cut": "a0989b2f81232388e5287ea101c52980f38ae1edc23a7cbb459a8662e8163df0",
+ "design": "Same 24 validation prefixes, 117 missed events and 30038 eligible inputs, same block and horizon settings as the previous audit. Compare raw original, uniform and opportunity predictors and geometry. Also audit the four-cell decomposition A=(original,fixed), W=(uniform,fixed), G=(original,continuation), J=(uniform,continuation). Unit is an episode with equal weight. Keep all null observations. Primary exploratory contrast G-A. Resample episodes in matched units 10000 times with seed 90717, no claims of confirmatory testing. Report both scores and actual matches, one per alert and event. Include the original trigger s007 with sensitivity to dropping this single case.",
+ "gate": "For each score on the same training only, compute V[0]=0, V[k]=mean(max(S,V[k-1])) on the empirical distribution of scores S from the same 331454 eligible origins, without labels. At position j from 0..B-1 accept the first score >= V[B-j-1]. No score, cutoff or model tuning. No future data determine a decision. The formula assumes independent draws and optimizes expected chosen score, not real game success, time to event or log-loss. Irregular clocks, changing scene rates and partial blocks violate simplicity.",
+ "inputs": "456bee171113e0de2b24f5ad4be2b67200e0bbe1e9a52626970f7713e5ba0d8d",
+ "limit": "This is a stopping-policy exercise on recorded observations. No retraining, no game action and no change to predeclared trial conditions or adopted procedure. If average selected score and matched events differ, preserve both. No post-hoc gate sweep.",
+ "origin": "d49ce5437fc58774987f96f2fa03a0df03fcf39cdadab59080c19286d540dd02",
+ "prior": "a935310afbcbdb99285ae3ae027f68a5e35bddb7f4792ee31a25dc6190c1b680",
+ "question": "Using the same fixed scores and budget, does a one-step known-value continuation threshold improve the covered 3..9-tick event count over a constant upper-quantile threshold? Cost and alarm utilization are separate. The first 24 episodes and comparator results are already known.",
+ "stream": "25cbef1b2c040ddbeabcad0754952638d6030787e3a86221a4cf52dd64418197",
+ "time": "2026-12-21T18:20:43.176719+00:00",
+ "trigger": "For the 50-slot block the original forecast covered 9 and the geometric cue 10. A retrospective maximum-score rule covered 18 with the original forecast. This suggests examining the choice of when to spend capacity, without equating an unavailable hindsight choice with an online policy."
+}

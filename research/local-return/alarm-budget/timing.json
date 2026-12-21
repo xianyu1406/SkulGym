@@ -1,0 +1,1718 @@
+{
+ "100/1": {
+  "arms": {
+   "dynamic/geometry": {
+    "blocks": 314,
+    "count": 300,
+    "covered": 15,
+    "episodes": 6,
+    "mean_per_slot": 0.5484940391315657,
+    "paid_final": 106,
+    "score": 172.22712828731164,
+    "terminal": 0
+   },
+   "dynamic/opportunity": {
+    "blocks": 314,
+    "count": 295,
+    "covered": 10,
+    "episodes": 7,
+    "mean_per_slot": 0.084454560591665,
+    "paid_final": 149,
+    "score": 26.51873202578281,
+    "terminal": 0
+   },
+   "dynamic/original": {
+    "blocks": 314,
+    "count": 295,
+    "covered": 7,
+    "episodes": 4,
+    "mean_per_slot": 0.06758432749678843,
+    "paid_final": 144,
+    "score": 21.22147883399157,
+    "terminal": 0
+   },
+   "dynamic/uniform": {
+    "blocks": 314,
+    "count": 295,
+    "covered": 10,
+    "episodes": 7,
+    "mean_per_slot": 0.082156577181467,
+    "paid_final": 150,
+    "score": 25.79716523498064,
+    "terminal": 0
+   },
+   "fixed/geometry": {
+    "blocks": 314,
+    "count": 295,
+    "covered": 2,
+    "episodes": 2,
+    "mean_per_slot": 0.3143270314140186,
+    "paid_final": 203,
+    "score": 98.69868786400184,
+    "terminal": 0
+   },
+   "fixed/opportunity": {
+    "blocks": 314,
+    "count": 297,
+    "covered": 10,
+    "episodes": 8,
+    "mean_per_slot": 0.07977382506275027,
+    "paid_final": 203,
+    "score": 25.048981069703586,
+    "terminal": 0
+   },
+   "fixed/original": {
+    "blocks": 314,
+    "count": 296,
+    "covered": 10,
+    "episodes": 7,
+    "mean_per_slot": 0.0629579798927587,
+    "paid_final": 205,
+    "score": 19.768805686326232,
+    "terminal": 0
+   },
+   "fixed/uniform": {
+    "blocks": 314,
+    "count": 295,
+    "covered": 9,
+    "episodes": 7,
+    "mean_per_slot": 0.0768312965008092,
+    "paid_final": 206,
+    "score": 24.12502710125409,
+    "terminal": 0
+   }
+  },
+  "capacity": {
+   "available": 83,
+   "blocks": 314,
+   "hits": 117,
+   "maximum": 51
+  },
+  "events": {
+   "gate": {
+    "average": -0.041666666666666664,
+    "decreased": 3,
+    "increased": 2,
+    "interval": [
+     -0.16666666666666666,
+     0.0625
+    ],
+    "n": 24,
+    "sum": -1.0,
+    "without_index": -0.06521739130434782
+   },
+   "gate_original": {
+    "average": -0.125,
+    "decreased": 3,
+    "increased": 0,
+    "interval": [
+     -0.2916666666666667,
+     0.0
+    ],
+    "n": 24,
+    "sum": -3,
+    "without_index": -0.13043478260869565
+   },
+   "gate_uniform": {
+    "average": 0.041666666666666664,
+    "decreased": 1,
+    "increased": 2,
+    "interval": [
+     -0.08333333333333333,
+     0.16666666666666666
+    ],
+    "n": 24,
+    "sum": 1,
+    "without_index": 0
+   },
+   "interaction": {
+    "average": 0.16666666666666666,
+    "decreased": 0,
+    "increased": 4,
+    "interval": [
+     0.041666666666666664,
+     0.3333333333333333
+    ],
+    "n": 24,
+    "sum": 4,
+    "without_index": 0.13043478260869565
+   },
+   "joint": {
+    "average": 0,
+    "decreased": 2,
+    "increased": 2,
+    "interval": [
+     -0.16666666666666666,
+     0.16666666666666666
+    ],
+    "n": 24,
+    "sum": 0,
+    "without_index": 0
+   },
+   "weight": {
+    "average": 0.041666666666666664,
+    "decreased": 3,
+    "increased": 3,
+    "interval": [
+     -0.08333333333333333,
+     0.1875
+    ],
+    "n": 24,
+    "sum": 1.0,
+    "without_index": 0.06521739130434782
+   },
+   "weight_dynamic": {
+    "average": 0.125,
+    "decreased": 0,
+    "increased": 3,
+    "interval": [
+     0.0,
+     0.25
+    ],
+    "n": 24,
+    "sum": 3,
+    "without_index": 0.13043478260869565
+   },
+   "weight_fixed": {
+    "average": -0.041666666666666664,
+    "decreased": 3,
+    "increased": 2,
+    "interval": [
+     -0.20833333333333334,
+     0.125
+    ],
+    "n": 24,
+    "sum": -1,
+    "without_index": 0
+   }
+  },
+  "score": {
+   "gate": {
+    "average": 0.005349583111750895,
+    "decreased": 10,
+    "increased": 11,
+    "interval": [
+     0.00073341243326513,
+     0.01014483419761116
+    ],
+    "n": 24,
+    "sum": 0.12838999468202147,
+    "without_index": 0.004426731533874457
+   },
+   "gate_original": {
+    "average": 0.005090323379910877,
+    "decreased": 8,
+    "increased": 13,
+    "interval": [
+     0.0011919984905476484,
+     0.009097579062492889
+    ],
+    "n": 24,
+    "sum": 0.12216776111786104,
+    "without_index": 0.004493236736148239
+   },
+   "gate_uniform": {
+    "average": 0.0056088428435909134,
+    "decreased": 8,
+    "increased": 12,
+    "interval": [
+     -0.0004654696577471781,
+     0.011943319914870422
+    ],
+    "n": 24,
+    "sum": 0.1346122282461819,
+    "without_index": 0.004360226331600676
+   },
+   "interaction": {
+    "average": 0.0005185194636800356,
+    "decreased": 8,
+    "increased": 13,
+    "interval": [
+     -0.0038869887374390235,
+     0.00480657132239807
+    ],
+    "n": 24,
+    "sum": 0.012444467128320855,
+    "without_index": -0.00013301040454756374
+   },
+   "joint": {
+    "average": 0.021164785395956127,
+    "decreased": 4,
+    "increased": 20,
+    "interval": [
+     0.012383442316525129,
+     0.031043329911222942
+    ],
+    "n": 24,
+    "sum": 0.5079548495029471,
+    "without_index": 0.018658364580300877
+   },
+   "weight": {
+    "average": 0.015815202284205233,
+    "decreased": 4,
+    "increased": 20,
+    "interval": [
+     0.00851510964754146,
+     0.02426872902742074
+    ],
+    "n": 24,
+    "sum": 0.3795648548209256,
+    "without_index": 0.01423163304642642
+   },
+   "weight_dynamic": {
+    "average": 0.01607446201604525,
+    "decreased": 3,
+    "increased": 21,
+    "interval": [
+     0.008000343670732595,
+     0.025171950415164925
+    ],
+    "n": 24,
+    "sum": 0.385787088385086,
+    "without_index": 0.014165127844152638
+   },
+   "weight_fixed": {
+    "average": 0.015555942552365214,
+    "decreased": 2,
+    "increased": 22,
+    "interval": [
+     0.008334112497537113,
+     0.023788499800257337
+    ],
+    "n": 24,
+    "sum": 0.37334262125676515,
+    "without_index": 0.014298138248700201
+   }
+  }
+ },
+ "100/3": {
+  "arms": {
+   "dynamic/geometry": {
+    "blocks": 314,
+    "count": 300,
+    "covered": 9,
+    "episodes": 6,
+    "mean_per_slot": 0.5484940391315657,
+    "paid_final": 106,
+    "score": 172.22712828731164,
+    "terminal": 0
+   },
+   "dynamic/opportunity": {
+    "blocks": 314,
+    "count": 295,
+    "covered": 7,
+    "episodes": 5,
+    "mean_per_slot": 0.084454560591665,
+    "paid_final": 149,
+    "score": 26.51873202578281,
+    "terminal": 0
+   },
+   "dynamic/original": {
+    "blocks": 314,
+    "count": 295,
+    "covered": 5,
+    "episodes": 3,
+    "mean_per_slot": 0.06758432749678843,
+    "paid_final": 144,
+    "score": 21.22147883399157,
+    "terminal": 0
+   },
+   "dynamic/uniform": {
+    "blocks": 314,
+    "count": 295,
+    "covered": 7,
+    "episodes": 5,
+    "mean_per_slot": 0.082156577181467,
+    "paid_final": 150,
+    "score": 25.79716523498064,
+    "terminal": 0
+   },
+   "fixed/geometry": {
+    "blocks": 314,
+    "count": 295,
+    "covered": 2,
+    "episodes": 2,
+    "mean_per_slot": 0.3143270314140186,
+    "paid_final": 203,
+    "score": 98.69868786400184,
+    "terminal": 0
+   },
+   "fixed/opportunity": {
+    "blocks": 314,
+    "count": 297,
+    "covered": 7,
+    "episodes": 6,
+    "mean_per_slot": 0.07977382506275027,
+    "paid_final": 203,
+    "score": 25.048981069703586,
+    "terminal": 0
+   },
+   "fixed/original": {
+    "blocks": 314,
+    "count": 296,
+    "covered": 6,
+    "episodes": 4,
+    "mean_per_slot": 0.0629579798927587,
+    "paid_final": 205,
+    "score": 19.768805686326232,
+    "terminal": 0
+   },
+   "fixed/uniform": {
+    "blocks": 314,
+    "count": 295,
+    "covered": 7,
+    "episodes": 6,
+    "mean_per_slot": 0.0768312965008092,
+    "paid_final": 206,
+    "score": 24.12502710125409,
+    "terminal": 0
+   }
+  },
+  "capacity": {
+   "available": 81,
+   "blocks": 314,
+   "hits": 117,
+   "maximum": 48
+  },
+  "events": {
+   "gate": {
+    "average": -0.020833333333333332,
+    "decreased": 2,
+    "increased": 2,
+    "interval": [
+     -0.14583333333333334,
+     0.08333333333333333
+    ],
+    "n": 24,
+    "sum": -0.5,
+    "without_index": -0.043478260869565216
+   },
+   "gate_original": {
+    "average": -0.041666666666666664,
+    "decreased": 2,
+    "increased": 1,
+    "interval": [
+     -0.16666666666666666,
+     0.08333333333333333
+    ],
+    "n": 24,
+    "sum": -1,
+    "without_index": -0.043478260869565216
+   },
+   "gate_uniform": {
+    "average": 0,
+    "decreased": 1,
+    "increased": 1,
+    "interval": [
+     -0.125,
+     0.125
+    ],
+    "n": 24,
+    "sum": 0,
+    "without_index": -0.043478260869565216
+   },
+   "interaction": {
+    "average": 0.041666666666666664,
+    "decreased": 1,
+    "increased": 2,
+    "interval": [
+     -0.08333333333333333,
+     0.16666666666666666
+    ],
+    "n": 24,
+    "sum": 1,
+    "without_index": 0
+   },
+   "joint": {
+    "average": 0.041666666666666664,
+    "decreased": 1,
+    "increased": 2,
+    "interval": [
+     -0.08333333333333333,
+     0.16666666666666666
+    ],
+    "n": 24,
+    "sum": 1,
+    "without_index": 0.043478260869565216
+   },
+   "weight": {
+    "average": 0.0625,
+    "decreased": 2,
+    "increased": 3,
+    "interval": [
+     -0.0625,
+     0.20833333333333334
+    ],
+    "n": 24,
+    "sum": 1.5,
+    "without_index": 0.08695652173913043
+   },
+   "weight_dynamic": {
+    "average": 0.08333333333333333,
+    "decreased": 1,
+    "increased": 3,
+    "interval": [
+     -0.08333333333333333,
+     0.25
+    ],
+    "n": 24,
+    "sum": 2,
+    "without_index": 0.08695652173913043
+   },
+   "weight_fixed": {
+    "average": 0.041666666666666664,
+    "decreased": 1,
+    "increased": 2,
+    "interval": [
+     -0.08333333333333333,
+     0.16666666666666666
+    ],
+    "n": 24,
+    "sum": 1,
+    "without_index": 0.08695652173913043
+   }
+  },
+  "score": {
+   "gate": {
+    "average": 0.005349583111750895,
+    "decreased": 10,
+    "increased": 11,
+    "interval": [
+     0.00073341243326513,
+     0.01014483419761116
+    ],
+    "n": 24,
+    "sum": 0.12838999468202147,
+    "without_index": 0.004426731533874457
+   },
+   "gate_original": {
+    "average": 0.005090323379910877,
+    "decreased": 8,
+    "increased": 13,
+    "interval": [
+     0.0011919984905476484,
+     0.009097579062492889
+    ],
+    "n": 24,
+    "sum": 0.12216776111786104,
+    "without_index": 0.004493236736148239
+   },
+   "gate_uniform": {
+    "average": 0.0056088428435909134,
+    "decreased": 8,
+    "increased": 12,
+    "interval": [
+     -0.0004654696577471781,
+     0.011943319914870422
+    ],
+    "n": 24,
+    "sum": 0.1346122282461819,
+    "without_index": 0.004360226331600676
+   },
+   "interaction": {
+    "average": 0.0005185194636800356,
+    "decreased": 8,
+    "increased": 13,
+    "interval": [
+     -0.0038869887374390235,
+     0.00480657132239807
+    ],
+    "n": 24,
+    "sum": 0.012444467128320855,
+    "without_index": -0.00013301040454756374
+   },
+   "joint": {
+    "average": 0.021164785395956127,
+    "decreased": 4,
+    "increased": 20,
+    "interval": [
+     0.012383442316525129,
+     0.031043329911222942
+    ],
+    "n": 24,
+    "sum": 0.5079548495029471,
+    "without_index": 0.018658364580300877
+   },
+   "weight": {
+    "average": 0.015815202284205233,
+    "decreased": 4,
+    "increased": 20,
+    "interval": [
+     0.00851510964754146,
+     0.02426872902742074
+    ],
+    "n": 24,
+    "sum": 0.3795648548209256,
+    "without_index": 0.01423163304642642
+   },
+   "weight_dynamic": {
+    "average": 0.01607446201604525,
+    "decreased": 3,
+    "increased": 21,
+    "interval": [
+     0.008000343670732595,
+     0.025171950415164925
+    ],
+    "n": 24,
+    "sum": 0.385787088385086,
+    "without_index": 0.014165127844152638
+   },
+   "weight_fixed": {
+    "average": 0.015555942552365214,
+    "decreased": 2,
+    "increased": 22,
+    "interval": [
+     0.008334112497537113,
+     0.023788499800257337
+    ],
+    "n": 24,
+    "sum": 0.37334262125676515,
+    "without_index": 0.014298138248700201
+   }
+  }
+ },
+ "25/1": {
+  "arms": {
+   "dynamic/geometry": {
+    "blocks": 1213,
+    "count": 1200,
+    "covered": 30,
+    "episodes": 10,
+    "mean_per_slot": 0.24478687787419284,
+    "paid_final": 798,
+    "score": 296.9264828613959,
+    "terminal": 0
+   },
+   "dynamic/opportunity": {
+    "blocks": 1213,
+    "count": 1196,
+    "covered": 10,
+    "episodes": 8,
+    "mean_per_slot": 0.03537428281035553,
+    "paid_final": 774,
+    "score": 42.90900504896126,
+    "terminal": 0
+   },
+   "dynamic/original": {
+    "blocks": 1213,
+    "count": 1196,
+    "covered": 13,
+    "episodes": 10,
+    "mean_per_slot": 0.02907419453857978,
+    "paid_final": 764,
+    "score": 35.26699797529727,
+    "terminal": 0
+   },
+   "dynamic/uniform": {
+    "blocks": 1213,
+    "count": 1196,
+    "covered": 10,
+    "episodes": 8,
+    "mean_per_slot": 0.03519415616971045,
+    "paid_final": 774,
+    "score": 42.690511433858774,
+    "terminal": 0
+   },
+   "fixed/geometry": {
+    "blocks": 1213,
+    "count": 1198,
+    "covered": 35,
+    "episodes": 11,
+    "mean_per_slot": 0.2517643967825345,
+    "paid_final": 839,
+    "score": 305.39021329721436,
+    "terminal": 1
+   },
+   "fixed/opportunity": {
+    "blocks": 1213,
+    "count": 1196,
+    "covered": 14,
+    "episodes": 11,
+    "mean_per_slot": 0.034731627258214263,
+    "paid_final": 832,
+    "score": 42.1294638642139,
+    "terminal": 0
+   },
+   "fixed/original": {
+    "blocks": 1213,
+    "count": 1197,
+    "covered": 13,
+    "episodes": 9,
+    "mean_per_slot": 0.027434381274999753,
+    "paid_final": 848,
+    "score": 33.2779044865747,
+    "terminal": 0
+   },
+   "fixed/uniform": {
+    "blocks": 1213,
+    "count": 1196,
+    "covered": 14,
+    "episodes": 11,
+    "mean_per_slot": 0.03465191494634477,
+    "paid_final": 835,
+    "score": 42.03277282991621,
+    "terminal": 0
+   }
+  },
+  "capacity": {
+   "available": 83,
+   "blocks": 1213,
+   "hits": 117,
+   "maximum": 66
+  },
+  "events": {
+   "gate": {
+    "average": -0.08333333333333333,
+    "decreased": 4,
+    "increased": 2,
+    "interval": [
+     -0.22916666666666666,
+     0.041666666666666664
+    ],
+    "n": 24,
+    "sum": -2.0,
+    "without_index": -0.08695652173913043
+   },
+   "gate_original": {
+    "average": 0,
+    "decreased": 2,
+    "increased": 2,
+    "interval": [
+     -0.16666666666666666,
+     0.16666666666666666
+    ],
+    "n": 24,
+    "sum": 0,
+    "without_index": 0
+   },
+   "gate_uniform": {
+    "average": -0.16666666666666666,
+    "decreased": 4,
+    "increased": 0,
+    "interval": [
+     -0.3333333333333333,
+     -0.041666666666666664
+    ],
+    "n": 24,
+    "sum": -4,
+    "without_index": -0.17391304347826086
+   },
+   "interaction": {
+    "average": -0.16666666666666666,
+    "decreased": 4,
+    "increased": 0,
+    "interval": [
+     -0.3333333333333333,
+     -0.041666666666666664
+    ],
+    "n": 24,
+    "sum": -4,
+    "without_index": -0.17391304347826086
+   },
+   "joint": {
+    "average": -0.125,
+    "decreased": 4,
+    "increased": 1,
+    "interval": [
+     -0.2916666666666667,
+     0.041666666666666664
+    ],
+    "n": 24,
+    "sum": -3,
+    "without_index": -0.13043478260869565
+   },
+   "weight": {
+    "average": -0.041666666666666664,
+    "decreased": 3,
+    "increased": 2,
+    "interval": [
+     -0.16666666666666666,
+     0.0625
+    ],
+    "n": 24,
+    "sum": -1.0,
+    "without_index": -0.043478260869565216
+   },
+   "weight_dynamic": {
+    "average": -0.125,
+    "decreased": 3,
+    "increased": 0,
+    "interval": [
+     -0.25,
+     0.0
+    ],
+    "n": 24,
+    "sum": -3,
+    "without_index": -0.13043478260869565
+   },
+   "weight_fixed": {
+    "average": 0.041666666666666664,
+    "decreased": 1,
+    "increased": 2,
+    "interval": [
+     -0.08333333333333333,
+     0.20833333333333334
+    ],
+    "n": 24,
+    "sum": 1,
+    "without_index": 0.043478260869565216
+   }
+  },
+  "score": {
+   "gate": {
+    "average": 0.0026042293264247206,
+    "decreased": 11,
+    "increased": 13,
+    "interval": [
+     -0.0006005588423533761,
+     0.007652491480482977
+    ],
+    "n": 24,
+    "sum": 0.06250150383419328,
+    "without_index": 0.0023037020171516325
+   },
+   "gate_original": {
+    "average": 0.002896589481409765,
+    "decreased": 13,
+    "increased": 10,
+    "interval": [
+     -0.0005712026220637493,
+     0.0086198132218919
+    ],
+    "n": 24,
+    "sum": 0.06951814755383437,
+    "without_index": 0.002624676894635641
+   },
+   "gate_uniform": {
+    "average": 0.002311869171439676,
+    "decreased": 10,
+    "increased": 13,
+    "interval": [
+     -0.0009688584920045325,
+     0.00687554896731792
+    ],
+    "n": 24,
+    "sum": 0.055484860114552226,
+    "without_index": 0.0019827271396676235
+   },
+   "interaction": {
+    "average": -0.000584720309970089,
+    "decreased": 14,
+    "increased": 10,
+    "interval": [
+     -0.002799735088435621,
+     0.001645380141704696
+    ],
+    "n": 24,
+    "sum": -0.014033287439282137,
+    "without_index": -0.0006419497549680175
+   },
+   "joint": {
+    "average": 0.009723625650407363,
+    "decreased": 2,
+    "increased": 22,
+    "interval": [
+     0.004930312665813441,
+     0.01556104602118339
+    ],
+    "n": 24,
+    "sum": 0.2333670156097767,
+    "without_index": 0.008544104392439167
+   },
+   "weight": {
+    "average": 0.007119396323982643,
+    "decreased": 2,
+    "increased": 22,
+    "interval": [
+     0.004291237658748935,
+     0.010617130599785708
+    ],
+    "n": 24,
+    "sum": 0.17086551177558343,
+    "without_index": 0.0062404023752875345
+   },
+   "weight_dynamic": {
+    "average": 0.006827036168997597,
+    "decreased": 3,
+    "increased": 21,
+    "interval": [
+     0.003316696958050117,
+     0.011092249770257382
+    ],
+    "n": 24,
+    "sum": 0.16384886805594234,
+    "without_index": 0.0059194274978035255
+   },
+   "weight_fixed": {
+    "average": 0.007411756478967687,
+    "decreased": 1,
+    "increased": 23,
+    "interval": [
+     0.004934743327829771,
+     0.010313970178875058
+    ],
+    "n": 24,
+    "sum": 0.1778821554952245,
+    "without_index": 0.006561377252771543
+   }
+  }
+ },
+ "25/3": {
+  "arms": {
+   "dynamic/geometry": {
+    "blocks": 1213,
+    "count": 1200,
+    "covered": 27,
+    "episodes": 9,
+    "mean_per_slot": 0.24478687787419284,
+    "paid_final": 798,
+    "score": 296.9264828613959,
+    "terminal": 0
+   },
+   "dynamic/opportunity": {
+    "blocks": 1213,
+    "count": 1196,
+    "covered": 7,
+    "episodes": 7,
+    "mean_per_slot": 0.03537428281035553,
+    "paid_final": 774,
+    "score": 42.90900504896126,
+    "terminal": 0
+   },
+   "dynamic/original": {
+    "blocks": 1213,
+    "count": 1196,
+    "covered": 8,
+    "episodes": 7,
+    "mean_per_slot": 0.02907419453857978,
+    "paid_final": 764,
+    "score": 35.26699797529727,
+    "terminal": 0
+   },
+   "dynamic/uniform": {
+    "blocks": 1213,
+    "count": 1196,
+    "covered": 7,
+    "episodes": 7,
+    "mean_per_slot": 0.03519415616971045,
+    "paid_final": 774,
+    "score": 42.690511433858774,
+    "terminal": 0
+   },
+   "fixed/geometry": {
+    "blocks": 1213,
+    "count": 1198,
+    "covered": 31,
+    "episodes": 10,
+    "mean_per_slot": 0.2517643967825345,
+    "paid_final": 839,
+    "score": 305.39021329721436,
+    "terminal": 1
+   },
+   "fixed/opportunity": {
+    "blocks": 1213,
+    "count": 1196,
+    "covered": 9,
+    "episodes": 9,
+    "mean_per_slot": 0.034731627258214263,
+    "paid_final": 832,
+    "score": 42.1294638642139,
+    "terminal": 0
+   },
+   "fixed/original": {
+    "blocks": 1213,
+    "count": 1197,
+    "covered": 9,
+    "episodes": 7,
+    "mean_per_slot": 0.027434381274999753,
+    "paid_final": 848,
+    "score": 33.2779044865747,
+    "terminal": 0
+   },
+   "fixed/uniform": {
+    "blocks": 1213,
+    "count": 1196,
+    "covered": 9,
+    "episodes": 9,
+    "mean_per_slot": 0.03465191494634477,
+    "paid_final": 835,
+    "score": 42.03277282991621,
+    "terminal": 0
+   }
+  },
+  "capacity": {
+   "available": 81,
+   "blocks": 1213,
+   "hits": 117,
+   "maximum": 62
+  },
+  "events": {
+   "gate": {
+    "average": -0.0625,
+    "decreased": 3,
+    "increased": 1,
+    "interval": [
+     -0.1875,
+     0.041666666666666664
+    ],
+    "n": 24,
+    "sum": -1.5,
+    "without_index": -0.06521739130434782
+   },
+   "gate_original": {
+    "average": -0.041666666666666664,
+    "decreased": 2,
+    "increased": 1,
+    "interval": [
+     -0.16666666666666666,
+     0.08333333333333333
+    ],
+    "n": 24,
+    "sum": -1,
+    "without_index": -0.043478260869565216
+   },
+   "gate_uniform": {
+    "average": -0.08333333333333333,
+    "decreased": 2,
+    "increased": 0,
+    "interval": [
+     -0.20833333333333334,
+     0.0
+    ],
+    "n": 24,
+    "sum": -2,
+    "without_index": -0.08695652173913043
+   },
+   "interaction": {
+    "average": -0.041666666666666664,
+    "decreased": 2,
+    "increased": 1,
+    "interval": [
+     -0.20833333333333334,
+     0.08333333333333333
+    ],
+    "n": 24,
+    "sum": -1,
+    "without_index": -0.043478260869565216
+   },
+   "joint": {
+    "average": -0.08333333333333333,
+    "decreased": 3,
+    "increased": 1,
+    "interval": [
+     -0.25,
+     0.08333333333333333
+    ],
+    "n": 24,
+    "sum": -2,
+    "without_index": -0.08695652173913043
+   },
+   "weight": {
+    "average": -0.020833333333333332,
+    "decreased": 2,
+    "increased": 2,
+    "interval": [
+     -0.125,
+     0.08333333333333333
+    ],
+    "n": 24,
+    "sum": -0.5,
+    "without_index": -0.021739130434782608
+   },
+   "weight_dynamic": {
+    "average": -0.041666666666666664,
+    "decreased": 1,
+    "increased": 0,
+    "interval": [
+     -0.125,
+     0.0
+    ],
+    "n": 24,
+    "sum": -1,
+    "without_index": -0.043478260869565216
+   },
+   "weight_fixed": {
+    "average": 0,
+    "decreased": 2,
+    "increased": 2,
+    "interval": [
+     -0.16666666666666666,
+     0.16666666666666666
+    ],
+    "n": 24,
+    "sum": 0,
+    "without_index": 0
+   }
+  },
+  "score": {
+   "gate": {
+    "average": 0.0026042293264247206,
+    "decreased": 11,
+    "increased": 13,
+    "interval": [
+     -0.0006005588423533761,
+     0.007652491480482977
+    ],
+    "n": 24,
+    "sum": 0.06250150383419328,
+    "without_index": 0.0023037020171516325
+   },
+   "gate_original": {
+    "average": 0.002896589481409765,
+    "decreased": 13,
+    "increased": 10,
+    "interval": [
+     -0.0005712026220637493,
+     0.0086198132218919
+    ],
+    "n": 24,
+    "sum": 0.06951814755383437,
+    "without_index": 0.002624676894635641
+   },
+   "gate_uniform": {
+    "average": 0.002311869171439676,
+    "decreased": 10,
+    "increased": 13,
+    "interval": [
+     -0.0009688584920045325,
+     0.00687554896731792
+    ],
+    "n": 24,
+    "sum": 0.055484860114552226,
+    "without_index": 0.0019827271396676235
+   },
+   "interaction": {
+    "average": -0.000584720309970089,
+    "decreased": 14,
+    "increased": 10,
+    "interval": [
+     -0.002799735088435621,
+     0.001645380141704696
+    ],
+    "n": 24,
+    "sum": -0.014033287439282137,
+    "without_index": -0.0006419497549680175
+   },
+   "joint": {
+    "average": 0.009723625650407363,
+    "decreased": 2,
+    "increased": 22,
+    "interval": [
+     0.004930312665813441,
+     0.01556104602118339
+    ],
+    "n": 24,
+    "sum": 0.2333670156097767,
+    "without_index": 0.008544104392439167
+   },
+   "weight": {
+    "average": 0.007119396323982643,
+    "decreased": 2,
+    "increased": 22,
+    "interval": [
+     0.004291237658748935,
+     0.010617130599785708
+    ],
+    "n": 24,
+    "sum": 0.17086551177558343,
+    "without_index": 0.0062404023752875345
+   },
+   "weight_dynamic": {
+    "average": 0.006827036168997597,
+    "decreased": 3,
+    "increased": 21,
+    "interval": [
+     0.003316696958050117,
+     0.011092249770257382
+    ],
+    "n": 24,
+    "sum": 0.16384886805594234,
+    "without_index": 0.0059194274978035255
+   },
+   "weight_fixed": {
+    "average": 0.007411756478967687,
+    "decreased": 1,
+    "increased": 23,
+    "interval": [
+     0.004934743327829771,
+     0.010313970178875058
+    ],
+    "n": 24,
+    "sum": 0.1778821554952245,
+    "without_index": 0.006561377252771543
+   }
+  }
+ },
+ "50/1": {
+  "arms": {
+   "dynamic/geometry": {
+    "blocks": 613,
+    "count": 599,
+    "covered": 21,
+    "episodes": 7,
+    "mean_per_slot": 0.3851676127800435,
+    "paid_final": 312,
+    "score": 236.1077466341667,
+    "terminal": 1
+   },
+   "dynamic/opportunity": {
+    "blocks": 613,
+    "count": 596,
+    "covered": 10,
+    "episodes": 6,
+    "mean_per_slot": 0.056800011980386644,
+    "paid_final": 343,
+    "score": 34.818407343977015,
+    "terminal": 0
+   },
+   "dynamic/original": {
+    "blocks": 613,
+    "count": 596,
+    "covered": 10,
+    "episodes": 7,
+    "mean_per_slot": 0.04513536145466989,
+    "paid_final": 335,
+    "score": 27.667976571712643,
+    "terminal": 0
+   },
+   "dynamic/uniform": {
+    "blocks": 613,
+    "count": 596,
+    "covered": 9,
+    "episodes": 6,
+    "mean_per_slot": 0.0557423458713288,
+    "paid_final": 343,
+    "score": 34.17005801912455,
+    "terminal": 0
+   },
+   "fixed/geometry": {
+    "blocks": 613,
+    "count": 598,
+    "covered": 19,
+    "episodes": 6,
+    "mean_per_slot": 0.3406654328622872,
+    "paid_final": 390,
+    "score": 208.82791034458205,
+    "terminal": 1
+   },
+   "fixed/opportunity": {
+    "blocks": 613,
+    "count": 596,
+    "covered": 12,
+    "episodes": 9,
+    "mean_per_slot": 0.054187999000664774,
+    "paid_final": 416,
+    "score": 33.21724338740751,
+    "terminal": 0
+   },
+   "fixed/original": {
+    "blocks": 613,
+    "count": 596,
+    "covered": 11,
+    "episodes": 10,
+    "mean_per_slot": 0.043991172454528035,
+    "paid_final": 410,
+    "score": 26.966588714625686,
+    "terminal": 0
+   },
+   "fixed/uniform": {
+    "blocks": 613,
+    "count": 596,
+    "covered": 11,
+    "episodes": 9,
+    "mean_per_slot": 0.0533622364706288,
+    "paid_final": 418,
+    "score": 32.711050956495455,
+    "terminal": 0
+   }
+  },
+  "capacity": {
+   "available": 83,
+   "blocks": 613,
+   "hits": 117,
+   "maximum": 60
+  },
+  "events": {
+   "gate": {
+    "average": -0.0625,
+    "decreased": 4,
+    "increased": 2,
+    "interval": [
+     -0.20833333333333334,
+     0.08333333333333333
+    ],
+    "n": 24,
+    "sum": -1.5,
+    "without_index": -0.06521739130434782
+   },
+   "gate_original": {
+    "average": -0.041666666666666664,
+    "decreased": 3,
+    "increased": 2,
+    "interval": [
+     -0.20833333333333334,
+     0.125
+    ],
+    "n": 24,
+    "sum": -1,
+    "without_index": -0.043478260869565216
+   },
+   "gate_uniform": {
+    "average": -0.08333333333333333,
+    "decreased": 3,
+    "increased": 1,
+    "interval": [
+     -0.25,
+     0.08333333333333333
+    ],
+    "n": 24,
+    "sum": -2,
+    "without_index": -0.08695652173913043
+   },
+   "interaction": {
+    "average": -0.041666666666666664,
+    "decreased": 2,
+    "increased": 1,
+    "interval": [
+     -0.16666666666666666,
+     0.08333333333333333
+    ],
+    "n": 24,
+    "sum": -1,
+    "without_index": -0.043478260869565216
+   },
+   "joint": {
+    "average": -0.08333333333333333,
+    "decreased": 4,
+    "increased": 2,
+    "interval": [
+     -0.2916666666666667,
+     0.125
+    ],
+    "n": 24,
+    "sum": -2,
+    "without_index": -0.08695652173913043
+   },
+   "weight": {
+    "average": -0.020833333333333332,
+    "decreased": 2,
+    "increased": 1,
+    "interval": [
+     -0.08333333333333333,
+     0.041666666666666664
+    ],
+    "n": 24,
+    "sum": -0.5,
+    "without_index": -0.021739130434782608
+   },
+   "weight_dynamic": {
+    "average": -0.041666666666666664,
+    "decreased": 1,
+    "increased": 0,
+    "interval": [
+     -0.125,
+     0.0
+    ],
+    "n": 24,
+    "sum": -1,
+    "without_index": -0.043478260869565216
+   },
+   "weight_fixed": {
+    "average": 0,
+    "decreased": 1,
+    "increased": 1,
+    "interval": [
+     -0.125,
+     0.125
+    ],
+    "n": 24,
+    "sum": 0,
+    "without_index": 0
+   }
+  },
+  "score": {
+   "gate": {
+    "average": 0.00031037637469013435,
+    "decreased": 9,
+    "increased": 14,
+    "interval": [
+     -0.002585618662571805,
+     0.0032356617543114635
+    ],
+    "n": 24,
+    "sum": 0.007449032992563224,
+    "without_index": -0.0005290724582928147
+   },
+   "gate_original": {
+    "average": -0.0002763875352409935,
+    "decreased": 10,
+    "increased": 13,
+    "interval": [
+     -0.003945661163592781,
+     0.0032572113007907806
+    ],
+    "n": 24,
+    "sum": -0.006633300845783844,
+    "without_index": -0.0010095451330950007
+   },
+   "gate_uniform": {
+    "average": 0.0008971402846212617,
+    "decreased": 10,
+    "increased": 11,
+    "interval": [
+     -0.0021785255122016545,
+     0.004202938901869019
+    ],
+    "n": 24,
+    "sum": 0.02153136683091028,
+    "without_index": -4.8599783490629274e-05
+   },
+   "interaction": {
+    "average": 0.0011735278198622553,
+    "decreased": 12,
+    "increased": 11,
+    "interval": [
+     -0.002116202778289583,
+     0.0048132942288183
+    ],
+    "n": 24,
+    "sum": 0.028164667676694125,
+    "without_index": 0.0009609453496043714
+   },
+   "joint": {
+    "average": 0.011602075283028685,
+    "decreased": 4,
+    "increased": 20,
+    "interval": [
+     0.00598192575172354,
+     0.018119425617461497
+    ],
+    "n": 24,
+    "sum": 0.2784498067926885,
+    "without_index": 0.009481745989974527
+   },
+   "weight": {
+    "average": 0.011291698908338551,
+    "decreased": 3,
+    "increased": 21,
+    "interval": [
+     0.006493836034060088,
+     0.016802437401821038
+    ],
+    "n": 24,
+    "sum": 0.27100077380012527,
+    "without_index": 0.010010818448267343
+   },
+   "weight_dynamic": {
+    "average": 0.01187846281826968,
+    "decreased": 4,
+    "increased": 20,
+    "interval": [
+     0.006297355309733782,
+     0.01848412036789496
+    ],
+    "n": 24,
+    "sum": 0.28508310763847233,
+    "without_index": 0.010491291123069528
+   },
+   "weight_fixed": {
+    "average": 0.010704934998407424,
+    "decreased": 4,
+    "increased": 20,
+    "interval": [
+     0.006263147799895442,
+     0.015570653269826798
+    ],
+    "n": 24,
+    "sum": 0.2569184399617782,
+    "without_index": 0.009530345773465157
+   }
+  }
+ },
+ "50/3": {
+  "arms": {
+   "dynamic/geometry": {
+    "blocks": 613,
+    "count": 599,
+    "covered": 15,
+    "episodes": 6,
+    "mean_per_slot": 0.3851676127800435,
+    "paid_final": 312,
+    "score": 236.1077466341667,
+    "terminal": 1
+   },
+   "dynamic/opportunity": {
+    "blocks": 613,
+    "count": 596,
+    "covered": 8,
+    "episodes": 5,
+    "mean_per_slot": 0.056800011980386644,
+    "paid_final": 343,
+    "score": 34.818407343977015,
+    "terminal": 0
+   },
+   "dynamic/original": {
+    "blocks": 613,
+    "count": 596,
+    "covered": 8,
+    "episodes": 6,
+    "mean_per_slot": 0.04513536145466989,
+    "paid_final": 335,
+    "score": 27.667976571712643,
+    "terminal": 0
+   },
+   "dynamic/uniform": {
+    "blocks": 613,
+    "count": 596,
+    "covered": 7,
+    "episodes": 5,
+    "mean_per_slot": 0.0557423458713288,
+    "paid_final": 343,
+    "score": 34.17005801912455,
+    "terminal": 0
+   },
+   "fixed/geometry": {
+    "blocks": 613,
+    "count": 598,
+    "covered": 10,
+    "episodes": 6,
+    "mean_per_slot": 0.3406654328622872,
+    "paid_final": 390,
+    "score": 208.82791034458205,
+    "terminal": 0
+   },
+   "fixed/opportunity": {
+    "blocks": 613,
+    "count": 596,
+    "covered": 10,
+    "episodes": 8,
+    "mean_per_slot": 0.054187999000664774,
+    "paid_final": 416,
+    "score": 33.21724338740751,
+    "terminal": 0
+   },
+   "fixed/original": {
+    "blocks": 613,
+    "count": 596,
+    "covered": 9,
+    "episodes": 9,
+    "mean_per_slot": 0.043991172454528035,
+    "paid_final": 410,
+    "score": 26.966588714625686,
+    "terminal": 0
+   },
+   "fixed/uniform": {
+    "blocks": 613,
+    "count": 596,
+    "covered": 8,
+    "episodes": 8,
+    "mean_per_slot": 0.0533622364706288,
+    "paid_final": 418,
+    "score": 32.711050956495455,
+    "terminal": 0
+   }
+  },
+  "capacity": {
+   "available": 81,
+   "blocks": 613,
+   "hits": 117,
+   "maximum": 57
+  },
+  "events": {
+   "gate": {
+    "average": -0.041666666666666664,
+    "decreased": 4,
+    "increased": 2,
+    "interval": [
+     -0.20833333333333334,
+     0.125
+    ],
+    "n": 24,
+    "sum": -1.0,
+    "without_index": -0.043478260869565216
+   },
+   "gate_original": {
+    "average": -0.041666666666666664,
+    "decreased": 3,
+    "increased": 2,
+    "interval": [
+     -0.20833333333333334,
+     0.125
+    ],
+    "n": 24,
+    "sum": -1,
+    "without_index": -0.043478260869565216
+   },
+   "gate_uniform": {
+    "average": -0.041666666666666664,
+    "decreased": 3,
+    "increased": 2,
+    "interval": [
+     -0.20833333333333334,
+     0.125
+    ],
+    "n": 24,
+    "sum": -1,
+    "without_index": -0.043478260869565216
+   },
+   "interaction": {
+    "average": 0,
+    "decreased": 1,
+    "increased": 1,
+    "interval": [
+     -0.125,
+     0.125
+    ],
+    "n": 24,
+    "sum": 0,
+    "without_index": 0
+   },
+   "joint": {
+    "average": -0.08333333333333333,
+    "decreased": 4,
+    "increased": 2,
+    "interval": [
+     -0.2916666666666667,
+     0.125
+    ],
+    "n": 24,
+    "sum": -2,
+    "without_index": -0.08695652173913043
+   },
+   "weight": {
+    "average": -0.041666666666666664,
+    "decreased": 2,
+    "increased": 0,
+    "interval": [
+     -0.10416666666666667,
+     0.0
+    ],
+    "n": 24,
+    "sum": -1.0,
+    "without_index": -0.043478260869565216
+   },
+   "weight_dynamic": {
+    "average": -0.041666666666666664,
+    "decreased": 1,
+    "increased": 0,
+    "interval": [
+     -0.125,
+     0.0
+    ],
+    "n": 24,
+    "sum": -1,
+    "without_index": -0.043478260869565216
+   },
+   "weight_fixed": {
+    "average": -0.041666666666666664,
+    "decreased": 1,
+    "increased": 0,
+    "interval": [
+     -0.125,
+     0.0
+    ],
+    "n": 24,
+    "sum": -1,
+    "without_index": -0.043478260869565216
+   }
+  },
+  "score": {
+   "gate": {
+    "average": 0.00031037637469013435,
+    "decreased": 9,
+    "increased": 14,
+    "interval": [
+     -0.002585618662571805,
+     0.0032356617543114635
+    ],
+    "n": 24,
+    "sum": 0.007449032992563224,
+    "without_index": -0.0005290724582928147
+   },
+   "gate_original": {
+    "average": -0.0002763875352409935,
+    "decreased": 10,
+    "increased": 13,
+    "interval": [
+     -0.003945661163592781,
+     0.0032572113007907806
+    ],
+    "n": 24,
+    "sum": -0.006633300845783844,
+    "without_index": -0.0010095451330950007
+   },
+   "gate_uniform": {
+    "average": 0.0008971402846212617,
+    "decreased": 10,
+    "increased": 11,
+    "interval": [
+     -0.0021785255122016545,
+     0.004202938901869019
+    ],
+    "n": 24,
+    "sum": 0.02153136683091028,
+    "without_index": -4.8599783490629274e-05
+   },
+   "interaction": {
+    "average": 0.0011735278198622553,
+    "decreased": 12,
+    "increased": 11,
+    "interval": [
+     -0.002116202778289583,
+     0.0048132942288183
+    ],
+    "n": 24,
+    "sum": 0.028164667676694125,
+    "without_index": 0.0009609453496043714
+   },
+   "joint": {
+    "average": 0.011602075283028685,
+    "decreased": 4,
+    "increased": 20,
+    "interval": [
+     0.00598192575172354,
+     0.018119425617461497
+    ],
+    "n": 24,
+    "sum": 0.2784498067926885,
+    "without_index": 0.009481745989974527
+   },
+   "weight": {
+    "average": 0.011291698908338551,
+    "decreased": 3,
+    "increased": 21,
+    "interval": [
+     0.006493836034060088,
+     0.016802437401821038
+    ],
+    "n": 24,
+    "sum": 0.27100077380012527,
+    "without_index": 0.010010818448267343
+   },
+   "weight_dynamic": {
+    "average": 0.01187846281826968,
+    "decreased": 4,
+    "increased": 20,
+    "interval": [
+     0.006297355309733782,
+     0.01848412036789496
+    ],
+    "n": 24,
+    "sum": 0.28508310763847233,
+    "without_index": 0.010491291123069528
+   },
+   "weight_fixed": {
+    "average": 0.010704934998407424,
+    "decreased": 4,
+    "increased": 20,
+    "interval": [
+     0.006263147799895442,
+     0.015570653269826798
+    ],
+    "n": 24,
+    "sum": 0.2569184399617782,
+    "without_index": 0.009530345773465157
+   }
+  }
+ }
+}

@@ -1,0 +1,126 @@
+{
+ "train": [
+  "pb01",
+  "pb02",
+  "pb04",
+  "pb06",
+  "pb07",
+  "d032",
+  "d034",
+  "d035",
+  "pe02",
+  "pe03",
+  "signal01",
+  "signal02",
+  "n020",
+  "n021",
+  "n023",
+  "d039",
+  "d041",
+  "d042",
+  "d043",
+  "d046"
+ ],
+ "practice_only": {
+  "pp02": {
+   "kit": "d041",
+   "start": 4,
+   "seed": 314712512,
+   "engine": "56fafd03e5829c9875f30e5fb5d8062c1a0220208dd50ae5d2a320b097ad2b06"
+  },
+  "pp03": {
+   "kit": "d041",
+   "start": 5,
+   "seed": 413452,
+   "engine": "2cb921e78e2c6450a0ccada63022675cdf0a3244de95b541146bf834b7921441"
+  },
+  "pp04": {
+   "kit": "n023",
+   "start": 5,
+   "seed": 345111,
+   "engine": "2cb921e78e2c6450a0ccada63022675cdf0a3244de95b541146bf834b7921441"
+  },
+  "pp05": {
+   "kit": "d041",
+   "start": 5,
+   "seed": 413452,
+   "engine": "f6cb40c6b623d629670c90375c03e5b609be5a9b1e3c675813681e2484412990"
+  },
+  "pp06": {
+   "kit": "d046",
+   "start": 5,
+   "seed": 152600,
+   "engine": "f6cb40c6b623d629670c90375c03e5b609be5a9b1e3c675813681e2484412990"
+  },
+  "pp07": {
+   "kit": "d041",
+   "start": 5,
+   "seed": 413452,
+   "engine": "ff5ae2228c66f253d541d037ce889ac36e5054e34ecc1904b735d2080ca5fc57"
+  },
+  "pp09": {
+   "kit": "d041",
+   "start": 5,
+   "seed": 413452,
+   "engine": "8f77e83a68db782332f93fcd2ee679461d4d9ce00bf1ba604c68037fcc7d6b43"
+  }
+ },
+ "impact_observations": true,
+ "extra_probes": {
+  "pp08": {
+   "kit": "d041",
+   "seed": 181349,
+   "diagnostic": {
+    "frames": 23889,
+    "warning_frames": 3892,
+    "all_hits": 145,
+    "warned": 124,
+    "sweep_hits": 96,
+    "sweep_warned": 93
+   }
+  },
+  "pp11": {
+   "kit": "d052",
+   "seed": 318599,
+   "diagnostic": {
+    "frames": 33489,
+    "warning_frames": 3870,
+    "all_hits": 124,
+    "warned": 87,
+    "sweep_hits": 77,
+    "sweep_warned": 73
+   }
+  }
+ },
+ "train_seeds": [
+  3461,
+  152600,
+  253116,
+  345111,
+  413452,
+  512111,
+  20130211,
+  21457283,
+  264023512,
+  314712512,
+  1356183679,
+  1412607165,
+  1545022108,
+  1685783122
+ ],
+ "test": [
+  "d045",
+  "d048",
+  "pb03",
+  "pb05"
+ ],
+ "templates": 7500,
+ "evaluation": {
+  "frames": 64645,
+  "warning_frames": 2543,
+  "all_hits": 147,
+  "warned": 53,
+  "sweep_hits": 88,
+  "sweep_warned": 52
+ }
+}

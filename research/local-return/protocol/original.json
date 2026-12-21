@@ -1,0 +1,4986 @@
+{
+ "tag": "abl01",
+ "program": "stage7a",
+ "policy": "7e1c8e9d58355ddedefe3a25c4836239a555915239970e699acacd8711ad202b",
+ "files": {
+  "bin\\SkulGym.dll": "5fdb13b018e0a2d7b0e16e200142387d4d03bca6749912d9f7799dfcd9a86807",
+  "Build.ps1": "7a92ef83dfad00a7ad0e569f96ba9edca34bddc1cce5a95fe13843ced49337c6",
+  "models\\adapt.json": "844cedd5c9e2b481cd590de5d0f713db9dd68040c1fcccc884116b466001e429",
+  "models\\adapt_fit.json": "f946d786b09e2c5fd79d98203d61d3334b373ed133e009de4d938c98686a1a92",
+  "models\\anticipation.json": "3e07a8546c1d62f2e6c4830ef04a5d91080d3a175ddb00a195d9b2ee7dfdde47",
+  "models\\anticipation_fit.json": "5d263127caf65a8c83d1e1406118527d5198bc737250526f7df7ab9e0202ea29",
+  "models\\dodge.json": "43b65f328c4383bc14d7f8967a0b312e131b121b34b5159b8431cef86778de9d",
+  "models\\dodge_fit.json": "11952c8c03b908162b5f75bb4d3f04810bfb57b7c8157574a6a4729cadcb7f54",
+  "models\\fields.json": "86319d27de05b3b8e1302548b1a24c07a9f0899ff619bb15eba26baa999df5c9",
+  "models\\fields_fit.json": "25e40b79e8da6da15fe3e300ed2778c0c27a5e1f58c37b9010062e7fa71c7396",
+  "models\\fit.json": "5249126c4431b7eb2d4159f59766cab857d98c7dd09bcbc78e2cf96ff3f0fa55",
+  "models\\forecast.json": "fabec3d79d5d7368e4542949e050875f05a9ec9d6fc539c1dc6fac795f60d869",
+  "models\\forecast_fit.json": "691113c70d3ea52c93aab1b539d059efe091f540a9b7ca1147880e29f1552c1a",
+  "models\\impact_time.json": "dce52cbf68afe2d1b4c89973590a52748f0cb1a5fcf4c538e0481bbed00b44fa",
+  "models\\income.json": "d0cf59cdfb206b64c4b1d993673e5c804bcaaf32d3a44e0f700bff77c417c29e",
+  "models\\income_fit.json": "252bd87af22272ae11ca08714b9f1d4fdbf7eb327cfa46ebcdd8d399affafc68",
+  "models\\loadout.json": "a389eda91517e74d47d90cd08a0c136c5b087cfeb45d52dfa2c519c587ea7775",
+  "models\\loadout_fit.json": "91055c5e8c514e0897b8920c34346d9fdf80ab1cd9c3af6eda2ac2e5209a312e",
+  "models\\market.json": "d02632e1f81a8a1e057e8243c681dc66b1dc64e06c021331392fc3ef9c1a8ce4",
+  "models\\market_fit.json": "4b212b0fcac2a2b321cfc210ee2d05144c0d91e4889303cf391dfa014ab8adea",
+  "models\\merchant.json": "86882cdcd14d6d3dfd415fb75851ea222eae6b2b6a132b65895dd4a49e1bbb27",
+  "models\\opening.json": "60cd76c324031feef2ba946ff4d7674d7739b8a7bc902fefbd2d22b4243fcc01",
+  "models\\opening_fit.json": "9c72e1f006eff1bb93457786174c287a60f812854a4c61a51ce714ea0da5768f",
+  "models\\persistence.json": "58302bcf1992aa7bd11ec812e3794ccd7ebb1b6f919fd16ef9deefa054fc07ca",
+  "models\\persistence_fit.json": "4fc29691645350c25eab5f42e00f8e18428f534b67815cc62a7f213869cbd375",
+  "models\\pool.json": "566d5dd1e8988b5bf574e38875a35b2eccfba191c74ba76467dbe8bfbd49641e",
+  "models\\pool_fit.json": "3bdfea43dc72db46b2947e9e2699f6a1d78b65b63f6019e1c9c15f3430361b47",
+  "models\\pricing_fit.json": "6e551be70e817aa61ef657662b9e6d698ba9277f2cb235f488c3128eb850bd2c",
+  "models\\progression.json": "ab243a94e1ea5530ad4eb78dade0ae52e26f7192e79e4158b79780e619d48f4a",
+  "models\\progression_fit.json": "2490b2a76b6acd6479b8ab3877caa83824c710d312f270c5493c23c4a56b7de2",
+  "models\\reach.json": "4878f105447c36a49339d934d2c6e8847cde64332c38af0f6b5adfb2c350944d",
+  "models\\reach_fit.json": "4eeebf00e643e11a242fe4afbb3307e664764eb90388c124c6eab37024612e9d",
+  "models\\recurrence.json": "283b89bd5263bf291b76d17924672999f3d8087d34286f4cf8586dd928e8fcb4",
+  "models\\recurrence_fit.json": "84eabfe90ed9c32fe35c901e72858d64505e7a3e43b4b23861189490f1cbe1b5",
+  "models\\rhythm.json": "d18d3a8f06847ed55e7ee290e6c9ec9f1a525588cadd4cfb4681290d84884710",
+  "models\\rhythm_fit.json": "6286eb5e16fe0ae7ec9c8cdfc3e406cd34200a5f34debe61f4538dcbb9e8b046",
+  "models\\risk-fixture.json": "12872f58ca3d3bf501b5f078a2adb23481d6463f64249d40831bb423c8cecb6b",
+  "models\\risk.json": "f19caf8c472602f9efe09e404be1a91759d75bf6ecb192fffd18baaec8e32564",
+  "models\\route.json": "308e5d1a82893edcd7569e34675819dd2b8e644e9e1738e93b4593651af69590",
+  "models\\route_fit.json": "048160ee74bb5d978abac46cd06f0d05e9eabfe1aff53bc597f72a42520ff118",
+  "models\\selected.json": "41081639a29d6f48e8f086fadc44eaea63626b922c897fd07327d04abcb13348",
+  "models\\skills.json": "4425f7f7e002b442493d1b26fd642387e4fa3c8f42244dbd23169b998fb52194",
+  "models\\skills_fit.json": "181232339b2d160c30d068f7ae1fa41b1ba035a84345edfb8a5af3a341ed9327",
+  "models\\stress.json": "46a0eddb0c238c17aa5af7f3b8ff06727c1708fb06ea192e43d2bc470b4f01cf",
+  "models\\stress_fit.json": "b241e3899a50159fbac2d527a1ec866ddb2570e8e1f380976c096f328e28b940",
+  "models\\teamwork.json": "e8df21285bc68574e3b1678598b797e2675a3ce1d426cfc8ba5af13cd46c7a8c",
+  "models\\teamwork_fit.json": "2bdd82b48756f5a9f713208433c234c19bcc66329af4de5391f77887441f18fa",
+  "models\\traverse.json": "d895cfe2d14dd9d7354fc66ced28bba7795ba70437907d9fe3f79490f1c003d3",
+  "models\\traverse_fit.json": "e329ad6064332c2c6d1f2e33b29f52ce812dc679852760aa392c8a52e8d1c3cc",
+  "models\\verified.json": "d18a3c2beb99eb3739b24f09efc81d9dcbd7133e18b13f7ebba371f26f62f4ec",
+  "models\\witch_prices.json": "e657e88076dfc6a9897f9759b004497c084c8f71a1526b28b7a1ab3c1b643d75",
+  "pilot\\audit.py": "9b749b76903b587473475e0d61329763a4d7e8644c3ef9163b4a3dc32b87a62b",
+  "pilot\\autoplay.py": "418ba6c35fac477a07ac393e079c689ee9390ae315e8c7d87a038000f1e370d1",
+  "pilot\\career.py": "a8f78e501b379d53b42c74f5b9d9057c4ed2022de923ed793d47bdee94fd37b4",
+  "pilot\\client.py": "178d90d28534eabd47462b1c818a4a684fd902aa434437c8f2c1b512e731983d",
+  "pilot\\config.py": "422e7a8383d67f5a018f8927ea18820dce12c6e309f59ef221fb1913425af644",
+  "pilot\\goals.py": "1b02872836967239a498df59255931f1353fb17c0a3e3116e0b6ea74098b2fc9",
+  "pilot\\invest.py": "c34565557d95ff1d90693ac9886c5e38a6fa204f1c003c83c69750b1eccf9be2",
+  "pilot\\mission.py": "6be94f463aed6ffd02e75c258b49d877c2d3a830ac0a47f64d777090cf55b013",
+  "pilot\\options.py": "a71edc0c416feac2369dbed467e25c92367fc16fcfcf9f9265209da3036b2fba",
+  "pilot\\path_spending.py": "1802b8d3c0caaa5c67cc81f8d821e2171adfbd0b2b2279032fe4a90a259e9f55",
+  "pilot\\receipts.py": "5a149ce0c6b1ffeb62bcb7b9192af35348665d71b60c3b00edfeb35d13a281ac",
+  "pilot\\sandbox.py": "29ffaacdaa2a9b88ebf150886aa1e43311f1e65fb0fd2850a0316bec0862f3da",
+  "pilot\\talent_matrix.py": "dcdd7400f8f66ae440a0c1769d0ae84c26e78b73c7f9d622186513b552b99397",
+  "pilot\\trial.py": "e5a7c321668a11b2ef4b5efdbd0a4b70610e5cedc807146955873e8dd4984ea7",
+  "pilot\\wallet.py": "d5a4e093781ae111195e4d77920e68b7a2d3fca7fbcbfa9dea133069f13d19ea",
+  "run.py": "031461458125e10d1e269c5ee8c7bbf0ae2caac9eb867bdaf4e3ce61fef61818",
+  "series.py": "57a85e3d96b75ea5794bf93f1924b33c3b3a55a6b4c388fd44a9cc57305051c5",
+  "src\\ActiveAttacks.cs": "2f0d44737d5908fcb9e1239171d0a78b61768326aab434bda5f4b8a6a4e308e5",
+  "src\\Adapt.cs": "1f1bc84402a435a08422ec0d780817ef90d16e43be5fdd52554a55c8a06125a4",
+  "src\\AerialOffer.cs": "8ae3583c39b6927ad53029b1a617a4caf54492e4be8a5d6000bd458f1cb0e59e",
+  "src\\Affordance.cs": "a437f316a11c5981606e01ec301f896af262169b4d93113c90b65d6663b013bc",
+  "src\\AgentLink.cs": "2a7fa0417772012d0d2117a2bd24ea4e1b463eea6758bce4ec098859a58c6863",
+  "src\\Anticipation.cs": "64224dce314b21beff4867b4197c2bcc340a79208ae3b32ff5fc053cd8f72032",
+  "src\\ArcShape.cs": "2378eb2ee94e31ab718405fcb80784e600dcab3160300bae5a666d2c13dab7a8",
+  "src\\Basket.cs": "ecbf0491e6ef42577f8295727470fd514ead3bf5fa82006a8b8ee15bf7ad5ae4",
+  "src\\Battle.cs": "fa857bf79d1d8419217dbbfa8900eacbb9eb84325806f3672d30e121d9b455f9",
+  "src\\BlockedRoute.cs": "c180079e70a76a40a64e44b1d1970c4d9d473c9e225ae3cc795d82bfc1bdc0a4",
+  "src\\Boss.cs": "0f8888cd968a2fca35e1deb16f2ac3490d89cd7d01cc9b7ec93c7e1ac95bea7f",
+  "src\\BuildValue.cs": "4e7a5d947dcfe309bc8bd169bb9264954851061d0125d7fcc5487e97776e3abb",
+  "src\\Burst.cs": "0607b1c600993f3009ae8b9a22634a5b58807f37e6d1c214cb29e7de0de4aeda",
+  "src\\Camp.cs": "b8daac3e792c78d7d3f246fe9400995b9ff7831c7093195a7bc7865c32ecab28",
+  "src\\Castle.cs": "f0a26210ba17c5ac062c00ae3f125ed3640871a3618c1a519fc8bde42a670ccf",
+  "src\\CastleAid.cs": "6e34a85d84098b67d178990b309aa0dc53db7496aaa4d4ab5cdf9c5a415c64af",
+  "src\\Collision.cs": "433aa1b5444e75776af83814e50a99b6e7313d11a481b9515db0cbe6de8c247d",
+  "src\\CommandWait.cs": "8161e1d1f7850fcc861378aa84ee442742880b641fad04f469a5a5efb0243e05",
+  "src\\Commitment.cs": "dc8415ad454cb9d940be32224df01a1b27698de71fe8be94c46b702632f604e3",
+  "src\\ComponentStudy.cs": "a68e6109747ebddbe8de18d1c6e7ebb3bf1845e83d9607bc507f47d8cff5801e",
+  "src\\Consequences.cs": "399ad8c5f3ca9264e8f65e83aa9d44f2203922f51b98b3b58564c7ba1f0e5cb7",
+  "src\\ContactLog.cs": "7639d6c8acd3b7ba7f37ab0844164a9daeb5aa5c7818852a93f6ba5705dc16b9",
+  "src\\ContactProbe.cs": "2337ca4ba8cd8895045b04280661570cf70f93a8f6bff0bb81418d14f6c7b49d",
+  "src\\Destination.cs": "2de66bc5c72d139693ff0897cb169d7f9e36b3812c301eb1e41f458e0181d713",
+  "src\\Economy.cs": "478add8b10d6cc9875df60ab5e8f5e3faea2c89fc22879fa9c57b7a12efa1885",
+  "src\\EffectMath.cs": "4a95c518d0c560f17ddb5602c7263104972d2fd46133a6767f8785a699e79c15",
+  "src\\Effort.cs": "b2827d7eb86a125459783e4cbf5a6b8aad452e45dd775756b24644c3d64c546b",
+  "src\\Evasion.cs": "5df92181547a8d22b2c02d5694f8347ab0ac4a2667ecf03ad63b92188dfd6566",
+  "src\\EvidenceFrame.cs": "f408e17e410387204e43a44ccc54809127843a88b8dd3ffb0a510a1681741544",
+  "src\\Evolution.cs": "0ae040197f051c111d15993ee138a94f6013c56f9670c63901dcf30b61886c30",
+  "src\\Exchange.cs": "050bbac461f3c15e9e0675b3a331807158dd26e29cfcd7492bd1630abcd64b74",
+  "src\\Experience.cs": "1c2918fdbd80522db6458b595771da66107efb23f599438999e830242d3b285a",
+  "src\\Explore.cs": "d71fd0902057116e3b1cfe89c12318b8274c20d7ab6e12b773cb0bd83f8564c3",
+  "src\\Field.cs": "a228e99646b8b19a47da94256fafb7620f9294a72f2f6acfecef2a6c56c40466",
+  "src\\Focus.cs": "3ca51ff1d983a5f60acac169f90a0df67f9ab55b17701a2698e1e49934c3b867",
+  "src\\ForecastNet.cs": "bd5bf172920a52dad7ec7aae65e22ace411f99832cc6e50f15f4bcba7e24fabe",
+  "src\\FutureRanks.cs": "c13cc0e3ab54087ab8c05d38b504c5fdf7a71fa91a62bf841b995a4c80da62dd",
+  "src\\ImpactForecast.cs": "73f17c090a7694d1433a384079733fd93f741a90edace7aff21faa4181905c51",
+  "src\\ItemStats.cs": "83941c668f777dfc4680967aad9694a53096a161b1ae996b5a50a79e90582bd6",
+  "src\\LiveObjects.cs": "d6f58410300b02e87d1cb3b469101e465afcd4e755085abfe5ce0ee2daeb0718",
+  "src\\Loadout.cs": "fe1f925492449cbffcfa2d2ce4602eb643518957c125a2df43a40d6e8085e7e0",
+  "src\\Market.cs": "858bb4b5a630386e0e4520d1a9c631856364212cac4684518aa0fe1f2e5a5061",
+  "src\\Menus.cs": "4bf5480df00d80ccf25897bbc3358c4fb12a37e49f13d921bee32e0dcee30183",
+  "src\\MotionTrace.cs": "ce6dea66231e5b9eed136b8390e38581190c3a2e2409dd42e9ef507f0ecaa395",
+  "src\\MythPlanner.cs": "83cdbb187480d9b987b4b83bf7b2fd3d1d925359ebafc0fa9f5254f656d481ab",
+  "src\\NativeSlot.cs": "bb5500f071d5af46f8c2d36784dd3dc4a6e1ecbda0942ff3f7bc7b18ea1c7d68",
+  "src\\Navigation.cs": "8cea02f20264a6b1d5b33a81bb092b035d49201cf457bc7a7760e3b7798c854e",
+  "src\\Occupancy.cs": "de9bd3356a6f0154b94dbb4b03a1bb6a03b4d7fd7433f24d002a1a4ffc5688e5",
+  "src\\Opening.cs": "878971016b406aa8a0d054ab52ba90b8c2da7030f4d7e13ec0a789ae767189a6",
+  "src\\Performance.cs": "bec675dfe3255567b5558d03be94b7a297fa8ed388cc609d6e5f85e800e6d6e8",
+  "src\\Persistence.cs": "d47546440b53261016e9e13a3399c8a55ef2f859946ef84799d7beececbcdeac",
+  "src\\Pilot.cs": "e2a945fcededc52316a17f3944c652eefa1e51f2ddc66626fc920b71bad23ab2",
+  "src\\Pool.cs": "4ec6485714d017ed807f7b61b8f3fca8c093de6470afc7e9333e7846c3fdae7a",
+  "src\\PressureBudget.cs": "4fd9f86a598287bf094821c485d81fc469068bb12cf915cd70ec30fea5f82fe1",
+  "src\\Profile.cs": "527ff44e778cea7f76c6db9ecea709dbd46818d64f7b7238e6fdeae336cb7bc8",
+  "src\\Protection.cs": "87219f390340b31b36d8f9c0a90abcd3fe7d4f9ccb81d50bfe666ab4c73cb02d",
+  "src\\Protocol.cs": "5319c72c16d9c2534074625aed06900898b1ba55e3b6619bcfd4f7654d7359b6",
+  "src\\QuestWalk.cs": "26ae9153da06913681f82623e32489883c4a958542403a9ff96f2a598445459f",
+  "src\\Readout.cs": "2c5a0927f9e076dd62a64157f65df265ce7731304a6e190c723ebe98ea2beeac",
+  "src\\RepeatExposure.cs": "566d686201e79202011c3958880b81a11ef7e58800be75ca5875e1c410a1b812",
+  "src\\Rescues.cs": "62977767b5138632ffeb8f0e85b2befd70289069c5a4064787811d42ef3f283c",
+  "src\\Resources.cs": "4b73354a3a24078998585d92588e9993151b358602772d586da185280a3088c5",
+  "src\\Retaliation.cs": "0d82e2af45e602126252bf7511354fcddd47410d3537fc9bb4d9fe58649e0a87",
+  "src\\Return.cs": "57d34b3c5712de9c5d9b0f89f0914aec2b6ba18ddcbf43dc8eb4e5836cb5da1b",
+  "src\\Rhythm.cs": "ef3d24fb63fcfb97ae047fa70fda1d4b3274e2371a244252f8bc5c743f4488a7",
+  "src\\Risk.cs": "d38057e7921ce878221d3dde7c432dc4a77229d09d1bc4169dd8d9baf139ac86",
+  "src\\RoomOptions.cs": "8ea11bbd17da509c37b4878576650ebf558a4c867102651b2b97ea53f1f772e5",
+  "src\\SceneGoals.cs": "69ba4c86cf49bda747b36bdb72a04b51203882bf8753fab5d6582b511b3aadf0",
+  "src\\SceneSurvey.cs": "011cdb6ca948642734172c94d4cbf8582a2d325f38fe74707103dd878ace21f1",
+  "src\\Services.cs": "166cc93aae8e5cdb3735cc240ebec2a9b2278a70ea5d527988527599c100f0ff",
+  "src\\SettleDrop.cs": "c04abada3623eb21e384de466715d7cff8ba751e21d5111e4127e1b19407f8d2",
+  "src\\Setup.cs": "b3a6ad4a38bb70ff25441e4585c0d4fb96ba867c65b86ef45c1d022960ff2521",
+  "src\\Shelf.cs": "b586bccaeb56182a7927094412a8ccebe7b4e2375c5444767b2902756248ce0f",
+  "src\\SkillChoice.cs": "718eb76007852bc214ad11431e54f22c09feb806fdd00f6ee747a2d86c78e0be",
+  "src\\Spending.cs": "0437efff16fef1ee1a94f1270d3b54f2cca786939882edcf0e731d67b2176b41",
+  "src\\Steering.cs": "43c889cc3096063b80ceb94780be02e7e0f761153d061cae71ab226ab179afb4",
+  "src\\Strategy.cs": "92a2addb654aeb955b67623a076dd370225340d704447a71fcba67a4c32fafe9",
+  "src\\Sustain.cs": "e1250c318bc5f6966166ea005e90f7b100c9db3c0a37be33d7d6256400c8ace8",
+  "src\\Tactical.cs": "d2d9194bf6aec927bb3f779db9c9d1738cd06c907490250dd7b1121f378d1bd7",
+  "src\\Targets.cs": "850e2e56e94724b5cd1c6508eeb072db3bc87758b3f6e613f88489447972ad21",
+  "src\\TelegraphLog.cs": "20f4bacdddcd21a024ebda39bc90b7978e7a40d7d2f491c21deb1bfce3e9a097",
+  "src\\Timeline.cs": "db485e6a58b759d173873b25fb07d88324ac6d1331056a733a7dc8552598c7ae",
+  "src\\TimingChoice.cs": "658a99c8cca9f3f5720b3cba4f23c158054f7d494cea6f2f64a902efb25604ab",
+  "src\\Trajectory.cs": "5dddd3e0fab857f0f78cd2b1433aa1f97185c9b67f9d01c0f07cf1cac01c192e",
+  "src\\TransitModel.cs": "f6a9726e35ef52ff3a527705b8a6fa145f51b47ce25aed72d259565f165fe282",
+  "src\\Travel.cs": "9885cf9abb2f8b84494ab873c3233617f6dd7ac6edb6bee94abadad96209ad29",
+  "src\\Valuation.cs": "e7de6110ec6e863bafba996f41066e9b12d53d1e1f85226ef031be7c2ab6f231",
+  "src\\WitchStudy.cs": "50b2cbbec7e0c25b7905ad8c67c6ad7f6f20ee26a75208535ffe66d9e21dadf9"
+ },
+ "started": "2026-12-20T12:20:39.205085+00:00",
+ "kind": "evaluation",
+ "purpose": "main",
+ "cases": [
+  {
+   "case": "s001",
+   "seed": 2043822030,
+   "difficulty": 8,
+   "trait_group": "zero",
+   "traits": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "tech": 511,
+   "wallet_label": "selected",
+   "wallet": {
+    "darkQuartz": 17942,
+    "unlocked": [
+     "Item|RecoveryRoot"
+    ],
+    "previous": null
+   }
+  },
+  {
+   "case": "s002",
+   "seed": 1681911520,
+   "difficulty": 3,
+   "trait_group": "zero",
+   "traits": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "tech": 15,
+   "wallet_label": "fresh",
+   "wallet": {
+    "darkQuartz": 0,
+    "unlocked": [],
+    "previous": null
+   }
+  },
+  {
+   "case": "s003",
+   "seed": 1134903177,
+   "difficulty": 1,
+   "trait_group": "partial",
+   "traits": [
+    6,
+    6,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    7,
+    4,
+    2,
+    1
+   ],
+   "tech": 3,
+   "wallet_label": "fresh",
+   "wallet": {
+    "darkQuartz": 0,
+    "unlocked": [],
+    "previous": null
+   }
+  },
+  {
+   "case": "s004",
+   "seed": 70328413,
+   "difficulty": 5,
+   "trait_group": "partial",
+   "traits": [
+    3,
+    8,
+    1,
+    0,
+    4,
+    0,
+    0,
+    0,
+    5,
+    10,
+    1,
+    0
+   ],
+   "tech": 63,
+   "wallet_label": "fresh",
+   "wallet": {
+    "darkQuartz": 0,
+    "unlocked": [],
+    "previous": null
+   }
+  },
+  {
+   "case": "s005",
+   "seed": 13848725,
+   "difficulty": 1,
+   "trait_group": "zero",
+   "traits": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "tech": 3,
+   "wallet_label": "selected",
+   "wallet": {
+    "darkQuartz": 17942,
+    "unlocked": [
+     "Item|RecoveryRoot"
+    ],
+    "previous": null
+   }
+  },
+  {
+   "case": "s006",
+   "seed": 1643804674,
+   "difficulty": 10,
+   "trait_group": "full",
+   "traits": [
+    10,
+    10,
+    2,
+    2,
+    10,
+    10,
+    2,
+    2,
+    10,
+    10,
+    2,
+    2
+   ],
+   "tech": 4095,
+   "wallet_label": "selected",
+   "wallet": {
+    "darkQuartz": 17942,
+    "unlocked": [
+     "Item|RecoveryRoot"
+    ],
+    "previous": null
+   }
+  },
+  {
+   "case": "s007",
+   "seed": 296821566,
+   "difficulty": 1,
+   "trait_group": "full",
+   "traits": [
+    10,
+    10,
+    2,
+    2,
+    10,
+    10,
+    2,
+    2,
+    10,
+    10,
+    2,
+    2
+   ],
+   "tech": 3,
+   "wallet_label": "fresh",
+   "wallet": {
+    "darkQuartz": 0,
+    "unlocked": [],
+    "previous": null
+   }
+  },
+  {
+   "case": "s008",
+   "seed": 769817675,
+   "difficulty": 10,
+   "trait_group": "partial",
+   "traits": [
+    8,
+    10,
+    1,
+    0,
+    3,
+    0,
+    0,
+    0,
+    4,
+    0,
+    0,
+    0
+   ],
+   "tech": 4095,
+   "wallet_label": "fresh",
+   "wallet": {
+    "darkQuartz": 0,
+    "unlocked": [],
+    "previous": null
+   }
+  },
+  {
+   "case": "s009",
+   "seed": 1256300010,
+   "difficulty": -1,
+   "trait_group": "zero",
+   "traits": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "tech": 0,
+   "wallet_label": "fresh",
+   "wallet": {
+    "darkQuartz": 0,
+    "unlocked": [],
+    "previous": null
+   }
+  },
+  {
+   "case": "s010",
+   "seed": 212239620,
+   "difficulty": 0,
+   "trait_group": "full",
+   "traits": [
+    10,
+    10,
+    2,
+    2,
+    10,
+    10,
+    2,
+    2,
+    10,
+    10,
+    2,
+    2
+   ],
+   "tech": 0,
+   "wallet_label": "selected",
+   "wallet": {
+    "darkQuartz": 17942,
+    "unlocked": [
+     "Item|RecoveryRoot"
+    ],
+    "previous": null
+   }
+  },
+  {
+   "case": "s011",
+   "seed": 1571650301,
+   "difficulty": 0,
+   "trait_group": "partial",
+   "traits": [
+    10,
+    5,
+    1,
+    2,
+    5,
+    3,
+    2,
+    0,
+    6,
+    10,
+    0,
+    0
+   ],
+   "tech": 0,
+   "wallet_label": "selected",
+   "wallet": {
+    "darkQuartz": 17942,
+    "unlocked": [
+     "Item|RecoveryRoot"
+    ],
+    "previous": null
+   }
+  },
+  {
+   "case": "s012",
+   "seed": 1572636825,
+   "difficulty": 2,
+   "trait_group": "zero",
+   "traits": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "tech": 7,
+   "wallet_label": "selected",
+   "wallet": {
+    "darkQuartz": 17942,
+    "unlocked": [
+     "Item|RecoveryRoot"
+    ],
+    "previous": null
+   }
+  },
+  {
+   "case": "s013",
+   "seed": 980233199,
+   "difficulty": -1,
+   "trait_group": "full",
+   "traits": [
+    10,
+    10,
+    2,
+    2,
+    10,
+    10,
+    2,
+    2,
+    10,
+    10,
+    2,
+    2
+   ],
+   "tech": 0,
+   "wallet_label": "selected",
+   "wallet": {
+    "darkQuartz": 17942,
+    "unlocked": [
+     "Item|RecoveryRoot"
+    ],
+    "previous": null
+   }
+  },
+  {
+   "case": "s014",
+   "seed": 21760935,
+   "difficulty": 10,
+   "trait_group": "partial",
+   "traits": [
+    8,
+    0,
+    0,
+    0,
+    8,
+    9,
+    0,
+    0,
+    10,
+    1,
+    1,
+    0
+   ],
+   "tech": 4095,
+   "wallet_label": "selected",
+   "wallet": {
+    "darkQuartz": 17942,
+    "unlocked": [
+     "Item|RecoveryRoot"
+    ],
+    "previous": null
+   }
+  },
+  {
+   "case": "s015",
+   "seed": 1791099510,
+   "difficulty": 2,
+   "trait_group": "full",
+   "traits": [
+    10,
+    10,
+    2,
+    2,
+    10,
+    10,
+    2,
+    2,
+    10,
+    10,
+    2,
+    2
+   ],
+   "tech": 7,
+   "wallet_label": "fresh",
+   "wallet": {
+    "darkQuartz": 0,
+    "unlocked": [],
+    "previous": null
+   }
+  },
+  {
+   "case": "s016",
+   "seed": 1403488295,
+   "difficulty": 9,
+   "trait_group": "zero",
+   "traits": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "tech": 2047,
+   "wallet_label": "selected",
+   "wallet": {
+    "darkQuartz": 17942,
+    "unlocked": [
+     "Item|RecoveryRoot"
+    ],
+    "previous": null
+   }
+  },
+  {
+   "case": "s017",
+   "seed": 458933502,
+   "difficulty": 1,
+   "trait_group": "zero",
+   "traits": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "tech": 3,
+   "wallet_label": "selected",
+   "wallet": {
+    "darkQuartz": 17942,
+    "unlocked": [
+     "Item|RecoveryRoot"
+    ],
+    "previous": null
+   }
+  },
+  {
+   "case": "s018",
+   "seed": 1242893645,
+   "difficulty": 9,
+   "trait_group": "full",
+   "traits": [
+    10,
+    10,
+    2,
+    2,
+    10,
+    10,
+    2,
+    2,
+    10,
+    10,
+    2,
+    2
+   ],
+   "tech": 2047,
+   "wallet_label": "selected",
+   "wallet": {
+    "darkQuartz": 17942,
+    "unlocked": [
+     "Item|RecoveryRoot"
+    ],
+    "previous": null
+   }
+  },
+  {
+   "case": "s019",
+   "seed": 1850395145,
+   "difficulty": 9,
+   "trait_group": "full",
+   "traits": [
+    10,
+    10,
+    2,
+    2,
+    10,
+    10,
+    2,
+    2,
+    10,
+    10,
+    2,
+    2
+   ],
+   "tech": 2047,
+   "wallet_label": "selected",
+   "wallet": {
+    "darkQuartz": 17942,
+    "unlocked": [
+     "Item|RecoveryRoot"
+    ],
+    "previous": null
+   }
+  },
+  {
+   "case": "s020",
+   "seed": 1026397723,
+   "difficulty": 4,
+   "trait_group": "zero",
+   "traits": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "tech": 31,
+   "wallet_label": "fresh",
+   "wallet": {
+    "darkQuartz": 0,
+    "unlocked": [],
+    "previous": null
+   }
+  },
+  {
+   "case": "s021",
+   "seed": 1223350390,
+   "difficulty": 7,
+   "trait_group": "full",
+   "traits": [
+    10,
+    10,
+    2,
+    2,
+    10,
+    10,
+    2,
+    2,
+    10,
+    10,
+    2,
+    2
+   ],
+   "tech": 255,
+   "wallet_label": "selected",
+   "wallet": {
+    "darkQuartz": 17942,
+    "unlocked": [
+     "Item|RecoveryRoot"
+    ],
+    "previous": null
+   }
+  },
+  {
+   "case": "s022",
+   "seed": 1891599064,
+   "difficulty": 10,
+   "trait_group": "full",
+   "traits": [
+    10,
+    10,
+    2,
+    2,
+    10,
+    10,
+    2,
+    2,
+    10,
+    10,
+    2,
+    2
+   ],
+   "tech": 4095,
+   "wallet_label": "fresh",
+   "wallet": {
+    "darkQuartz": 0,
+    "unlocked": [],
+    "previous": null
+   }
+  },
+  {
+   "case": "s023",
+   "seed": 2126256544,
+   "difficulty": 1,
+   "trait_group": "partial",
+   "traits": [
+    6,
+    1,
+    0,
+    0,
+    2,
+    6,
+    2,
+    1,
+    1,
+    0,
+    0,
+    0
+   ],
+   "tech": 3,
+   "wallet_label": "selected",
+   "wallet": {
+    "darkQuartz": 17942,
+    "unlocked": [
+     "Item|RecoveryRoot"
+    ],
+    "previous": null
+   }
+  },
+  {
+   "case": "s024",
+   "seed": 613301166,
+   "difficulty": 10,
+   "trait_group": "zero",
+   "traits": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "tech": 4095,
+   "wallet_label": "fresh",
+   "wallet": {
+    "darkQuartz": 0,
+    "unlocked": [],
+    "previous": null
+   }
+  },
+  {
+   "case": "s025",
+   "seed": 489637042,
+   "difficulty": 10,
+   "trait_group": "zero",
+   "traits": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "tech": 4095,
+   "wallet_label": "selected",
+   "wallet": {
+    "darkQuartz": 17942,
+    "unlocked": [
+     "Item|RecoveryRoot"
+    ],
+    "previous": null
+   }
+  },
+  {
+   "case": "s026",
+   "seed": 423143215,
+   "difficulty": 4,
+   "trait_group": "full",
+   "traits": [
+    10,
+    10,
+    2,
+    2,
+    10,
+    10,
+    2,
+    2,
+    10,
+    10,
+    2,
+    2
+   ],
+   "tech": 31,
+   "wallet_label": "selected",
+   "wallet": {
+    "darkQuartz": 17942,
+    "unlocked": [
+     "Item|RecoveryRoot"
+    ],
+    "previous": null
+   }
+  },
+  {
+   "case": "s027",
+   "seed": 1088718315,
+   "difficulty": 8,
+   "trait_group": "partial",
+   "traits": [
+    6,
+    1,
+    1,
+    0,
+    4,
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0
+   ],
+   "tech": 511,
+   "wallet_label": "fresh",
+   "wallet": {
+    "darkQuartz": 0,
+    "unlocked": [],
+    "previous": null
+   }
+  },
+  {
+   "case": "s028",
+   "seed": 533019884,
+   "difficulty": -1,
+   "trait_group": "partial",
+   "traits": [
+    10,
+    10,
+    0,
+    0,
+    5,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0
+   ],
+   "tech": 0,
+   "wallet_label": "selected",
+   "wallet": {
+    "darkQuartz": 17942,
+    "unlocked": [
+     "Item|RecoveryRoot"
+    ],
+    "previous": null
+   }
+  },
+  {
+   "case": "s029",
+   "seed": 1839604085,
+   "difficulty": 6,
+   "trait_group": "full",
+   "traits": [
+    10,
+    10,
+    2,
+    2,
+    10,
+    10,
+    2,
+    2,
+    10,
+    10,
+    2,
+    2
+   ],
+   "tech": 127,
+   "wallet_label": "selected",
+   "wallet": {
+    "darkQuartz": 17942,
+    "unlocked": [
+     "Item|RecoveryRoot"
+    ],
+    "previous": null
+   }
+  },
+  {
+   "case": "s030",
+   "seed": 1285355488,
+   "difficulty": 1,
+   "trait_group": "full",
+   "traits": [
+    10,
+    10,
+    2,
+    2,
+    10,
+    10,
+    2,
+    2,
+    10,
+    10,
+    2,
+    2
+   ],
+   "tech": 3,
+   "wallet_label": "fresh",
+   "wallet": {
+    "darkQuartz": 0,
+    "unlocked": [],
+    "previous": null
+   }
+  },
+  {
+   "case": "s031",
+   "seed": 548836221,
+   "difficulty": 7,
+   "trait_group": "full",
+   "traits": [
+    10,
+    10,
+    2,
+    2,
+    10,
+    10,
+    2,
+    2,
+    10,
+    10,
+    2,
+    2
+   ],
+   "tech": 255,
+   "wallet_label": "fresh",
+   "wallet": {
+    "darkQuartz": 0,
+    "unlocked": [],
+    "previous": null
+   }
+  },
+  {
+   "case": "s032",
+   "seed": 530898879,
+   "difficulty": 3,
+   "trait_group": "zero",
+   "traits": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "tech": 15,
+   "wallet_label": "selected",
+   "wallet": {
+    "darkQuartz": 17942,
+    "unlocked": [
+     "Item|RecoveryRoot"
+    ],
+    "previous": null
+   }
+  },
+  {
+   "case": "s033",
+   "seed": 21698116,
+   "difficulty": 3,
+   "trait_group": "partial",
+   "traits": [
+    6,
+    9,
+    0,
+    0,
+    8,
+    0,
+    0,
+    0,
+    7,
+    4,
+    1,
+    0
+   ],
+   "tech": 15,
+   "wallet_label": "selected",
+   "wallet": {
+    "darkQuartz": 17942,
+    "unlocked": [
+     "Item|RecoveryRoot"
+    ],
+    "previous": null
+   }
+  },
+  {
+   "case": "s034",
+   "seed": 1925704040,
+   "difficulty": 4,
+   "trait_group": "zero",
+   "traits": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "tech": 31,
+   "wallet_label": "selected",
+   "wallet": {
+    "darkQuartz": 17942,
+    "unlocked": [
+     "Item|RecoveryRoot"
+    ],
+    "previous": null
+   }
+  },
+  {
+   "case": "s035",
+   "seed": 1006876424,
+   "difficulty": 6,
+   "trait_group": "zero",
+   "traits": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "tech": 127,
+   "wallet_label": "fresh",
+   "wallet": {
+    "darkQuartz": 0,
+    "unlocked": [],
+    "previous": null
+   }
+  },
+  {
+   "case": "s036",
+   "seed": 293726460,
+   "difficulty": 7,
+   "trait_group": "full",
+   "traits": [
+    10,
+    10,
+    2,
+    2,
+    10,
+    10,
+    2,
+    2,
+    10,
+    10,
+    2,
+    2
+   ],
+   "tech": 255,
+   "wallet_label": "fresh",
+   "wallet": {
+    "darkQuartz": 0,
+    "unlocked": [],
+    "previous": null
+   }
+  },
+  {
+   "case": "s037",
+   "seed": 1672224595,
+   "difficulty": 2,
+   "trait_group": "partial",
+   "traits": [
+    8,
+    4,
+    2,
+    2,
+    2,
+    4,
+    2,
+    0,
+    2,
+    8,
+    2,
+    0
+   ],
+   "tech": 7,
+   "wallet_label": "fresh",
+   "wallet": {
+    "darkQuartz": 0,
+    "unlocked": [],
+    "previous": null
+   }
+  },
+  {
+   "case": "s038",
+   "seed": 1236080761,
+   "difficulty": 1,
+   "trait_group": "full",
+   "traits": [
+    10,
+    10,
+    2,
+    2,
+    10,
+    10,
+    2,
+    2,
+    10,
+    10,
+    2,
+    2
+   ],
+   "tech": 3,
+   "wallet_label": "selected",
+   "wallet": {
+    "darkQuartz": 17942,
+    "unlocked": [
+     "Item|RecoveryRoot"
+    ],
+    "previous": null
+   }
+  },
+  {
+   "case": "s039",
+   "seed": 272112651,
+   "difficulty": 1,
+   "trait_group": "zero",
+   "traits": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "tech": 3,
+   "wallet_label": "fresh",
+   "wallet": {
+    "darkQuartz": 0,
+    "unlocked": [],
+    "previous": null
+   }
+  },
+  {
+   "case": "s040",
+   "seed": 80995251,
+   "difficulty": 2,
+   "trait_group": "partial",
+   "traits": [
+    10,
+    0,
+    0,
+    0,
+    1,
+    2,
+    0,
+    0,
+    4,
+    5,
+    2,
+    0
+   ],
+   "tech": 7,
+   "wallet_label": "fresh",
+   "wallet": {
+    "darkQuartz": 0,
+    "unlocked": [],
+    "previous": null
+   }
+  },
+  {
+   "case": "s041",
+   "seed": 2043787997,
+   "difficulty": 10,
+   "trait_group": "zero",
+   "traits": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "tech": 4095,
+   "wallet_label": "fresh",
+   "wallet": {
+    "darkQuartz": 0,
+    "unlocked": [],
+    "previous": null
+   }
+  },
+  {
+   "case": "s042",
+   "seed": 943143346,
+   "difficulty": 5,
+   "trait_group": "zero",
+   "traits": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "tech": 63,
+   "wallet_label": "fresh",
+   "wallet": {
+    "darkQuartz": 0,
+    "unlocked": [],
+    "previous": null
+   }
+  },
+  {
+   "case": "s043",
+   "seed": 239793629,
+   "difficulty": -1,
+   "trait_group": "full",
+   "traits": [
+    10,
+    10,
+    2,
+    2,
+    10,
+    10,
+    2,
+    2,
+    10,
+    10,
+    2,
+    2
+   ],
+   "tech": 0,
+   "wallet_label": "fresh",
+   "wallet": {
+    "darkQuartz": 0,
+    "unlocked": [],
+    "previous": null
+   }
+  },
+  {
+   "case": "s044",
+   "seed": 692898239,
+   "difficulty": 7,
+   "trait_group": "partial",
+   "traits": [
+    2,
+    7,
+    1,
+    0,
+    6,
+    0,
+    0,
+    0,
+    4,
+    6,
+    0,
+    0
+   ],
+   "tech": 255,
+   "wallet_label": "fresh",
+   "wallet": {
+    "darkQuartz": 0,
+    "unlocked": [],
+    "previous": null
+   }
+  },
+  {
+   "case": "s045",
+   "seed": 1379601548,
+   "difficulty": 9,
+   "trait_group": "partial",
+   "traits": [
+    10,
+    1,
+    0,
+    0,
+    1,
+    2,
+    2,
+    1,
+    5,
+    0,
+    0,
+    0
+   ],
+   "tech": 2047,
+   "wallet_label": "fresh",
+   "wallet": {
+    "darkQuartz": 0,
+    "unlocked": [],
+    "previous": null
+   }
+  },
+  {
+   "case": "s046",
+   "seed": 437150819,
+   "difficulty": 7,
+   "trait_group": "partial",
+   "traits": [
+    6,
+    8,
+    1,
+    0,
+    4,
+    10,
+    0,
+    0,
+    7,
+    8,
+    1,
+    0
+   ],
+   "tech": 255,
+   "wallet_label": "selected",
+   "wallet": {
+    "darkQuartz": 17942,
+    "unlocked": [
+     "Item|RecoveryRoot"
+    ],
+    "previous": null
+   }
+  },
+  {
+   "case": "s047",
+   "seed": 1295693592,
+   "difficulty": 6,
+   "trait_group": "full",
+   "traits": [
+    10,
+    10,
+    2,
+    2,
+    10,
+    10,
+    2,
+    2,
+    10,
+    10,
+    2,
+    2
+   ],
+   "tech": 127,
+   "wallet_label": "fresh",
+   "wallet": {
+    "darkQuartz": 0,
+    "unlocked": [],
+    "previous": null
+   }
+  },
+  {
+   "case": "s048",
+   "seed": 891676627,
+   "difficulty": 6,
+   "trait_group": "partial",
+   "traits": [
+    8,
+    3,
+    0,
+    0,
+    6,
+    4,
+    0,
+    0,
+    5,
+    0,
+    0,
+    0
+   ],
+   "tech": 127,
+   "wallet_label": "fresh",
+   "wallet": {
+    "darkQuartz": 0,
+    "unlocked": [],
+    "previous": null
+   }
+  },
+  {
+   "case": "s049",
+   "seed": 369367178,
+   "difficulty": 0,
+   "trait_group": "partial",
+   "traits": [
+    8,
+    3,
+    2,
+    0,
+    9,
+    0,
+    0,
+    0,
+    3,
+    3,
+    1,
+    2
+   ],
+   "tech": 0,
+   "wallet_label": "fresh",
+   "wallet": {
+    "darkQuartz": 0,
+    "unlocked": [],
+    "previous": null
+   }
+  },
+  {
+   "case": "s050",
+   "seed": 923219358,
+   "difficulty": 4,
+   "trait_group": "full",
+   "traits": [
+    10,
+    10,
+    2,
+    2,
+    10,
+    10,
+    2,
+    2,
+    10,
+    10,
+    2,
+    2
+   ],
+   "tech": 31,
+   "wallet_label": "selected",
+   "wallet": {
+    "darkQuartz": 17942,
+    "unlocked": [
+     "Item|RecoveryRoot"
+    ],
+    "previous": null
+   }
+  },
+  {
+   "case": "s051",
+   "seed": 2044872538,
+   "difficulty": -1,
+   "trait_group": "zero",
+   "traits": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "tech": 0,
+   "wallet_label": "fresh",
+   "wallet": {
+    "darkQuartz": 0,
+    "unlocked": [],
+    "previous": null
+   }
+  },
+  {
+   "case": "s052",
+   "seed": 2040936550,
+   "difficulty": 0,
+   "trait_group": "zero",
+   "traits": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "tech": 0,
+   "wallet_label": "selected",
+   "wallet": {
+    "darkQuartz": 17942,
+    "unlocked": [
+     "Item|RecoveryRoot"
+    ],
+    "previous": null
+   }
+  },
+  {
+   "case": "s053",
+   "seed": 1527189098,
+   "difficulty": 3,
+   "trait_group": "partial",
+   "traits": [
+    1,
+    6,
+    1,
+    2,
+    10,
+    6,
+    2,
+    1,
+    10,
+    4,
+    0,
+    0
+   ],
+   "tech": 15,
+   "wallet_label": "fresh",
+   "wallet": {
+    "darkQuartz": 0,
+    "unlocked": [],
+    "previous": null
+   }
+  },
+  {
+   "case": "s054",
+   "seed": 1914312648,
+   "difficulty": -1,
+   "trait_group": "zero",
+   "traits": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "tech": 0,
+   "wallet_label": "selected",
+   "wallet": {
+    "darkQuartz": 17942,
+    "unlocked": [
+     "Item|RecoveryRoot"
+    ],
+    "previous": null
+   }
+  },
+  {
+   "case": "s055",
+   "seed": 1433511162,
+   "difficulty": 2,
+   "trait_group": "zero",
+   "traits": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "tech": 7,
+   "wallet_label": "fresh",
+   "wallet": {
+    "darkQuartz": 0,
+    "unlocked": [],
+    "previous": null
+   }
+  },
+  {
+   "case": "s056",
+   "seed": 1654492692,
+   "difficulty": 0,
+   "trait_group": "partial",
+   "traits": [
+    7,
+    0,
+    0,
+    0,
+    6,
+    1,
+    1,
+    1,
+    9,
+    9,
+    0,
+    0
+   ],
+   "tech": 0,
+   "wallet_label": "selected",
+   "wallet": {
+    "darkQuartz": 17942,
+    "unlocked": [
+     "Item|RecoveryRoot"
+    ],
+    "previous": null
+   }
+  },
+  {
+   "case": "s057",
+   "seed": 907277206,
+   "difficulty": 5,
+   "trait_group": "partial",
+   "traits": [
+    3,
+    8,
+    2,
+    1,
+    7,
+    9,
+    2,
+    1,
+    5,
+    3,
+    2,
+    2
+   ],
+   "tech": 63,
+   "wallet_label": "selected",
+   "wallet": {
+    "darkQuartz": 17942,
+    "unlocked": [
+     "Item|RecoveryRoot"
+    ],
+    "previous": null
+   }
+  },
+  {
+   "case": "s058",
+   "seed": 327201004,
+   "difficulty": 9,
+   "trait_group": "partial",
+   "traits": [
+    2,
+    9,
+    0,
+    0,
+    1,
+    4,
+    2,
+    0,
+    3,
+    0,
+    0,
+    0
+   ],
+   "tech": 2047,
+   "wallet_label": "selected",
+   "wallet": {
+    "darkQuartz": 17942,
+    "unlocked": [
+     "Item|RecoveryRoot"
+    ],
+    "previous": null
+   }
+  },
+  {
+   "case": "s059",
+   "seed": 1970880832,
+   "difficulty": 10,
+   "trait_group": "full",
+   "traits": [
+    10,
+    10,
+    2,
+    2,
+    10,
+    10,
+    2,
+    2,
+    10,
+    10,
+    2,
+    2
+   ],
+   "tech": 4095,
+   "wallet_label": "selected",
+   "wallet": {
+    "darkQuartz": 17942,
+    "unlocked": [
+     "Item|RecoveryRoot"
+    ],
+    "previous": null
+   }
+  },
+  {
+   "case": "s060",
+   "seed": 941923606,
+   "difficulty": 4,
+   "trait_group": "full",
+   "traits": [
+    10,
+    10,
+    2,
+    2,
+    10,
+    10,
+    2,
+    2,
+    10,
+    10,
+    2,
+    2
+   ],
+   "tech": 31,
+   "wallet_label": "fresh",
+   "wallet": {
+    "darkQuartz": 0,
+    "unlocked": [],
+    "previous": null
+   }
+  },
+  {
+   "case": "s061",
+   "seed": 244390120,
+   "difficulty": 3,
+   "trait_group": "full",
+   "traits": [
+    10,
+    10,
+    2,
+    2,
+    10,
+    10,
+    2,
+    2,
+    10,
+    10,
+    2,
+    2
+   ],
+   "tech": 15,
+   "wallet_label": "selected",
+   "wallet": {
+    "darkQuartz": 17942,
+    "unlocked": [
+     "Item|RecoveryRoot"
+    ],
+    "previous": null
+   }
+  },
+  {
+   "case": "s062",
+   "seed": 1170146159,
+   "difficulty": 3,
+   "trait_group": "full",
+   "traits": [
+    10,
+    10,
+    2,
+    2,
+    10,
+    10,
+    2,
+    2,
+    10,
+    10,
+    2,
+    2
+   ],
+   "tech": 15,
+   "wallet_label": "selected",
+   "wallet": {
+    "darkQuartz": 17942,
+    "unlocked": [
+     "Item|RecoveryRoot"
+    ],
+    "previous": null
+   }
+  },
+  {
+   "case": "s063",
+   "seed": 284649593,
+   "difficulty": 0,
+   "trait_group": "partial",
+   "traits": [
+    7,
+    1,
+    2,
+    0,
+    7,
+    10,
+    1,
+    0,
+    9,
+    7,
+    2,
+    0
+   ],
+   "tech": 0,
+   "wallet_label": "selected",
+   "wallet": {
+    "darkQuartz": 17942,
+    "unlocked": [
+     "Item|RecoveryRoot"
+    ],
+    "previous": null
+   }
+  },
+  {
+   "case": "s064",
+   "seed": 189580957,
+   "difficulty": 5,
+   "trait_group": "zero",
+   "traits": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "tech": 63,
+   "wallet_label": "selected",
+   "wallet": {
+    "darkQuartz": 17942,
+    "unlocked": [
+     "Item|RecoveryRoot"
+    ],
+    "previous": null
+   }
+  },
+  {
+   "case": "s065",
+   "seed": 754454402,
+   "difficulty": 7,
+   "trait_group": "zero",
+   "traits": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "tech": 255,
+   "wallet_label": "fresh",
+   "wallet": {
+    "darkQuartz": 0,
+    "unlocked": [],
+    "previous": null
+   }
+  },
+  {
+   "case": "s066",
+   "seed": 2090088253,
+   "difficulty": 6,
+   "trait_group": "partial",
+   "traits": [
+    4,
+    5,
+    2,
+    0,
+    6,
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0
+   ],
+   "tech": 127,
+   "wallet_label": "selected",
+   "wallet": {
+    "darkQuartz": 17942,
+    "unlocked": [
+     "Item|RecoveryRoot"
+    ],
+    "previous": null
+   }
+  },
+  {
+   "case": "s067",
+   "seed": 782537321,
+   "difficulty": 2,
+   "trait_group": "partial",
+   "traits": [
+    8,
+    8,
+    1,
+    1,
+    6,
+    0,
+    0,
+    0,
+    9,
+    3,
+    2,
+    2
+   ],
+   "tech": 7,
+   "wallet_label": "selected",
+   "wallet": {
+    "darkQuartz": 17942,
+    "unlocked": [
+     "Item|RecoveryRoot"
+    ],
+    "previous": null
+   }
+  },
+  {
+   "case": "s068",
+   "seed": 2113564003,
+   "difficulty": 2,
+   "trait_group": "zero",
+   "traits": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "tech": 7,
+   "wallet_label": "selected",
+   "wallet": {
+    "darkQuartz": 17942,
+    "unlocked": [
+     "Item|RecoveryRoot"
+    ],
+    "previous": null
+   }
+  },
+  {
+   "case": "s069",
+   "seed": 311254296,
+   "difficulty": 5,
+   "trait_group": "full",
+   "traits": [
+    10,
+    10,
+    2,
+    2,
+    10,
+    10,
+    2,
+    2,
+    10,
+    10,
+    2,
+    2
+   ],
+   "tech": 63,
+   "wallet_label": "selected",
+   "wallet": {
+    "darkQuartz": 17942,
+    "unlocked": [
+     "Item|RecoveryRoot"
+    ],
+    "previous": null
+   }
+  },
+  {
+   "case": "s070",
+   "seed": 1613275276,
+   "difficulty": 0,
+   "trait_group": "zero",
+   "traits": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "tech": 0,
+   "wallet_label": "fresh",
+   "wallet": {
+    "darkQuartz": 0,
+    "unlocked": [],
+    "previous": null
+   }
+  },
+  {
+   "case": "s071",
+   "seed": 467803775,
+   "difficulty": 6,
+   "trait_group": "full",
+   "traits": [
+    10,
+    10,
+    2,
+    2,
+    10,
+    10,
+    2,
+    2,
+    10,
+    10,
+    2,
+    2
+   ],
+   "tech": 127,
+   "wallet_label": "fresh",
+   "wallet": {
+    "darkQuartz": 0,
+    "unlocked": [],
+    "previous": null
+   }
+  },
+  {
+   "case": "s072",
+   "seed": 812142375,
+   "difficulty": 3,
+   "trait_group": "partial",
+   "traits": [
+    10,
+    0,
+    0,
+    0,
+    6,
+    5,
+    0,
+    0,
+    5,
+    6,
+    0,
+    0
+   ],
+   "tech": 15,
+   "wallet_label": "fresh",
+   "wallet": {
+    "darkQuartz": 0,
+    "unlocked": [],
+    "previous": null
+   }
+  },
+  {
+   "case": "s073",
+   "seed": 1754968611,
+   "difficulty": 5,
+   "trait_group": "partial",
+   "traits": [
+    3,
+    5,
+    1,
+    0,
+    9,
+    6,
+    1,
+    0,
+    3,
+    0,
+    0,
+    0
+   ],
+   "tech": 63,
+   "wallet_label": "selected",
+   "wallet": {
+    "darkQuartz": 17942,
+    "unlocked": [
+     "Item|RecoveryRoot"
+    ],
+    "previous": null
+   }
+  },
+  {
+   "case": "s074",
+   "seed": 454719513,
+   "difficulty": 8,
+   "trait_group": "partial",
+   "traits": [
+    5,
+    0,
+    0,
+    0,
+    10,
+    0,
+    0,
+    0,
+    1,
+    7,
+    2,
+    0
+   ],
+   "tech": 511,
+   "wallet_label": "selected",
+   "wallet": {
+    "darkQuartz": 17942,
+    "unlocked": [
+     "Item|RecoveryRoot"
+    ],
+    "previous": null
+   }
+  },
+  {
+   "case": "s075",
+   "seed": 2021862420,
+   "difficulty": 8,
+   "trait_group": "partial",
+   "traits": [
+    6,
+    1,
+    0,
+    0,
+    3,
+    4,
+    1,
+    1,
+    4,
+    0,
+    0,
+    0
+   ],
+   "tech": 511,
+   "wallet_label": "fresh",
+   "wallet": {
+    "darkQuartz": 0,
+    "unlocked": [],
+    "previous": null
+   }
+  },
+  {
+   "case": "s076",
+   "seed": 1309703438,
+   "difficulty": 9,
+   "trait_group": "zero",
+   "traits": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "tech": 2047,
+   "wallet_label": "fresh",
+   "wallet": {
+    "darkQuartz": 0,
+    "unlocked": [],
+    "previous": null
+   }
+  },
+  {
+   "case": "s077",
+   "seed": 1149363406,
+   "difficulty": -1,
+   "trait_group": "partial",
+   "traits": [
+    9,
+    10,
+    0,
+    0,
+    9,
+    1,
+    1,
+    1,
+    2,
+    6,
+    0,
+    0
+   ],
+   "tech": 0,
+   "wallet_label": "fresh",
+   "wallet": {
+    "darkQuartz": 0,
+    "unlocked": [],
+    "previous": null
+   }
+  },
+  {
+   "case": "s078",
+   "seed": 1122495109,
+   "difficulty": 8,
+   "trait_group": "zero",
+   "traits": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "tech": 511,
+   "wallet_label": "fresh",
+   "wallet": {
+    "darkQuartz": 0,
+    "unlocked": [],
+    "previous": null
+   }
+  },
+  {
+   "case": "s079",
+   "seed": 266502238,
+   "difficulty": 5,
+   "trait_group": "full",
+   "traits": [
+    10,
+    10,
+    2,
+    2,
+    10,
+    10,
+    2,
+    2,
+    10,
+    10,
+    2,
+    2
+   ],
+   "tech": 63,
+   "wallet_label": "fresh",
+   "wallet": {
+    "darkQuartz": 0,
+    "unlocked": [],
+    "previous": null
+   }
+  },
+  {
+   "case": "s080",
+   "seed": 188529631,
+   "difficulty": 8,
+   "trait_group": "full",
+   "traits": [
+    10,
+    10,
+    2,
+    2,
+    10,
+    10,
+    2,
+    2,
+    10,
+    10,
+    2,
+    2
+   ],
+   "tech": 511,
+   "wallet_label": "fresh",
+   "wallet": {
+    "darkQuartz": 0,
+    "unlocked": [],
+    "previous": null
+   }
+  },
+  {
+   "case": "s081",
+   "seed": 311816371,
+   "difficulty": 9,
+   "trait_group": "partial",
+   "traits": [
+    8,
+    5,
+    2,
+    2,
+    8,
+    0,
+    0,
+    0,
+    7,
+    1,
+    2,
+    0
+   ],
+   "tech": 2047,
+   "wallet_label": "fresh",
+   "wallet": {
+    "darkQuartz": 0,
+    "unlocked": [],
+    "previous": null
+   }
+  },
+  {
+   "case": "s082",
+   "seed": 1946874308,
+   "difficulty": 4,
+   "trait_group": "zero",
+   "traits": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "tech": 31,
+   "wallet_label": "fresh",
+   "wallet": {
+    "darkQuartz": 0,
+    "unlocked": [],
+    "previous": null
+   }
+  },
+  {
+   "case": "s083",
+   "seed": 2038169628,
+   "difficulty": 0,
+   "trait_group": "full",
+   "traits": [
+    10,
+    10,
+    2,
+    2,
+    10,
+    10,
+    2,
+    2,
+    10,
+    10,
+    2,
+    2
+   ],
+   "tech": 0,
+   "wallet_label": "fresh",
+   "wallet": {
+    "darkQuartz": 0,
+    "unlocked": [],
+    "previous": null
+   }
+  },
+  {
+   "case": "s084",
+   "seed": 1560696386,
+   "difficulty": 5,
+   "trait_group": "zero",
+   "traits": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "tech": 63,
+   "wallet_label": "fresh",
+   "wallet": {
+    "darkQuartz": 0,
+    "unlocked": [],
+    "previous": null
+   }
+  },
+  {
+   "case": "s085",
+   "seed": 790528362,
+   "difficulty": 10,
+   "trait_group": "partial",
+   "traits": [
+    3,
+    8,
+    1,
+    0,
+    10,
+    0,
+    0,
+    0,
+    1,
+    6,
+    1,
+    2
+   ],
+   "tech": 4095,
+   "wallet_label": "selected",
+   "wallet": {
+    "darkQuartz": 17942,
+    "unlocked": [
+     "Item|RecoveryRoot"
+    ],
+    "previous": null
+   }
+  },
+  {
+   "case": "s086",
+   "seed": 357092621,
+   "difficulty": 2,
+   "trait_group": "full",
+   "traits": [
+    10,
+    10,
+    2,
+    2,
+    10,
+    10,
+    2,
+    2,
+    10,
+    10,
+    2,
+    2
+   ],
+   "tech": 7,
+   "wallet_label": "selected",
+   "wallet": {
+    "darkQuartz": 17942,
+    "unlocked": [
+     "Item|RecoveryRoot"
+    ],
+    "previous": null
+   }
+  },
+  {
+   "case": "s087",
+   "seed": 738701628,
+   "difficulty": 4,
+   "trait_group": "partial",
+   "traits": [
+    3,
+    0,
+    0,
+    0,
+    1,
+    4,
+    0,
+    0,
+    10,
+    0,
+    0,
+    0
+   ],
+   "tech": 31,
+   "wallet_label": "fresh",
+   "wallet": {
+    "darkQuartz": 0,
+    "unlocked": [],
+    "previous": null
+   }
+  },
+  {
+   "case": "s088",
+   "seed": 1045897877,
+   "difficulty": 8,
+   "trait_group": "zero",
+   "traits": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "tech": 511,
+   "wallet_label": "selected",
+   "wallet": {
+    "darkQuartz": 17942,
+    "unlocked": [
+     "Item|RecoveryRoot"
+    ],
+    "previous": null
+   }
+  },
+  {
+   "case": "s089",
+   "seed": 1261992406,
+   "difficulty": 4,
+   "trait_group": "partial",
+   "traits": [
+    6,
+    3,
+    2,
+    0,
+    6,
+    5,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0
+   ],
+   "tech": 31,
+   "wallet_label": "selected",
+   "wallet": {
+    "darkQuartz": 17942,
+    "unlocked": [
+     "Item|RecoveryRoot"
+    ],
+    "previous": null
+   }
+  },
+  {
+   "case": "s090",
+   "seed": 1440945469,
+   "difficulty": -1,
+   "trait_group": "full",
+   "traits": [
+    10,
+    10,
+    2,
+    2,
+    10,
+    10,
+    2,
+    2,
+    10,
+    10,
+    2,
+    2
+   ],
+   "tech": 0,
+   "wallet_label": "fresh",
+   "wallet": {
+    "darkQuartz": 0,
+    "unlocked": [],
+    "previous": null
+   }
+  },
+  {
+   "case": "s091",
+   "seed": 629671733,
+   "difficulty": 6,
+   "trait_group": "zero",
+   "traits": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "tech": 127,
+   "wallet_label": "selected",
+   "wallet": {
+    "darkQuartz": 17942,
+    "unlocked": [
+     "Item|RecoveryRoot"
+    ],
+    "previous": null
+   }
+  },
+  {
+   "case": "s092",
+   "seed": 1822356634,
+   "difficulty": 7,
+   "trait_group": "zero",
+   "traits": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "tech": 255,
+   "wallet_label": "selected",
+   "wallet": {
+    "darkQuartz": 17942,
+    "unlocked": [
+     "Item|RecoveryRoot"
+    ],
+    "previous": null
+   }
+  },
+  {
+   "case": "s093",
+   "seed": 290556246,
+   "difficulty": 7,
+   "trait_group": "zero",
+   "traits": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "tech": 255,
+   "wallet_label": "selected",
+   "wallet": {
+    "darkQuartz": 17942,
+    "unlocked": [
+     "Item|RecoveryRoot"
+    ],
+    "previous": null
+   }
+  },
+  {
+   "case": "s094",
+   "seed": 1591507382,
+   "difficulty": 6,
+   "trait_group": "partial",
+   "traits": [
+    1,
+    10,
+    0,
+    0,
+    10,
+    0,
+    0,
+    0,
+    2,
+    6,
+    1,
+    0
+   ],
+   "tech": 127,
+   "wallet_label": "selected",
+   "wallet": {
+    "darkQuartz": 17942,
+    "unlocked": [
+     "Item|RecoveryRoot"
+    ],
+    "previous": null
+   }
+  },
+  {
+   "case": "s095",
+   "seed": 1713252000,
+   "difficulty": 0,
+   "trait_group": "full",
+   "traits": [
+    10,
+    10,
+    2,
+    2,
+    10,
+    10,
+    2,
+    2,
+    10,
+    10,
+    2,
+    2
+   ],
+   "tech": 0,
+   "wallet_label": "fresh",
+   "wallet": {
+    "darkQuartz": 0,
+    "unlocked": [],
+    "previous": null
+   }
+  },
+  {
+   "case": "s096",
+   "seed": 1659145466,
+   "difficulty": 5,
+   "trait_group": "zero",
+   "traits": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "tech": 63,
+   "wallet_label": "fresh",
+   "wallet": {
+    "darkQuartz": 0,
+    "unlocked": [],
+    "previous": null
+   }
+  },
+  {
+   "case": "s097",
+   "seed": 1290869688,
+   "difficulty": 8,
+   "trait_group": "full",
+   "traits": [
+    10,
+    10,
+    2,
+    2,
+    10,
+    10,
+    2,
+    2,
+    10,
+    10,
+    2,
+    2
+   ],
+   "tech": 511,
+   "wallet_label": "selected",
+   "wallet": {
+    "darkQuartz": 17942,
+    "unlocked": [
+     "Item|RecoveryRoot"
+    ],
+    "previous": null
+   }
+  },
+  {
+   "case": "s098",
+   "seed": 187175895,
+   "difficulty": 9,
+   "trait_group": "full",
+   "traits": [
+    10,
+    10,
+    2,
+    2,
+    10,
+    10,
+    2,
+    2,
+    10,
+    10,
+    2,
+    2
+   ],
+   "tech": 2047,
+   "wallet_label": "fresh",
+   "wallet": {
+    "darkQuartz": 0,
+    "unlocked": [],
+    "previous": null
+   }
+  },
+  {
+   "case": "s099",
+   "seed": 2033612819,
+   "difficulty": 3,
+   "trait_group": "full",
+   "traits": [
+    10,
+    10,
+    2,
+    2,
+    10,
+    10,
+    2,
+    2,
+    10,
+    10,
+    2,
+    2
+   ],
+   "tech": 15,
+   "wallet_label": "fresh",
+   "wallet": {
+    "darkQuartz": 0,
+    "unlocked": [],
+    "previous": null
+   }
+  },
+  {
+   "case": "s100",
+   "seed": 717800927,
+   "difficulty": -1,
+   "trait_group": "partial",
+   "traits": [
+    10,
+    0,
+    0,
+    0,
+    9,
+    1,
+    1,
+    2,
+    10,
+    0,
+    0,
+    0
+   ],
+   "tech": 0,
+   "wallet_label": "selected",
+   "wallet": {
+    "darkQuartz": 17942,
+    "unlocked": [
+     "Item|RecoveryRoot"
+    ],
+    "previous": null
+   }
+  }
+ ],
+ "jobs": [
+  {
+   "name": "abl01-s001-full",
+   "row": 0,
+   "arm": "full"
+  },
+  {
+   "name": "abl01-s001-no-neural",
+   "row": 0,
+   "arm": "no-neural"
+  },
+  {
+   "name": "abl01-s001-no-dodge",
+   "row": 0,
+   "arm": "no-dodge"
+  },
+  {
+   "name": "abl01-s001-no-time",
+   "row": 0,
+   "arm": "no-time"
+  },
+  {
+   "name": "abl01-s002-no-neural",
+   "row": 1,
+   "arm": "no-neural"
+  },
+  {
+   "name": "abl01-s002-no-dodge",
+   "row": 1,
+   "arm": "no-dodge"
+  },
+  {
+   "name": "abl01-s002-no-time",
+   "row": 1,
+   "arm": "no-time"
+  },
+  {
+   "name": "abl01-s002-full",
+   "row": 1,
+   "arm": "full"
+  },
+  {
+   "name": "abl01-s003-no-dodge",
+   "row": 2,
+   "arm": "no-dodge"
+  },
+  {
+   "name": "abl01-s003-no-time",
+   "row": 2,
+   "arm": "no-time"
+  },
+  {
+   "name": "abl01-s003-full",
+   "row": 2,
+   "arm": "full"
+  },
+  {
+   "name": "abl01-s003-no-neural",
+   "row": 2,
+   "arm": "no-neural"
+  },
+  {
+   "name": "abl01-s004-no-time",
+   "row": 3,
+   "arm": "no-time"
+  },
+  {
+   "name": "abl01-s004-full",
+   "row": 3,
+   "arm": "full"
+  },
+  {
+   "name": "abl01-s004-no-neural",
+   "row": 3,
+   "arm": "no-neural"
+  },
+  {
+   "name": "abl01-s004-no-dodge",
+   "row": 3,
+   "arm": "no-dodge"
+  },
+  {
+   "name": "abl01-s005-no-time",
+   "row": 4,
+   "arm": "no-time"
+  },
+  {
+   "name": "abl01-s005-full",
+   "row": 4,
+   "arm": "full"
+  },
+  {
+   "name": "abl01-s005-no-neural",
+   "row": 4,
+   "arm": "no-neural"
+  },
+  {
+   "name": "abl01-s005-no-dodge",
+   "row": 4,
+   "arm": "no-dodge"
+  },
+  {
+   "name": "abl01-s006-full",
+   "row": 5,
+   "arm": "full"
+  },
+  {
+   "name": "abl01-s006-no-neural",
+   "row": 5,
+   "arm": "no-neural"
+  },
+  {
+   "name": "abl01-s006-no-dodge",
+   "row": 5,
+   "arm": "no-dodge"
+  },
+  {
+   "name": "abl01-s006-no-time",
+   "row": 5,
+   "arm": "no-time"
+  },
+  {
+   "name": "abl01-s007-no-neural",
+   "row": 6,
+   "arm": "no-neural"
+  },
+  {
+   "name": "abl01-s007-no-dodge",
+   "row": 6,
+   "arm": "no-dodge"
+  },
+  {
+   "name": "abl01-s007-no-time",
+   "row": 6,
+   "arm": "no-time"
+  },
+  {
+   "name": "abl01-s007-full",
+   "row": 6,
+   "arm": "full"
+  },
+  {
+   "name": "abl01-s008-no-dodge",
+   "row": 7,
+   "arm": "no-dodge"
+  },
+  {
+   "name": "abl01-s008-no-time",
+   "row": 7,
+   "arm": "no-time"
+  },
+  {
+   "name": "abl01-s008-full",
+   "row": 7,
+   "arm": "full"
+  },
+  {
+   "name": "abl01-s008-no-neural",
+   "row": 7,
+   "arm": "no-neural"
+  },
+  {
+   "name": "abl01-s009-no-time",
+   "row": 8,
+   "arm": "no-time"
+  },
+  {
+   "name": "abl01-s009-no-dodge",
+   "row": 8,
+   "arm": "no-dodge"
+  },
+  {
+   "name": "abl01-s009-no-neural",
+   "row": 8,
+   "arm": "no-neural"
+  },
+  {
+   "name": "abl01-s009-full",
+   "row": 8,
+   "arm": "full"
+  },
+  {
+   "name": "abl01-s010-no-dodge",
+   "row": 9,
+   "arm": "no-dodge"
+  },
+  {
+   "name": "abl01-s010-no-neural",
+   "row": 9,
+   "arm": "no-neural"
+  },
+  {
+   "name": "abl01-s010-full",
+   "row": 9,
+   "arm": "full"
+  },
+  {
+   "name": "abl01-s010-no-time",
+   "row": 9,
+   "arm": "no-time"
+  },
+  {
+   "name": "abl01-s011-no-neural",
+   "row": 10,
+   "arm": "no-neural"
+  },
+  {
+   "name": "abl01-s011-full",
+   "row": 10,
+   "arm": "full"
+  },
+  {
+   "name": "abl01-s011-no-time",
+   "row": 10,
+   "arm": "no-time"
+  },
+  {
+   "name": "abl01-s011-no-dodge",
+   "row": 10,
+   "arm": "no-dodge"
+  },
+  {
+   "name": "abl01-s012-full",
+   "row": 11,
+   "arm": "full"
+  },
+  {
+   "name": "abl01-s012-no-time",
+   "row": 11,
+   "arm": "no-time"
+  },
+  {
+   "name": "abl01-s012-no-dodge",
+   "row": 11,
+   "arm": "no-dodge"
+  },
+  {
+   "name": "abl01-s012-no-neural",
+   "row": 11,
+   "arm": "no-neural"
+  },
+  {
+   "name": "abl01-s013-full",
+   "row": 12,
+   "arm": "full"
+  },
+  {
+   "name": "abl01-s013-no-neural",
+   "row": 12,
+   "arm": "no-neural"
+  },
+  {
+   "name": "abl01-s013-no-dodge",
+   "row": 12,
+   "arm": "no-dodge"
+  },
+  {
+   "name": "abl01-s013-no-time",
+   "row": 12,
+   "arm": "no-time"
+  },
+  {
+   "name": "abl01-s014-no-neural",
+   "row": 13,
+   "arm": "no-neural"
+  },
+  {
+   "name": "abl01-s014-no-dodge",
+   "row": 13,
+   "arm": "no-dodge"
+  },
+  {
+   "name": "abl01-s014-no-time",
+   "row": 13,
+   "arm": "no-time"
+  },
+  {
+   "name": "abl01-s014-full",
+   "row": 13,
+   "arm": "full"
+  },
+  {
+   "name": "abl01-s015-no-dodge",
+   "row": 14,
+   "arm": "no-dodge"
+  },
+  {
+   "name": "abl01-s015-no-time",
+   "row": 14,
+   "arm": "no-time"
+  },
+  {
+   "name": "abl01-s015-full",
+   "row": 14,
+   "arm": "full"
+  },
+  {
+   "name": "abl01-s015-no-neural",
+   "row": 14,
+   "arm": "no-neural"
+  },
+  {
+   "name": "abl01-s016-no-time",
+   "row": 15,
+   "arm": "no-time"
+  },
+  {
+   "name": "abl01-s016-full",
+   "row": 15,
+   "arm": "full"
+  },
+  {
+   "name": "abl01-s016-no-neural",
+   "row": 15,
+   "arm": "no-neural"
+  },
+  {
+   "name": "abl01-s016-no-dodge",
+   "row": 15,
+   "arm": "no-dodge"
+  },
+  {
+   "name": "abl01-s017-no-neural",
+   "row": 16,
+   "arm": "no-neural"
+  },
+  {
+   "name": "abl01-s017-full",
+   "row": 16,
+   "arm": "full"
+  },
+  {
+   "name": "abl01-s017-no-dodge",
+   "row": 16,
+   "arm": "no-dodge"
+  },
+  {
+   "name": "abl01-s017-no-time",
+   "row": 16,
+   "arm": "no-time"
+  },
+  {
+   "name": "abl01-s018-full",
+   "row": 17,
+   "arm": "full"
+  },
+  {
+   "name": "abl01-s018-no-dodge",
+   "row": 17,
+   "arm": "no-dodge"
+  },
+  {
+   "name": "abl01-s018-no-time",
+   "row": 17,
+   "arm": "no-time"
+  },
+  {
+   "name": "abl01-s018-no-neural",
+   "row": 17,
+   "arm": "no-neural"
+  },
+  {
+   "name": "abl01-s019-no-dodge",
+   "row": 18,
+   "arm": "no-dodge"
+  },
+  {
+   "name": "abl01-s019-no-time",
+   "row": 18,
+   "arm": "no-time"
+  },
+  {
+   "name": "abl01-s019-no-neural",
+   "row": 18,
+   "arm": "no-neural"
+  },
+  {
+   "name": "abl01-s019-full",
+   "row": 18,
+   "arm": "full"
+  },
+  {
+   "name": "abl01-s020-no-time",
+   "row": 19,
+   "arm": "no-time"
+  },
+  {
+   "name": "abl01-s020-no-neural",
+   "row": 19,
+   "arm": "no-neural"
+  },
+  {
+   "name": "abl01-s020-full",
+   "row": 19,
+   "arm": "full"
+  },
+  {
+   "name": "abl01-s020-no-dodge",
+   "row": 19,
+   "arm": "no-dodge"
+  },
+  {
+   "name": "abl01-s021-no-time",
+   "row": 20,
+   "arm": "no-time"
+  },
+  {
+   "name": "abl01-s021-no-dodge",
+   "row": 20,
+   "arm": "no-dodge"
+  },
+  {
+   "name": "abl01-s021-full",
+   "row": 20,
+   "arm": "full"
+  },
+  {
+   "name": "abl01-s021-no-neural",
+   "row": 20,
+   "arm": "no-neural"
+  },
+  {
+   "name": "abl01-s022-no-dodge",
+   "row": 21,
+   "arm": "no-dodge"
+  },
+  {
+   "name": "abl01-s022-full",
+   "row": 21,
+   "arm": "full"
+  },
+  {
+   "name": "abl01-s022-no-neural",
+   "row": 21,
+   "arm": "no-neural"
+  },
+  {
+   "name": "abl01-s022-no-time",
+   "row": 21,
+   "arm": "no-time"
+  },
+  {
+   "name": "abl01-s023-full",
+   "row": 22,
+   "arm": "full"
+  },
+  {
+   "name": "abl01-s023-no-neural",
+   "row": 22,
+   "arm": "no-neural"
+  },
+  {
+   "name": "abl01-s023-no-time",
+   "row": 22,
+   "arm": "no-time"
+  },
+  {
+   "name": "abl01-s023-no-dodge",
+   "row": 22,
+   "arm": "no-dodge"
+  },
+  {
+   "name": "abl01-s024-no-neural",
+   "row": 23,
+   "arm": "no-neural"
+  },
+  {
+   "name": "abl01-s024-no-time",
+   "row": 23,
+   "arm": "no-time"
+  },
+  {
+   "name": "abl01-s024-no-dodge",
+   "row": 23,
+   "arm": "no-dodge"
+  },
+  {
+   "name": "abl01-s024-full",
+   "row": 23,
+   "arm": "full"
+  },
+  {
+   "name": "abl01-s025-no-neural",
+   "row": 24,
+   "arm": "no-neural"
+  },
+  {
+   "name": "abl01-s025-no-time",
+   "row": 24,
+   "arm": "no-time"
+  },
+  {
+   "name": "abl01-s025-no-dodge",
+   "row": 24,
+   "arm": "no-dodge"
+  },
+  {
+   "name": "abl01-s025-full",
+   "row": 24,
+   "arm": "full"
+  },
+  {
+   "name": "abl01-s026-no-time",
+   "row": 25,
+   "arm": "no-time"
+  },
+  {
+   "name": "abl01-s026-no-dodge",
+   "row": 25,
+   "arm": "no-dodge"
+  },
+  {
+   "name": "abl01-s026-full",
+   "row": 25,
+   "arm": "full"
+  },
+  {
+   "name": "abl01-s026-no-neural",
+   "row": 25,
+   "arm": "no-neural"
+  },
+  {
+   "name": "abl01-s027-no-dodge",
+   "row": 26,
+   "arm": "no-dodge"
+  },
+  {
+   "name": "abl01-s027-full",
+   "row": 26,
+   "arm": "full"
+  },
+  {
+   "name": "abl01-s027-no-neural",
+   "row": 26,
+   "arm": "no-neural"
+  },
+  {
+   "name": "abl01-s027-no-time",
+   "row": 26,
+   "arm": "no-time"
+  },
+  {
+   "name": "abl01-s028-full",
+   "row": 27,
+   "arm": "full"
+  },
+  {
+   "name": "abl01-s028-no-neural",
+   "row": 27,
+   "arm": "no-neural"
+  },
+  {
+   "name": "abl01-s028-no-time",
+   "row": 27,
+   "arm": "no-time"
+  },
+  {
+   "name": "abl01-s028-no-dodge",
+   "row": 27,
+   "arm": "no-dodge"
+  },
+  {
+   "name": "abl01-s029-no-time",
+   "row": 28,
+   "arm": "no-time"
+  },
+  {
+   "name": "abl01-s029-no-dodge",
+   "row": 28,
+   "arm": "no-dodge"
+  },
+  {
+   "name": "abl01-s029-full",
+   "row": 28,
+   "arm": "full"
+  },
+  {
+   "name": "abl01-s029-no-neural",
+   "row": 28,
+   "arm": "no-neural"
+  },
+  {
+   "name": "abl01-s030-no-dodge",
+   "row": 29,
+   "arm": "no-dodge"
+  },
+  {
+   "name": "abl01-s030-full",
+   "row": 29,
+   "arm": "full"
+  },
+  {
+   "name": "abl01-s030-no-neural",
+   "row": 29,
+   "arm": "no-neural"
+  },
+  {
+   "name": "abl01-s030-no-time",
+   "row": 29,
+   "arm": "no-time"
+  },
+  {
+   "name": "abl01-s031-full",
+   "row": 30,
+   "arm": "full"
+  },
+  {
+   "name": "abl01-s031-no-neural",
+   "row": 30,
+   "arm": "no-neural"
+  },
+  {
+   "name": "abl01-s031-no-time",
+   "row": 30,
+   "arm": "no-time"
+  },
+  {
+   "name": "abl01-s031-no-dodge",
+   "row": 30,
+   "arm": "no-dodge"
+  },
+  {
+   "name": "abl01-s032-no-neural",
+   "row": 31,
+   "arm": "no-neural"
+  },
+  {
+   "name": "abl01-s032-no-time",
+   "row": 31,
+   "arm": "no-time"
+  },
+  {
+   "name": "abl01-s032-no-dodge",
+   "row": 31,
+   "arm": "no-dodge"
+  },
+  {
+   "name": "abl01-s032-full",
+   "row": 31,
+   "arm": "full"
+  },
+  {
+   "name": "abl01-s033-no-time",
+   "row": 32,
+   "arm": "no-time"
+  },
+  {
+   "name": "abl01-s033-no-neural",
+   "row": 32,
+   "arm": "no-neural"
+  },
+  {
+   "name": "abl01-s033-full",
+   "row": 32,
+   "arm": "full"
+  },
+  {
+   "name": "abl01-s033-no-dodge",
+   "row": 32,
+   "arm": "no-dodge"
+  },
+  {
+   "name": "abl01-s034-no-neural",
+   "row": 33,
+   "arm": "no-neural"
+  },
+  {
+   "name": "abl01-s034-full",
+   "row": 33,
+   "arm": "full"
+  },
+  {
+   "name": "abl01-s034-no-dodge",
+   "row": 33,
+   "arm": "no-dodge"
+  },
+  {
+   "name": "abl01-s034-no-time",
+   "row": 33,
+   "arm": "no-time"
+  },
+  {
+   "name": "abl01-s035-full",
+   "row": 34,
+   "arm": "full"
+  },
+  {
+   "name": "abl01-s035-no-dodge",
+   "row": 34,
+   "arm": "no-dodge"
+  },
+  {
+   "name": "abl01-s035-no-time",
+   "row": 34,
+   "arm": "no-time"
+  },
+  {
+   "name": "abl01-s035-no-neural",
+   "row": 34,
+   "arm": "no-neural"
+  },
+  {
+   "name": "abl01-s036-no-dodge",
+   "row": 35,
+   "arm": "no-dodge"
+  },
+  {
+   "name": "abl01-s036-no-time",
+   "row": 35,
+   "arm": "no-time"
+  },
+  {
+   "name": "abl01-s036-no-neural",
+   "row": 35,
+   "arm": "no-neural"
+  },
+  {
+   "name": "abl01-s036-full",
+   "row": 35,
+   "arm": "full"
+  },
+  {
+   "name": "abl01-s037-full",
+   "row": 36,
+   "arm": "full"
+  },
+  {
+   "name": "abl01-s037-no-time",
+   "row": 36,
+   "arm": "no-time"
+  },
+  {
+   "name": "abl01-s037-no-neural",
+   "row": 36,
+   "arm": "no-neural"
+  },
+  {
+   "name": "abl01-s037-no-dodge",
+   "row": 36,
+   "arm": "no-dodge"
+  },
+  {
+   "name": "abl01-s038-no-time",
+   "row": 37,
+   "arm": "no-time"
+  },
+  {
+   "name": "abl01-s038-no-neural",
+   "row": 37,
+   "arm": "no-neural"
+  },
+  {
+   "name": "abl01-s038-no-dodge",
+   "row": 37,
+   "arm": "no-dodge"
+  },
+  {
+   "name": "abl01-s038-full",
+   "row": 37,
+   "arm": "full"
+  },
+  {
+   "name": "abl01-s039-no-neural",
+   "row": 38,
+   "arm": "no-neural"
+  },
+  {
+   "name": "abl01-s039-no-dodge",
+   "row": 38,
+   "arm": "no-dodge"
+  },
+  {
+   "name": "abl01-s039-full",
+   "row": 38,
+   "arm": "full"
+  },
+  {
+   "name": "abl01-s039-no-time",
+   "row": 38,
+   "arm": "no-time"
+  },
+  {
+   "name": "abl01-s040-no-dodge",
+   "row": 39,
+   "arm": "no-dodge"
+  },
+  {
+   "name": "abl01-s040-full",
+   "row": 39,
+   "arm": "full"
+  },
+  {
+   "name": "abl01-s040-no-time",
+   "row": 39,
+   "arm": "no-time"
+  },
+  {
+   "name": "abl01-s040-no-neural",
+   "row": 39,
+   "arm": "no-neural"
+  },
+  {
+   "name": "abl01-s041-full",
+   "row": 40,
+   "arm": "full"
+  },
+  {
+   "name": "abl01-s041-no-dodge",
+   "row": 40,
+   "arm": "no-dodge"
+  },
+  {
+   "name": "abl01-s041-no-neural",
+   "row": 40,
+   "arm": "no-neural"
+  },
+  {
+   "name": "abl01-s041-no-time",
+   "row": 40,
+   "arm": "no-time"
+  },
+  {
+   "name": "abl01-s042-no-dodge",
+   "row": 41,
+   "arm": "no-dodge"
+  },
+  {
+   "name": "abl01-s042-no-neural",
+   "row": 41,
+   "arm": "no-neural"
+  },
+  {
+   "name": "abl01-s042-no-time",
+   "row": 41,
+   "arm": "no-time"
+  },
+  {
+   "name": "abl01-s042-full",
+   "row": 41,
+   "arm": "full"
+  },
+  {
+   "name": "abl01-s043-no-neural",
+   "row": 42,
+   "arm": "no-neural"
+  },
+  {
+   "name": "abl01-s043-no-time",
+   "row": 42,
+   "arm": "no-time"
+  },
+  {
+   "name": "abl01-s043-full",
+   "row": 42,
+   "arm": "full"
+  },
+  {
+   "name": "abl01-s043-no-dodge",
+   "row": 42,
+   "arm": "no-dodge"
+  },
+  {
+   "name": "abl01-s044-no-time",
+   "row": 43,
+   "arm": "no-time"
+  },
+  {
+   "name": "abl01-s044-full",
+   "row": 43,
+   "arm": "full"
+  },
+  {
+   "name": "abl01-s044-no-dodge",
+   "row": 43,
+   "arm": "no-dodge"
+  },
+  {
+   "name": "abl01-s044-no-neural",
+   "row": 43,
+   "arm": "no-neural"
+  },
+  {
+   "name": "abl01-s045-no-time",
+   "row": 44,
+   "arm": "no-time"
+  },
+  {
+   "name": "abl01-s045-no-neural",
+   "row": 44,
+   "arm": "no-neural"
+  },
+  {
+   "name": "abl01-s045-full",
+   "row": 44,
+   "arm": "full"
+  },
+  {
+   "name": "abl01-s045-no-dodge",
+   "row": 44,
+   "arm": "no-dodge"
+  },
+  {
+   "name": "abl01-s046-no-neural",
+   "row": 45,
+   "arm": "no-neural"
+  },
+  {
+   "name": "abl01-s046-full",
+   "row": 45,
+   "arm": "full"
+  },
+  {
+   "name": "abl01-s046-no-dodge",
+   "row": 45,
+   "arm": "no-dodge"
+  },
+  {
+   "name": "abl01-s046-no-time",
+   "row": 45,
+   "arm": "no-time"
+  },
+  {
+   "name": "abl01-s047-full",
+   "row": 46,
+   "arm": "full"
+  },
+  {
+   "name": "abl01-s047-no-dodge",
+   "row": 46,
+   "arm": "no-dodge"
+  },
+  {
+   "name": "abl01-s047-no-time",
+   "row": 46,
+   "arm": "no-time"
+  },
+  {
+   "name": "abl01-s047-no-neural",
+   "row": 46,
+   "arm": "no-neural"
+  },
+  {
+   "name": "abl01-s048-no-dodge",
+   "row": 47,
+   "arm": "no-dodge"
+  },
+  {
+   "name": "abl01-s048-no-time",
+   "row": 47,
+   "arm": "no-time"
+  },
+  {
+   "name": "abl01-s048-no-neural",
+   "row": 47,
+   "arm": "no-neural"
+  },
+  {
+   "name": "abl01-s048-full",
+   "row": 47,
+   "arm": "full"
+  },
+  {
+   "name": "abl01-s049-no-neural",
+   "row": 48,
+   "arm": "no-neural"
+  },
+  {
+   "name": "abl01-s049-no-time",
+   "row": 48,
+   "arm": "no-time"
+  },
+  {
+   "name": "abl01-s049-full",
+   "row": 48,
+   "arm": "full"
+  },
+  {
+   "name": "abl01-s049-no-dodge",
+   "row": 48,
+   "arm": "no-dodge"
+  },
+  {
+   "name": "abl01-s050-no-time",
+   "row": 49,
+   "arm": "no-time"
+  },
+  {
+   "name": "abl01-s050-full",
+   "row": 49,
+   "arm": "full"
+  },
+  {
+   "name": "abl01-s050-no-dodge",
+   "row": 49,
+   "arm": "no-dodge"
+  },
+  {
+   "name": "abl01-s050-no-neural",
+   "row": 49,
+   "arm": "no-neural"
+  },
+  {
+   "name": "abl01-s051-full",
+   "row": 50,
+   "arm": "full"
+  },
+  {
+   "name": "abl01-s051-no-dodge",
+   "row": 50,
+   "arm": "no-dodge"
+  },
+  {
+   "name": "abl01-s051-no-neural",
+   "row": 50,
+   "arm": "no-neural"
+  },
+  {
+   "name": "abl01-s051-no-time",
+   "row": 50,
+   "arm": "no-time"
+  },
+  {
+   "name": "abl01-s052-no-dodge",
+   "row": 51,
+   "arm": "no-dodge"
+  },
+  {
+   "name": "abl01-s052-no-neural",
+   "row": 51,
+   "arm": "no-neural"
+  },
+  {
+   "name": "abl01-s052-no-time",
+   "row": 51,
+   "arm": "no-time"
+  },
+  {
+   "name": "abl01-s052-full",
+   "row": 51,
+   "arm": "full"
+  },
+  {
+   "name": "abl01-s053-no-time",
+   "row": 52,
+   "arm": "no-time"
+  },
+  {
+   "name": "abl01-s053-full",
+   "row": 52,
+   "arm": "full"
+  },
+  {
+   "name": "abl01-s053-no-neural",
+   "row": 52,
+   "arm": "no-neural"
+  },
+  {
+   "name": "abl01-s053-no-dodge",
+   "row": 52,
+   "arm": "no-dodge"
+  },
+  {
+   "name": "abl01-s054-full",
+   "row": 53,
+   "arm": "full"
+  },
+  {
+   "name": "abl01-s054-no-neural",
+   "row": 53,
+   "arm": "no-neural"
+  },
+  {
+   "name": "abl01-s054-no-dodge",
+   "row": 53,
+   "arm": "no-dodge"
+  },
+  {
+   "name": "abl01-s054-no-time",
+   "row": 53,
+   "arm": "no-time"
+  },
+  {
+   "name": "abl01-s055-no-neural",
+   "row": 54,
+   "arm": "no-neural"
+  },
+  {
+   "name": "abl01-s055-no-dodge",
+   "row": 54,
+   "arm": "no-dodge"
+  },
+  {
+   "name": "abl01-s055-no-time",
+   "row": 54,
+   "arm": "no-time"
+  },
+  {
+   "name": "abl01-s055-full",
+   "row": 54,
+   "arm": "full"
+  },
+  {
+   "name": "abl01-s056-no-dodge",
+   "row": 55,
+   "arm": "no-dodge"
+  },
+  {
+   "name": "abl01-s056-no-time",
+   "row": 55,
+   "arm": "no-time"
+  },
+  {
+   "name": "abl01-s056-full",
+   "row": 55,
+   "arm": "full"
+  },
+  {
+   "name": "abl01-s056-no-neural",
+   "row": 55,
+   "arm": "no-neural"
+  },
+  {
+   "name": "abl01-s057-no-neural",
+   "row": 56,
+   "arm": "no-neural"
+  },
+  {
+   "name": "abl01-s057-full",
+   "row": 56,
+   "arm": "full"
+  },
+  {
+   "name": "abl01-s057-no-time",
+   "row": 56,
+   "arm": "no-time"
+  },
+  {
+   "name": "abl01-s057-no-dodge",
+   "row": 56,
+   "arm": "no-dodge"
+  },
+  {
+   "name": "abl01-s058-full",
+   "row": 57,
+   "arm": "full"
+  },
+  {
+   "name": "abl01-s058-no-time",
+   "row": 57,
+   "arm": "no-time"
+  },
+  {
+   "name": "abl01-s058-no-dodge",
+   "row": 57,
+   "arm": "no-dodge"
+  },
+  {
+   "name": "abl01-s058-no-neural",
+   "row": 57,
+   "arm": "no-neural"
+  },
+  {
+   "name": "abl01-s059-no-time",
+   "row": 58,
+   "arm": "no-time"
+  },
+  {
+   "name": "abl01-s059-no-dodge",
+   "row": 58,
+   "arm": "no-dodge"
+  },
+  {
+   "name": "abl01-s059-no-neural",
+   "row": 58,
+   "arm": "no-neural"
+  },
+  {
+   "name": "abl01-s059-full",
+   "row": 58,
+   "arm": "full"
+  },
+  {
+   "name": "abl01-s060-no-dodge",
+   "row": 59,
+   "arm": "no-dodge"
+  },
+  {
+   "name": "abl01-s060-no-neural",
+   "row": 59,
+   "arm": "no-neural"
+  },
+  {
+   "name": "abl01-s060-full",
+   "row": 59,
+   "arm": "full"
+  },
+  {
+   "name": "abl01-s060-no-time",
+   "row": 59,
+   "arm": "no-time"
+  },
+  {
+   "name": "abl01-s061-no-dodge",
+   "row": 60,
+   "arm": "no-dodge"
+  },
+  {
+   "name": "abl01-s061-no-time",
+   "row": 60,
+   "arm": "no-time"
+  },
+  {
+   "name": "abl01-s061-no-neural",
+   "row": 60,
+   "arm": "no-neural"
+  },
+  {
+   "name": "abl01-s061-full",
+   "row": 60,
+   "arm": "full"
+  },
+  {
+   "name": "abl01-s062-no-time",
+   "row": 61,
+   "arm": "no-time"
+  },
+  {
+   "name": "abl01-s062-no-neural",
+   "row": 61,
+   "arm": "no-neural"
+  },
+  {
+   "name": "abl01-s062-full",
+   "row": 61,
+   "arm": "full"
+  },
+  {
+   "name": "abl01-s062-no-dodge",
+   "row": 61,
+   "arm": "no-dodge"
+  },
+  {
+   "name": "abl01-s063-no-neural",
+   "row": 62,
+   "arm": "no-neural"
+  },
+  {
+   "name": "abl01-s063-full",
+   "row": 62,
+   "arm": "full"
+  },
+  {
+   "name": "abl01-s063-no-dodge",
+   "row": 62,
+   "arm": "no-dodge"
+  },
+  {
+   "name": "abl01-s063-no-time",
+   "row": 62,
+   "arm": "no-time"
+  },
+  {
+   "name": "abl01-s064-full",
+   "row": 63,
+   "arm": "full"
+  },
+  {
+   "name": "abl01-s064-no-dodge",
+   "row": 63,
+   "arm": "no-dodge"
+  },
+  {
+   "name": "abl01-s064-no-time",
+   "row": 63,
+   "arm": "no-time"
+  },
+  {
+   "name": "abl01-s064-no-neural",
+   "row": 63,
+   "arm": "no-neural"
+  },
+  {
+   "name": "abl01-s065-no-neural",
+   "row": 64,
+   "arm": "no-neural"
+  },
+  {
+   "name": "abl01-s065-no-dodge",
+   "row": 64,
+   "arm": "no-dodge"
+  },
+  {
+   "name": "abl01-s065-full",
+   "row": 64,
+   "arm": "full"
+  },
+  {
+   "name": "abl01-s065-no-time",
+   "row": 64,
+   "arm": "no-time"
+  },
+  {
+   "name": "abl01-s066-no-dodge",
+   "row": 65,
+   "arm": "no-dodge"
+  },
+  {
+   "name": "abl01-s066-full",
+   "row": 65,
+   "arm": "full"
+  },
+  {
+   "name": "abl01-s066-no-time",
+   "row": 65,
+   "arm": "no-time"
+  },
+  {
+   "name": "abl01-s066-no-neural",
+   "row": 65,
+   "arm": "no-neural"
+  },
+  {
+   "name": "abl01-s067-full",
+   "row": 66,
+   "arm": "full"
+  },
+  {
+   "name": "abl01-s067-no-time",
+   "row": 66,
+   "arm": "no-time"
+  },
+  {
+   "name": "abl01-s067-no-neural",
+   "row": 66,
+   "arm": "no-neural"
+  },
+  {
+   "name": "abl01-s067-no-dodge",
+   "row": 66,
+   "arm": "no-dodge"
+  },
+  {
+   "name": "abl01-s068-no-time",
+   "row": 67,
+   "arm": "no-time"
+  },
+  {
+   "name": "abl01-s068-no-neural",
+   "row": 67,
+   "arm": "no-neural"
+  },
+  {
+   "name": "abl01-s068-no-dodge",
+   "row": 67,
+   "arm": "no-dodge"
+  },
+  {
+   "name": "abl01-s068-full",
+   "row": 67,
+   "arm": "full"
+  },
+  {
+   "name": "abl01-s069-full",
+   "row": 68,
+   "arm": "full"
+  },
+  {
+   "name": "abl01-s069-no-dodge",
+   "row": 68,
+   "arm": "no-dodge"
+  },
+  {
+   "name": "abl01-s069-no-neural",
+   "row": 68,
+   "arm": "no-neural"
+  },
+  {
+   "name": "abl01-s069-no-time",
+   "row": 68,
+   "arm": "no-time"
+  },
+  {
+   "name": "abl01-s070-no-dodge",
+   "row": 69,
+   "arm": "no-dodge"
+  },
+  {
+   "name": "abl01-s070-no-neural",
+   "row": 69,
+   "arm": "no-neural"
+  },
+  {
+   "name": "abl01-s070-no-time",
+   "row": 69,
+   "arm": "no-time"
+  },
+  {
+   "name": "abl01-s070-full",
+   "row": 69,
+   "arm": "full"
+  },
+  {
+   "name": "abl01-s071-no-neural",
+   "row": 70,
+   "arm": "no-neural"
+  },
+  {
+   "name": "abl01-s071-no-time",
+   "row": 70,
+   "arm": "no-time"
+  },
+  {
+   "name": "abl01-s071-full",
+   "row": 70,
+   "arm": "full"
+  },
+  {
+   "name": "abl01-s071-no-dodge",
+   "row": 70,
+   "arm": "no-dodge"
+  },
+  {
+   "name": "abl01-s072-no-time",
+   "row": 71,
+   "arm": "no-time"
+  },
+  {
+   "name": "abl01-s072-full",
+   "row": 71,
+   "arm": "full"
+  },
+  {
+   "name": "abl01-s072-no-dodge",
+   "row": 71,
+   "arm": "no-dodge"
+  },
+  {
+   "name": "abl01-s072-no-neural",
+   "row": 71,
+   "arm": "no-neural"
+  },
+  {
+   "name": "abl01-s073-full",
+   "row": 72,
+   "arm": "full"
+  },
+  {
+   "name": "abl01-s073-no-dodge",
+   "row": 72,
+   "arm": "no-dodge"
+  },
+  {
+   "name": "abl01-s073-no-neural",
+   "row": 72,
+   "arm": "no-neural"
+  },
+  {
+   "name": "abl01-s073-no-time",
+   "row": 72,
+   "arm": "no-time"
+  },
+  {
+   "name": "abl01-s074-no-dodge",
+   "row": 73,
+   "arm": "no-dodge"
+  },
+  {
+   "name": "abl01-s074-no-neural",
+   "row": 73,
+   "arm": "no-neural"
+  },
+  {
+   "name": "abl01-s074-no-time",
+   "row": 73,
+   "arm": "no-time"
+  },
+  {
+   "name": "abl01-s074-full",
+   "row": 73,
+   "arm": "full"
+  },
+  {
+   "name": "abl01-s075-no-neural",
+   "row": 74,
+   "arm": "no-neural"
+  },
+  {
+   "name": "abl01-s075-no-time",
+   "row": 74,
+   "arm": "no-time"
+  },
+  {
+   "name": "abl01-s075-full",
+   "row": 74,
+   "arm": "full"
+  },
+  {
+   "name": "abl01-s075-no-dodge",
+   "row": 74,
+   "arm": "no-dodge"
+  },
+  {
+   "name": "abl01-s076-no-time",
+   "row": 75,
+   "arm": "no-time"
+  },
+  {
+   "name": "abl01-s076-full",
+   "row": 75,
+   "arm": "full"
+  },
+  {
+   "name": "abl01-s076-no-dodge",
+   "row": 75,
+   "arm": "no-dodge"
+  },
+  {
+   "name": "abl01-s076-no-neural",
+   "row": 75,
+   "arm": "no-neural"
+  },
+  {
+   "name": "abl01-s077-no-dodge",
+   "row": 76,
+   "arm": "no-dodge"
+  },
+  {
+   "name": "abl01-s077-no-time",
+   "row": 76,
+   "arm": "no-time"
+  },
+  {
+   "name": "abl01-s077-no-neural",
+   "row": 76,
+   "arm": "no-neural"
+  },
+  {
+   "name": "abl01-s077-full",
+   "row": 76,
+   "arm": "full"
+  },
+  {
+   "name": "abl01-s078-no-time",
+   "row": 77,
+   "arm": "no-time"
+  },
+  {
+   "name": "abl01-s078-no-neural",
+   "row": 77,
+   "arm": "no-neural"
+  },
+  {
+   "name": "abl01-s078-full",
+   "row": 77,
+   "arm": "full"
+  },
+  {
+   "name": "abl01-s078-no-dodge",
+   "row": 77,
+   "arm": "no-dodge"
+  },
+  {
+   "name": "abl01-s079-no-neural",
+   "row": 78,
+   "arm": "no-neural"
+  },
+  {
+   "name": "abl01-s079-full",
+   "row": 78,
+   "arm": "full"
+  },
+  {
+   "name": "abl01-s079-no-dodge",
+   "row": 78,
+   "arm": "no-dodge"
+  },
+  {
+   "name": "abl01-s079-no-time",
+   "row": 78,
+   "arm": "no-time"
+  },
+  {
+   "name": "abl01-s080-full",
+   "row": 79,
+   "arm": "full"
+  },
+  {
+   "name": "abl01-s080-no-dodge",
+   "row": 79,
+   "arm": "no-dodge"
+  },
+  {
+   "name": "abl01-s080-no-time",
+   "row": 79,
+   "arm": "no-time"
+  },
+  {
+   "name": "abl01-s080-no-neural",
+   "row": 79,
+   "arm": "no-neural"
+  },
+  {
+   "name": "abl01-s081-no-dodge",
+   "row": 80,
+   "arm": "no-dodge"
+  },
+  {
+   "name": "abl01-s081-no-neural",
+   "row": 80,
+   "arm": "no-neural"
+  },
+  {
+   "name": "abl01-s081-no-time",
+   "row": 80,
+   "arm": "no-time"
+  },
+  {
+   "name": "abl01-s081-full",
+   "row": 80,
+   "arm": "full"
+  },
+  {
+   "name": "abl01-s082-no-neural",
+   "row": 81,
+   "arm": "no-neural"
+  },
+  {
+   "name": "abl01-s082-no-time",
+   "row": 81,
+   "arm": "no-time"
+  },
+  {
+   "name": "abl01-s082-full",
+   "row": 81,
+   "arm": "full"
+  },
+  {
+   "name": "abl01-s082-no-dodge",
+   "row": 81,
+   "arm": "no-dodge"
+  },
+  {
+   "name": "abl01-s083-no-time",
+   "row": 82,
+   "arm": "no-time"
+  },
+  {
+   "name": "abl01-s083-full",
+   "row": 82,
+   "arm": "full"
+  },
+  {
+   "name": "abl01-s083-no-dodge",
+   "row": 82,
+   "arm": "no-dodge"
+  },
+  {
+   "name": "abl01-s083-no-neural",
+   "row": 82,
+   "arm": "no-neural"
+  },
+  {
+   "name": "abl01-s084-full",
+   "row": 83,
+   "arm": "full"
+  },
+  {
+   "name": "abl01-s084-no-dodge",
+   "row": 83,
+   "arm": "no-dodge"
+  },
+  {
+   "name": "abl01-s084-no-neural",
+   "row": 83,
+   "arm": "no-neural"
+  },
+  {
+   "name": "abl01-s084-no-time",
+   "row": 83,
+   "arm": "no-time"
+  },
+  {
+   "name": "abl01-s085-no-neural",
+   "row": 84,
+   "arm": "no-neural"
+  },
+  {
+   "name": "abl01-s085-no-time",
+   "row": 84,
+   "arm": "no-time"
+  },
+  {
+   "name": "abl01-s085-no-dodge",
+   "row": 84,
+   "arm": "no-dodge"
+  },
+  {
+   "name": "abl01-s085-full",
+   "row": 84,
+   "arm": "full"
+  },
+  {
+   "name": "abl01-s086-no-time",
+   "row": 85,
+   "arm": "no-time"
+  },
+  {
+   "name": "abl01-s086-no-dodge",
+   "row": 85,
+   "arm": "no-dodge"
+  },
+  {
+   "name": "abl01-s086-full",
+   "row": 85,
+   "arm": "full"
+  },
+  {
+   "name": "abl01-s086-no-neural",
+   "row": 85,
+   "arm": "no-neural"
+  },
+  {
+   "name": "abl01-s087-no-dodge",
+   "row": 86,
+   "arm": "no-dodge"
+  },
+  {
+   "name": "abl01-s087-full",
+   "row": 86,
+   "arm": "full"
+  },
+  {
+   "name": "abl01-s087-no-neural",
+   "row": 86,
+   "arm": "no-neural"
+  },
+  {
+   "name": "abl01-s087-no-time",
+   "row": 86,
+   "arm": "no-time"
+  },
+  {
+   "name": "abl01-s088-full",
+   "row": 87,
+   "arm": "full"
+  },
+  {
+   "name": "abl01-s088-no-neural",
+   "row": 87,
+   "arm": "no-neural"
+  },
+  {
+   "name": "abl01-s088-no-time",
+   "row": 87,
+   "arm": "no-time"
+  },
+  {
+   "name": "abl01-s088-no-dodge",
+   "row": 87,
+   "arm": "no-dodge"
+  },
+  {
+   "name": "abl01-s089-no-dodge",
+   "row": 88,
+   "arm": "no-dodge"
+  },
+  {
+   "name": "abl01-s089-no-time",
+   "row": 88,
+   "arm": "no-time"
+  },
+  {
+   "name": "abl01-s089-no-neural",
+   "row": 88,
+   "arm": "no-neural"
+  },
+  {
+   "name": "abl01-s089-full",
+   "row": 88,
+   "arm": "full"
+  },
+  {
+   "name": "abl01-s090-no-time",
+   "row": 89,
+   "arm": "no-time"
+  },
+  {
+   "name": "abl01-s090-no-neural",
+   "row": 89,
+   "arm": "no-neural"
+  },
+  {
+   "name": "abl01-s090-full",
+   "row": 89,
+   "arm": "full"
+  },
+  {
+   "name": "abl01-s090-no-dodge",
+   "row": 89,
+   "arm": "no-dodge"
+  },
+  {
+   "name": "abl01-s091-no-neural",
+   "row": 90,
+   "arm": "no-neural"
+  },
+  {
+   "name": "abl01-s091-full",
+   "row": 90,
+   "arm": "full"
+  },
+  {
+   "name": "abl01-s091-no-dodge",
+   "row": 90,
+   "arm": "no-dodge"
+  },
+  {
+   "name": "abl01-s091-no-time",
+   "row": 90,
+   "arm": "no-time"
+  },
+  {
+   "name": "abl01-s092-full",
+   "row": 91,
+   "arm": "full"
+  },
+  {
+   "name": "abl01-s092-no-dodge",
+   "row": 91,
+   "arm": "no-dodge"
+  },
+  {
+   "name": "abl01-s092-no-time",
+   "row": 91,
+   "arm": "no-time"
+  },
+  {
+   "name": "abl01-s092-no-neural",
+   "row": 91,
+   "arm": "no-neural"
+  },
+  {
+   "name": "abl01-s093-full",
+   "row": 92,
+   "arm": "full"
+  },
+  {
+   "name": "abl01-s093-no-dodge",
+   "row": 92,
+   "arm": "no-dodge"
+  },
+  {
+   "name": "abl01-s093-no-neural",
+   "row": 92,
+   "arm": "no-neural"
+  },
+  {
+   "name": "abl01-s093-no-time",
+   "row": 92,
+   "arm": "no-time"
+  },
+  {
+   "name": "abl01-s094-no-dodge",
+   "row": 93,
+   "arm": "no-dodge"
+  },
+  {
+   "name": "abl01-s094-no-neural",
+   "row": 93,
+   "arm": "no-neural"
+  },
+  {
+   "name": "abl01-s094-no-time",
+   "row": 93,
+   "arm": "no-time"
+  },
+  {
+   "name": "abl01-s094-full",
+   "row": 93,
+   "arm": "full"
+  },
+  {
+   "name": "abl01-s095-no-neural",
+   "row": 94,
+   "arm": "no-neural"
+  },
+  {
+   "name": "abl01-s095-no-time",
+   "row": 94,
+   "arm": "no-time"
+  },
+  {
+   "name": "abl01-s095-full",
+   "row": 94,
+   "arm": "full"
+  },
+  {
+   "name": "abl01-s095-no-dodge",
+   "row": 94,
+   "arm": "no-dodge"
+  },
+  {
+   "name": "abl01-s096-no-time",
+   "row": 95,
+   "arm": "no-time"
+  },
+  {
+   "name": "abl01-s096-full",
+   "row": 95,
+   "arm": "full"
+  },
+  {
+   "name": "abl01-s096-no-dodge",
+   "row": 95,
+   "arm": "no-dodge"
+  },
+  {
+   "name": "abl01-s096-no-neural",
+   "row": 95,
+   "arm": "no-neural"
+  },
+  {
+   "name": "abl01-s097-no-dodge",
+   "row": 96,
+   "arm": "no-dodge"
+  },
+  {
+   "name": "abl01-s097-no-neural",
+   "row": 96,
+   "arm": "no-neural"
+  },
+  {
+   "name": "abl01-s097-full",
+   "row": 96,
+   "arm": "full"
+  },
+  {
+   "name": "abl01-s097-no-time",
+   "row": 96,
+   "arm": "no-time"
+  },
+  {
+   "name": "abl01-s098-no-neural",
+   "row": 97,
+   "arm": "no-neural"
+  },
+  {
+   "name": "abl01-s098-full",
+   "row": 97,
+   "arm": "full"
+  },
+  {
+   "name": "abl01-s098-no-time",
+   "row": 97,
+   "arm": "no-time"
+  },
+  {
+   "name": "abl01-s098-no-dodge",
+   "row": 97,
+   "arm": "no-dodge"
+  },
+  {
+   "name": "abl01-s099-full",
+   "row": 98,
+   "arm": "full"
+  },
+  {
+   "name": "abl01-s099-no-time",
+   "row": 98,
+   "arm": "no-time"
+  },
+  {
+   "name": "abl01-s099-no-dodge",
+   "row": 98,
+   "arm": "no-dodge"
+  },
+  {
+   "name": "abl01-s099-no-neural",
+   "row": 98,
+   "arm": "no-neural"
+  },
+  {
+   "name": "abl01-s100-no-time",
+   "row": 99,
+   "arm": "no-time"
+  },
+  {
+   "name": "abl01-s100-no-dodge",
+   "row": 99,
+   "arm": "no-dodge"
+  },
+  {
+   "name": "abl01-s100-no-neural",
+   "row": 99,
+   "arm": "no-neural"
+  },
+  {
+   "name": "abl01-s100-full",
+   "row": 99,
+   "arm": "full"
+  }
+ ],
+ "arms": [
+  "full",
+  "no-neural",
+  "no-time",
+  "no-dodge"
+ ],
+ "limit": 1150000,
+ "opening": "castle, retained story, no rookie, auto first-entry technology, no carry-over between cells",
+ "primary": "Verified UI victory in the assigned case. Death, stall and limit are failures. Technical stops and violations are shown separately, not silently excluded.",
+ "secondary": "room, chapter, raw damage, healing, win playtime (native seconds), combat and movement telemetry; compare time on joint wins.",
+ "precision": "Estimate n=ceil(1.959964^2 * unbiased variance(paired clear difference) / 0.10^2) per arm comparison. Floor 100; precision is marginal, descriptive. Report discordance and paired uncertainty, and adjust three significance tests by Holm.",
+ "questions": {
+  "no-neural": "disable neural inference including the route network, retain non-neural geometry, current-state tables and timing rules",
+  "no-time": "remove explicit attack time prediction, temporal classifiers, rhythm, fields, delayed actions, future projectile positions and advance cues. Retain instantaneous state risk and motion planning.",
+  "no-dodge": "disable dynamic evasive action selection. Preserve travel inputs, switches for offense and ordinary abilities."
+ }
+}

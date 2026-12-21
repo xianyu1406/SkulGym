@@ -1,0 +1,507 @@
+{
+ "study": "nnrepeat01",
+ "time": "2026-12-21T07:16:50.544405+00:00",
+ "tags": [
+  "nnf1",
+  "nnf2",
+  "nnnon1"
+ ],
+ "order": [
+  [
+   "nnf1",
+   4
+  ],
+  [
+   "nnf1",
+   9
+  ],
+  [
+   "nnf1",
+   11
+  ],
+  [
+   "nnf1",
+   5
+  ],
+  [
+   "nnf1",
+   0
+  ],
+  [
+   "nnf1",
+   1
+  ],
+  [
+   "nnf1",
+   7
+  ],
+  [
+   "nnf1",
+   8
+  ],
+  [
+   "nnf1",
+   10
+  ],
+  [
+   "nnf1",
+   2
+  ],
+  [
+   "nnf1",
+   6
+  ],
+  [
+   "nnf1",
+   3
+  ],
+  [
+   "nnf2",
+   9
+  ],
+  [
+   "nnf2",
+   10
+  ],
+  [
+   "nnf2",
+   1
+  ],
+  [
+   "nnf2",
+   7
+  ],
+  [
+   "nnf2",
+   6
+  ],
+  [
+   "nnf2",
+   3
+  ],
+  [
+   "nnf2",
+   5
+  ],
+  [
+   "nnf2",
+   4
+  ],
+  [
+   "nnf2",
+   11
+  ],
+  [
+   "nnf2",
+   8
+  ],
+  [
+   "nnf2",
+   2
+  ],
+  [
+   "nnf2",
+   0
+  ],
+  [
+   "nnnon1",
+   9
+  ],
+  [
+   "nnnon1",
+   1
+  ],
+  [
+   "nnnon1",
+   0
+  ],
+  [
+   "nnnon1",
+   11
+  ],
+  [
+   "nnnon1",
+   10
+  ],
+  [
+   "nnnon1",
+   8
+  ],
+  [
+   "nnnon1",
+   7
+  ],
+  [
+   "nnnon1",
+   2
+  ],
+  [
+   "nnnon1",
+   6
+  ],
+  [
+   "nnnon1",
+   3
+  ],
+  [
+   "nnnon1",
+   4
+  ],
+  [
+   "nnnon1",
+   5
+  ]
+ ],
+ "conditions": {
+  "nnf1": "full",
+  "nnf2": "full",
+  "nnnon1": "no-neural"
+ },
+ "reference": "7e1c8e9d58355ddedefe3a25c4836239a555915239970e699acacd8711ad202b",
+ "selection": "One seed per tier and two per talent-group x wallet. Deterministic by prior registration SHA. Outcomes excluded. One archival full and disabled run plus two fresh full and one fresh disabled run per seed.",
+ "question": "Under identical model, condition, seed and initial wallet, how much disagreement occurs across game sessions?",
+ "primary": "Within-seed victory disagreement on fresh full vs fresh full. Fresh vs historical full and no-neural secondary. Also pair all available full triples, summarize within seed first. Seeds are the unit of inference. This panel is exploratory.",
+ "secondary": "Scenario check, exact action prefix and divergence by command category, first changed sampled game observation, time drift, damage, attack inputs, dashes, kills, gross output, boss progress, stage path agreement, failure rates and costs.",
+ "transfer": "These seeds were used in the prior ablation and are excluded from training, validation and untouched test. Identical seed does not imply a deterministic environment.",
+ "handling": "Never replace valid loss, stall or timeout. Record, isolate and separately retry non-terminal infrastructure incidents. This comparison does not allow efficacy stopping.",
+ "parent": "28493ef53013c69dbabed96ceba97f122780a322f47534dd56083f6d13e4bc77",
+ "roster": [
+  {
+   "case": "s026",
+   "seed": 423143215,
+   "difficulty": 4,
+   "trait_group": "full",
+   "traits": [
+    10,
+    10,
+    2,
+    2,
+    10,
+    10,
+    2,
+    2,
+    10,
+    10,
+    2,
+    2
+   ],
+   "tech": 31,
+   "wallet_label": "selected",
+   "wallet": {
+    "darkQuartz": 17942,
+    "unlocked": [
+     "Item|RecoveryRoot"
+    ],
+    "previous": null
+   }
+  },
+  {
+   "case": "s085",
+   "seed": 790528362,
+   "difficulty": 10,
+   "trait_group": "partial",
+   "traits": [
+    3,
+    8,
+    1,
+    0,
+    10,
+    0,
+    0,
+    0,
+    1,
+    6,
+    1,
+    2
+   ],
+   "tech": 4095,
+   "wallet_label": "selected",
+   "wallet": {
+    "darkQuartz": 17942,
+    "unlocked": [
+     "Item|RecoveryRoot"
+    ],
+    "previous": null
+   }
+  },
+  {
+   "case": "s049",
+   "seed": 369367178,
+   "difficulty": 0,
+   "trait_group": "partial",
+   "traits": [
+    8,
+    3,
+    2,
+    0,
+    9,
+    0,
+    0,
+    0,
+    3,
+    3,
+    1,
+    2
+   ],
+   "tech": 0,
+   "wallet_label": "fresh",
+   "wallet": {
+    "darkQuartz": 0,
+    "unlocked": [],
+    "previous": null
+   }
+  },
+  {
+   "case": "s002",
+   "seed": 1681911520,
+   "difficulty": 3,
+   "trait_group": "zero",
+   "traits": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "tech": 15,
+   "wallet_label": "fresh",
+   "wallet": {
+    "darkQuartz": 0,
+    "unlocked": [],
+    "previous": null
+   }
+  },
+  {
+   "case": "s042",
+   "seed": 943143346,
+   "difficulty": 5,
+   "trait_group": "zero",
+   "traits": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "tech": 63,
+   "wallet_label": "fresh",
+   "wallet": {
+    "darkQuartz": 0,
+    "unlocked": [],
+    "previous": null
+   }
+  },
+  {
+   "case": "s012",
+   "seed": 1572636825,
+   "difficulty": 2,
+   "trait_group": "zero",
+   "traits": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "tech": 7,
+   "wallet_label": "selected",
+   "wallet": {
+    "darkQuartz": 17942,
+    "unlocked": [
+     "Item|RecoveryRoot"
+    ],
+    "previous": null
+   }
+  },
+  {
+   "case": "s080",
+   "seed": 188529631,
+   "difficulty": 8,
+   "trait_group": "full",
+   "traits": [
+    10,
+    10,
+    2,
+    2,
+    10,
+    10,
+    2,
+    2,
+    10,
+    10,
+    2,
+    2
+   ],
+   "tech": 511,
+   "wallet_label": "fresh",
+   "wallet": {
+    "darkQuartz": 0,
+    "unlocked": [],
+    "previous": null
+   }
+  },
+  {
+   "case": "s045",
+   "seed": 1379601548,
+   "difficulty": 9,
+   "trait_group": "partial",
+   "traits": [
+    10,
+    1,
+    0,
+    0,
+    1,
+    2,
+    2,
+    1,
+    5,
+    0,
+    0,
+    0
+   ],
+   "tech": 2047,
+   "wallet_label": "fresh",
+   "wallet": {
+    "darkQuartz": 0,
+    "unlocked": [],
+    "previous": null
+   }
+  },
+  {
+   "case": "s036",
+   "seed": 293726460,
+   "difficulty": 7,
+   "trait_group": "full",
+   "traits": [
+    10,
+    10,
+    2,
+    2,
+    10,
+    10,
+    2,
+    2,
+    10,
+    10,
+    2,
+    2
+   ],
+   "tech": 255,
+   "wallet_label": "fresh",
+   "wallet": {
+    "darkQuartz": 0,
+    "unlocked": [],
+    "previous": null
+   }
+  },
+  {
+   "case": "s066",
+   "seed": 2090088253,
+   "difficulty": 6,
+   "trait_group": "partial",
+   "traits": [
+    4,
+    5,
+    2,
+    0,
+    6,
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0
+   ],
+   "tech": 127,
+   "wallet_label": "selected",
+   "wallet": {
+    "darkQuartz": 17942,
+    "unlocked": [
+     "Item|RecoveryRoot"
+    ],
+    "previous": null
+   }
+  },
+  {
+   "case": "s013",
+   "seed": 980233199,
+   "difficulty": -1,
+   "trait_group": "full",
+   "traits": [
+    10,
+    10,
+    2,
+    2,
+    10,
+    10,
+    2,
+    2,
+    10,
+    10,
+    2,
+    2
+   ],
+   "tech": 0,
+   "wallet_label": "selected",
+   "wallet": {
+    "darkQuartz": 17942,
+    "unlocked": [
+     "Item|RecoveryRoot"
+    ],
+    "previous": null
+   }
+  },
+  {
+   "case": "s017",
+   "seed": 458933502,
+   "difficulty": 1,
+   "trait_group": "zero",
+   "traits": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "tech": 3,
+   "wallet_label": "selected",
+   "wallet": {
+    "darkQuartz": 17942,
+    "unlocked": [
+     "Item|RecoveryRoot"
+    ],
+    "previous": null
+   }
+  }
+ ],
+ "limit": 1150000
+}

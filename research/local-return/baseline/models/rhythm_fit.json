@@ -1,0 +1,107 @@
+{
+ "version": 1,
+ "train": [
+  "d039",
+  "d041",
+  "d043",
+  "d046",
+  "n023",
+  "pp02",
+  "pp03",
+  "pp05",
+  "pp06",
+  "pp07",
+  "pp09",
+  "pp10",
+  "pp12",
+  "pp15",
+  "pp18",
+  "pp21",
+  "pp24",
+  "pp25",
+  "pp26",
+  "pp27",
+  "pp28",
+  "pp29",
+  "pp30",
+  "pp31"
+ ],
+ "holdout": [
+  "pp08",
+  "pp11",
+  "pp04"
+ ],
+ "train_seeds": [
+  136518,
+  152600,
+  174820,
+  182210,
+  184827,
+  291837,
+  413452,
+  1907611,
+  21457283,
+  113471976,
+  264023512,
+  314712512,
+  424470419,
+  1412607165,
+  1685783122
+ ],
+ "holdout_seeds": [
+  181349,
+  318599,
+  345111
+ ],
+ "windows": 931,
+ "diagnostics": {
+  "0.13": {
+   "eligible": 59712,
+   "warnings": 4158,
+   "events": 257,
+   "warned": 130,
+   "dash_available": 98,
+   "ready_warned": 38
+  },
+  "0.18": {
+   "eligible": 59712,
+   "warnings": 3367,
+   "events": 257,
+   "warned": 126,
+   "dash_available": 98,
+   "ready_warned": 37
+  },
+  "0.23": {
+   "eligible": 59712,
+   "warnings": 2746,
+   "events": 257,
+   "warned": 124,
+   "dash_available": 98,
+   "ready_warned": 36
+  },
+  "0.28": {
+   "eligible": 59712,
+   "warnings": 2292,
+   "events": 257,
+   "warned": 117,
+   "dash_available": 98,
+   "ready_warned": 34
+  },
+  "0.33": {
+   "eligible": 59712,
+   "warnings": 1955,
+   "events": 257,
+   "warned": 112,
+   "dash_available": 98,
+   "ready_warned": 33
+  },
+  "0.4": {
+   "eligible": 59712,
+   "warnings": 1514,
+   "events": 257,
+   "warned": 91,
+   "dash_available": 98,
+   "ready_warned": 28
+  }
+ }
+}

@@ -1,0 +1,478 @@
+{
+ "build": 20492693,
+ "entries": {
+  "Item|AccelerationSword": {
+   "type": "Item",
+   "id": "AccelerationSword",
+   "label": "加速剑",
+   "grade": "Rare"
+  },
+  "Item|Aftershocks": {
+   "type": "Item",
+   "id": "Aftershocks",
+   "label": "余震",
+   "grade": "Unique"
+  },
+  "Item|BoneOfMadness": {
+   "type": "Item",
+   "id": "BoneOfMadness",
+   "label": "狂乱骨头",
+   "grade": "Rare"
+  },
+  "Item|CharredNeedle": {
+   "type": "Item",
+   "id": "CharredNeedle",
+   "label": "熏黑的拳刃",
+   "grade": "Unique"
+  },
+  "Item|CloneStamp": {
+   "type": "Item",
+   "id": "CloneStamp",
+   "label": "复制印章",
+   "grade": "Unique"
+  },
+  "Item|CretanBull": {
+   "type": "Item",
+   "id": "CretanBull",
+   "label": "克里特公牛",
+   "grade": "Unique"
+  },
+  "Item|Doomsday": {
+   "type": "Item",
+   "id": "Doomsday",
+   "label": "审判之日",
+   "grade": "Legendary"
+  },
+  "Item|FatalSword": {
+   "type": "Item",
+   "id": "FatalSword",
+   "label": "必杀之剑",
+   "grade": "Unique"
+  },
+  "Item|ForbiddenSword": {
+   "type": "Item",
+   "id": "ForbiddenSword",
+   "label": "被封印的剑",
+   "grade": "Unique"
+  },
+  "Item|FrostGiantsLeather": {
+   "type": "Item",
+   "id": "FrostGiantsLeather",
+   "label": "冰霜巨人皮",
+   "grade": "Unique"
+  },
+  "Item|Glowstone": {
+   "type": "Item",
+   "id": "Glowstone",
+   "label": "发光石",
+   "grade": "Rare"
+  },
+  "Item|HandOfGlory": {
+   "type": "Item",
+   "id": "HandOfGlory",
+   "label": "光荣之手",
+   "grade": "Unique"
+  },
+  "Item|HealthScreeningsMachine": {
+   "type": "Item",
+   "id": "HealthScreeningsMachine",
+   "label": "体检设备",
+   "grade": "Rare"
+  },
+  "Item|HeartOfAscetic": {
+   "type": "Item",
+   "id": "HeartOfAscetic",
+   "label": "苦行者的心脏",
+   "grade": "Unique"
+  },
+  "Item|HextechStaff": {
+   "type": "Item",
+   "id": "HextechStaff",
+   "label": "魔工学法杖",
+   "grade": "Unique"
+  },
+  "Item|HorribleBladeShards": {
+   "type": "Item",
+   "id": "HorribleBladeShards",
+   "label": "恐怖的刀刃碎片",
+   "grade": "Unique"
+  },
+  "Item|InitiateStone": {
+   "type": "Item",
+   "id": "InitiateStone",
+   "label": "传承者之石",
+   "grade": "Unique"
+  },
+  "Item|InnerFlame": {
+   "type": "Item",
+   "id": "InnerFlame",
+   "label": "内心之火",
+   "grade": "Rare"
+  },
+  "Item|InnerMalice": {
+   "type": "Item",
+   "id": "InnerMalice",
+   "label": "内心之恨",
+   "grade": "Rare"
+  },
+  "Item|InvisibleKnife": {
+   "type": "Item",
+   "id": "InvisibleKnife",
+   "label": "无形之剑",
+   "grade": "Rare"
+  },
+  "Item|LuxuryMug": {
+   "type": "Item",
+   "id": "LuxuryMug",
+   "label": "名贵茶杯",
+   "grade": "Rare"
+  },
+  "Item|MagicalPocketWatch": {
+   "type": "Item",
+   "id": "MagicalPocketWatch",
+   "label": "魔法怀表",
+   "grade": "Unique"
+  },
+  "Item|ManaGauntlet": {
+   "type": "Item",
+   "id": "ManaGauntlet",
+   "label": "魔力铁手套",
+   "grade": "Unique"
+  },
+  "Item|MedalBox": {
+   "type": "Item",
+   "id": "MedalBox",
+   "label": "勋章保管箱",
+   "grade": "Unique"
+  },
+  "Item|MithrilArmor": {
+   "type": "Item",
+   "id": "MithrilArmor",
+   "label": "秘银护具",
+   "grade": "Unique"
+  },
+  "Item|MultidimensionalPrism": {
+   "type": "Item",
+   "id": "MultidimensionalPrism",
+   "label": "多次元三棱镜",
+   "grade": "Legendary"
+  },
+  "Item|MysteriousApparatus": {
+   "type": "Item",
+   "id": "MysteriousApparatus",
+   "label": "神秘仪器",
+   "grade": "Rare"
+  },
+  "Item|OffensiveWheel": {
+   "type": "Item",
+   "id": "OffensiveWheel",
+   "label": "攻击型车轮",
+   "grade": "Rare"
+  },
+  "Item|PotofGreed": {
+   "type": "Item",
+   "id": "PotofGreed",
+   "label": "欲望之坛",
+   "grade": "Legendary"
+  },
+  "Item|PrayerBeforeMeal": {
+   "type": "Item",
+   "id": "PrayerBeforeMeal",
+   "label": "饭前祈祷文",
+   "grade": "Common"
+  },
+  "Item|RecoveryRoot": {
+   "type": "Item",
+   "id": "RecoveryRoot",
+   "label": "元气恢复之根",
+   "grade": "Common"
+  },
+  "Item|RingOfMoon": {
+   "type": "Item",
+   "id": "RingOfMoon",
+   "label": "月之戒",
+   "grade": "Rare"
+  },
+  "Item|StigmaLeg": {
+   "type": "Item",
+   "id": "StigmaLeg",
+   "label": "烙印假肢",
+   "grade": "Unique"
+  },
+  "Item|SwordOfSun": {
+   "type": "Item",
+   "id": "SwordOfSun",
+   "label": "太阳之剑",
+   "grade": "Rare"
+  },
+  "Item|TransmittedScabbard": {
+   "type": "Item",
+   "id": "TransmittedScabbard",
+   "label": "流传的剑鞘",
+   "grade": "Rare"
+  },
+  "Item|VeiledMask": {
+   "type": "Item",
+   "id": "VeiledMask",
+   "label": "掩饰的面具",
+   "grade": "Legendary"
+  },
+  "Item|VoodooDoll": {
+   "type": "Item",
+   "id": "VoodooDoll",
+   "label": "伏都玩偶",
+   "grade": "Legendary"
+  },
+  "Item|WitchesBrew": {
+   "type": "Item",
+   "id": "WitchesBrew",
+   "label": "魔女秘药",
+   "grade": "Unique"
+  },
+  "Quintessence|Balrog": {
+   "type": "Quintessence",
+   "id": "Balrog",
+   "label": "炎魔",
+   "grade": "Legendary"
+  },
+  "Quintessence|Banshee": {
+   "type": "Quintessence",
+   "id": "Banshee",
+   "label": "女妖",
+   "grade": "Unique"
+  },
+  "Quintessence|Phantom": {
+   "type": "Quintessence",
+   "id": "Phantom",
+   "label": "幻灵",
+   "grade": "Unique"
+  },
+  "Quintessence|SteelGolem": {
+   "type": "Quintessence",
+   "id": "SteelGolem",
+   "label": "铁魔像",
+   "grade": "Common"
+  },
+  "Quintessence|Wisp": {
+   "type": "Quintessence",
+   "id": "Wisp",
+   "label": "小精灵",
+   "grade": "Unique"
+  },
+  "Weapon|DavyJones": {
+   "type": "Weapon",
+   "id": "DavyJones",
+   "label": "戴维·琼斯",
+   "grade": "Legendary"
+  },
+  "Weapon|Dominator": {
+   "type": "Weapon",
+   "id": "Dominator",
+   "label": "支配者",
+   "grade": "Legendary"
+  },
+  "Weapon|GraveDigger": {
+   "type": "Weapon",
+   "id": "GraveDigger",
+   "label": "掘墓人",
+   "grade": "Common"
+  },
+  "Weapon|StoneMonkey": {
+   "type": "Weapon",
+   "id": "StoneMonkey",
+   "label": "石猴",
+   "grade": "Common"
+  }
+ },
+ "source": "5b3acb1aa945300d628699ab8c364775c599feaad65db523af0ac7263c68b15e",
+ "scope": "商人永久解锁范围，排除 DLC、非掉落与无需解锁的物品。",
+ "mythology": {
+  "Item|AncientHelmet": {
+   "type": "Item",
+   "id": "AncientHelmet",
+   "label": "古代头盔",
+   "grade": "Rare"
+  },
+  "Item|BattlefieldCup": {
+   "type": "Item",
+   "id": "BattlefieldCup",
+   "label": "祝捷酒杯",
+   "grade": "Legendary"
+  },
+  "Item|BeltofPower": {
+   "type": "Item",
+   "id": "BeltofPower",
+   "label": "力量腰带",
+   "grade": "Rare"
+  },
+  "Item|Bottleoflake": {
+   "type": "Item",
+   "id": "Bottleoflake",
+   "label": "瓶中湖",
+   "grade": "Rare"
+  },
+  "Item|DarkClouds": {
+   "type": "Item",
+   "id": "DarkClouds",
+   "label": "风暴云团",
+   "grade": "Legendary"
+  },
+  "Item|DestroyingHand": {
+   "type": "Item",
+   "id": "DestroyingHand",
+   "label": "毁灭者之手",
+   "grade": "Rare"
+  },
+  "Item|EvilSwordoftheEnd": {
+   "type": "Item",
+   "id": "EvilSwordoftheEnd",
+   "label": "终结魔剑",
+   "grade": "Legendary"
+  },
+  "Item|GreatBowofTruth": {
+   "type": "Item",
+   "id": "GreatBowofTruth",
+   "label": "真理巨弓",
+   "grade": "Unique"
+  },
+  "Item|HolyGrailofGlory": {
+   "type": "Item",
+   "id": "HolyGrailofGlory",
+   "label": "荣耀圣杯",
+   "grade": "Unique"
+  },
+  "Item|InfantrySpear": {
+   "type": "Item",
+   "id": "InfantrySpear",
+   "label": "步兵之矛",
+   "grade": "Rare"
+  },
+  "Item|IronArmor": {
+   "type": "Item",
+   "id": "IronArmor",
+   "label": "钢铁铠甲",
+   "grade": "Unique"
+  },
+  "Item|Loyaltygenerator": {
+   "type": "Item",
+   "id": "Loyaltygenerator",
+   "label": "忠义令",
+   "grade": "Rare"
+  },
+  "Item|MagicBoots": {
+   "type": "Item",
+   "id": "MagicBoots",
+   "label": "魔法靴",
+   "grade": "Rare"
+  },
+  "Item|ManeofRedHorse": {
+   "type": "Item",
+   "id": "ManeofRedHorse",
+   "label": "赤兔鬃",
+   "grade": "Rare"
+  },
+  "Item|OliveTreeCudgel": {
+   "type": "Item",
+   "id": "OliveTreeCudgel",
+   "label": "橄榄树棍",
+   "grade": "Legendary"
+  },
+  "Item|ShoutingHorn": {
+   "type": "Item",
+   "id": "ShoutingHorn",
+   "label": "狂嗥之角",
+   "grade": "Rare"
+  },
+  "Item|StatueofaGiant": {
+   "type": "Item",
+   "id": "StatueofaGiant",
+   "label": "巨型雕像",
+   "grade": "Rare"
+  },
+  "Item|TheArtofWar": {
+   "type": "Item",
+   "id": "TheArtofWar",
+   "label": "兵法之简",
+   "grade": "Unique"
+  },
+  "Item|UnbreakablePride": {
+   "type": "Item",
+   "id": "UnbreakablePride",
+   "label": "不屈意志",
+   "grade": "Legendary"
+  },
+  "Item|WarriorsFightingSpirit": {
+   "type": "Item",
+   "id": "WarriorsFightingSpirit",
+   "label": "战士斗魂",
+   "grade": "Unique"
+  },
+  "Weapon|GuanYu": {
+   "type": "Weapon",
+   "id": "GuanYu",
+   "label": "校尉",
+   "grade": "Rare"
+  },
+  "Weapon|Hercules": {
+   "type": "Weapon",
+   "id": "Hercules",
+   "label": "苦行者",
+   "grade": "Unique"
+  },
+  "Weapon|KingArthur": {
+   "type": "Weapon",
+   "id": "KingArthur",
+   "label": "无名之王",
+   "grade": "Legendary"
+  },
+  "Weapon|Spartan": {
+   "type": "Weapon",
+   "id": "Spartan",
+   "label": "奴隶",
+   "grade": "Common"
+  },
+  "Weapon|Thor": {
+   "type": "Weapon",
+   "id": "Thor",
+   "label": "维京人",
+   "grade": "Common"
+  }
+ },
+ "groups": {
+  "Weapon|Thor": [
+   "Weapon|Thor",
+   "Item|DarkClouds",
+   "Item|IronArmor",
+   "Item|ShoutingHorn",
+   "Item|BeltofPower"
+  ],
+  "Weapon|GuanYu": [
+   "Weapon|GuanYu",
+   "Item|BattlefieldCup",
+   "Item|TheArtofWar",
+   "Item|ManeofRedHorse",
+   "Item|Loyaltygenerator"
+  ],
+  "Weapon|KingArthur": [
+   "Weapon|KingArthur",
+   "Item|EvilSwordoftheEnd",
+   "Item|HolyGrailofGlory",
+   "Item|Bottleoflake",
+   "Item|MagicBoots"
+  ],
+  "Weapon|Spartan": [
+   "Weapon|Spartan",
+   "Item|UnbreakablePride",
+   "Item|WarriorsFightingSpirit",
+   "Item|AncientHelmet",
+   "Item|InfantrySpear"
+  ],
+  "Weapon|Hercules": [
+   "Weapon|Hercules",
+   "Item|OliveTreeCudgel",
+   "Item|GreatBowofTruth",
+   "Item|StatueofaGiant",
+   "Item|DestroyingHand"
+  ]
+ }
+}

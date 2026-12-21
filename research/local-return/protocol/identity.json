@@ -1,0 +1,15 @@
+{
+  "cases": 100,
+  "game": "b279e7a588af06e9b0f06722e851e2117e1eb27619e27a5b8646dc671b5e0eba",
+  "jobs": 400,
+  "plugin": "5fdb13b018e0a2d7b0e16e200142387d4d03bca6749912d9f7799dfcd9a86807",
+  "program": "7e1c8e9d58355ddedefe3a25c4836239a555915239970e699acacd8711ad202b",
+  "registration": "28493ef53013c69dbabed96ceba97f122780a322f47534dd56083f6d13e4bc77",
+  "weights": {
+    "dodge": "43b65f328c4383bc14d7f8967a0b312e131b121b34b5159b8431cef86778de9d",
+    "forecast": "fabec3d79d5d7368e4542949e050875f05a9ec9d6fc539c1dc6fac795f60d869",
+    "impact_time": "dce52cbf68afe2d1b4c89973590a52748f0cb1a5fcf4c538e0481bbed00b44fa",
+    "risk": "f19caf8c472602f9efe09e404be1a91759d75bf6ecb192fffd18baaec8e32564",
+    "traverse": "d895cfe2d14dd9d7354fc66ced28bba7795ba70437907d9fe3f79490f1c003d3"
+  }
+}

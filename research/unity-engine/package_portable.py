@@ -1,0 +1,33 @@
+"""Produce and independently verify the dependency-free evidence contract."""
+from __future__ import annotations
+from pathlib import Path
+import hashlib,zipfile,tempfile,sys,subprocess,os,json
+HERE=Path(__file__).resolve().parent
+FILES=['tick_contract.py','phase_gate.py','trace_exchange.py','phase_pack.py','test_tick.py',
+       'test_phase.py','test_exchange.py','PORTABLE.md','data/clock-intervals.json','data/clock-other-scenes.json']
+def digest(data):return hashlib.sha256(data).hexdigest()
+def package(path):
+    if path.exists()or path.suffix!='.zip'or path.absolute()!=path.resolve():raise ValueError('new package path only')
+    sums={name:digest((HERE/name).read_bytes())for name in FILES}
+    with zipfile.ZipFile(path,'x',zipfile.ZIP_DEFLATED,compresslevel=6)as z:
+        for name in FILES:
+            part=zipfile.ZipInfo(name,(2026,1,1,0,0,0));part.compress_type=zipfile.ZIP_DEFLATED
+            z.writestr(part,(HERE/name).read_bytes())
+        z.writestr(zipfile.ZipInfo('sources.json',(2026,1,1,0,0,0)),json.dumps(sums,sort_keys=True,indent=1)+'\n')
+    with tempfile.TemporaryDirectory()as t:
+        root=Path(t).resolve()
+        with zipfile.ZipFile(path,'r')as z:
+            if z.namelist()!=[*FILES,'sources.json']:raise ValueError('members')
+            for member in z.namelist():
+                p=root/member
+                if not p.resolve().is_relative_to(root):raise ValueError('member')
+                p.parent.mkdir(parents=True,exist_ok=True)
+                content=z.read(member)
+                if member in sums and sums[member]!=digest(content):raise ValueError(member)
+                with p.open('xb')as f:f.write(content)
+        env={k:v for k,v in os.environ.items()if not k.startswith(('PYTHONPATH','SKUL_','LAB_','PILOT_'))}
+        for parts in [('-m','unittest','-q','test_tick','test_phase','test_exchange'),('phase_pack.py',),
+                      ('trace_exchange.py','phase','--period','0.02','--reference','0.002','--candidate','0.011','0.014','0.029','0.018')]:
+            subprocess.run([sys.executable,'-B','-S',*parts],check=True,cwd=root,timeout=60,env=env,creationflags=(subprocess.CREATE_NO_WINDOW if os.name=='nt'else 0))
+    print('PASS standalone package',len(FILES),path.stat().st_size,digest(path.read_bytes()))
+if __name__=='__main__':package(Path(sys.argv[1]))

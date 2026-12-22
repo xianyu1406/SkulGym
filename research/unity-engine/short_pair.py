@@ -86,4 +86,7 @@ def evaluate(key,out):
     print('PASS verified cohort',sum(v['controlled_inputs']for v in services.values()))
 def load_bounds(file):
     return read(file)['measure']['bounds']
-if __name__=='__main__':evaluate(*sys.argv[1:3])
+if __name__=='__main__':
+    if sys.argv[1]=='plan':
+        plan(*sys.argv[2:5],float(sys.argv[5]),alternate='--same-backing-only'not in sys.argv[6:])
+    else:evaluate(*sys.argv[1:3])

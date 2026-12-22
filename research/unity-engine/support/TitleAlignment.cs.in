@@ -1,0 +1,57 @@
+// Explicit engineering-only control before an isolated level is started.
+// One ordinary title-frame capture interval, never a playable tick. Never
+// set a fixed step or a time scale and never call a physics update.
+using System;
+using System.IO;
+using System.Globalization;
+using UnityEngine;
+namespace SkulGym {
+    internal static class TitleAlignment {
+        static readonly string mode=Environment.GetEnvironmentVariable("LAB_TITLE_PHASE")??"off";
+        static int first,stage;
+        static bool pending;
+        static StreamWriter file;
+        internal static bool Ready{get{return !pending;}}
+        static string F(double v){return v.ToString("R",CultureInfo.InvariantCulture);}
+        static void Mark(string label){
+            if(file==null)return;
+            file.WriteLine(label+"\t"+Time.frameCount+"\t"+Bench.physics+"\t"+F(Time.timeAsDouble)+"\t"+F(Time.fixedTimeAsDouble)+
+              "\t"+F(Time.fixedDeltaTime)+"\t"+F(Time.timeScale)+"\t"+F(Time.captureDeltaTime)+"\t"+F(Time.deltaTime));
+        }
+        internal static void Begin(){
+            if(mode=="off")return;
+            if(NativeSlot.Enabled||!Application.isBatchMode||file!=null||
+               (mode!="observe"&&mode!="hold"&&mode!="center"))throw new InvalidOperationException("title phase scope");
+            file=new StreamWriter(File.Open(Path.Combine(Environment.GetEnvironmentVariable("PILOT_LOG"),"initial-phase.tsv"),FileMode.CreateNew));
+            file.WriteLine("stage\tframe\tfixed\ttime\tphysical\tstep\tscale\tcapture\tdelta");
+            first=Time.frameCount;pending=true;stage=0;
+            Mark("before");
+            if(mode!="observe")Time.captureFramerate=60;
+            Mark("clock");
+        }
+        internal static void Observe(){
+            if(!pending)return;
+            int age=Time.frameCount-first;
+            if(age<1||age==stage)return;
+            if(age!=stage+1)throw new InvalidOperationException("unexpected title update");
+            stage=age;Mark("idle-"+age);
+            if(age==3&&mode=="center"){
+                double h=Time.fixedDeltaTime;
+                if(Time.timeScale!=1f||Math.Abs(h-1.0/60)>1e-6)throw new InvalidOperationException("unstable title domain");
+                double r=(Time.timeAsDouble-Time.fixedTimeAsDouble)%h;
+                double offset=(h*.5-r+h)%h;
+                double interval=h+offset;
+                if(interval<h||interval>2*h)throw new InvalidOperationException("phase limit");
+                Time.captureDeltaTime=(float)interval;
+                Mark("capture");
+            }
+            if(age==4&&mode=="center")Time.captureFramerate=60;
+            if(age==6){Mark("ready");pending=false;}
+        }
+        internal static void StartWorld(int tick){
+            if(tick!=0||file==null)return;
+            if(pending||Time.captureFramerate!=60)throw new InvalidOperationException("active control before title completion");
+            Mark("world");file.Dispose();file=null;
+        }
+    }
+}

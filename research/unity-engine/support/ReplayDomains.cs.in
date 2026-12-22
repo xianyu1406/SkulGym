@@ -1,0 +1,89 @@
+// Per-scene calibration. Replay the same recorded *exogenous* clock at two
+// wall paces, with one actual engine update and control delivery per sample.
+// No gameplay state, response, effect or RNG values are part of the sidecar.
+using System;
+using System.IO;
+using System.Threading;
+using UnityEngine;
+using Stopwatch=System.Diagnostics.Stopwatch;
+namespace SkulGym {
+    internal static class TimeTape {
+        static readonly string setting=Environment.GetEnvironmentVariable("LAB_REPLAY_DELAY");
+        static float[] delta,native,unscaled,real;
+        static int origin,total,used,leading,late,waited;
+        static float before;
+        static string log;
+        static long anchor,waitTicks;
+        static bool paced;
+        internal static bool Active{get{return delta!=null;}}
+        static int Current{get{return Math.Max(0,Math.Min(Time.frameCount-origin,total-1));}}
+        internal static bool Lead{get{return Active&&Current<leading;}}
+        internal static float GameSeconds(int frames){return Active?real[Current]:frames/60f;}
+        internal static float UnscaledSeconds(int frames){return Active?unscaled[Current]:frames/60f;}
+        internal static float NativeStep(){return Active?native[Current]:1f/60f;}
+        static bool Valid(float step){return step>0f&&step<0.25f;}
+        internal static void Start(string root,int gen){
+            if(String.IsNullOrEmpty(setting))return;
+            string pace=Environment.GetEnvironmentVariable("LAB_TRACE_RATE");
+            if(setting!="1"||gen!=0||Environment.GetEnvironmentVariable("LAB_CLOCK")!="simulation"||
+               Environment.GetEnvironmentVariable("LAB_MODE")!="full"||Environment.GetEnvironmentVariable("LAB_PACE")!=null||
+               Environment.GetEnvironmentVariable("LAB_WAIT_FOR")!=null||(pace!="paced"&&pace!="free"))
+                throw new InvalidOperationException("clock comparator only");
+            paced=pace=="paced";
+            string side=Path.ChangeExtension(Environment.GetEnvironmentVariable("LAB_TAPE"),".times");
+            using(var r=new BinaryReader(File.OpenRead(side))){
+                if(r.ReadInt32()!=0x42545053)throw new InvalidDataException("clock schema");
+                total=r.ReadInt32();leading=r.ReadInt32();
+                if(total<240||total>7200||r.BaseStream.Length!=total*12+12||leading<0||leading>120)
+                    throw new InvalidDataException("clock length");
+                delta=new float[total];native=new float[total];unscaled=new float[total];real=new float[total];
+                double cumulative=0;
+                for(int j=0;j<total;j++){
+                    delta[j]=r.ReadSingle();native[j]=r.ReadSingle();real[j]=r.ReadSingle();
+                    if(!Valid(delta[j])||!Valid(native[j])||real[j]<0||!Valid(j>0?real[j]-real[j-1]:0.01f))
+                        throw new InvalidDataException("clock interval");
+                    if(j>0)cumulative+=native[j];
+                    unscaled[j]=(float)cumulative;
+                }
+                if(real[0]!=0f)throw new InvalidDataException("timeline must start at zero");
+            }
+            used=late=waited=0;waitTicks=0;
+            log=Path.Combine(root,"replay-clock.tsv");
+        }
+        internal static void Apply(int tick){
+            if(!Active)return;
+            if(tick==0){
+                before=Time.captureDeltaTime;origin=Time.frameCount;anchor=Stopwatch.GetTimestamp();
+            }
+            if(tick!=used||tick>=total||Time.frameCount!=origin+tick||Time.timeScale!=1f)
+                throw new InvalidOperationException("unit-speed, single-room recording required");
+            if(paced&&tick>0){
+                long due=anchor+(long)((double)real[tick]*Stopwatch.Frequency);
+                long now=Stopwatch.GetTimestamp(),start=now;
+                if(now>=due){
+                    late++;
+                    if(now-due>Stopwatch.Frequency/60)anchor+=now-due;
+                }else{
+                    do{
+                        long left=due-now;
+                        if(left>Stopwatch.Frequency/500)Thread.Sleep(Math.Max(1,(int)(left*1000/Stopwatch.Frequency)-1));
+                        else Thread.Yield();
+                        now=Stopwatch.GetTimestamp();
+                    }while(now<due);
+                    waited++;waitTicks+=now-start;
+                }
+            }
+            Time.captureDeltaTime=delta[Math.Min(tick+1,total-1)];
+            used++;
+        }
+        internal static void End(){
+            if(!Active)return;
+            if(used>0)Time.captureDeltaTime=before;
+            using(var f=new StreamWriter(File.Open(log,FileMode.CreateNew))){
+                f.WriteLine("samples\tapplied\tphase\trestoredHz\tpaced\twaited\tlate\twaitTicks\tfrequency");
+                f.WriteLine(total+"\t"+used+"\t1\t"+Time.captureFramerate+"\t"+(paced?1:0)+"\t"+waited+"\t"+late+"\t"+waitTicks+"\t"+Stopwatch.Frequency);
+            }
+            delta=native=real=unscaled=null;
+        }
+    }
+}

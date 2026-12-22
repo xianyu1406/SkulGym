@@ -1,0 +1,51 @@
+{
+ "baseline": {
+  "build": "candidate01",
+  "jobs": 0,
+  "settings": {
+   "LAB_BOOT": "off",
+   "LAB_CALLBACKS": "1",
+   "LAB_CLOCK": "wall",
+   "LAB_DETAIL": "1",
+   "LAB_INDEX": "off",
+   "LAB_QUERY": "off",
+   "LAB_RANDOM": "1"
+  }
+ },
+ "formal_training": false,
+ "full_game_qualified": false,
+ "measured": {
+  "build": "candidate01",
+  "jobs": 1,
+  "settings": {
+   "LAB_BOOT": "bounded",
+   "LAB_BOOT_FIRST": "30",
+   "LAB_BOOT_LAST": "480",
+   "LAB_CALLBACKS": "1",
+   "LAB_CLOCK": "wall",
+   "LAB_DETAIL": "1",
+   "LAB_INDEX": "off",
+   "LAB_QUERY": "guarded",
+   "LAB_RANDOM": "1"
+  }
+ },
+ "original_local_binary": "a615f78fd3b0676cbfa3569676db28a4f9decc25e58f2fc872a5136849cbe504",
+ "purpose": "bounded-engineering",
+ "source": "92bd1e8f18d498e125a2ccf4a9d8d4e72b47a51e67c2a87c33b6b5af706b2782",
+ "timing": {
+  "build": "candidate01",
+  "jobs": 1,
+  "settings": {
+   "LAB_BOOT": "bounded",
+   "LAB_BOOT_FIRST": "30",
+   "LAB_BOOT_LAST": "480",
+   "LAB_CALLBACKS": "1",
+   "LAB_CLOCK": "simulation",
+   "LAB_DETAIL": "1",
+   "LAB_INDEX": "off",
+   "LAB_QUERY": "guarded",
+   "LAB_RANDOM": "1",
+   "LAB_WAIT_FOR": "load"
+  }
+ }
+}

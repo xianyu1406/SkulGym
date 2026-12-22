@@ -1,0 +1,35 @@
+// Optional per-process comparison of the Unity incremental GC budget.
+// No forced collection, no disabling GC, and no project or system setting writes.
+using System;
+using System.IO;
+using UnityEngine.Scripting;
+namespace SkulGym {
+    internal static class CollectorTrial {
+        static ulong previous,requested;
+        static string path;
+        internal static void Begin(string dir,int index){
+            string setting=Environment.GetEnvironmentVariable("LAB_SLICE_NS");
+            if(String.IsNullOrEmpty(setting))return;
+            if(!GarbageCollector.isIncremental||path!=null)throw new InvalidOperationException("incremental GC unavailable");
+            previous=GarbageCollector.incrementalTimeSliceNanoseconds;
+            requested=UInt64.Parse(setting);
+            if(previous!=3000000UL||(requested!=1000000UL&&requested!=3000000UL))
+                throw new InvalidOperationException("unknown collector budget");
+            path=Path.Combine(dir,"collector-"+index.ToString("D3")+".tsv");
+            if(requested!=previous)GarbageCollector.incrementalTimeSliceNanoseconds=requested;
+            if(GarbageCollector.incrementalTimeSliceNanoseconds!=requested)throw new InvalidOperationException("requested time slice");
+        }
+        internal static void Close(){
+            if(path==null)return;
+            ulong before=GarbageCollector.incrementalTimeSliceNanoseconds;
+            if(requested!=previous)GarbageCollector.incrementalTimeSliceNanoseconds=previous;
+            ulong restored=GarbageCollector.incrementalTimeSliceNanoseconds;
+            using(var f=new StreamWriter(File.Open(path,FileMode.CreateNew))){
+                f.WriteLine("previous\trequested\tobserved\trestored");
+                f.WriteLine(previous+"\t"+requested+"\t"+before+"\t"+restored);
+            }
+            path=null;
+            if(before!=requested||restored!=previous)throw new InvalidOperationException("collector budget drift");
+        }
+    }
+}

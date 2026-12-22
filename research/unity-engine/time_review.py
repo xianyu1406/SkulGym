@@ -34,7 +34,12 @@ def launch_record(a):
     active=(slot/'entry-clock-000.txt')
     readback=[int(t)for t in active.read_text(encoding='utf-8-sig').split()]if active.exists()else []
     if readback:
-        must(readback[0]==(0 if gated else 60),'capture mode readback')
+        delay=int(extra.get('LAB_SETTLE_AT',0))
+        must(readback[0]==(0 if gated and delay==0 else 60),'capture mode readback')
+        if delay:
+            released=list(map(int,(slot/'release-000.txt').read_text(encoding='utf-8-sig').split()))
+            must(gated and released==[delay,int(a('unity')[delay]),0],'delayed boundary')
+            readback.extend(released)
         must(readback[3]==int(extra.get('LAB_RENDER',1)),'render cadence')
     if opts['mode']=='auto':
         tapetest(a,slot/'actions.bin')

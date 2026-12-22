@@ -1,0 +1,68 @@
+// Slow only the existing input/update cadence, without suppressing a frame,
+// synthesizing a physics step, disabling callbacks, or replacing any load.
+using System;
+using System.IO;
+using System.Threading;
+using System.Diagnostics;
+using UnityEngine;
+namespace SkulGym {
+    internal static class TransitionPace {
+        static readonly string mode=Environment.GetEnvironmentVariable("LAB_WAIT_FOR")??"off";
+        static StreamWriter stream;
+        static long previous,totalWait;
+        static int previousState=-1,firstTick,steps,paced,late;
+        static int rate;
+        internal static void Prepare(string root,int generation){
+            if(mode=="off")return;
+            if((mode!="observe"&&mode!="pause"&&mode!="load"&&mode!="map"&&mode!="both")||
+                   Environment.GetEnvironmentVariable("LAB_PACE")=="60")
+                throw new InvalidOperationException("Incompatible pacing");
+            rate=int.Parse(Environment.GetEnvironmentVariable("LAB_WAIT_HZ")??"60");
+            if(rate!=60&&rate!=120&&rate!=240)throw new ArgumentException("Uncalibrated pacing");
+            stream=new StreamWriter(File.Open(Path.Combine(root,"transitions-"+generation.ToString("D3")+".tsv"),FileMode.CreateNew));
+            stream.WriteLine("from\tuntil\tflags\tpaced\tlate\twait\tfrequency\trate");
+            previousState=-1;previous=0;steps=0;
+        }
+        static void Flush(int at){
+            if(previousState<0)return;
+            stream.WriteLine(firstTick+"\t"+at+"\t"+previousState+"\t"+paced+"\t"+late+"\t"+totalWait+"\t"+Stopwatch.Frequency+"\t"+rate);
+        }
+        internal static void Step(int tick){
+            if(stream==null)return;
+            if(steps!=tick)throw new InvalidOperationException("Tick mismatch");
+            steps++;
+            bool frozen=Time.timeScale==0f;
+            bool loading=Bridge.PendingLoads>0;
+            bool missing=Bridge.MapPending;
+            int flags=(frozen?1:0)|(loading?2:0)|(missing?4:0);
+            if(flags!=previousState){
+                Flush(tick);previousState=flags;firstTick=tick;
+                paced=late=0;totalWait=0;
+            }
+            bool hold=mode=="pause"?frozen:
+                mode=="load"?loading:mode=="map"?missing:
+                mode=="both"&&(frozen||loading||missing);
+            long now=Stopwatch.GetTimestamp();
+            if(hold&&previous!=0){
+                long target=previous+Stopwatch.Frequency/rate;
+                if(now>=target)late++;
+                else{
+                    paced++;
+                    long from=now;
+                    do{
+                        long left=target-now;
+                        if(left>Stopwatch.Frequency/500)Thread.Sleep(Math.Max(1,(int)(left*1000/Stopwatch.Frequency)-1));
+                        else Thread.Yield();
+                        now=Stopwatch.GetTimestamp();
+                    }while(now<target);
+                    totalWait+=now-from;
+                }
+            }
+            previous=now;
+        }
+        internal static void Close(){
+            if(stream==null)return;
+            Flush(steps);stream.Dispose();stream=null;
+        }
+    }
+}

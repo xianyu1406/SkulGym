@@ -40,6 +40,7 @@ class Controller:
         self.cfg=self.e/'基准'
         self.design=self.cfg/'design02.json'
         self.spec=read(self.design)
+        self.supplement=None
         self.ctrl=read(self.cfg/'controller.json');self.inst=read(self.cfg/'installation.json')
         self.stop=[self.d/'STOP',self.e/'STOP']
         if 'SKUL_REGISTER'in os.environ:
@@ -60,7 +61,7 @@ class Controller:
         self.label=slug(label);self.out=self.e/'实验'/label
         self.out.mkdir(exist_ok=False)
         self.live={};self.launching=threading.Lock();self.mutex=threading.RLock()
-        self.end=threading.Event();self.halted=threading.Event();self.faults=[]
+        self.end=threading.Event();self.halted=threading.Event();self.faults=[];self.last_valid=None
         self.t0=time.monotonic();self.capacity=slots
         self.guard=budget or Guard()
         self.phase={};self.hist={};self.resources=ResourceMeter([self.d,self.e])
@@ -68,7 +69,24 @@ class Controller:
         self.poller=threading.Thread(target=self.watch,name='lab-resource-guard',daemon=True)
         self.thread_count={};self.footprints={};self.disk_forecast=0;self.entries=0;self.samples=0;self.last_scan=0;self.base_page=None
         self.held=0;self.first_warning=None
+    def extra_panel(self,label):
+        # Add new engineering stimuli without changing in-place registrations.
+        file=self.cfg/(slug(label)+'.panel.json')
+        must(file.resolve()==file and file.stat().st_size<2**20,'study directory')
+        plan=read(file)
+        must(plan['basis']==sha(self.design)and plan['controller']==self.ctrl['identity']and plan['kind']=='engineering-prefix','panel binding')
+        cases=plan['cases']
+        must(not self.spec['cases'].keys()&cases.keys()and len(cases)<=100,'duplicate starting condition')
+        prior={v['request']['seed']for v in self.spec['cases'].values()}
+        for k,v in cases.items():
+            slug(k);q=v['request']
+            must(q['seed']not in prior and -1<=q['difficulty']<=10 and not q['rookie']and not q['skipStory']and q['fps']==0,'panel rules')
+            prior.add(q['seed'])
+        self.spec['cases'].update(cases)
+        self.supplement=sha(file)
     def protect(self):
+        if self.last_valid is not None and not self.end.is_set() and time.monotonic()-self.last_valid>2.:
+            self.halt('stale guard observation')
         must(self.before==self.lib.profile_hashes(),'save file changed')
         must(not any(p.exists()for p in self.stop),'stop requested')
         if self.halted.is_set():raise RuntimeError('lab stopped '+str(self.faults[:1]))
@@ -93,6 +111,8 @@ class Controller:
                     if child.poll()is None:
                         with contextlib.suppress(OSError):child.terminate()
     def watch(self):
+        from early_warning import EarlyWarning
+        accelerated=EarlyWarning()
         failures=0
         while not self.end.wait(.24):
             try:
@@ -127,6 +147,13 @@ class Controller:
                     s['processes']=states
                 peers=[v['private']for v in states.values()]
                 s['pressure']=self.guard.reasons(s,peers,False,self.base_page)
+                at_slot=time.monotonic()
+                elapsed=at_slot-self.last_valid if self.last_valid is not None else 0.
+                s['sample_interval']=round(elapsed,5)
+                if elapsed>2.:self.halt('telemetry gap')
+                self.last_valid=at_slot
+                s['early']=accelerated.sample(at_slot,s,self.guard)
+                if s['early']:self.halt('rapid pressure '+str(s['early']))
                 self.file.write(json.dumps(s,separators=(',',':'))+'\n')
                 self.samples+=1
                 if self.guard.emergency(s,peers):self.halt('critical '+str(s['pressure']),True)
@@ -155,9 +182,10 @@ class Controller:
         headroom=ceiling(self.guard,a,8,self.disk_forecast,self.e.drive[:1])
         opts=headroom['by_slots'][self.capacity]
         save(self.out/'preflight.json',dict(utc=stamp(),facts=a,denied=opts,slots_requested=self.capacity,guard=dataclasses.asdict(self.guard),
-           design=sha(self.design),driver=sha(Path(__file__)),monitor=sha(here/'resources.py'),
+           design=sha(self.design),extra_panel=self.supplement,driver=sha(Path(__file__)),monitor=sha(here/'resources.py'),early_warning=sha(here/'early_warning.py'),envelope=sha(here/'envelope.py'),
            cohort=headroom,projected_log_mib_per_lane=self.disk_forecast,profiles_count=len(self.before),native=self.native_files,baseline=self.ctrl['identity']))
         must(not opts,'preflight denied '+repr(opts))
+        self.last_valid=time.monotonic()
         self.poller.start()
     def close(self):
         self.end.set()
@@ -172,11 +200,15 @@ class Controller:
                       resources=sha(self.out/'resources.jsonl'))
         save(self.out/'safety.json',note)
         must(note['no_clients']and note['save_unchanged']and note['original_binaries_unchanged'],'shutdown verification')
-    def inspect_lane(self,slot):
-        d=self.d/'instances'/str(slot)/'Skul'
+    def inspect_lane(self,slot,distinct=False):
+        key='2-distinct'if distinct and slot==2 else str(slot)
+        d=self.d/'instances'/key/'Skul'
         must(slot in range(1,self.capacity+1)and d.is_dir() and d.resolve()==d and d!=self.native,'lane')
         meta=read(d.parent/'prepared.json')
         must(meta['inst']==self.spec['installation'],'wrong sandbox')
+        if distinct and slot==2:
+            audit=read(self.e/'核验/sharing-setup.json')
+            must(self.capacity==2 and meta.get('unique_assets') and sha(d.parent/'prepared.json')==audit['distinct'],'second lab copy')
         for k,v in self.inst['files'].items():
             p=d/k;st=p.stat()
             must(st.st_size==v['n'] and st.st_mtime_ns==meta['files'][k][0]and p.resolve().is_relative_to(d),'lane drift '+k)
@@ -232,7 +264,8 @@ class Game:
         started=time.perf_counter()
         h=self.h;cfg=self.options
         with h.launching:
-            self.path=h.inspect_lane(self.i)
+            distinct=cfg.extra.get('LAB_REPLICA')=='distinct'
+            self.path=h.inspect_lane(self.i,distinct)
             binary=h.ref/'bin/SkulGym.dll' if cfg.build=='stock'else h.d/'builds'/slug(cfg.build)/'bin/SkulGym.dll'
             self.binary=sha(binary)
             if cfg.build=='stock':must(self.binary==h.ctrl['files']['bin/SkulGym.dll'],'original controller changed')
@@ -442,9 +475,14 @@ def validate_options(opt):
     if opt.mode in ('step','rle')and opt.build!='stock':must(not opt.tape or Path(opt.tape).exists(),'tape')
 def run(opt):
     validate_options(opt)
-    h=Controller(opt.label,opt.slots)
+    budget=None
+    if getattr(opt,'envelope',None):
+        from envelope import checked
+        budget=checked(envroot('SKUL_LAB'),envroot('SKUL_EVIDENCE'),opt)
+    h=Controller(opt.label,opt.slots,budget=budget)
     h.disk_forecast=needed_disk(opt.frames,1 if opt.mode in ('step','rle')else opt.batch,opt.repeats,1,
        opt.mode=='witness'or opt.extra.get('LAB_JSON')=='1',opt.emit)
+    if getattr(opt,'panel',None):h.extra_panel(opt.panel)
     must(opt.case in h.spec['cases'],'unknown profile')
     opts=vars(opt).copy()
     if opt.tape:opts['tape']=dict(sha=sha(Path(opt.tape)),bytes=Path(opt.tape).stat().st_size)
@@ -470,7 +508,7 @@ def parse():
     a.add_argument('--mode',default='auto');a.add_argument('--batch',type=int,default=960)
     a.add_argument('--frames',type=int,default=12000);a.add_argument('--slots',type=int,default=1);a.add_argument('--repeats',type=int,default=1)
     a.add_argument('--timeout',type=int,default=2100);a.add_argument('--threads',type=int,default=0)
-    a.add_argument('--tape');a.add_argument('--emit',action='store_true')
+    a.add_argument('--envelope');a.add_argument('--panel');a.add_argument('--tape');a.add_argument('--emit',action='store_true')
     a.add_argument('--extra',type=json.loads,default={})
     return a.parse_args()
 if __name__=='__main__':run(parse())

@@ -1,0 +1,45 @@
+// Measure the documented lower bound of the Unity worker queue using the
+// runtime property. Never change affinity or the machine's configuration.
+using System;
+using System.IO;
+using System.Reflection;
+using UnityEngine;
+namespace SkulGym {
+    internal static class Workers {
+        static PropertyInfo field;
+        static int original,requested,observations;
+        static string file;
+        internal static void Arm(string folder,int n){
+            string value=Environment.GetEnvironmentVariable("LAB_WORK_QUEUE");
+            if(value==null)return;
+            if(file!=null||!Application.isBatchMode||NativeSlot.Enabled)throw new InvalidOperationException("queue scope");
+            var kind=typeof(Application).Assembly.GetType("Unity.Jobs.LowLevel.Unsafe.JobsUtility");
+            field=kind.GetProperty("JobWorkerCount",BindingFlags.Public|BindingFlags.Static);
+            if(field==null||!field.CanWrite)throw new InvalidOperationException("queue API unavailable");
+            original=(int)field.GetValue(null,null);
+            requested=Int32.Parse(value);
+            if(original!=1||(requested!=0&&requested!=1))throw new InvalidOperationException("queue control arm");
+            file=Path.Combine(folder,"worker-"+n.ToString("D3")+".tsv");
+            observations=0;
+            if(requested!=original)field.SetValue(null,requested,null);
+            Verify(0);
+        }
+        internal static void Verify(int frame){
+            if(file==null||frame%240!=0)return;
+            observations++;
+            if((int)field.GetValue(null,null)!=requested)throw new InvalidOperationException("queue readback");
+        }
+        internal static void End(){
+            if(file==null)return;
+            int last=(int)field.GetValue(null,null);
+            if(last!=original)field.SetValue(null,original,null);
+            int restored=(int)field.GetValue(null,null);
+            using(var f=new StreamWriter(File.Open(file,FileMode.CreateNew))){
+                f.WriteLine("launch\trequested\tlast\trestored\tchecks");
+                f.WriteLine(original+"\t"+requested+"\t"+last+"\t"+restored+"\t"+observations);
+            }
+            file=null;
+            if(restored!=original||last!=requested)throw new InvalidOperationException("worker restoration");
+        }
+    }
+}

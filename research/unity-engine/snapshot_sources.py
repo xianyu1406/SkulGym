@@ -6,7 +6,7 @@ def seal(tag):
     builds=envroot('SKUL_LAB')/'builds'
     units={}
     for p in here.rglob('*'):
-        if p.is_file() and p.suffix in ('.py','.cs','.cu','.json','.in','.md') and '__pycache__' not in p.parts:
+        if p.is_file() and p.suffix in ('.py','.cs','.cu','.json','.in','.md','.css') and '__pycache__' not in p.parts:
             must(p.resolve()==p and p.stat().st_size<2**24,'unexpected source')
             units['tools/'+p.relative_to(here).as_posix()]=p
     ids={}

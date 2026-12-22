@@ -167,4 +167,6 @@ def run_one(label,case,budget,build,workers,mode,batch=3072,extra=None):
         finally:h.close()
 if __name__=='__main__':
     label,case,ticks,build,jobs,mode=sys.argv[1:7]
-    run_one(label,case,int(ticks),build,int(jobs),mode,extra=json.loads(sys.argv[7])if len(sys.argv)>7 else None)
+    must(len(sys.argv)in (7,8,9),'label, case, inputs, build, workers, consumer, optional settings, optional batch')
+    batch=int(sys.argv[8])if len(sys.argv)>8 else 3072
+    run_one(label,case,int(ticks),build,int(jobs),mode,batch=batch,extra=json.loads(sys.argv[7])if len(sys.argv)>7 else None)

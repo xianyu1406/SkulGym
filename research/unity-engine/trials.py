@@ -8,7 +8,7 @@ from engine_run import *
 from scratch import algo
 SUBJECTS={'scratch':'micro.json','native_point':'checkpoint.json','branch_trial':'branches.json','native_replay':'checkpoint.json'}
 def paths():
-    return [here/name for name in ['trials.py','engine_run.py','prefix_gate.py','resources.py','capacity.py','scratch.py','native_point.py','native_replay.py','branch_trial.py']]+[Path(algo.__file__)]
+    return [here/name for name in ['trials.py','engine_run.py','prefix_gate.py','resources.py','capacity.py','scratch.py','native_point.py','native_replay.py','branch_trial.py','early_warning.py','envelope.py']]+[Path(algo.__file__)]
 def request(key,jobs,until,question):
     d=envroot('SKUL_LAB');e=envroot('SKUL_EVIDENCE')
     slug(key)

@@ -10,15 +10,24 @@ def presets(proposal):
         return [dict(build='typed01',jobs=1,settings=dict(common,LAB_QUERY=x)) for x in ('off','guarded')]
     if proposal=='startup':
         return [dict(build='window01',jobs=1,settings=dict(common,LAB_BOOT=x,LAB_BOOT_FIRST='30',LAB_BOOT_LAST='480')) for x in ('passive','bounded')]
+    if proposal=='workers_lower_bound':
+        return [dict(build='queue01',jobs=1,settings=dict(common,LAB_WORK_QUEUE=x))for x in ('1','0')]
+    if proposal=='collector':
+        return [dict(build='collection01',jobs=1,settings=dict(common,LAB_SLICE_NS=x,LAB_MEMORY='1',LAB_PROFILER='1'))for x in ('3000000','1000000')]
     raise ValueError(proposal)
 def sources():
     return [('combat','base01',12000),('tree','tree01',7200),('mirror','longidx_mirror01',17280),
        ('chimera','longidx_chimera01',7000),('cold','longidx_cold01',12000),('hero','longidx_hero01',13440),
        ('castle','longidx_castle01',17280),('late','longidx_late01',4800),('twins','longidx_twins01',14400)]
-def plan(label,question,conditions,inputs,until):
+def plan(label,question,conditions,inputs,until,panel=None):
     key=slug(label)
     d=envroot('SKUL_LAB');e=envroot('SKUL_EVIDENCE')
     spec=read(e/'基准/design02.json')
+    if panel:
+        info=e/'基准'/(slug(panel)+'.panel.json');extra=read(info)
+        must(extra['basis']==sha(e/'基准/design02.json')and not set(spec['cases']).intersection(extra['cases']),'supplement')
+        spec['cases'].update(extra['cases'])
+        must([r[0]for r in inputs]==extra['order'],'fixed registration order')
     must(len(conditions)==2 and conditions[0]!=conditions[1] and 0<len(inputs)<=32,'two controls required')
     must(time.time()<until<=time.time()+86400,'deadline')
     jobs=[];cases=[];need=0
@@ -40,12 +49,14 @@ def plan(label,question,conditions,inputs,until):
             must(not(e/'实验'/tag).exists(),'run exists')
             cmd=[tag,'--mode','full','--build',q['build'],'--case',case,'--frames',str(frames),'--batch','960','--threads',str(q['jobs']),
                  '--tape','@runs/'+source+'/slot01/actions.bin','--extra',json.dumps(q['settings'],separators=(',',':'))]
+            if panel:cmd+=['--panel',panel]
             jobs.append(cmd);need+=needed_disk(frames,960,1,1)
     must(len({v[0]for v in inputs})==len(inputs),'duplicate starts')
     must(shutil.disk_usage(e).free/(1024**2)>need+Guard().data_disk,'log projection')
     values=dict(driver=sha(here/'engine_run.py'),guard=sha(here/'resources.py'),capacity=sha(here/'capacity.py'),versions=versions,conditions=conditions,blocks=cases,issued=stamp(),
         purpose=question,summary='All admitted trials; paired geometric active and common-prefix rates with seed bootstrap, controller cost, private memory, fixed steps, callbacks, input and RNG, within and between distances. No formal scores.',
         design=sha(e/'基准/design02.json'),code=sha(Path(__file__)),until=until,jobs=jobs)
+    if panel:values.update(panel=panel,extra_design=sha(info))
     save(e/'work'/(key+'.json'),values)
     print('FROZEN',label,len(jobs),'inputs at most',sum(v['frames']for v in cases)*4,'storage envelope MiB',need)
 if __name__=='__main__':plan(sys.argv[1],sys.argv[2],presets(sys.argv[2]),sources(),float(sys.argv[3]))

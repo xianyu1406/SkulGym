@@ -6,6 +6,8 @@ cannot certify undetected calls. Run a 100% same-frame audit on new workloads.
 from build_callback import *
 def guard(build):
     callbacks(build)
+    attach_guard(build)
+def attach_guard(build):
     src=build/'src'
     def change(s):
         s=after(s,'static readonly bool on=mode!="off";','''

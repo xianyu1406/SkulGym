@@ -1,0 +1,64 @@
+// Diagnostic only. This sidecar contains exogenous time intervals, never
+// actor choices, positions, RNG states, source physics counts or rewards.
+using System;
+using System.IO;
+using UnityEngine;
+namespace SkulGym {
+    internal static class TimeTape {
+        static readonly string setting=Environment.GetEnvironmentVariable("LAB_REPLAY_DELAY");
+        static float[] delta,native,elapsed;
+        static int phase,origin,total,used;
+        static float before;
+        static string log;
+        internal static bool Active{get{return delta!=null;}}
+        static int Current{
+            get{
+                int n=Time.frameCount-origin;
+                return Math.Max(0,Math.Min(n,total-1));
+            }
+        }
+        internal static float GameSeconds(int frames){return Active?elapsed[Current]:frames/60f;}
+        internal static float NativeStep(){return Active?native[Current]:1f/60f;}
+        static bool Reasonable(float step){return step>0f&&step<0.25f;}
+        internal static void Start(string root,int gen){
+            if(String.IsNullOrEmpty(setting))return;
+            phase=int.Parse(setting);
+            if(phase<0||phase>2||gen!=0||Environment.GetEnvironmentVariable("LAB_CLOCK")!="simulation"||
+               Environment.GetEnvironmentVariable("LAB_MODE")!="full"||Environment.GetEnvironmentVariable("LAB_PACE")!=null||
+               Environment.GetEnvironmentVariable("LAB_WAIT_FOR")!=null)
+                throw new InvalidOperationException("single diagnostic replay only");
+            string side=Path.ChangeExtension(Environment.GetEnvironmentVariable("LAB_TAPE"),".clock");
+            using(var r=new BinaryReader(File.OpenRead(side))){
+                if(r.ReadInt32()!=0x41545053)throw new InvalidDataException("clock schema");
+                total=r.ReadInt32();
+                if(total<240||total>7200||r.BaseStream.Length!=total*8+8)throw new InvalidDataException("clock length");
+                delta=new float[total];native=new float[total];elapsed=new float[total+1];
+                double cumulative=0;
+                for(int j=0;j<total;j++){
+                    delta[j]=r.ReadSingle();native[j]=r.ReadSingle();
+                    if(!Reasonable(delta[j])||!Reasonable(native[j]))throw new InvalidDataException("clock range");
+                    cumulative+=native[j];elapsed[j+1]=(float)cumulative;
+                }
+            }
+            log=Path.Combine(root,"replay-clock.tsv");used=0;
+        }
+        internal static void Apply(int tick){
+            if(!Active)return;
+            if(tick==0){before=Time.captureDeltaTime;origin=Time.frameCount;}
+            if(tick!=used||tick>=total||Time.frameCount!=origin+tick||Time.timeScale!=1f)
+                throw new InvalidOperationException("time replay restricted to a complete unit-scale input tape");
+            float step=delta[Math.Min(tick+phase,total-1)];
+            Time.captureDeltaTime=step;
+            used++;
+        }
+        internal static void End(){
+            if(!Active)return;
+            if(used>0)Time.captureDeltaTime=before;
+            using(var f=new StreamWriter(File.Open(log,FileMode.CreateNew))){
+                f.WriteLine("samples\tapplied\tphase\trestoredHz");
+                f.WriteLine(total+"\t"+used+"\t"+phase+"\t"+Time.captureFramerate);
+            }
+            delta=native=elapsed=null;
+        }
+    }
+}

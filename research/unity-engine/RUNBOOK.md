@@ -1,0 +1,79 @@
+# 隔离工程环境使用说明
+
+## 先确定要复算什么
+
+第一组工具只读仓库里的测量数据，不启动游戏，也不需要登录 Steam 或连接 GPU。第二组工具运行本机私有副本。仅在同一已适配版本上复现。模型文件和商业游戏文件分别校验，新建目录必须独立于游戏安装、存档目录和仓库自身。
+
+| 任务 | 入口 | 需要实机 |
+|---|---|---|
+| 复核聚合统计、时间、输入契约、异常案例 | lab.py verify | 否 |
+| 从已发布的时间间隔和初始时钟重算物理步数 | phase_pack.py | 否 |
+| 验证已有实机轨迹 | lab.py report、lab.py compare | 需要本地记录，不启动 |
+| 检查进程、原生计数器和容量上限 | resources.py、lab.py capacity | 需要本机 Windows 计数器 |
+| 从已验证的安装构造新副本 | prepare_lab.py | 需要已安装的受支持程序 |
+| 编译局部工程观测程序 | lab.py build | 需要隔离副本与编译器 |
+| 通过固定输入或自主控制比较选项 | lab.py run | 是 |
+
+## 本机复算
+
+在 research/unity-engine 目录打开 PowerShell。建议 Python 3.13、NumPy 和 psutil。以下环境变量仅对当前进程及其子进程生效。保持相邻的 research/local-return 目录完整。
+
+```powershell
+$env:PYTHONUTF8 = "1"
+$env:OMP_NUM_THREADS = "1"
+$env:OPENBLAS_NUM_THREADS = "1"
+$env:MKL_NUM_THREADS = "1"
+python -B lab.py verify
+```
+
+不需要执行任何优化器或回合时，可直接运行 python -B phase_pack.py，仅读物理步记录。完整核验包含临时随机张量的小规模 CPU 单元测试。所有输入数组都是人工构造的，验证后临时目录释放。历史商业程序和存档不会随这个仓库分发。
+
+## 建立自己的新副本
+
+只用于合法、版本相符的 Windows 安装。仓库中的 expected_game.json 只列出本次核对过的版本文件与指纹。若不符，应作为新平台重新建立参考版本。不要忽略拒绝条件，也不要手工替换原安装或进度文件。将下面三个路径替换为自己的位置。工作区和证据目录都要使用尚不存在的新路径。
+
+```powershell
+$env:SKUL_HOME = "D:\SteamLibrary\steamapps\common\Skul"
+$env:SKUL_LAB = "D:\SkulExperiments"
+$env:SKUL_EVIDENCE = "E:\SkulMeasurements"
+python -B prepare_lab.py new --work $env:SKUL_LAB --evidence $env:SKUL_EVIDENCE --installation $env:SKUL_HOME
+$env:TEMP = Join-Path $env:SKUL_LAB "temp"
+$env:TMP = $env:TEMP
+python -B lab.py capacity
+python -B lab.py build evaluation01
+```
+
+若手头已有本地封存的原控制器 DLL，可以在创建时额外给出 --binary 和文件路径。完整重编译可能得到不同的程序集标识。应保留新构建的独立清单。不要混用不同控制器的原始计量。
+
+## 在固定输入上检查一次候选版本
+
+Steam 应由用户本人登录。保持用户正在使用的游戏进程关闭，程序会检查这一点。桥只在新建副本放入本次使用的 DLL。游戏按无图形、低于正常优先级、后台运行。接收的每个输入都必须给出完整的绑定和回读。进程内存和机器的提交余量分别看待。
+
+```powershell
+python -B lab.py run source01 --build evaluation01 --profile baseline --case tree --frames 2400
+python -B lab.py run fixed01 --build evaluation01 --profile baseline --case tree --frames 2400 --from-run source01
+python -B lab.py run fast01 --build evaluation01 --profile measured --case tree --frames 2400 --from-run source01
+python -B lab.py compare fixed01 fast01
+```
+
+命令使用不同的结果名称，旧结果不会被覆盖。第一条由冻结策略决定动作，后两条从第一条读取输入。在开放环重放中，即使策略有新的建议，游戏仍按输入文件执行。游戏提前结束时，以实际控制长度计，短缺后缀需要单列。一次成功比较不能验证其他地图、事件和长期表现。
+
+| 环境名 | 作用 |
+|---|---|
+| baseline | 使用原有桥的时钟和默认作业队列，保留完整仪表 |
+| measured | 使用预先选定的单实例速度候选，仍保留原有局内时钟 |
+| timing | 独立研究虚拟时钟和异步过渡节奏，需另与接近实时的输入带核对 |
+
+三个环境的开关均可在 research-profile.json 查看。它们是工程配置。原版游戏、真实输入和现有训练桥各自的时间语义需要区别。不能把未经验证的配置直接用于正式训练、胜率评测或个人进度。使用 timing 时请保留交互等待、暂停输入数、物理计数和加载路径。原生存档接口只用于实验自己创建的私有空白槽及其派生复制件。
+
+## 停止与故障
+
+在当前 SKUL_LAB 或 SKUL_EVIDENCE 的根目录创建普通文件 STOP，将阻止新的准入并请求当前任务在下一次可用边界退出。进程结束后查看本次 safety.json、各槽 exit.json 和完整成本清单。发现保护触发后先核对实际资源，保留失败现场。reconcile.py 只接受有证据表明在首个受控输入前中断的分配。没有通用自动重试。
+
+常规单实例使用预留启动峰值。受限短回放必须有另外的本机构建证据和预检，不能以短片段的内存推断完整游戏所需容量。多路、常驻重置、变速与新版本都要重新测量。无需扩大分页文件或改变系统设置。
+
+## 转移到其他 Unity 游戏
+
+从 tick_contract.py 选择开始条件和引擎回调。先记录按键所有位的真实回读、每次输入覆盖的物理步数、引擎缩放时间、不可缩放时间、可辨识对象和所有终止原因。再建立本地输入带、只读采集、时钟域划分和出口核对。phase_gate.py 的输入是固定周期、首次采样余量和独立的外部时间带，不能从未知的未来自行推断。变化的物理周期、暂停和场景切换应作为新的实验条件。
+
+更换游戏时，替换应用生命周期、读档和输入实现。保留聚合口径、风险边界、对照方法和失败记录。代码复用与训练好的玩家权重迁移是两种不同结果。

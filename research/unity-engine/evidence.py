@@ -27,6 +27,7 @@ class Trace:
         self.slot=Path(slot);self.folder=self.slot/('e%03d'%episode)
         self.exit=read(self.slot/'exit.json')
         self.spec=read(self.slot.parent/'manifest.json')
+        self.recording=(self.slot/('sample-%03d'%episode)) if self.spec['options'].get('extra',{}).get('LAB_WARM')=='1'else self.slot
         self.end=read(self.folder/'result.json')
         self.latest=read(self.folder/'latest.json')
         self.num=self.end['frames'];self.columns=[];self.layout=None;self.a=None
@@ -60,7 +61,7 @@ class Trace:
         keys=c('mask').astype('<i4')
         must(np.array_equal(keys,c('mask')) and ((keys>=0)&(keys<1<<18)&((keys&3)!=3)&((keys&12)!=12)).all(),'key range')
         if self.end['mode']in ('full','auto','learn'):
-            must(np.array_equal(keys,np.fromfile(self.slot/'actions.bin','<i4')),'command tape mismatch')
+            must(np.array_equal(keys,np.fromfile(self.recording/'actions.bin','<i4')),'command tape mismatch')
         fixed=c('fixedNext')-c('fixed')
         unity=c('unityNext')-c('unity')
         delta=c('total')

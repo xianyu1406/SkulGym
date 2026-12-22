@@ -26,6 +26,9 @@ def task(tag,source):
         time.sleep(.5)
         base=meter.sample(True);save(dest/'preflight.json',base)
         def poll(proc=None):
+            # CPU percentage is a delta, so consecutive admission reads
+            # need separate observation windows even on a fast machine.
+            if proc is None:time.sleep(.4)
             s=meter.sample(force=proc is None)
             if proc is not None:
                 try:s['probe']=one(proc)

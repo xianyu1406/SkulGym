@@ -66,7 +66,7 @@ class Controller:
         self.phase={};self.hist={};self.resources=ResourceMeter([self.d,self.e])
         self.file=(self.out/'resources.jsonl').open('x',encoding='utf8',buffering=1)
         self.poller=threading.Thread(target=self.watch,name='lab-resource-guard',daemon=True)
-        self.footprints={};self.disk_forecast=0;self.entries=0;self.samples=0;self.last_scan=0;self.base_page=None
+        self.thread_count={};self.footprints={};self.disk_forecast=0;self.entries=0;self.samples=0;self.last_scan=0;self.base_page=None
         self.held=0;self.first_warning=None
     def protect(self):
         must(self.before==self.lib.profile_hashes(),'save file changed')
@@ -101,8 +101,16 @@ class Controller:
                     states={}
                     for i,(child,p)in self.live.items():
                         if child.poll()!=None:continue
-                        try:r=one(p)
+                        # Thread enumeration is diagnostic only. Refresh it separately.
+                        # Private memory, peaks, CPU time, system commit and page file
+                        # are freshly sampled at every guard check.
+                        now=time.monotonic()
+                        when,value=self.thread_count.get(p.pid,(0,None))
+                        fresh=value is None or now-when>=5
+                        try:r=one(p,None if fresh else value)
                         except psutil.NoSuchProcess:continue
+                        if fresh:self.thread_count[p.pid]=(now,r['threads'])
+                        r['thread_count_age']=0 if fresh else round(now-when,3)
                         if self.capacity>1 and time.monotonic()-self.footprints.get(i,0)>3:
                             self.footprints[i]=time.monotonic()
                             try:r.update(lane_memory(p))
@@ -231,6 +239,9 @@ class Game:
             else:
                 receipt=read(binary.parent.parent/'manifest.json')
                 must(self.binary==receipt['dll']and receipt['controller']==sha(h.cfg/'controller.json'),'overlay identity')
+                if cfg.extra.get('LAB_WARM')=='1':
+                    logger=binary.parent.parent/'src/Pilot.cs'
+                    must(sha(logger)==receipt['sources']['Pilot.cs']and 'static void NewLog()'in logger.read_text(encoding='utf8'),'missing versioned episode writer')
             self.bridge=self.path/'BepInEx/plugins/SkulGym.Session.dll'
             allowed=cfg.mode in ('auto','step','rle','tape','read','plan','full','sample','witness','engine','learn','capture','branch')
             must(allowed and (cfg.build!='stock'or cfg.mode in ('auto','step','rle')),'experiment mode')
@@ -315,7 +326,9 @@ def episode(game,folder,index,barrier=None):
     from pilot.options import verify_profile,choose_tech
     level=payload['difficulty']
     must(payload['techMask']==choose_tech('all',level,'auto',payload['clearedThrough'] if level>=0 else None),'registered technology unavailable')
-    if index>0:must(opt.mode in ('step','rle','tape','engine','read','witness','branch'),'hot reset restricted to fixed tape')
+    if index>0:
+        must(opt.mode in ('step','rle','tape','engine','read','witness','branch')or
+             (opt.mode in ('auto','full')and opt.extra.get('LAB_WARM')=='1'),'hot reset requires isolated logging')
     trace=folder/('e%03d'%index);trace.mkdir(exist_ok=False)
     ctl.phase[game.i]='reset'+str(index)
     cpu0=one(game.proc);t0=time.perf_counter()
@@ -327,7 +340,13 @@ def episode(game,folder,index,barrier=None):
             and s['traits']==payload['traits'] and not s.get('rookie')and not s.get('sensorError')
             and len(s.get('tech')or [])==payload['techMask'].bit_count(),'reset conditions')
     must(s['darkQuartz']==spec['wallet']['darkQuartz'] and sorted(s.get('unlocked')or[])==sorted(spec['wallet']['unlocked']),'wallet')
-    if index==0:must(s['hp']==s['maxHp']and not s['items']and not s['kills']and not s['bossKills'],'entry')
+    must(s['hp']==s['maxHp']and not s['items']and not s['kills']and not s['bossKills'],'entry')
+    if index>0:
+        first=read(folder/'e000/entry.json')
+        keys='chapter stage path node room map seed difficulty traits tech unlocked rookie hp maxHp items kills bossKills gold bones darkQuartz skull nextSkull'.split()
+        diffs={k:[first.get(k),s.get(k)]for k in keys if first.get(k)!=s.get(k)}
+        save(trace/'reset-check.json',dict(fields=keys,differences=diffs))
+        must(not diffs,'visible start mismatch in '+str(sorted(diffs)))
     commands=replay_mask(opt.tape,opt.frames)if opt.tape else None
     series=opt.mode in ('step','rle')
     now=time.perf_counter;begin=now();host_start=time.process_time();old=s['frame'];jitter=[];samples=[];total=0;exceptions=0;reads=0;holds=0
@@ -395,6 +414,14 @@ def client_run(h,slot,opt,barrier):
         raise
     finally:status=job.close()
     must(not status['forced']and status['code']==0 and not status['error'],'unclean exit')
+    if opt.extra.get('LAB_WARM')=='1':
+        for i,item in enumerate(records):
+            folder=d/('sample-%03d'%i);trace=d/('e%03d'%i)
+            must(folder.is_dir()and folder.resolve()==folder,'missing session')
+            tape=folder/'actions.bin'
+            must(tape.stat().st_size==4*item['frames']and read(folder/'latency.json')['frames']==item['frames'],'incomplete session log')
+            if opt.tape:must(Path(opt.tape).read_bytes()[:4*item['frames']]==tape.read_bytes(),'replayed input stream mismatch')
+            save(trace/'evidence.json',dict(files={p.name:sha(p)for p in folder.iterdir()if p.is_file()}))
     if 'LAB_WIRE'in opt.extra:
         q=read(d/'decode.json')
         must(not q['field_errors'],'wire equivalence failed')
@@ -408,6 +435,10 @@ def validate_options(opt):
     if opt.extra.get('LAB_NO_CAPTURE')=='1':
         must(opt.extra.get('LAB_CLOCK')=='native'and opt.extra.get('LAB_PACE')=='60','uncaptured reference needs pacing')
     if opt.mode=='step' and opt.emit:must(opt.frames<=60000,'per-step journal budget')
+    if opt.extra.get('LAB_WARM')=='1':
+        must(opt.mode in ('full','auto')and opt.build!='stock'and opt.extra.get('PILOT_DECISION_LOG')!='no','rotated logs only')
+    if opt.repeats>1 and opt.mode in ('full','auto'):
+        must(opt.extra.get('LAB_WARM')=='1','immutable per-episode streams required')
     if opt.mode in ('step','rle')and opt.build!='stock':must(not opt.tape or Path(opt.tape).exists(),'tape')
 def run(opt):
     validate_options(opt)

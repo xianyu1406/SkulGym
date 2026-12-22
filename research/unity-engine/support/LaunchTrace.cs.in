@@ -1,0 +1,66 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using Stopwatch=System.Diagnostics.Stopwatch;
+using Process=System.Diagnostics.Process;
+namespace SkulGym {
+    // Passive application timing until TitleReady. No forced scene, asset,
+    // readiness, skip, cancellation, user input or service state.
+    internal static class LaunchTrace {
+        static readonly string requested=Environment.GetEnvironmentVariable("LAB_BOOT")??"off";
+        static bool recording;
+        static StreamWriter file;
+        static long anchor;
+        static int first;
+        static long fixedFirst;
+        static double pre;
+        static double sum,raw;
+        static void Mark(string name){
+            if(!recording)return;
+            long now=Stopwatch.GetTimestamp();
+            file.WriteLine(name+"\t"+Time.frameCount+"\t"+Bench.physics+"\t"+(now-anchor)+"\t"+Stopwatch.Frequency+"\t"+
+                Time.captureFramerate+"\t"+Application.targetFrameRate+"\t"+Time.realtimeSinceStartup.ToString("R",System.Globalization.CultureInfo.InvariantCulture)+"\t"+
+                sum.ToString("R",System.Globalization.CultureInfo.InvariantCulture)+"\t"+raw.ToString("R",System.Globalization.CultureInfo.InvariantCulture)+"\t"+
+                pre.ToString("R",System.Globalization.CultureInfo.InvariantCulture));
+        }
+        internal static void Init(){
+            if(requested=="off")return;
+            if((requested!="passive"&&requested!="capture")||!Application.isBatchMode||NativeSlot.Enabled)
+                throw new InvalidOperationException("Unexpected launch probe scope");
+            anchor=Stopwatch.GetTimestamp();
+            using(var p=Process.GetCurrentProcess()){pre=(DateTime.UtcNow-p.StartTime.ToUniversalTime()).TotalSeconds;}
+            string path=Path.Combine(Environment.GetEnvironmentVariable("PILOT_LOG"),"launch.tsv");
+            file=new StreamWriter(File.Open(path,FileMode.CreateNew,FileAccess.Write,FileShare.Read));
+            file.WriteLine("event\tunity\tfixed\tticks\tfrequency\tcapture\ttarget\trealtime\tdelta\tunscaled\tpre");
+            recording=true;first=Time.frameCount;fixedFirst=Bench.physics;
+            Mark("awake");SceneManager.sceneLoaded+=Loaded;SceneManager.activeSceneChanged+=Switched;
+        }
+        static void Loaded(Scene s,LoadSceneMode mode){Mark("loaded-"+s.buildIndex);}
+        static void Switched(Scene p,Scene q){Mark("switch-"+q.buildIndex);}
+        internal static void Listen(){
+            if(!recording)return;
+            Mark("listen");
+            if(requested=="capture"){
+                Time.captureFramerate=60;Application.targetFrameRate=-1;
+                Mark("fixed-interval");
+            }
+        }
+        internal static void Profile(){if(recording)Mark("private-profile");}
+        internal static void Sample(){
+            if(!recording)return;
+            sum+=Time.deltaTime;raw+=Time.unscaledDeltaTime;
+            int t=Time.frameCount-first;
+            if(t<4||t%30==0)Mark("update");
+        }
+        internal static void Complete(){
+            if(!recording)return;
+            Mark("title");
+            SceneManager.sceneLoaded-=Loaded;SceneManager.activeSceneChanged-=Switched;
+            if(requested=="capture")Time.captureFramerate=0;
+            if(Bench.physics<fixedFirst)throw new InvalidOperationException("callback counter");
+            file.Dispose();file=null;recording=false;
+        }
+    }
+}

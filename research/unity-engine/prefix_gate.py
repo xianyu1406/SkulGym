@@ -81,10 +81,11 @@ def signals(folder,i,cut):
     must(int(v[0])==cut and len(v[3].split(','))==4,'missing handoff')
     feed.update(v[3].encode('ascii'))
     return feed.hexdigest()
-def compare(folder,a,b,cut):
-    x=folder/('meter-%03d.jsonl.gz'%a);y=folder/('meter-%03d.jsonl.gz'%b)
-    u=read(folder/('e%03d'%a)/'fence.json');v=read(folder/('e%03d'%b)/'fence.json')
-    p=signals(folder,a,cut);q=signals(folder,b,cut)
+def compare(folder,a,b,cut,reference=None):
+    base=Path(reference)if reference is not None else folder
+    x=base/('meter-%03d.jsonl.gz'%a);y=folder/('meter-%03d.jsonl.gz'%b)
+    u=read(base/('e%03d'%a)/'fence.json');v=read(folder/('e%03d'%b)/'fence.json')
+    p=signals(base,a,cut);q=signals(folder,b,cut)
     mapper=IDMap();count=0;post={};every=Counter();exceptions=Counter();first_raw=None;first_mapped=None
     for t,(m,n)in enumerate(itertools.zip_longest(records(x,None,u),records(y,None,v))):
         must(m!=None and n!=None and m['frame']==n['frame']==t,'unaligned witness')

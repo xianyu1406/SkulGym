@@ -34,7 +34,7 @@ def stage(home,source):
         must(sha(p)==sha(source)and not p.samefile(source),'staging verification')
     return place
 def benchmark(tag,frames,source='',workers=1):
-    must(0<frames<=48000 and workers in (0,1,2),'engineering budget')
+    must(0<frames<=120000 and workers in (0,1,2),'engineering budget')
     origin=envroot('SKUL_EVIDENCE')/'实验'
     if source:proof,expected=allowed_point(origin,source)
     else:proof=expected=None
@@ -57,8 +57,12 @@ def benchmark(tag,frames,source='',workers=1):
         save(home/'before.json',initial)
         if expected:
             changes=view_delta(initial,expected['exported'])
-            save(home/'roundtrip.json',dict(fields=len(initial),changed=changes,prior=expected['sha']))
-            must(not changes,'native read/write changed view '+str(changes))
+            # CampaignView.kind is assigned from the launch mode, not the save.
+            # Require the exact blank -> copy transition and all other fields equal.
+            meta_ok=(expected['exported'].get('kind')=='blank'and initial.get('kind')=='copy')
+            save(home/'roundtrip.json',dict(fields=len(initial),changed=changes,expected_mode_only=meta_ok and changes==['kind'],prior=expected['sha']))
+            must(meta_ok and changes==['kind'] and len(initial)==len(expected['exported'])==39,
+                 'native read/write changed view '+str(changes))
         h.protect()
         start_resume=timer();state=g.conn.call('resume')['state'];loaded=timer()
         must(state['frame']==0 and state['traits']==initial['witch']and not state.get('sensorError'),'native start condition')

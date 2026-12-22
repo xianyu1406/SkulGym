@@ -107,10 +107,10 @@ class Guard:
         return (s['free']<4096 or s['available']<3072 or s['system_disk']<10240 or min(s['storage'].values())<2048
                 or any(v>self.ceiling+128 for v in peers) or s['gpu_free']<512)
 
-def one(p):
+def one(p,cached_threads=None):
     m=p.memory_info();t=p.cpu_times()
     return dict(pid=p.pid,private=round(m.private/M,2),rss=round(m.rss/M,2),peak_rss=round(m.peak_wset/M,2),
-                peak_private=round(m.peak_pagefile/M,2),cpu=round(t.user+t.system,6),threads=p.num_threads())
+                peak_private=round(m.peak_pagefile/M,2),cpu=round(t.user+t.system,6),threads=p.num_threads()if cached_threads is None else cached_threads)
 
 class ResourceMeter:
     def __init__(self,drives):

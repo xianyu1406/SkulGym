@@ -1,0 +1,101 @@
+// Evaluate candidate Unity object searches from the same observation point.
+// The audit branch *always* returns Unity's original list to the controller.
+using System;
+using System.Collections.Generic;
+using System.IO;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using Stopwatch=System.Diagnostics.Stopwatch;
+using U=UnityEngine.Object;
+namespace SkulGym {
+    internal static class QueryAudit {
+        static readonly string mode=Environment.GetEnvironmentVariable("LAB_QUERY")??"off";
+        static StreamWriter writer;
+        static int tick,room;
+        static bool busy;
+        static readonly List<GameObject> roots=new List<GameObject>();
+        static readonly List<int> handles=new List<int>();
+        static readonly Dictionary<Type,Action<GameObject>> getters=new Dictionary<Type,Action<GameObject>>();
+        static class Fetch<T> where T:Component{
+            static readonly List<T> scratch=new List<T>();
+            public static void Into(GameObject root){
+                scratch.Clear();
+                try{
+                    root.GetComponentsInChildren<T>(false,scratch);
+                    foreach(var c in scratch){
+                        if(c==null||!c.gameObject.activeInHierarchy)continue;
+                        if((c.hideFlags&HideFlags.DontSave)==HideFlags.DontSave)continue;
+                        all.Add(c);
+                    }
+                }finally{scratch.Clear();}
+            }
+        }
+        static readonly List<Component> all=new List<Component>();
+        internal static void Prepare(string folder,int generation){
+            tick=-1;room=0;
+            if(mode=="off")return;
+            if(mode!="audit"&&mode!="meter")throw new ArgumentException("unvalidated query setting");
+            writer=new StreamWriter(File.Open(Path.Combine(folder,"queries-"+generation.ToString("D3")+".tsv"),FileMode.CreateNew),new System.Text.UTF8Encoding(false),65536);
+            writer.WriteLine("tick\troom\tkind\tcaller\toracle\tcandidate\tfirst\treferenceTicks\tcandidateTicks\tfrequency\tfail\troots");
+        }
+        internal static void Start(int t,int r){tick=t;room=r;}
+        internal static void Close(){if(writer!=null){writer.Dispose();writer=null;}tick=-1;}
+        static void Clear(){roots.Clear();handles.Clear();all.Clear();}
+        static int rootCount;
+        static void Traverse(Scene scene,Type kind){
+            if(handles.Contains(scene.handle))return;
+            if(!scene.IsValid()||!scene.isLoaded)throw new InvalidOperationException("unloaded");
+            handles.Add(scene.handle);
+            if(roots.Capacity<=scene.rootCount)roots.Capacity=scene.rootCount+4;
+            scene.GetRootGameObjects(roots);
+            rootCount+=roots.Count;
+            Action<GameObject> fetch;
+            if(!getters.TryGetValue(kind,out fetch)){
+                var m=typeof(Fetch<>).MakeGenericType(kind).GetMethod("Into");
+                fetch=(Action<GameObject>)Delegate.CreateDelegate(typeof(Action<GameObject>),m);
+                getters.Add(kind,fetch);
+            }
+            foreach(var root in roots){
+                if(!root || !root.activeInHierarchy)continue;
+                // Include components directly on a root. Do not activate disabled objects.
+                fetch(root);
+            }
+        }
+        static readonly Comparison<Component> order=(a,b)=>a.GetInstanceID().CompareTo(b.GetInstanceID());
+        static void Observe(U[] oracle,Type kind,string caller,long elapsed){
+            if(writer==null||tick<0||busy)return;
+            long start=Stopwatch.GetTimestamp(),duration=0;
+            int different=-1,count=-1;string error="";
+            rootCount=0;busy=true;
+            try{
+                if(mode=="audit"){
+                    if(!typeof(Component).IsAssignableFrom(kind))throw new InvalidOperationException("not component");
+                    for(int i=0;i<SceneManager.sceneCount;i++)Traverse(SceneManager.GetSceneAt(i),kind);
+                    Traverse(Bridge.HostScene,kind);
+                    all.Sort(order);
+                    var materialized=all.ToArray();count=materialized.Length;
+                    duration=Stopwatch.GetTimestamp()-start;
+                    int common=Math.Min(count,oracle.Length);
+                    for(int i=0;i<common;i++)if(materialized[i]!=oracle[i]){different=i;break;}
+                    if(different<0&&count!=oracle.Length)different=common;
+                }
+            }catch(Exception e){error=e.GetType().Name;}
+            finally{Clear();busy=false;}
+            writer.WriteLine(tick+"\t"+room+"\t"+kind.FullName+"\t"+caller+"\t"+oracle.Length+"\t"+count+"\t"+different+"\t"+elapsed+"\t"+duration+"\t"+Stopwatch.Frequency+"\t"+error+"\t"+rootCount);
+        }
+        internal static T[] Of<T>(string source)where T:U {
+            if(writer==null||tick<0||busy)return U.FindObjectsOfType<T>();
+            long t=Stopwatch.GetTimestamp();
+            var r=U.FindObjectsOfType<T>();
+            Observe(r,typeof(T),source,Stopwatch.GetTimestamp()-t);
+            return r;
+        }
+        internal static U[] Of(Type kind,string source){
+            if(writer==null||tick<0||busy)return U.FindObjectsOfType(kind);
+            long t=Stopwatch.GetTimestamp();
+            var r=U.FindObjectsOfType(kind);
+            Observe(r,kind,source,Stopwatch.GetTimestamp()-t);
+            return r;
+        }
+    }
+}

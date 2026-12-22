@@ -1,0 +1,64 @@
+// Enumerate only counters exposed by this player build. Missing counters are
+// explicitly recorded. A zero/absent series is not a zero allocation claim.
+using System;
+using System.IO;
+using System.Collections.Generic;
+using Unity.Profiling;
+using Unity.Profiling.LowLevel.Unsafe;
+using UnityEngine.Scripting;
+namespace SkulGym {
+    internal static class MemoryRecorder {
+        static readonly string[] keys=new[]{
+            "System Used Memory","Total Used Memory","Total Reserved Memory",
+            "GC Used Memory","GC Reserved Memory","GC Allocated In Frame",
+            "GC Allocation In Frame Count","Gfx Used Memory","Gfx Reserved Memory",
+            "Audio Used Memory","Texture Memory","Mesh Memory","Scene Object Count",
+            "Object Count","Game Object Count","Audio Reserved Memory"
+        };
+        static ProfilerRecorder[] traces;
+        static string file;
+        static FileStream writer;
+        static byte[] buffer;
+        static long[] current;
+        internal static void Begin(string root,int gen){
+            if(Environment.GetEnvironmentVariable("LAB_PROFILER")!="1")return;
+            file=Path.Combine(root,"counters-"+gen.ToString("D3"));
+            var available=new List<ProfilerRecorderHandle>();
+            ProfilerRecorderHandle.GetAvailable(available);
+            var names=new HashSet<string>();
+            using(var log=new StreamWriter(File.Open(file+".meta",FileMode.CreateNew))){
+                log.WriteLine("incremental\t"+GarbageCollector.isIncremental);
+                log.WriteLine("slice_ns\t"+GarbageCollector.incrementalTimeSliceNanoseconds);
+                foreach(var h in available){
+                    var info=ProfilerRecorderHandle.GetDescription(h);
+                    log.WriteLine("seen\t"+info.Name+"\t"+info.UnitType);
+                    names.Add(info.Name);
+                }
+            }
+            traces=new ProfilerRecorder[keys.Length];
+            using(var index=new StreamWriter(File.Open(file+".layout",FileMode.CreateNew))){
+                for(int i=0;i<keys.Length;i++){
+                    if(names.Contains(keys[i]))traces[i]=ProfilerRecorder.StartNew(ProfilerCategory.Memory,keys[i],1);
+                    index.WriteLine(keys[i]+"\t"+names.Contains(keys[i])+"\t"+traces[i].Valid);
+                }
+            }
+            current=new long[keys.Length+2];buffer=new byte[current.Length*8];
+            writer=new FileStream(file+".i64",FileMode.CreateNew,FileAccess.Write,FileShare.Read,65536);
+        }
+        internal static void Tick(int frame,int room){
+            if(writer==null)return;
+            current[0]=frame;current[1]=room;
+            for(int i=0;i<traces.Length;i++){
+                current[i+2]=traces[i].Valid&&traces[i].Count>0?traces[i].LastValue:-1L;
+            }
+            Buffer.BlockCopy(current,0,buffer,0,buffer.Length);
+            writer.Write(buffer,0,buffer.Length);
+        }
+        internal static void Close(){
+            if(writer==null)return;
+            writer.Dispose();writer=null;
+            for(int k=0;k<traces.Length;k++)if(traces[k].Valid)traces[k].Dispose();
+            traces=null;current=null;buffer=null;
+        }
+    }
+}

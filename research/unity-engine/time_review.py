@@ -56,7 +56,7 @@ def launch_record(a):
     return dict(tag=slot.parent.name,case=opts['case'],action_mode=opts['mode'],clock=clock,domain=domain,
           step=discontinuities(a),seconds=env,readback=readback,checks=q,frames=a.num,wall=f['elapsed'],hz=f['rate'],nominal=f['x60'],
           tape=f['tape'],logic_rate=env['delta']/f['elapsed'],p95_us=p['p95'],p99_us=p['p99'],
-          terminal=f['terminal'],room_changes=order,firsts=firsts,endpoint={k:a.latest.get(k) for k in
+          terminal=f['end'],room_changes=order,firsts=firsts,endpoint={k:a.latest.get(k) for k in
           ('hp','damage','taken','bossKills','kills','chapter','room','map','playSeconds','actionType','outcome','skull','items')})
 
 def intrinsic(a,b):

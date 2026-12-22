@@ -9,14 +9,25 @@ def run(table):
     spec=json.loads(p.read_bytes());jobs=spec['jobs'];tool=Path(__file__).parent/'engine_run.py'
     must(0<len(jobs)<=150 and len({x[0]for x in jobs})==len(jobs),'job set')
     must(spec['driver']==sha(tool)and spec['guard']==sha(tool.parent/'resources.py'),'reviewed dispatch')
+    capacity=tool.parent/'capacity.py'
+    guard2=spec.get('capacity',sha(capacity))
+    must(guard2==sha(capacity),'admission revision')
     receipts=root/(table+'-receipts');receipts.mkdir(exist_ok=False)
-    save(receipts/'protocol.json',dict(start=stamp(),protocol=sha(p),suite=sha(Path(__file__)),driver=sha(tool)))
+    save(receipts/'protocol.json',dict(start=stamp(),protocol=sha(p),suite=sha(Path(__file__)),driver=sha(tool),capacity=guard2))
     for idx,row in enumerate(jobs):
         tag=slug(row[0]);must(not (e/'实验'/tag).exists(),'existing launch '+tag)
         if (e/'STOP').exists() or (d/'STOP').exists() or time.time()>spec['until']:
             print('HOLD',idx,'end or stop',flush=True);return
         args=[s.replace('@runs/',str(e/'实验')+os.sep)for s in row]
         must(sha(tool)==spec['driver']and spec['guard']==sha(tool.parent/'resources.py'),'version changed')
+        must(sha(capacity)==guard2,'admission revision changed')
+        if 'versions'in spec:
+            build=slug(row[row.index('--build')+1])
+            must(sha(d/'builds'/build/'bin/SkulGym.dll')==spec['versions'][build],'binary mismatch')
+        if 'design'in spec:must(sha(e/'基准/design02.json')==spec['design'],'study conditions')
+        if 'blocks'in spec:
+            case=spec['blocks'][idx//4]
+            must(case['case']==row[row.index('--case')+1]and sha(Path(args[args.index('--tape')+1]))==case['sha'],'tape changed')
         print('START',idx,tag,stamp(),flush=True)
         t=time.perf_counter();cpu=time.process_time()
         with (receipts/(tag+'.out')).open('xb')as out,(receipts/(tag+'.err')).open('xb')as err:

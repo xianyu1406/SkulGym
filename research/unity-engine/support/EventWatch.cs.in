@@ -28,26 +28,26 @@ namespace SkulGym {
             if(!observe)return;
             tick=-1;serial=0;
             file=new StreamWriter(File.Open(Path.Combine(folder,"events-"+n.ToString("D3")+".tsv"),FileMode.CreateNew),new UTF8Encoding(false),32768);
-            file.WriteLine("tick\tsequence\tphase\treceiver\tkey\tvalue\tcritical\taccepted\tr0\tr1\tr2\tr3");
+            file.WriteLine("tick\tsequence\tphase\treceiver\tkey\tvalue\tcritical\trawResult\tr0\tr1\tr2\tr3");
         }
         internal static void Frame(int t){tick=t;}
         internal static void Close(){
             if(file==null)return;
             tick=-1;file.Dispose();file=null;
         }
-        static void Emit(string phase,Character target,double value,bool crit,bool accepted){
+        static void Emit(string phase,Character target,double value,bool crit,bool rawResult){
             if(file==null||tick<0)return;
             object rand=UnityEngine.Random.state;
             file.Write(tick);file.Write('\t');file.Write(serial++);file.Write('\t');file.Write(phase);file.Write('\t');
             file.Write(target==null?0:target.GetInstanceID());file.Write('\t');file.Write(target==null?"":target.key.ToString());
             file.Write('\t');file.Write(value.ToString("R",CultureInfo.InvariantCulture));file.Write('\t');file.Write(crit?1:0);
-            file.Write('\t');file.Write(accepted?1:0);
+            file.Write('\t');file.Write(rawResult?1:0);
             for(int j=0;j<4;j++){file.Write('\t');file.Write(Convert.ToInt64(fields[j].GetValue(rand)));}
             file.WriteLine();
         }
         static void BeforeRoll(){Emit("draw_begin",null,0,false,false);}
         static void AfterRoll(float __result){Emit("draw_end",null,__result,false,true);}
         static void BeforeHit(Health __instance,ref Damage __0){Emit("contact",__instance.owner,__0.@base,__0.critical,false);}
-        internal static void Hit(Health h,Damage d,double value,bool confirmed){Emit("after",h.owner,value,d.critical,confirmed);}
+        internal static void Hit(Health h,Damage d,double value,bool rawResult){Emit("after",h.owner,value,d.critical,rawResult);}
     }
 }

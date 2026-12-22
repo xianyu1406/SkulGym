@@ -11,6 +11,7 @@ def events(a):
     with (a.slot/'events-000.tsv').open(encoding='utf-8-sig')as f:
         items=list(csv.DictReader(f,delimiter='\t'))
     for i,row in enumerate(items):
+        if 'rawResult'not in row:row['rawResult']=row.pop('accepted')
         must(int(row['sequence'])==i and 0<=int(row['tick'])<a.num,'marker coverage')
         must(row['phase']in ('contact','after','draw_begin','draw_end'),'unknown event')
     return items
@@ -22,7 +23,7 @@ def first_conflict(x,y,fields):
     return None
 def describe(x,y):
     keys=['tick','phase','key']
-    masks=dict(order=keys,roll=keys+['value','critical','accepted'],unity=keys+['r0','r1','r2','r3'],id=keys+['receiver'])
+    masks=dict(order=keys,roll=keys+['value','critical','rawResult'],unity=keys+['r0','r1','r2','r3'],id=keys+['receiver'])
     return {k:first_conflict(x,y,v)for k,v in masks.items()}
 def analyze(table0,tag):
     root=envroot('SKUL_EVIDENCE')

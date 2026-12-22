@@ -17,6 +17,9 @@ def compile_module(arch,target):
     src=Path(__file__).with_name('forward.cu').read_bytes()
     direct=Path(importlib.util.find_spec('torch').origin).parent/'lib'
     with os.add_dll_directory(str(direct)):
+        # Preload the sibling library by absolute path. NVRTC resolves the
+        # builtins by name and may not inherit the Python DLL search scope.
+        builtins=c.CDLL(str(direct/'nvrtc-builtins64_130.dll'))
         rtc=c.CDLL(str(direct/'nvrtc64_130_0.dll'))
         f=c.c_void_p()
         check(rtc.nvrtcCreateProgram(c.byref(f),src,b'forward.cu',0,None,None))

@@ -1,0 +1,1314 @@
+{
+ "cases": {
+  "castle": {
+   "practice": false,
+   "request": {
+    "chapter": 0,
+    "clearedThrough": -1,
+    "clues": 0,
+    "difficulty": -1,
+    "fps": 0,
+    "history": false,
+    "rookie": false,
+    "seed": 1205205498,
+    "skipStory": false,
+    "start": 0,
+    "techMask": 0,
+    "traits": [
+     10,
+     10,
+     2,
+     2,
+     10,
+     10,
+     2,
+     2,
+     10,
+     10,
+     2,
+     2
+    ],
+    "wins": 0
+   },
+   "type": "castle",
+   "wallet": {
+    "darkQuartz": 0,
+    "previous": null,
+    "unlocked": []
+   }
+  },
+  "chimera": {
+   "practice": true,
+   "request": {
+    "chapter": 3,
+    "clearedThrough": -1,
+    "clues": 0,
+    "difficulty": -1,
+    "fps": 0,
+    "history": false,
+    "rookie": false,
+    "seed": 1205258494,
+    "skipStory": false,
+    "start": 2,
+    "techMask": 0,
+    "traits": [
+     10,
+     10,
+     2,
+     2,
+     10,
+     10,
+     2,
+     2,
+     10,
+     10,
+     2,
+     2
+    ],
+    "wins": 0
+   },
+   "type": "boss",
+   "wallet": {
+    "darkQuartz": 0,
+    "previous": null,
+    "unlocked": []
+   }
+  },
+  "cold": {
+   "practice": true,
+   "request": {
+    "chapter": 1,
+    "clearedThrough": 4,
+    "clues": 0,
+    "difficulty": 5,
+    "fps": 0,
+    "history": true,
+    "rookie": false,
+    "seed": 1205284992,
+    "skipStory": false,
+    "start": 1,
+    "techMask": 63,
+    "traits": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "wins": 5
+   },
+   "type": "combat",
+   "wallet": {
+    "darkQuartz": 0,
+    "previous": null,
+    "unlocked": []
+   }
+  },
+  "combat": {
+   "practice": true,
+   "request": {
+    "chapter": 1,
+    "clearedThrough": -1,
+    "clues": 0,
+    "difficulty": -1,
+    "fps": 0,
+    "history": false,
+    "rookie": false,
+    "seed": 1205192249,
+    "skipStory": false,
+    "start": 1,
+    "techMask": 0,
+    "traits": [
+     10,
+     10,
+     2,
+     2,
+     10,
+     10,
+     2,
+     2,
+     10,
+     10,
+     2,
+     2
+    ],
+    "wins": 0
+   },
+   "type": "combat",
+   "wallet": {
+    "darkQuartz": 0,
+    "previous": null,
+    "unlocked": []
+   }
+  },
+  "hero": {
+   "practice": true,
+   "request": {
+    "chapter": 5,
+    "clearedThrough": -1,
+    "clues": 0,
+    "difficulty": -1,
+    "fps": 0,
+    "history": false,
+    "rookie": false,
+    "seed": 1205271743,
+    "skipStory": false,
+    "start": 2,
+    "techMask": 0,
+    "traits": [
+     10,
+     10,
+     2,
+     2,
+     10,
+     10,
+     2,
+     2,
+     10,
+     10,
+     2,
+     2
+    ],
+    "wins": 0
+   },
+   "type": "boss",
+   "wallet": {
+    "darkQuartz": 0,
+    "previous": null,
+    "unlocked": []
+   }
+  },
+  "late": {
+   "practice": true,
+   "request": {
+    "chapter": 4,
+    "clearedThrough": 9,
+    "clues": 0,
+    "difficulty": 10,
+    "fps": 0,
+    "history": true,
+    "rookie": false,
+    "seed": 1205324739,
+    "skipStory": false,
+    "start": 2,
+    "techMask": 4095,
+    "traits": [
+     10,
+     10,
+     2,
+     2,
+     10,
+     10,
+     2,
+     2,
+     10,
+     10,
+     2,
+     2
+    ],
+    "wins": 10
+   },
+   "type": "boss",
+   "wallet": {
+    "darkQuartz": 0,
+    "previous": null,
+    "unlocked": []
+   }
+  },
+  "m0": {
+   "practice": false,
+   "request": {
+    "chapter": 0,
+    "clearedThrough": -1,
+    "clues": 0,
+    "difficulty": 0,
+    "fps": 0,
+    "history": true,
+    "rookie": false,
+    "seed": 1205311490,
+    "skipStory": false,
+    "start": 0,
+    "techMask": 0,
+    "traits": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "wins": 0
+   },
+   "type": "castle",
+   "wallet": {
+    "darkQuartz": 0,
+    "previous": null,
+    "unlocked": []
+   }
+  },
+  "mirror": {
+   "practice": false,
+   "request": {
+    "chapter": 0,
+    "clearedThrough": 9,
+    "clues": 0,
+    "difficulty": 10,
+    "fps": 0,
+    "history": true,
+    "rookie": false,
+    "seed": 1205218747,
+    "skipStory": false,
+    "start": 0,
+    "techMask": 4095,
+    "traits": [
+     10,
+     10,
+     2,
+     2,
+     10,
+     10,
+     2,
+     2,
+     10,
+     10,
+     2,
+     2
+    ],
+    "wins": 10
+   },
+   "type": "castle",
+   "wallet": {
+    "darkQuartz": 0,
+    "previous": null,
+    "unlocked": []
+   }
+  },
+  "plain": {
+   "practice": true,
+   "request": {
+    "chapter": 1,
+    "clearedThrough": -1,
+    "clues": 0,
+    "difficulty": -1,
+    "fps": 0,
+    "history": false,
+    "rookie": false,
+    "seed": 1205298241,
+    "skipStory": false,
+    "start": 0,
+    "techMask": 0,
+    "traits": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "wins": 0
+   },
+   "type": "entry",
+   "wallet": {
+    "darkQuartz": 0,
+    "previous": null,
+    "unlocked": []
+   }
+  },
+  "reserve01": {
+   "practice": true,
+   "request": {
+    "chapter": 1,
+    "clearedThrough": -1,
+    "clues": 0,
+    "difficulty": 0,
+    "fps": 0,
+    "history": true,
+    "rookie": false,
+    "seed": 1206517149,
+    "skipStory": false,
+    "start": 1,
+    "techMask": 0,
+    "traits": [
+     10,
+     10,
+     2,
+     2,
+     10,
+     10,
+     2,
+     2,
+     10,
+     10,
+     2,
+     2
+    ],
+    "wins": 0
+   },
+   "type": "combat",
+   "wallet": {
+    "darkQuartz": 0,
+    "previous": null,
+    "unlocked": []
+   }
+  },
+  "reserve02": {
+   "practice": true,
+   "request": {
+    "chapter": 1,
+    "clearedThrough": 4,
+    "clues": 0,
+    "difficulty": 5,
+    "fps": 0,
+    "history": true,
+    "rookie": false,
+    "seed": 1206530398,
+    "skipStory": false,
+    "start": 1,
+    "techMask": 63,
+    "traits": [
+     10,
+     10,
+     2,
+     2,
+     10,
+     10,
+     2,
+     2,
+     10,
+     10,
+     2,
+     2
+    ],
+    "wins": 5
+   },
+   "type": "combat",
+   "wallet": {
+    "darkQuartz": 0,
+    "previous": null,
+    "unlocked": []
+   }
+  },
+  "reserve03": {
+   "practice": true,
+   "request": {
+    "chapter": 1,
+    "clearedThrough": 9,
+    "clues": 0,
+    "difficulty": 10,
+    "fps": 0,
+    "history": true,
+    "rookie": false,
+    "seed": 1206543647,
+    "skipStory": false,
+    "start": 1,
+    "techMask": 4095,
+    "traits": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "wins": 10
+   },
+   "type": "combat",
+   "wallet": {
+    "darkQuartz": 0,
+    "previous": null,
+    "unlocked": []
+   }
+  },
+  "reserve04": {
+   "practice": true,
+   "request": {
+    "chapter": 1,
+    "clearedThrough": -1,
+    "clues": 0,
+    "difficulty": -1,
+    "fps": 0,
+    "history": false,
+    "rookie": false,
+    "seed": 1206556896,
+    "skipStory": false,
+    "start": 1,
+    "techMask": 0,
+    "traits": [
+     10,
+     10,
+     2,
+     2,
+     10,
+     10,
+     2,
+     2,
+     10,
+     10,
+     2,
+     2
+    ],
+    "wins": 0
+   },
+   "type": "combat",
+   "wallet": {
+    "darkQuartz": 0,
+    "previous": null,
+    "unlocked": []
+   }
+  },
+  "reserve05": {
+   "practice": true,
+   "request": {
+    "chapter": 1,
+    "clearedThrough": -1,
+    "clues": 0,
+    "difficulty": 0,
+    "fps": 0,
+    "history": true,
+    "rookie": false,
+    "seed": 1206570145,
+    "skipStory": false,
+    "start": 1,
+    "techMask": 0,
+    "traits": [
+     10,
+     10,
+     2,
+     2,
+     10,
+     10,
+     2,
+     2,
+     10,
+     10,
+     2,
+     2
+    ],
+    "wins": 0
+   },
+   "type": "combat",
+   "wallet": {
+    "darkQuartz": 0,
+    "previous": null,
+    "unlocked": []
+   }
+  },
+  "reserve06": {
+   "practice": true,
+   "request": {
+    "chapter": 1,
+    "clearedThrough": 4,
+    "clues": 0,
+    "difficulty": 5,
+    "fps": 0,
+    "history": true,
+    "rookie": false,
+    "seed": 1206583394,
+    "skipStory": false,
+    "start": 1,
+    "techMask": 63,
+    "traits": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "wins": 5
+   },
+   "type": "combat",
+   "wallet": {
+    "darkQuartz": 0,
+    "previous": null,
+    "unlocked": []
+   }
+  },
+  "reserve07": {
+   "practice": true,
+   "request": {
+    "chapter": 1,
+    "clearedThrough": 9,
+    "clues": 0,
+    "difficulty": 10,
+    "fps": 0,
+    "history": true,
+    "rookie": false,
+    "seed": 1206596643,
+    "skipStory": false,
+    "start": 1,
+    "techMask": 4095,
+    "traits": [
+     10,
+     10,
+     2,
+     2,
+     10,
+     10,
+     2,
+     2,
+     10,
+     10,
+     2,
+     2
+    ],
+    "wins": 10
+   },
+   "type": "combat",
+   "wallet": {
+    "darkQuartz": 0,
+    "previous": null,
+    "unlocked": []
+   }
+  },
+  "reserve08": {
+   "practice": true,
+   "request": {
+    "chapter": 1,
+    "clearedThrough": -1,
+    "clues": 0,
+    "difficulty": -1,
+    "fps": 0,
+    "history": false,
+    "rookie": false,
+    "seed": 1206609892,
+    "skipStory": false,
+    "start": 1,
+    "techMask": 0,
+    "traits": [
+     10,
+     10,
+     2,
+     2,
+     10,
+     10,
+     2,
+     2,
+     10,
+     10,
+     2,
+     2
+    ],
+    "wins": 0
+   },
+   "type": "combat",
+   "wallet": {
+    "darkQuartz": 0,
+    "previous": null,
+    "unlocked": []
+   }
+  },
+  "reserve09": {
+   "practice": true,
+   "request": {
+    "chapter": 1,
+    "clearedThrough": -1,
+    "clues": 0,
+    "difficulty": 0,
+    "fps": 0,
+    "history": true,
+    "rookie": false,
+    "seed": 1206623141,
+    "skipStory": false,
+    "start": 1,
+    "techMask": 0,
+    "traits": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "wins": 0
+   },
+   "type": "combat",
+   "wallet": {
+    "darkQuartz": 0,
+    "previous": null,
+    "unlocked": []
+   }
+  },
+  "reserve10": {
+   "practice": true,
+   "request": {
+    "chapter": 1,
+    "clearedThrough": 4,
+    "clues": 0,
+    "difficulty": 5,
+    "fps": 0,
+    "history": true,
+    "rookie": false,
+    "seed": 1206636390,
+    "skipStory": false,
+    "start": 1,
+    "techMask": 63,
+    "traits": [
+     10,
+     10,
+     2,
+     2,
+     10,
+     10,
+     2,
+     2,
+     10,
+     10,
+     2,
+     2
+    ],
+    "wins": 5
+   },
+   "type": "combat",
+   "wallet": {
+    "darkQuartz": 0,
+    "previous": null,
+    "unlocked": []
+   }
+  },
+  "reserve11": {
+   "practice": true,
+   "request": {
+    "chapter": 1,
+    "clearedThrough": 9,
+    "clues": 0,
+    "difficulty": 10,
+    "fps": 0,
+    "history": true,
+    "rookie": false,
+    "seed": 1206649639,
+    "skipStory": false,
+    "start": 1,
+    "techMask": 4095,
+    "traits": [
+     10,
+     10,
+     2,
+     2,
+     10,
+     10,
+     2,
+     2,
+     10,
+     10,
+     2,
+     2
+    ],
+    "wins": 10
+   },
+   "type": "combat",
+   "wallet": {
+    "darkQuartz": 0,
+    "previous": null,
+    "unlocked": []
+   }
+  },
+  "reserve12": {
+   "practice": true,
+   "request": {
+    "chapter": 1,
+    "clearedThrough": -1,
+    "clues": 0,
+    "difficulty": -1,
+    "fps": 0,
+    "history": false,
+    "rookie": false,
+    "seed": 1206662888,
+    "skipStory": false,
+    "start": 1,
+    "techMask": 0,
+    "traits": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "wins": 0
+   },
+   "type": "combat",
+   "wallet": {
+    "darkQuartz": 0,
+    "previous": null,
+    "unlocked": []
+   }
+  },
+  "reserve13": {
+   "practice": true,
+   "request": {
+    "chapter": 1,
+    "clearedThrough": -1,
+    "clues": 0,
+    "difficulty": 0,
+    "fps": 0,
+    "history": true,
+    "rookie": false,
+    "seed": 1206676137,
+    "skipStory": false,
+    "start": 1,
+    "techMask": 0,
+    "traits": [
+     10,
+     10,
+     2,
+     2,
+     10,
+     10,
+     2,
+     2,
+     10,
+     10,
+     2,
+     2
+    ],
+    "wins": 0
+   },
+   "type": "combat",
+   "wallet": {
+    "darkQuartz": 0,
+    "previous": null,
+    "unlocked": []
+   }
+  },
+  "reserve14": {
+   "practice": true,
+   "request": {
+    "chapter": 1,
+    "clearedThrough": 4,
+    "clues": 0,
+    "difficulty": 5,
+    "fps": 0,
+    "history": true,
+    "rookie": false,
+    "seed": 1206689386,
+    "skipStory": false,
+    "start": 1,
+    "techMask": 63,
+    "traits": [
+     10,
+     10,
+     2,
+     2,
+     10,
+     10,
+     2,
+     2,
+     10,
+     10,
+     2,
+     2
+    ],
+    "wins": 5
+   },
+   "type": "combat",
+   "wallet": {
+    "darkQuartz": 0,
+    "previous": null,
+    "unlocked": []
+   }
+  },
+  "reserve15": {
+   "practice": true,
+   "request": {
+    "chapter": 1,
+    "clearedThrough": 9,
+    "clues": 0,
+    "difficulty": 10,
+    "fps": 0,
+    "history": true,
+    "rookie": false,
+    "seed": 1206702635,
+    "skipStory": false,
+    "start": 1,
+    "techMask": 4095,
+    "traits": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "wins": 10
+   },
+   "type": "combat",
+   "wallet": {
+    "darkQuartz": 0,
+    "previous": null,
+    "unlocked": []
+   }
+  },
+  "reserve16": {
+   "practice": true,
+   "request": {
+    "chapter": 1,
+    "clearedThrough": -1,
+    "clues": 0,
+    "difficulty": -1,
+    "fps": 0,
+    "history": false,
+    "rookie": false,
+    "seed": 1206715884,
+    "skipStory": false,
+    "start": 1,
+    "techMask": 0,
+    "traits": [
+     10,
+     10,
+     2,
+     2,
+     10,
+     10,
+     2,
+     2,
+     10,
+     10,
+     2,
+     2
+    ],
+    "wins": 0
+   },
+   "type": "combat",
+   "wallet": {
+    "darkQuartz": 0,
+    "previous": null,
+    "unlocked": []
+   }
+  },
+  "reserve17": {
+   "practice": true,
+   "request": {
+    "chapter": 1,
+    "clearedThrough": -1,
+    "clues": 0,
+    "difficulty": 0,
+    "fps": 0,
+    "history": true,
+    "rookie": false,
+    "seed": 1206729133,
+    "skipStory": false,
+    "start": 1,
+    "techMask": 0,
+    "traits": [
+     10,
+     10,
+     2,
+     2,
+     10,
+     10,
+     2,
+     2,
+     10,
+     10,
+     2,
+     2
+    ],
+    "wins": 0
+   },
+   "type": "combat",
+   "wallet": {
+    "darkQuartz": 0,
+    "previous": null,
+    "unlocked": []
+   }
+  },
+  "reserve18": {
+   "practice": true,
+   "request": {
+    "chapter": 1,
+    "clearedThrough": 4,
+    "clues": 0,
+    "difficulty": 5,
+    "fps": 0,
+    "history": true,
+    "rookie": false,
+    "seed": 1206742382,
+    "skipStory": false,
+    "start": 1,
+    "techMask": 63,
+    "traits": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "wins": 5
+   },
+   "type": "combat",
+   "wallet": {
+    "darkQuartz": 0,
+    "previous": null,
+    "unlocked": []
+   }
+  },
+  "reserve19": {
+   "practice": true,
+   "request": {
+    "chapter": 1,
+    "clearedThrough": 9,
+    "clues": 0,
+    "difficulty": 10,
+    "fps": 0,
+    "history": true,
+    "rookie": false,
+    "seed": 1206755631,
+    "skipStory": false,
+    "start": 1,
+    "techMask": 4095,
+    "traits": [
+     10,
+     10,
+     2,
+     2,
+     10,
+     10,
+     2,
+     2,
+     10,
+     10,
+     2,
+     2
+    ],
+    "wins": 10
+   },
+   "type": "combat",
+   "wallet": {
+    "darkQuartz": 0,
+    "previous": null,
+    "unlocked": []
+   }
+  },
+  "reserve20": {
+   "practice": true,
+   "request": {
+    "chapter": 1,
+    "clearedThrough": -1,
+    "clues": 0,
+    "difficulty": -1,
+    "fps": 0,
+    "history": false,
+    "rookie": false,
+    "seed": 1206768880,
+    "skipStory": false,
+    "start": 1,
+    "techMask": 0,
+    "traits": [
+     10,
+     10,
+     2,
+     2,
+     10,
+     10,
+     2,
+     2,
+     10,
+     10,
+     2,
+     2
+    ],
+    "wins": 0
+   },
+   "type": "combat",
+   "wallet": {
+    "darkQuartz": 0,
+    "previous": null,
+    "unlocked": []
+   }
+  },
+  "reserve21": {
+   "practice": true,
+   "request": {
+    "chapter": 1,
+    "clearedThrough": -1,
+    "clues": 0,
+    "difficulty": 0,
+    "fps": 0,
+    "history": true,
+    "rookie": false,
+    "seed": 1206782129,
+    "skipStory": false,
+    "start": 1,
+    "techMask": 0,
+    "traits": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "wins": 0
+   },
+   "type": "combat",
+   "wallet": {
+    "darkQuartz": 0,
+    "previous": null,
+    "unlocked": []
+   }
+  },
+  "reserve22": {
+   "practice": true,
+   "request": {
+    "chapter": 1,
+    "clearedThrough": 4,
+    "clues": 0,
+    "difficulty": 5,
+    "fps": 0,
+    "history": true,
+    "rookie": false,
+    "seed": 1206795378,
+    "skipStory": false,
+    "start": 1,
+    "techMask": 63,
+    "traits": [
+     10,
+     10,
+     2,
+     2,
+     10,
+     10,
+     2,
+     2,
+     10,
+     10,
+     2,
+     2
+    ],
+    "wins": 5
+   },
+   "type": "combat",
+   "wallet": {
+    "darkQuartz": 0,
+    "previous": null,
+    "unlocked": []
+   }
+  },
+  "reserve23": {
+   "practice": true,
+   "request": {
+    "chapter": 1,
+    "clearedThrough": 9,
+    "clues": 0,
+    "difficulty": 10,
+    "fps": 0,
+    "history": true,
+    "rookie": false,
+    "seed": 1206808627,
+    "skipStory": false,
+    "start": 1,
+    "techMask": 4095,
+    "traits": [
+     10,
+     10,
+     2,
+     2,
+     10,
+     10,
+     2,
+     2,
+     10,
+     10,
+     2,
+     2
+    ],
+    "wins": 10
+   },
+   "type": "combat",
+   "wallet": {
+    "darkQuartz": 0,
+    "previous": null,
+    "unlocked": []
+   }
+  },
+  "reserve24": {
+   "practice": true,
+   "request": {
+    "chapter": 1,
+    "clearedThrough": -1,
+    "clues": 0,
+    "difficulty": -1,
+    "fps": 0,
+    "history": false,
+    "rookie": false,
+    "seed": 1206821876,
+    "skipStory": false,
+    "start": 1,
+    "techMask": 0,
+    "traits": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "wins": 0
+   },
+   "type": "combat",
+   "wallet": {
+    "darkQuartz": 0,
+    "previous": null,
+    "unlocked": []
+   }
+  },
+  "tree": {
+   "practice": true,
+   "request": {
+    "chapter": 1,
+    "clearedThrough": -1,
+    "clues": 0,
+    "difficulty": -1,
+    "fps": 0,
+    "history": false,
+    "rookie": false,
+    "seed": 1205231996,
+    "skipStory": false,
+    "start": 2,
+    "techMask": 0,
+    "traits": [
+     10,
+     10,
+     2,
+     2,
+     10,
+     10,
+     2,
+     2,
+     10,
+     10,
+     2,
+     2
+    ],
+    "wins": 0
+   },
+   "type": "boss",
+   "wallet": {
+    "darkQuartz": 0,
+    "previous": null,
+    "unlocked": []
+   }
+  },
+  "twins": {
+   "practice": true,
+   "request": {
+    "chapter": 2,
+    "clearedThrough": 4,
+    "clues": 0,
+    "difficulty": 5,
+    "fps": 0,
+    "history": true,
+    "rookie": false,
+    "seed": 1205245245,
+    "skipStory": false,
+    "start": 2,
+    "techMask": 63,
+    "traits": [
+     10,
+     10,
+     2,
+     2,
+     10,
+     10,
+     2,
+     2,
+     10,
+     10,
+     2,
+     2
+    ],
+    "wins": 5
+   },
+   "type": "boss",
+   "wallet": {
+    "darkQuartz": 0,
+    "previous": null,
+    "unlocked": []
+   }
+  }
+ },
+ "settings": {
+  "ablation": "full",
+  "arm": "base",
+  "avoid": "forecast",
+  "batchmode": true,
+  "capture": 60,
+  "motion": "search",
+  "nographics": true,
+  "requested_fps": 0,
+  "risk": "on",
+  "sample": 960,
+  "story": "original",
+  "vSync": 0
+ },
+ "use": "Synthetic engineering starts only. Never use for training, model selection or win-rate statistics."
+}

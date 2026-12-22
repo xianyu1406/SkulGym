@@ -1,0 +1,22 @@
+{
+ "agent": "0dbe0ddfe0db9f97918dc6ee01ca82204e6e258b9d0399e095a02f8d70dae84c",
+ "arms": {
+  "A": 237122,
+  "B": 241456
+ },
+ "controller_files": 160,
+ "levels": {
+  "-1": 24,
+  "0": 24,
+  "10": 24,
+  "5": 24
+ },
+ "manifest": "d26c25344567367107cb7bafdc455e8b0b7165f0a6e54080c269a7a95fd428be",
+ "paired": "9f2f8820477f2795e29a38f9cfedc6e05f982d04c90756f97c31bdae0e2b8981",
+ "programs": {
+  "e81779e90e57a8fea0acfe1da3c63c2cf92e82ade31a365da77f9eed617a7cf1": 96
+ },
+ "protocol": "b1257877fb16e06e892664e2f86f93c580f5e989610b637c16b040f718ac2129",
+ "raw_inputs": 478578,
+ "summary": "cad769972c38032cda67836be17e0e954a71a8b9c0a2f3df9774b9c52eda7e0a"
+}

@@ -1,0 +1,53 @@
+// Detect missing end-of-frame callbacks without moving any native system.
+// Enabled only for an explicit diagnostic build. No timeouts or clock writes.
+using System;
+using System.Collections;
+using System.IO;
+using UnityEngine;
+namespace SkulGym {
+    internal static class CallbackWatch {
+        static readonly bool enabled=Environment.GetEnvironmentVariable("LAB_CALLBACKS")=="1";
+        static bool on;
+        static int frame,calls,advanced,last,missing,late,extra,seq,maxGap,atStart,firstFailure;
+        static string path;
+        static IEnumerator Watch(int key){
+            var end=new WaitForEndOfFrame();
+            while(on && key==seq){
+                yield return end;
+                if(!on||key!=seq)yield break;
+                int current=Time.frameCount;
+                calls++;
+                if(current!=frame)late++;
+                if(current==last)extra++;
+                if(last>=0)maxGap=Math.Max(maxGap,current-last);
+                last=current;
+            }
+        }
+        internal static void Prepare(string root,int generation){
+            if(!enabled)return;
+            path=Path.Combine(root,"callbacks-"+generation.ToString("D3")+".tsv");
+            frame=last=firstFailure=-1;calls=advanced=missing=late=extra=maxGap=0;
+        }
+        internal static void Begin(MonoBehaviour obj,int t){
+            if(!enabled)return;
+            frame=Time.frameCount;atStart=calls;
+            if(t==0){on=true;obj.StartCoroutine(Watch(++seq));}
+        }
+        internal static void Finish(){
+            if(!on)return;
+            if(last!=frame||calls-atStart!=1){
+                if(firstFailure<0)firstFailure=advanced;
+                missing++;
+            }
+            advanced++;
+        }
+        internal static void Close(){
+            if(!on)return;
+            on=false;
+            using(var file=new StreamWriter(File.Open(path,FileMode.CreateNew))){
+                file.WriteLine("frames\tcallbacks\tmissingOrMultiple\tlate\textra\tmaxGap\tfirstFailure");
+                file.WriteLine(advanced+"\t"+calls+"\t"+missing+"\t"+late+"\t"+extra+"\t"+maxGap+"\t"+firstFailure);
+            }
+        }
+    }
+}

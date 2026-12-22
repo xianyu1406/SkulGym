@@ -1,0 +1,106 @@
+// Development only. Only enumerated managed call sites in privately launched
+// gameplay instances read the test clock. The platform and OS clock are untouched.
+using System;
+using System.IO;
+using System.Reflection;
+using System.Reflection.Emit;
+using System.Runtime.CompilerServices;
+using System.Collections.Generic;
+using HarmonyLib;
+using UnityEngine;
+
+namespace SkulGym {
+    internal static class SimulationClock {
+        static readonly bool test=Environment.GetEnvironmentVariable("LAB_CLOCK")=="simulation";
+        static readonly bool vanilla=Environment.GetEnvironmentVariable("LAB_CLOCK")=="native";
+        static float realtime,unscaled;
+        static int frame;
+        static bool active;
+        static long realCalls,timeCalls,dtCalls,waitCalls,kept;
+        static int sites,waitSites;
+        static string file;
+        static readonly ConditionalWeakTable<WaitForSecondsRealtime,object> tagged=new ConditionalWeakTable<WaitForSecondsRealtime,object>();
+        static readonly object marker=new object();
+        internal static bool OriginalChronometer{get{return active&&(test||vanilla);}}
+        internal static void Arm(string folder,int seq){
+            active=false;realCalls=timeCalls=dtCalls=waitCalls=kept=0;
+            file=Path.Combine(folder,"domain-"+seq.ToString("D3")+".tsv");
+        }
+        internal static void Begin(){
+            frame=Time.frameCount;
+            realtime=Time.realtimeSinceStartup;
+            unscaled=Time.unscaledTime;
+            active=true;
+        }
+        internal static void Finish(){
+            active=false;
+            if(file==null)return;
+            File.WriteAllText(file,"managed\twaitGetter\trealCalls\ttimeCalls\tdtCalls\tcreated\twaitReads\n"+
+                sites+"\t"+waitSites+"\t"+realCalls+"\t"+timeCalls+"\t"+dtCalls+"\t"+waitCalls+"\t"+kept+"\n");
+            file=null;
+        }
+        static float Real(){
+            if(!active||!test)return Time.realtimeSinceStartup;
+            realCalls++;return realtime+(Time.frameCount-frame)/60f;
+        }
+        static float Unscaled(){
+            if(!active||!test)return Time.unscaledTime;
+            timeCalls++;return unscaled+(Time.frameCount-frame)/60f;
+        }
+        static float Delta(){
+            if(!active||!test||Time.inFixedTimeStep)return Time.unscaledDeltaTime;
+            dtCalls++;return 1f/60f;
+        }
+        static WaitForSecondsRealtime Registered(float duration){
+            var original=new WaitForSecondsRealtime(duration);
+            if(active&&test){tagged.Add(original,marker);waitCalls++;}
+            return original;
+        }
+        static float WaitClock(WaitForSecondsRealtime item){
+            object key;
+            if(active&&test&&tagged.TryGetValue(item,out key)){kept++;return Real();}
+            return Time.realtimeSinceStartup;
+        }
+        static MethodInfo Local(string name){return AccessTools.Method(typeof(SimulationClock),name);}
+        static bool Source(CodeInstruction x,string term){
+            return x.Calls(AccessTools.PropertyGetter(typeof(Time),term));
+        }
+        internal static IEnumerable<CodeInstruction> Select(IEnumerable<CodeInstruction> input){
+            foreach(var ins in input){
+                var ctor=ins.operand as ConstructorInfo;
+                if(Source(ins,"realtimeSinceStartup")){ins.operand=Local("Real");sites++;}
+                else if(Source(ins,"unscaledTime")){ins.operand=Local("Unscaled");sites++;}
+                else if(Source(ins,"unscaledDeltaTime")){ins.operand=Local("Delta");sites++;}
+                else if(ins.opcode==OpCodes.Newobj&&ctor!=null&&ctor.DeclaringType==typeof(WaitForSecondsRealtime)&&ctor.GetParameters().Length==1&&ctor.GetParameters()[0].ParameterType==typeof(float)){
+                    ins.opcode=OpCodes.Call;ins.operand=Local("Registered");sites++;
+                }
+                yield return ins;
+            }
+        }
+        internal static IEnumerable<CodeInstruction> WaitSource(IEnumerable<CodeInstruction> input){
+            foreach(var ins in input){
+                if(Source(ins,"realtimeSinceStartup")){
+                    var load=new CodeInstruction(OpCodes.Ldarg_0);
+                    load.labels.AddRange(ins.labels);ins.labels.Clear();
+                    yield return load;ins.operand=Local("WaitClock");waitSites++;
+                }
+                yield return ins;
+            }
+        }
+        static void Resolve(List<MethodInfo> selected,string assembly,string type,string name){
+            var dll=Array.Find(AppDomain.CurrentDomain.GetAssemblies(),a=>a.GetName().Name==assembly);
+            if(dll==null)throw new InvalidOperationException("Data assembly not loaded: "+assembly);
+            var target=dll.GetType(type,true);
+            foreach(var m in target.GetMethods(BindingFlags.Instance|BindingFlags.Static|BindingFlags.Public|BindingFlags.NonPublic|BindingFlags.DeclaredOnly))
+                if(m.Name==name&&m.GetMethodBody()!=null)selected.Add(m);
+        }
+        internal static void Install(Harmony h){
+            if(!test)return;
+            var selected=new List<MethodInfo>();
+__METHODS__
+            foreach(var m in selected)h.Patch(m,null,null,new HarmonyMethod(typeof(SimulationClock),"Select"));
+            h.Patch(AccessTools.PropertyGetter(typeof(WaitForSecondsRealtime),"keepWaiting"),null,null,new HarmonyMethod(typeof(SimulationClock),"WaitSource"));
+            if(sites!=__COUNT__||waitSites<1)throw new InvalidOperationException("Timer coverage changed "+sites+"/"+waitSites);
+        }
+    }
+}

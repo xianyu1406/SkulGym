@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>防御会改变标签吗？ · 局部预测的敏感性分析</title>
+<style>
+:root{--ink:#142f3e;--text:#294451;--soft:#546d76;--paper:#f4f6f3;--line:#d3dedd;--cool:#04685f;--warm:#9d4622}
+*{box-sizing:border-box}body{background:var(--paper);color:var(--ink);font:16px/1.7 "Segoe UI","Microsoft YaHei",sans-serif;margin:0}main{max-width:1160px;margin:0 auto;padding:44px 24px 60px}h1,h2,h3,p{margin:0}p{color:var(--text)}header{border-top:4px solid var(--ink);padding:16px 0 22px}.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.tag{font-weight:700;font-size:13px;letter-spacing:1px;color:var(--cool)}.eyebrow,.small,footer{font-size:13px;color:var(--soft)}h1{font-size:clamp(30px,4.4vw,49px);line-height:1.22;letter-spacing:-.035em;margin:17px 0 12px}header p{max-width:860px;font-size:17px}h2{font-size:22px;line-height:1.45;margin-bottom:10px}h3{font-size:16px}strong,b,output{font-variant-numeric:tabular-nums}article{display:grid;grid-template-columns:minmax(245px,300px) minmax(0,1fr);background:white;border:1px solid var(--line);border-radius:17px;overflow:hidden}aside{background:#e9efec;border-right:1px solid var(--line);padding:25px 20px}label{display:block;font-size:14px;font-weight:650;margin:15px 0 6px}select,button,input{font:inherit;color:inherit;max-width:100%}select,button{border:1px solid #a1b5b6;background:white;border-radius:7px;padding:9px;cursor:pointer}select{width:100%;font-size:14px}button{line-height:1.3;font-size:13px;padding:7px 10px}button:hover{border-color:var(--cool);color:var(--cool)}:focus-visible{outline:3px solid #c26a45;outline-offset:3px}.check{display:flex;align-items:flex-start;font-weight:500}.check input{margin:5px 8px 0 0}input{accent-color:var(--cool)}input[type=range]{width:100%;margin:14px 0}output{font-size:19px;color:var(--cool)}.controls{border-top:1px solid #bfcfcb;margin-top:20px;padding-top:14px}.choices{display:flex;flex-wrap:wrap;gap:6px}.controls label{margin:0}aside h2{font-size:18px}aside .small{line-height:1.55;margin-top:13px}.chart{padding:25px 28px 20px}.result{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:8px;border-bottom:1px solid var(--line);padding:6px 0 17px}.result b{display:block;font-size:clamp(18px,2.2vw,26px);line-height:1.3;letter-spacing:-.025em}.result b:last-child{color:var(--ink)}.graph{min-height:100px;margin:8px 0 0}.graph svg{display:block;width:100%;height:auto;overflow:visible}.caption{padding:14px 15px;border-left:4px solid var(--cool);background:#edf6f1;border-radius:2px 7px 7px 2px;font-size:15px}.legend{display:flex;flex-wrap:wrap;font-size:13px;color:var(--soft);gap:16px;padding:6px 0}.legend span:before{content:"";width:12px;height:10px;display:inline-block;margin-right:6px;border-radius:2px}.legend span:first-child:before{background:#a9d8ce}.legend span:nth-child(2):before{background:#cb7546}.legend span:last-child:before{background:#16394a}section{margin:32px 0 12px}.notegrid{display:grid;grid-template-columns:1fr 1fr;gap:30px;border-top:1px solid var(--line);padding-top:16px;font-size:15px}.notegrid p{margin-top:6px}.wide{overflow:auto;border:1px solid var(--line);border-radius:11px;background:white;margin:14px 0 8px}table{width:100%;border-collapse:collapse;font-size:14px;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}th,td{padding:12px 14px;border-bottom:1px solid var(--line)}th{font-weight:600;color:#476673;background:#eaf0f0}td:first-child,th:first-child{text-align:left}tr:last-child td{border-bottom:0}tr.sel{background:#e3f3ed;font-weight:650}footer{padding-top:20px;border-top:1px solid var(--line);margin-top:24px}
+@media(max-width:820px){main{padding:20px 16px 35px}article{grid-template-columns:1fr}aside{border:0;border-bottom:1px solid var(--line)}.chart,aside{padding:18px 16px}.notegrid{grid-template-columns:1fr;gap:15px}}
+@media(max-width:460px){main{padding:14px 10px}.result{grid-template-columns:1fr 1fr}.result div:nth-child(2){order:3;grid-column:1/3}.chart{padding:17px 11px}header p{font-size:15px}}
+</style>
+<main>
+<header><div class="row"><div class="tag">小骨实机研究　/　风险预测</div><div class="eyebrow">24 个验证起点　·　114,135 个预测窗口</div></div>
+<h1>如果没有这次防御，模型排名还稳吗？</h1>
+<p>玩家预测自己可能受伤，于是冲刺躲开了攻击。事后记录只显示没受伤。这里用同一批输入，检查有多少次防御的后续结果需要改变，才足以让两个模型打平或交换排名。</p></header>
+<article>
+<aside><h2>选择比较条件</h2>
+<label for="comp">候选与参照</label><select id="comp"><option value="uniform">普通续训版　对　原模型</option><option value="opportunity">机会加权版　对　原模型</option><option value="choice">机会加权版　对　普通续训版</option></select>
+<label for="metric">损失函数</label><select id="metric"><option value="weighted_nll">加权对数损失</option><option value="brier">Brier 分数</option></select>
+<label for="rule">假设可以改变哪些结果</label><select id="rule">
+<option value="all">所有相关防御指令</option>
+<option value="confirmed">确认动作已切入</option>
+<option value="onset">从切入时起才可能新增伤害</option>
+<option value="post">从切入后一帧起</option>
+<option value="plus3">从切入后三帧起</option>
+<option value="either">至少一种投影有重叠</option>
+<option value="both">两种投影同时重叠</option>
+<option value="occupied">两种投影与实际位置都重叠</option></select>
+<label class="check"><input type="checkbox" id="once">每个起点最多改变一组</label>
+<div class="controls"><div class="row"><label for="budget">最多改变几组</label><output id="number">3 组</output></div>
+<input type="range" min="0" max="80" value="3" step="1" id="budget">
+<div class="choices"><button id="zero">原始记录</button><button id="flip">跳到分界</button><button id="full">放开上限</button></div>
+<p class="small" id="hint"></p></div>
+</aside>
+<div class="chart">
+<h2 id="headline" aria-live="polite"></h2>
+<div class="result">
+<div><span class="small">记录中的损失差</span><b id="observed"></b></div>
+<div><span class="small">当前假设下的可能范围</span><b id="range"></b></div>
+<div><span class="small">打平或反转至少需要</span><b id="minimum"></b></div>
+</div>
+<div class="legend"><span>允许的范围</span><span>当前上限</span><span>两模型打平</span></div>
+<div id="graph" class="graph"></div>
+<p class="caption" id="caption"></p><p class="small" id="ruleText" style="margin-top:10px"></p>
+</div></article>
+<section><h2>假设收紧后，结论怎样变化？</h2><p class="small">差值均为候选减参照，放大一万倍显示。负值偏向候选。分界依据未取整的差值计算。</p>
+<div class="wide"><table><thead><tr><th>可改变的范围</th><th>最多可改组数</th><th>最低差值</th><th>最高差值</th><th>打平或反转</th></tr></thead><tbody id="comparison"></tbody></table></div>
+<p class="small">每组对应一条最早可能改变结果的指令。勾选每个起点最多一组时，上限显示有相关指令的起点数。可改组数包含对当前比较没有影响的组。</p>
+</section>
+<section class="notegrid"><div><h3>同一条指令只能有一段后续经历</h3><p>相邻的预测窗口会重叠。举例来说，两个窗口在同一次冲刺后分别还有 2 帧和 5 帧。如果假设第 2 帧已经受伤，那么两者都要记为受伤。让两个窗口各自选择最坏结果，会夸大可能的变化。</p></div>
+<div><h3>这里只检验已有证据有多稳</h3><p>曲线把允许的变化放到影响最大的指令上。它没有估计这些变化实际发生的概率，也没有再次操控游戏。投影沿用已经观察到的攻击，不能替代改变操作后的完整游戏世界。模型排名不能直接推出通关率。</p></div></section>
+<footer>通用智能体训练与迁移　·　每个验证起点等权。原始评分、同指令约束与事后增加的时机和空间条件分别留存。本页不含最终测试集数据，可断网使用。</footer>
+</main>
+<script type="application/json" id="data">__PAYLOAD__</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),dataset=JSON.parse($('data').textContent);
+const names={all:'所有相关指令',confirmed:'动作已切入',onset:'从切入时起',post:'切入后一帧',plus3:'切入后三帧',either:'至少一种投影重叠',both:'两种投影同时重叠',occupied:'投影与实际位置均重叠'};
+const detail={all:'考虑全部相关冲刺或换人指令，包括按键持续按住和未确认动作生效的情形。',confirmed:'只允许改变出现新按键、读回一致，且五帧内观察到匹配动作切入的组。',onset:'从动作切入的观察帧开始，才允许假设缺少防御时新增伤害。',post:'只允许在观察到动作切入至少一帧后新增伤害。',plus3:'只允许在观察到动作切入至少三帧后新增伤害。',either:'只考虑已切入的冲刺。原地或匀速移动的身体投影至少一种与攻击重叠。',both:'原地与匀速移动的身体投影须在同一帧都与攻击重叠。',occupied:'在两种投影都重叠的同一帧，实际身体也需与攻击重叠。'};
+let k=3,expanded=false;
+function choose(rule){const id=[$('comp').value,$('metric').value,rule,+$('once').checked].join('.');return dataset[id]}
+function fmt(x){if(Math.abs(x)<.0000005)return '0.00';return (x>0?'+':'−')+Math.abs(x*10000).toFixed(2)}
+function pair(r,n){return [r.base-(r.neg[Math.min(n,r.neg.length)-1]||0),r.base+(r.pos[Math.min(n,r.pos.length)-1]||0)]}
+function least(r){return r.min===null?'无法触及':r.min+' 组'}
+function draw(){
+ const key=$('rule').value,r=choose(key);
+ k=Math.max(0,Math.min(k,r.n));
+ const lim=expanded?r.n:Math.min(r.n,Math.max(60,k,r.min||0));
+ $('budget').max=lim;$('budget').value=k;$('number').textContent=k+' 组';
+ const [lo,hi]=pair(r,k),flag=lo>1e-12?1:(hi< -1e-12?-1:0);
+ $('headline').textContent=flag===1?'参照模型的损失仍较低':flag===-1?'候选模型的损失仍较低':'现有记录无法锁定模型排名';
+ $('observed').textContent=fmt(r.base);$('range').textContent=fmt(lo)+' 至 '+fmt(hi);$('minimum').textContent=least(r);
+ $('ruleText').textContent=detail[key]+(key==='all'||key==='confirmed'?' 允许改变两种方向的标签。':' 在这个附加情景下，只允许新增受伤，不删除已观测伤害。');
+ $('hint').textContent='可改上限为 '+r.n+' 组。'+(lim<r.n?'滑块先展示前 '+lim+' 组，点“放开上限”查看全范围。':'滑块覆盖全部可改组。');
+ $('caption').textContent='差值放大一万倍显示。'+(r.min===null?'即使把所有允许的变化放到最不利的位置，损失差也没有换向。':'只要 '+r.min+' 组的假设结果恰好发生最不利的变化，原先领先的一方就可能失去优势。')+' 图中范围是时序约束下的极值，无法据此计算置信度。';
+ const data=Object.keys(names).map(t=>[t,choose(t)]);
+ $('comparison').innerHTML=data.map(([t,s])=>{const bound=pair(s,s.n);return '<tr class="'+(t===key?'sel':'')+'"><td>'+names[t]+'</td><td>'+s.n+'</td><td>'+fmt(bound[0])+'</td><td>'+fmt(bound[1])+'</td><td>'+least(s)+'</td></tr>'}).join('');
+ const maxN=Math.max(1,Math.min(lim,Math.max(Math.min(lim,12),Math.ceil(1.4*k),Math.min(50,Math.ceil(1.25*(r.min||0))))));
+ const compact=typeof window!=='undefined'&&window.matchMedia('(max-width:570px)').matches;
+ const pad=compact?69:92,width=compact?400:690,right=width-(compact?24:28),top=22,bottom=238,diff=pair(r,maxN);
+ const low=Math.min(diff[0],0),high=Math.max(diff[1],0),space=Math.max(1e-10,(high-low)*.12);
+ const x=i=>pad+(right-pad)*i/maxN,y=v=>top+(high+space-v)/(high-low+2*space)*(bottom-top);
+ function line(x1,y1,x2,y2,color,thick){return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+color+'" stroke-width="'+thick+'"/>'}
+ function label(x0,y0,s,align){return '<text x="'+x0+'" y="'+y0+'" fill="#364e59" font-size="15" text-anchor="'+align+'">'+s+'</text>'}
+ const grid=[low+space*.12,(low+high)/2,high-space*.12].filter(q=>Math.abs(q)>space*.95);
+ let html='<svg role="img" aria-label="横轴为允许改变的指令组数，纵轴为放大一万倍的损失差" viewBox="0 0 '+width+' 298" xmlns="http://www.w3.org/2000/svg">';
+ for(const v of grid){html+=line(pad,y(v),right,y(v),'#d9e4e0',1)+label(pad-8,y(v)+5,fmt(v),'end')}
+ const points=Math.min(300,maxN),cuts=Array.from({length:points+1},(_,i)=>Math.round(i*maxN/points));cuts.push(k);
+ const ticks=Array.from(new Set(cuts)).sort((a,b)=>a-b);
+ function path(side){return ticks.map(i=>x(i)+','+y(pair(r,i)[side]))}
+ html+='<polygon points="'+path(0).concat(path(1).reverse()).join(' ')+'" fill="#bce2da" stroke="#0c7368" stroke-width="1.5"/>';
+ html+=line(pad,y(0),right,y(0),'#16394a',1.8)+label(pad-8,y(0)+5,'0','end');
+ html+=line(pad,bottom,right,bottom,'#b0c4be',1)+line(x(k),top,x(k),bottom,'#c26534',2.5);
+ for(const v of [lo,hi])html+='<circle fill="#ab4d21" cx="'+x(k)+'" cy="'+y(v)+'" r="4.6"/>';
+ for(const i of new Set([0,.25,.5,.75,1].map(f=>Math.round(f*maxN))))html+=label(x(i),259,i,'middle');
+ html+=label((pad+right)/2,290,'最多改变的指令组数','middle')+'</svg>';$('graph').innerHTML=html;
+ return {r,k,lo,hi,flag,lim};
+}
+for(const id of ['comp','metric','rule','once'])$(id).onchange=()=>{expanded=false;k=3;draw()};
+$('budget').oninput=()=>{k=Number($('budget').value);draw()};
+$('zero').onclick=()=>{expanded=false;k=0;draw()};
+$('flip').onclick=()=>{const s=choose($('rule').value);k=s.min===null?s.n:s.min;expanded=s.min===null;draw()};
+$('full').onclick=()=>{expanded=true;k=choose($('rule').value).n;draw()};
+if(typeof window!=='undefined')window.addEventListener('resize',()=>draw());
+draw();
+</script></html>

@@ -1,0 +1,1616 @@
+{
+ "5": {
+  "adjusted": {
+   "cues": {
+    "common_a": 70127,
+    "common_b": 195685,
+    "effect": {
+     "included": 11,
+     "interval": null,
+     "mean": 1.9186947610885714,
+     "missing": 0
+    },
+    "eligible_a": 70143,
+    "eligible_b": 248922,
+    "gaps_positive": 11
+   },
+   "room": {
+    "common_a": 70143,
+    "common_b": 195739,
+    "effect": {
+     "included": 11,
+     "interval": null,
+     "mean": 6.018834748774027,
+     "missing": 0
+    },
+    "eligible_a": 70143,
+    "eligible_b": 248922,
+    "gaps_positive": 11
+   },
+   "unadjusted": {
+    "common_a": 70143,
+    "common_b": 248922,
+    "effect": {
+     "included": 11,
+     "interval": null,
+     "mean": 6.424908561783044,
+     "missing": 0
+    },
+    "eligible_a": 70143,
+    "eligible_b": 248922,
+    "gaps_positive": 11
+   }
+  },
+  "amount": {
+   "early_ready": 2334.0,
+   "fresh_action": 323.0,
+   "late_ready": 62.0,
+   "not_ready": 3952.0
+  },
+  "earlier_command": {
+   "event_fraction": 0.7974137931034483,
+   "exposure_fraction": 0.8027612568282629,
+   "history": 70113,
+   "hits": 464,
+   "recent": 56284,
+   "recent_hits": 370
+  },
+  "exposure": {
+   "early_ready": {
+    "attack_hits": 18,
+    "attacking": 11651,
+    "harm": 2334.0,
+    "hazard": 2670,
+    "hits": 247,
+    "protected": 18800,
+    "protected_hits": 9,
+    "rate_by_start": {
+     "included": 11,
+     "interval": null,
+     "mean": 0.4835946337174482,
+     "missing": 0
+    },
+    "rate_pooled": 0.9922787057793204,
+    "ticks": 248922
+   },
+   "fresh_action": {
+    "attack_hits": 5,
+    "attacking": 811,
+    "harm": 323.0,
+    "hazard": 12363,
+    "hits": 34,
+    "protected": 23737,
+    "protected_hits": 1,
+    "rate_by_start": {
+     "included": 11,
+     "interval": null,
+     "mean": 1.0821754813786113,
+     "missing": 0
+    },
+    "rate_pooled": 1.123335646083193,
+    "ticks": 30267
+   },
+   "late_ready": {
+    "attack_hits": 2,
+    "attacking": 475,
+    "harm": 62.0,
+    "hazard": 256,
+    "hits": 8,
+    "protected": 208,
+    "protected_hits": 0,
+    "rate_by_start": {
+     "included": 11,
+     "interval": null,
+     "mean": 2.7751924987717644,
+     "missing": 0
+    },
+    "rate_pooled": 2.168021680216802,
+    "ticks": 3690
+   },
+   "not_ready": {
+    "attack_hits": 36,
+    "attacking": 5660,
+    "harm": 3952.0,
+    "hazard": 11215,
+    "hits": 464,
+    "protected": 11176,
+    "protected_hits": 9,
+    "rate_by_start": {
+     "included": 11,
+     "interval": null,
+     "mean": 6.908503195500493,
+     "missing": 0
+    },
+    "rate_pooled": 6.615057810472891,
+    "ticks": 70143
+   }
+  },
+  "gross": 6671.0,
+  "injuries": 753,
+  "later": {
+   "any24": {
+    "after": {
+     "later": 2,
+     "within_12": 38
+    },
+    "by_start": {
+     "included": 11,
+     "interval": null,
+     "mean": 0.0465055221903957,
+     "missing": 0
+    },
+    "rate": 0.04338394793926247,
+    "states": {
+     "censored": 0,
+     "competing": 0,
+     "completed": 882,
+     "hit": 40
+    },
+    "total": 922,
+    "upper_by_start": {
+     "included": 11,
+     "interval": null,
+     "mean": 0.0465055221903957,
+     "missing": 0
+    }
+   },
+   "any48": {
+    "after": {
+     "later": 68,
+     "within_12": 46
+    },
+    "by_start": {
+     "included": 11,
+     "interval": null,
+     "mean": 0.17039443289839373,
+     "missing": 0
+    },
+    "rate": 0.12364425162689804,
+    "states": {
+     "censored": 0,
+     "competing": 0,
+     "completed": 808,
+     "hit": 114
+    },
+    "total": 922,
+    "upper_by_start": {
+     "included": 11,
+     "interval": null,
+     "mean": 0.17039443289839373,
+     "missing": 0
+    }
+   },
+   "first24": {
+    "after": {
+     "later": 2,
+     "within_12": 37
+    },
+    "by_start": {
+     "included": 11,
+     "interval": null,
+     "mean": 0.0447229909960998,
+     "missing": 0
+    },
+    "rate": 0.04229934924078091,
+    "states": {
+     "censored": 0,
+     "competing": 243,
+     "completed": 640,
+     "hit": 39
+    },
+    "total": 922,
+    "upper_by_start": {
+     "included": 11,
+     "interval": null,
+     "mean": 0.0447229909960998,
+     "missing": 0
+    }
+   },
+   "first48": {
+    "after": {
+     "later": 44,
+     "within_12": 44
+    },
+    "by_start": {
+     "included": 11,
+     "interval": null,
+     "mean": 0.1203318979520509,
+     "missing": 0
+    },
+    "rate": 0.09544468546637744,
+    "states": {
+     "censored": 0,
+     "competing": 312,
+     "completed": 522,
+     "hit": 88
+    },
+    "total": 922,
+    "upper_by_start": {
+     "included": 11,
+     "interval": null,
+     "mean": 0.1203318979520509,
+     "missing": 0
+    }
+   }
+  },
+  "legacy": {
+   "executed": 1610,
+   "followed": 1608,
+   "full5": 1610,
+   "known": 1610,
+   "paid": 1,
+   "projected": 923,
+   "protected": 922,
+   "starts": 1610
+  },
+  "market": {
+   "affordable": 1,
+   "discrepancy": 0,
+   "market": 2,
+   "message": 2,
+   "observed_spend": 1,
+   "priced_intent": 1,
+   "quoted": 2,
+   "room": 2
+  },
+  "opening": {
+   "budget": {
+    "active": {
+     "included": 11,
+     "interval": null,
+     "mean": 1800,
+     "missing": 0
+    },
+    "active_opportunity_share": {
+     "included": 11,
+     "interval": null,
+     "mean": 0.08808080808080808,
+     "missing": 0
+    },
+    "attack_active": {
+     "included": 11,
+     "interval": null,
+     "mean": 163.0909090909091,
+     "missing": 0
+    },
+    "dash": {
+     "included": 11,
+     "interval": null,
+     "mean": 11.818181818181818,
+     "missing": 0
+    },
+    "hits": {
+     "included": 11,
+     "interval": null,
+     "mean": 2.727272727272727,
+     "missing": 0
+    },
+    "loss": {
+     "included": 11,
+     "interval": null,
+     "mean": 29.0,
+     "missing": 0
+    },
+    "loss_minute": {
+     "included": 11,
+     "interval": null,
+     "mean": 58.0,
+     "missing": 0
+    },
+    "loss_relative": {
+     "included": 11,
+     "interval": null,
+     "mean": 0.232,
+     "missing": 0
+    },
+    "move_inputs": {
+     "included": 11,
+     "interval": null,
+     "mean": 534,
+     "missing": 0
+    },
+    "moved": {
+     "included": 11,
+     "interval": null,
+     "mean": 734.8181818181819,
+     "missing": 0
+    },
+    "opening_barrier": {
+     "included": 11,
+     "interval": null,
+     "mean": 0.0,
+     "missing": 0
+    },
+    "opening_hp": {
+     "included": 11,
+     "interval": null,
+     "mean": 125.0,
+     "missing": 0
+    },
+    "opening_max": {
+     "included": 11,
+     "interval": null,
+     "mean": 125.0,
+     "missing": 0
+    },
+    "output": {
+     "included": 11,
+     "interval": null,
+     "mean": 637.0909090909091,
+     "missing": 0
+    },
+    "output_minute": {
+     "included": 11,
+     "interval": null,
+     "mean": 1274.1818181818182,
+     "missing": 0
+    },
+    "protected_before_hit": {
+     "included": 11,
+     "interval": null,
+     "mean": 0,
+     "missing": 0
+    },
+    "ready_before_hit": {
+     "included": 11,
+     "interval": null,
+     "mean": 0.18181818181818182,
+     "missing": 0
+    },
+    "request_share": {
+     "included": 11,
+     "interval": null,
+     "mean": 0.8585264481100654,
+     "missing": 0
+    },
+    "swap": {
+     "included": 11,
+     "interval": null,
+     "mean": 4,
+     "missing": 0
+    },
+    "total_used": 237,
+    "total_visible": 276,
+    "unobserved": {
+     "included": 11,
+     "interval": null,
+     "mean": 0.2727272727272727,
+     "missing": 0
+    },
+    "used": {
+     "included": 11,
+     "interval": null,
+     "mean": 21.545454545454547,
+     "missing": 0
+    },
+    "visible": {
+     "included": 11,
+     "interval": null,
+     "mean": 25.09090909090909,
+     "missing": 0
+    }
+   },
+   "encounter": {
+    "active": {
+     "included": 11,
+     "interval": null,
+     "mean": 6022.636363636364,
+     "missing": 0
+    },
+    "active_opportunity_share": {
+     "included": 11,
+     "interval": null,
+     "mean": 0.08156351387438879,
+     "missing": 0
+    },
+    "attack_active": {
+     "included": 11,
+     "interval": null,
+     "mean": 453.09090909090907,
+     "missing": 0
+    },
+    "dash": {
+     "included": 11,
+     "interval": null,
+     "mean": 42.63636363636363,
+     "missing": 0
+    },
+    "hits": {
+     "included": 11,
+     "interval": null,
+     "mean": 16.363636363636363,
+     "missing": 0
+    },
+    "loss": {
+     "included": 11,
+     "interval": null,
+     "mean": 149.0,
+     "missing": 0
+    },
+    "loss_minute": {
+     "included": 11,
+     "interval": null,
+     "mean": 93.86039036813688,
+     "missing": 0
+    },
+    "loss_relative": {
+     "included": 11,
+     "interval": null,
+     "mean": 1.192,
+     "missing": 0
+    },
+    "move_inputs": {
+     "included": 11,
+     "interval": null,
+     "mean": 2029.5454545454545,
+     "missing": 0
+    },
+    "moved": {
+     "included": 11,
+     "interval": null,
+     "mean": 2566.4545454545455,
+     "missing": 0
+    },
+    "opening_barrier": {
+     "included": 11,
+     "interval": null,
+     "mean": 0.0,
+     "missing": 0
+    },
+    "opening_hp": {
+     "included": 11,
+     "interval": null,
+     "mean": 125.0,
+     "missing": 0
+    },
+    "opening_max": {
+     "included": 11,
+     "interval": null,
+     "mean": 125.0,
+     "missing": 0
+    },
+    "output": {
+     "included": 11,
+     "interval": null,
+     "mean": 1465.7272727272727,
+     "missing": 0
+    },
+    "output_minute": {
+     "included": 11,
+     "interval": null,
+     "mean": 889.8503507972058,
+     "missing": 0
+    },
+    "protected_before_hit": {
+     "included": 11,
+     "interval": null,
+     "mean": 0.2727272727272727,
+     "missing": 0
+    },
+    "ready_before_hit": {
+     "included": 11,
+     "interval": null,
+     "mean": 2,
+     "missing": 0
+    },
+    "request_share": {
+     "included": 11,
+     "interval": null,
+     "mean": 0.8017141921788423,
+     "missing": 0
+    },
+    "swap": {
+     "included": 11,
+     "interval": null,
+     "mean": 11.727272727272727,
+     "missing": 0
+    },
+    "total_used": 676,
+    "total_visible": 840,
+    "unobserved": {
+     "included": 11,
+     "interval": null,
+     "mean": 0,
+     "missing": 0
+    },
+    "used": {
+     "included": 11,
+     "interval": null,
+     "mean": 61.45454545454545,
+     "missing": 0
+    },
+    "visible": {
+     "included": 11,
+     "interval": null,
+     "mean": 76.36363636363636,
+     "missing": 0
+    }
+   }
+  },
+  "outcomes": {
+   "death": 11
+  },
+  "records": 11,
+  "reverse": {
+   "early_ready": 247,
+   "fresh_action": 34,
+   "late_ready": 8,
+   "not_ready": 464
+  },
+  "starts": 1
+ },
+ "7": {
+  "adjusted": {
+   "cues": {
+    "common_a": 28578,
+    "common_b": 41221,
+    "effect": {
+     "included": 11,
+     "interval": null,
+     "mean": 1.2229440172855068,
+     "missing": 0
+    },
+    "eligible_a": 28694,
+    "eligible_b": 69503,
+    "gaps_positive": 8
+   },
+   "room": {
+    "common_a": 28694,
+    "common_b": 41221,
+    "effect": {
+     "included": 11,
+     "interval": null,
+     "mean": 4.2793042841259155,
+     "missing": 0
+    },
+    "eligible_a": 28694,
+    "eligible_b": 69503,
+    "gaps_positive": 11
+   },
+   "unadjusted": {
+    "common_a": 28694,
+    "common_b": 69503,
+    "effect": {
+     "included": 11,
+     "interval": null,
+     "mean": 4.789177636997201,
+     "missing": 0
+    },
+    "eligible_a": 28694,
+    "eligible_b": 69503,
+    "gaps_positive": 11
+   }
+  },
+  "amount": {
+   "early_ready": 493.0,
+   "fresh_action": 106.0,
+   "late_ready": 6.0,
+   "not_ready": 1471.0
+  },
+  "earlier_command": {
+   "event_fraction": 0.6551724137931034,
+   "exposure_fraction": 0.7945215027531888,
+   "history": 28694,
+   "hits": 145,
+   "recent": 22798,
+   "recent_hits": 95
+  },
+  "exposure": {
+   "early_ready": {
+    "attack_hits": 7,
+    "attacking": 3475,
+    "harm": 493.0,
+    "hazard": 682,
+    "hits": 55,
+    "protected": 2215,
+    "protected_hits": 1,
+    "rate_by_start": {
+     "included": 11,
+     "interval": null,
+     "mean": 0.8094087526168418,
+     "missing": 0
+    },
+    "rate_pooled": 0.7913327482266953,
+    "ticks": 69503
+   },
+   "fresh_action": {
+    "attack_hits": 1,
+    "attacking": 284,
+    "harm": 106.0,
+    "hazard": 4079,
+    "hits": 12,
+    "protected": 7300,
+    "protected_hits": 0,
+    "rate_by_start": {
+     "included": 11,
+     "interval": null,
+     "mean": 1.5574948744887076,
+     "missing": 0
+    },
+    "rate_pooled": 1.2096774193548387,
+    "ticks": 9920
+   },
+   "late_ready": {
+    "attack_hits": 0,
+    "attacking": 180,
+    "harm": 6.0,
+    "hazard": 127,
+    "hits": 1,
+    "protected": 12,
+    "protected_hits": 0,
+    "rate_by_start": {
+     "included": 11,
+     "interval": null,
+     "mean": 0.5107252298263535,
+     "missing": 0
+    },
+    "rate_pooled": 0.76103500761035,
+    "ticks": 1314
+   },
+   "not_ready": {
+    "attack_hits": 23,
+    "attacking": 3119,
+    "harm": 1471.0,
+    "hazard": 5029,
+    "hits": 145,
+    "protected": 2065,
+    "protected_hits": 2,
+    "rate_by_start": {
+     "included": 11,
+     "interval": null,
+     "mean": 5.598586389614043,
+     "missing": 0
+    },
+    "rate_pooled": 5.053321251829651,
+    "ticks": 28694
+   }
+  },
+  "gross": 2076.0,
+  "injuries": 213,
+  "later": {
+   "any24": {
+    "after": {
+     "within_12": 7
+    },
+    "by_start": {
+     "included": 11,
+     "interval": null,
+     "mean": 0.029145981645587887,
+     "missing": 0
+    },
+    "rate": 0.023728813559322035,
+    "states": {
+     "censored": 0,
+     "competing": 0,
+     "completed": 288,
+     "hit": 7
+    },
+    "total": 295,
+    "upper_by_start": {
+     "included": 11,
+     "interval": null,
+     "mean": 0.029145981645587887,
+     "missing": 0
+    }
+   },
+   "any48": {
+    "after": {
+     "later": 20,
+     "within_12": 9
+    },
+    "by_start": {
+     "included": 11,
+     "interval": null,
+     "mean": 0.10150077597220422,
+     "missing": 0
+    },
+    "rate": 0.09830508474576272,
+    "states": {
+     "censored": 0,
+     "competing": 0,
+     "completed": 266,
+     "hit": 29
+    },
+    "total": 295,
+    "upper_by_start": {
+     "included": 11,
+     "interval": null,
+     "mean": 0.10150077597220422,
+     "missing": 0
+    }
+   },
+   "first24": {
+    "after": {
+     "within_12": 6
+    },
+    "by_start": {
+     "included": 11,
+     "interval": null,
+     "mean": 0.02379838806270019,
+     "missing": 0
+    },
+    "rate": 0.020338983050847456,
+    "states": {
+     "censored": 0,
+     "competing": 71,
+     "completed": 218,
+     "hit": 6
+    },
+    "total": 295,
+    "upper_by_start": {
+     "included": 11,
+     "interval": null,
+     "mean": 0.02379838806270019,
+     "missing": 0
+    }
+   },
+   "first48": {
+    "after": {
+     "later": 12,
+     "within_12": 7
+    },
+    "by_start": {
+     "included": 11,
+     "interval": null,
+     "mean": 0.07062534098425977,
+     "missing": 0
+    },
+    "rate": 0.06440677966101695,
+    "states": {
+     "censored": 0,
+     "competing": 99,
+     "completed": 177,
+     "hit": 19
+    },
+    "total": 295,
+    "upper_by_start": {
+     "included": 11,
+     "interval": null,
+     "mean": 0.07062534098425977,
+     "missing": 0
+    }
+   }
+  },
+  "legacy": {
+   "executed": 646,
+   "followed": 646,
+   "full5": 646,
+   "known": 646,
+   "projected": 295,
+   "protected": 295,
+   "starts": 646
+  },
+  "market": {
+   "affordable": 1,
+   "discrepancy": 0,
+   "market": 1,
+   "message": 1,
+   "observed_spend": 1,
+   "priced_intent": 1,
+   "quoted": 1,
+   "room": 1
+  },
+  "opening": {
+   "budget": {
+    "active": {
+     "included": 11,
+     "interval": null,
+     "mean": 1800,
+     "missing": 0
+    },
+    "active_opportunity_share": {
+     "included": 11,
+     "interval": null,
+     "mean": 0.10904040404040403,
+     "missing": 0
+    },
+    "attack_active": {
+     "included": 11,
+     "interval": null,
+     "mean": 165.1818181818182,
+     "missing": 0
+    },
+    "dash": {
+     "included": 11,
+     "interval": null,
+     "mean": 16.545454545454547,
+     "missing": 0
+    },
+    "hits": {
+     "included": 11,
+     "interval": null,
+     "mean": 5.454545454545454,
+     "missing": 0
+    },
+    "loss": {
+     "included": 11,
+     "interval": null,
+     "mean": 53.0,
+     "missing": 0
+    },
+    "loss_minute": {
+     "included": 11,
+     "interval": null,
+     "mean": 106.0,
+     "missing": 0
+    },
+    "loss_relative": {
+     "included": 11,
+     "interval": null,
+     "mean": 0.424,
+     "missing": 0
+    },
+    "move_inputs": {
+     "included": 11,
+     "interval": null,
+     "mean": 486.8181818181818,
+     "missing": 0
+    },
+    "moved": {
+     "included": 11,
+     "interval": null,
+     "mean": 720.4545454545455,
+     "missing": 0
+    },
+    "opening_barrier": {
+     "included": 11,
+     "interval": null,
+     "mean": 0.0,
+     "missing": 0
+    },
+    "opening_hp": {
+     "included": 11,
+     "interval": null,
+     "mean": 125.0,
+     "missing": 0
+    },
+    "opening_max": {
+     "included": 11,
+     "interval": null,
+     "mean": 125.0,
+     "missing": 0
+    },
+    "output": {
+     "included": 11,
+     "interval": null,
+     "mean": 682.8181818181819,
+     "missing": 0
+    },
+    "output_minute": {
+     "included": 11,
+     "interval": null,
+     "mean": 1365.6363636363637,
+     "missing": 0
+    },
+    "protected_before_hit": {
+     "included": 11,
+     "interval": null,
+     "mean": 0.09090909090909091,
+     "missing": 0
+    },
+    "ready_before_hit": {
+     "included": 11,
+     "interval": null,
+     "mean": 0.45454545454545453,
+     "missing": 0
+    },
+    "request_share": {
+     "included": 11,
+     "interval": null,
+     "mean": 0.7994504174912962,
+     "missing": 0
+    },
+    "swap": {
+     "included": 11,
+     "interval": null,
+     "mean": 4.363636363636363,
+     "missing": 0
+    },
+    "total_used": 272,
+    "total_visible": 340,
+    "unobserved": {
+     "included": 11,
+     "interval": null,
+     "mean": 0.09090909090909091,
+     "missing": 0
+    },
+    "used": {
+     "included": 11,
+     "interval": null,
+     "mean": 24.727272727272727,
+     "missing": 0
+    },
+    "visible": {
+     "included": 11,
+     "interval": null,
+     "mean": 30.90909090909091,
+     "missing": 0
+    }
+   },
+   "encounter": {
+    "active": {
+     "included": 11,
+     "interval": null,
+     "mean": 5112.454545454545,
+     "missing": 0
+    },
+    "active_opportunity_share": {
+     "included": 11,
+     "interval": null,
+     "mean": 0.09479637558306635,
+     "missing": 0
+    },
+    "attack_active": {
+     "included": 11,
+     "interval": null,
+     "mean": 422.45454545454544,
+     "missing": 0
+    },
+    "dash": {
+     "included": 11,
+     "interval": null,
+     "mean": 43.90909090909091,
+     "missing": 0
+    },
+    "hits": {
+     "included": 11,
+     "interval": null,
+     "mean": 13.454545454545455,
+     "missing": 0
+    },
+    "loss": {
+     "included": 11,
+     "interval": null,
+     "mean": 120.18181818181819,
+     "missing": 0
+    },
+    "loss_minute": {
+     "included": 11,
+     "interval": null,
+     "mean": 89.71851371789757,
+     "missing": 0
+    },
+    "loss_relative": {
+     "included": 11,
+     "interval": null,
+     "mean": 0.9614545454545455,
+     "missing": 0
+    },
+    "move_inputs": {
+     "included": 11,
+     "interval": null,
+     "mean": 1487.909090909091,
+     "missing": 0
+    },
+    "moved": {
+     "included": 11,
+     "interval": null,
+     "mean": 2163.090909090909,
+     "missing": 0
+    },
+    "opening_barrier": {
+     "included": 11,
+     "interval": null,
+     "mean": 0.0,
+     "missing": 0
+    },
+    "opening_hp": {
+     "included": 11,
+     "interval": null,
+     "mean": 125.0,
+     "missing": 0
+    },
+    "opening_max": {
+     "included": 11,
+     "interval": null,
+     "mean": 125.0,
+     "missing": 0
+    },
+    "output": {
+     "included": 11,
+     "interval": null,
+     "mean": 1522.4545454545455,
+     "missing": 0
+    },
+    "output_minute": {
+     "included": 11,
+     "interval": null,
+     "mean": 1078.8582865751787,
+     "missing": 0
+    },
+    "protected_before_hit": {
+     "included": 11,
+     "interval": null,
+     "mean": 0.2727272727272727,
+     "missing": 0
+    },
+    "ready_before_hit": {
+     "included": 11,
+     "interval": null,
+     "mean": 2.6363636363636362,
+     "missing": 0
+    },
+    "request_share": {
+     "included": 11,
+     "interval": null,
+     "mean": 0.7933026754363873,
+     "missing": 0
+    },
+    "swap": {
+     "included": 11,
+     "interval": null,
+     "mean": 10.727272727272727,
+     "missing": 0
+    },
+    "total_used": 628,
+    "total_visible": 794,
+    "unobserved": {
+     "included": 11,
+     "interval": null,
+     "mean": 0,
+     "missing": 0
+    },
+    "used": {
+     "included": 11,
+     "interval": null,
+     "mean": 57.09090909090909,
+     "missing": 0
+    },
+    "visible": {
+     "included": 11,
+     "interval": null,
+     "mean": 72.18181818181819,
+     "missing": 0
+    }
+   }
+  },
+  "outcomes": {
+   "death": 11
+  },
+  "records": 11,
+  "reverse": {
+   "early_ready": 55,
+   "fresh_action": 12,
+   "late_ready": 1,
+   "not_ready": 145
+  },
+  "starts": 1
+ },
+ "8": {
+  "adjusted": {
+   "cues": {
+    "common_a": 12929,
+    "common_b": 32200,
+    "effect": {
+     "included": 11,
+     "interval": null,
+     "mean": 1.399545344271496,
+     "missing": 0
+    },
+    "eligible_a": 12929,
+    "eligible_b": 66434,
+    "gaps_positive": 8
+   },
+   "room": {
+    "common_a": 12929,
+    "common_b": 32200,
+    "effect": {
+     "included": 11,
+     "interval": null,
+     "mean": 5.008962157611103,
+     "missing": 0
+    },
+    "eligible_a": 12929,
+    "eligible_b": 66434,
+    "gaps_positive": 11
+   },
+   "unadjusted": {
+    "common_a": 12929,
+    "common_b": 66434,
+    "effect": {
+     "included": 11,
+     "interval": null,
+     "mean": 5.821049260752773,
+     "missing": 0
+    },
+    "eligible_a": 12929,
+    "eligible_b": 66434,
+    "gaps_positive": 11
+   }
+  },
+  "amount": {
+   "early_ready": 462.0,
+   "fresh_action": 55.0,
+   "late_ready": 54.0,
+   "not_ready": 1219.0
+  },
+  "earlier_command": {
+   "event_fraction": 0.7901234567901234,
+   "exposure_fraction": 0.8028463144868125,
+   "history": 12929,
+   "hits": 81,
+   "recent": 10380,
+   "recent_hits": 64
+  },
+  "exposure": {
+   "early_ready": {
+    "attack_hits": 10,
+    "attacking": 2266,
+    "harm": 462.0,
+    "hazard": 494,
+    "hits": 48,
+    "protected": 3541,
+    "protected_hits": 2,
+    "rate_by_start": {
+     "included": 11,
+     "interval": null,
+     "mean": 0.7066299464494326,
+     "missing": 0
+    },
+    "rate_pooled": 0.7225216003853449,
+    "ticks": 66434
+   },
+   "fresh_action": {
+    "attack_hits": 0,
+    "attacking": 132,
+    "harm": 55.0,
+    "hazard": 2615,
+    "hits": 6,
+    "protected": 5978,
+    "protected_hits": 0,
+    "rate_by_start": {
+     "included": 11,
+     "interval": null,
+     "mean": 0.857672909145229,
+     "missing": 0
+    },
+    "rate_pooled": 0.8108108108108109,
+    "ticks": 7400
+   },
+   "late_ready": {
+    "attack_hits": 0,
+    "attacking": 51,
+    "harm": 54.0,
+    "hazard": 53,
+    "hits": 3,
+    "protected": 2,
+    "protected_hits": 0,
+    "rate_by_start": {
+     "included": 11,
+     "interval": null,
+     "mean": 5.116470830756545,
+     "missing": 0
+    },
+    "rate_pooled": 4.30416068866571,
+    "ticks": 697
+   },
+   "not_ready": {
+    "attack_hits": 16,
+    "attacking": 1245,
+    "harm": 1219.0,
+    "hazard": 2197,
+    "hits": 81,
+    "protected": 238,
+    "protected_hits": 4,
+    "rate_by_start": {
+     "included": 11,
+     "interval": null,
+     "mean": 6.527679207202206,
+     "missing": 0
+    },
+    "rate_pooled": 6.264985691082064,
+    "ticks": 12929
+   }
+  },
+  "gross": 1790.0,
+  "injuries": 138,
+  "later": {
+   "any24": {
+    "after": {
+     "within_12": 16
+    },
+    "by_start": {
+     "included": 11,
+     "interval": null,
+     "mean": 0.11937520771831622,
+     "missing": 0
+    },
+    "rate": 0.10256410256410256,
+    "states": {
+     "censored": 0,
+     "competing": 0,
+     "completed": 140,
+     "hit": 16
+    },
+    "total": 156,
+    "upper_by_start": {
+     "included": 11,
+     "interval": null,
+     "mean": 0.11937520771831622,
+     "missing": 0
+    }
+   },
+   "any48": {
+    "after": {
+     "later": 25,
+     "within_12": 17
+    },
+    "by_start": {
+     "included": 11,
+     "interval": null,
+     "mean": 0.27903552133757414,
+     "missing": 0
+    },
+    "rate": 0.2692307692307692,
+    "states": {
+     "censored": 0,
+     "competing": 0,
+     "completed": 114,
+     "hit": 42
+    },
+    "total": 156,
+    "upper_by_start": {
+     "included": 11,
+     "interval": null,
+     "mean": 0.27903552133757414,
+     "missing": 0
+    }
+   },
+   "first24": {
+    "after": {
+     "within_12": 14
+    },
+    "by_start": {
+     "included": 11,
+     "interval": null,
+     "mean": 0.10886689882291055,
+     "missing": 0
+    },
+    "rate": 0.08974358974358974,
+    "states": {
+     "censored": 0,
+     "competing": 58,
+     "completed": 84,
+     "hit": 14
+    },
+    "total": 156,
+    "upper_by_start": {
+     "included": 11,
+     "interval": null,
+     "mean": 0.10886689882291055,
+     "missing": 0
+    }
+   },
+   "first48": {
+    "after": {
+     "later": 6,
+     "within_12": 15
+    },
+    "by_start": {
+     "included": 11,
+     "interval": null,
+     "mean": 0.14375360709671559,
+     "missing": 0
+    },
+    "rate": 0.1346153846153846,
+    "states": {
+     "censored": 0,
+     "competing": 72,
+     "completed": 63,
+     "hit": 21
+    },
+    "total": 156,
+    "upper_by_start": {
+     "included": 11,
+     "interval": null,
+     "mean": 0.14375360709671559,
+     "missing": 0
+    }
+   }
+  },
+  "legacy": {
+   "executed": 506,
+   "followed": 506,
+   "full5": 506,
+   "known": 506,
+   "projected": 156,
+   "protected": 156,
+   "starts": 506
+  },
+  "market": {
+   "affordable": 0,
+   "discrepancy": 0,
+   "market": 0,
+   "message": 0,
+   "observed_spend": 0,
+   "priced_intent": 0,
+   "quoted": 0,
+   "room": 0
+  },
+  "opening": {
+   "budget": {
+    "active": {
+     "included": 11,
+     "interval": null,
+     "mean": 1800,
+     "missing": 0
+    },
+    "active_opportunity_share": {
+     "included": 11,
+     "interval": null,
+     "mean": 0.08484848484848485,
+     "missing": 0
+    },
+    "attack_active": {
+     "included": 11,
+     "interval": null,
+     "mean": 122.27272727272727,
+     "missing": 0
+    },
+    "dash": {
+     "included": 11,
+     "interval": null,
+     "mean": 12,
+     "missing": 0
+    },
+    "hits": {
+     "included": 11,
+     "interval": null,
+     "mean": 3.1818181818181817,
+     "missing": 0
+    },
+    "loss": {
+     "included": 11,
+     "interval": null,
+     "mean": 72.54545454545455,
+     "missing": 0
+    },
+    "loss_minute": {
+     "included": 11,
+     "interval": null,
+     "mean": 145.0909090909091,
+     "missing": 0
+    },
+    "loss_relative": {
+     "included": 11,
+     "interval": null,
+     "mean": 0.5803636363636364,
+     "missing": 0
+    },
+    "move_inputs": {
+     "included": 11,
+     "interval": null,
+     "mean": 667.0909090909091,
+     "missing": 0
+    },
+    "moved": {
+     "included": 11,
+     "interval": null,
+     "mean": 684.4545454545455,
+     "missing": 0
+    },
+    "opening_barrier": {
+     "included": 11,
+     "interval": null,
+     "mean": 0.0,
+     "missing": 0
+    },
+    "opening_hp": {
+     "included": 11,
+     "interval": null,
+     "mean": 125.0,
+     "missing": 0
+    },
+    "opening_max": {
+     "included": 11,
+     "interval": null,
+     "mean": 125.0,
+     "missing": 0
+    },
+    "output": {
+     "included": 11,
+     "interval": null,
+     "mean": 612.8181818181819,
+     "missing": 0
+    },
+    "output_minute": {
+     "included": 11,
+     "interval": null,
+     "mean": 1225.6363636363637,
+     "missing": 0
+    },
+    "protected_before_hit": {
+     "included": 11,
+     "interval": null,
+     "mean": 0,
+     "missing": 0
+    },
+    "ready_before_hit": {
+     "included": 11,
+     "interval": null,
+     "mean": 0.2727272727272727,
+     "missing": 0
+    },
+    "request_share": {
+     "included": 11,
+     "interval": null,
+     "mean": 0.7705708450134446,
+     "missing": 0
+    },
+    "swap": {
+     "included": 11,
+     "interval": null,
+     "mean": 4,
+     "missing": 0
+    },
+    "total_used": 269,
+    "total_visible": 350,
+    "unobserved": {
+     "included": 11,
+     "interval": null,
+     "mean": 0.09090909090909091,
+     "missing": 0
+    },
+    "used": {
+     "included": 11,
+     "interval": null,
+     "mean": 24.454545454545453,
+     "missing": 0
+    },
+    "visible": {
+     "included": 11,
+     "interval": null,
+     "mean": 31.818181818181817,
+     "missing": 0
+    }
+   },
+   "encounter": {
+    "active": {
+     "included": 11,
+     "interval": null,
+     "mean": 3952.2727272727275,
+     "missing": 0
+    },
+    "active_opportunity_share": {
+     "included": 11,
+     "interval": null,
+     "mean": 0.06695183909328453,
+     "missing": 0
+    },
+    "attack_active": {
+     "included": 11,
+     "interval": null,
+     "mean": 273.45454545454544,
+     "missing": 0
+    },
+    "dash": {
+     "included": 11,
+     "interval": null,
+     "mean": 32.90909090909091,
+     "missing": 0
+    },
+    "hits": {
+     "included": 11,
+     "interval": null,
+     "mean": 9.909090909090908,
+     "missing": 0
+    },
+    "loss": {
+     "included": 11,
+     "interval": null,
+     "mean": 127.81818181818181,
+     "missing": 0
+    },
+    "loss_minute": {
+     "included": 11,
+     "interval": null,
+     "mean": 123.97287493930827,
+     "missing": 0
+    },
+    "loss_relative": {
+     "included": 11,
+     "interval": null,
+     "mean": 1.0225454545454546,
+     "missing": 0
+    },
+    "move_inputs": {
+     "included": 11,
+     "interval": null,
+     "mean": 1452.1818181818182,
+     "missing": 0
+    },
+    "moved": {
+     "included": 11,
+     "interval": null,
+     "mean": 1764.4545454545455,
+     "missing": 0
+    },
+    "opening_barrier": {
+     "included": 11,
+     "interval": null,
+     "mean": 0.0,
+     "missing": 0
+    },
+    "opening_hp": {
+     "included": 11,
+     "interval": null,
+     "mean": 125.0,
+     "missing": 0
+    },
+    "opening_max": {
+     "included": 11,
+     "interval": null,
+     "mean": 125.0,
+     "missing": 0
+    },
+    "output": {
+     "included": 11,
+     "interval": null,
+     "mean": 1184.4545454545455,
+     "missing": 0
+    },
+    "output_minute": {
+     "included": 11,
+     "interval": null,
+     "mean": 1079.5281519983737,
+     "missing": 0
+    },
+    "protected_before_hit": {
+     "included": 11,
+     "interval": null,
+     "mean": 0.45454545454545453,
+     "missing": 0
+    },
+    "ready_before_hit": {
+     "included": 11,
+     "interval": null,
+     "mean": 3.909090909090909,
+     "missing": 0
+    },
+    "request_share": {
+     "included": 11,
+     "interval": null,
+     "mean": 0.7850512483340091,
+     "missing": 0
+    },
+    "swap": {
+     "included": 11,
+     "interval": null,
+     "mean": 7.090909090909091,
+     "missing": 0
+    },
+    "total_used": 499,
+    "total_visible": 632,
+    "unobserved": {
+     "included": 11,
+     "interval": null,
+     "mean": 0,
+     "missing": 0
+    },
+    "used": {
+     "included": 11,
+     "interval": null,
+     "mean": 45.36363636363637,
+     "missing": 0
+    },
+    "visible": {
+     "included": 11,
+     "interval": null,
+     "mean": 57.45454545454545,
+     "missing": 0
+    }
+   }
+  },
+  "outcomes": {
+   "death": 11
+  },
+  "records": 11,
+  "reverse": {
+   "early_ready": 48,
+   "fresh_action": 6,
+   "late_ready": 3,
+   "not_ready": 81
+  },
+  "starts": 1
+ }
+}

@@ -73,6 +73,11 @@ def main():
     r.add_argument('--from-run',help='Choose a previous autonomous lab run as fixed input')
     c=subs.add_parser('compare');c.add_argument('first');c.add_argument('second')
     i=subs.add_parser('report');i.add_argument('tag')
+    sb=subs.add_parser('build-service');sb.add_argument('name')
+    sm=subs.add_parser('sample');sm.add_argument('tag');sm.add_argument('--build',required=True)
+    sm.add_argument('--case',default='castle');sm.add_argument('--frames',type=int,default=24000)
+    sm.add_argument('--episodes',type=int,default=2);sm.add_argument('--pacing',choices=['load','map'],default='load')
+    sr=subs.add_parser('sample-report');sr.add_argument('tag')
     a=p.parse_args()
     if a.action=='verify':verify()
     if a.action=='capacity':
@@ -80,6 +85,15 @@ def main():
     if a.action=='build':
         from build_candidate import make,candidate
         make(slug(a.name),candidate)
+    if a.action=='build-service':
+        from build_cadence import make,observed_only
+        make(slug(a.name),observed_only)
+    if a.action=='sample':
+        from sample_lab import start,configure
+        start(configure(a.tag,a.build,a.case,a.frames,a.episodes,a.pacing))
+    if a.action=='sample-report':
+        from sample_lab import audit
+        audit(a.tag)
     if a.action=='run':run_demo(a)
     if a.action=='compare':compare(a.first,a.second)
     if a.action=='report':report(a.tag)

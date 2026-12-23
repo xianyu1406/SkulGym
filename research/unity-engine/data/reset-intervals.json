@@ -1,0 +1,898 @@
+{
+ "analysis": "7d3861a97c44bc4e5d5c444c8930c3e82f34f4848c108ff2ffecc33785d79edd",
+ "outcome": {
+  "castle/both": {
+   "cold": 1104,
+   "hot": [
+    1106,
+    1103
+   ],
+   "initial_rejections": 0,
+   "inputs": 28800,
+   "reached": 2,
+   "regressions": 0,
+   "rejections": 0,
+   "shift": 0.5
+  },
+  "castle/managed": {
+   "cold": 1106,
+   "hot": [
+    7501,
+    6894
+   ],
+   "initial_rejections": 11495,
+   "inputs": 28800,
+   "reached": 2,
+   "regressions": 0,
+   "rejections": 11495,
+   "shift": 6091.5
+  },
+  "castle/none": {
+   "cold": 1115,
+   "hot": [
+    7783,
+    7182
+   ],
+   "initial_rejections": 12049,
+   "inputs": 28800,
+   "reached": 2,
+   "regressions": 0,
+   "rejections": 12049,
+   "shift": 6367.5
+  },
+  "castle/policy": {
+   "cold": 1103,
+   "hot": [
+    1107,
+    1102
+   ],
+   "initial_rejections": 0,
+   "inputs": 28800,
+   "reached": 2,
+   "regressions": 0,
+   "rejections": 0,
+   "shift": 1.5
+  },
+  "mirror/both": {
+   "cold": 3593,
+   "hot": [
+    3592,
+    3592
+   ],
+   "initial_rejections": 0,
+   "inputs": 43200,
+   "reached": 2,
+   "regressions": 0,
+   "rejections": 0,
+   "shift": -1
+  },
+  "mirror/managed": {
+   "cold": 3588,
+   "hot": [
+    10970,
+    10084
+   ],
+   "initial_rejections": 4060,
+   "inputs": 43200,
+   "reached": 2,
+   "regressions": 0,
+   "rejections": 4060,
+   "shift": 6939
+  },
+  "mirror/none": {
+   "cold": 3702,
+   "hot": [
+    11045,
+    10164
+   ],
+   "initial_rejections": 4101,
+   "inputs": 43200,
+   "reached": 2,
+   "regressions": 0,
+   "rejections": 4101,
+   "shift": 6902.5
+  },
+  "mirror/policy": {
+   "cold": 3588,
+   "hot": [
+    3702,
+    3585
+   ],
+   "initial_rejections": 0,
+   "inputs": 43200,
+   "reached": 2,
+   "regressions": 0,
+   "rejections": 0,
+   "shift": 55.5
+  }
+ },
+ "scope": "One process per arm and starting scene. A first interval followed by two hot resets. No assumed RNG match or independent within-process trials.",
+ "sessions": [
+  {
+   "arm": "none",
+   "case": "castle",
+   "observations": [
+    {
+     "flags": {
+      "0": 9591,
+      "1": 0,
+      "2": 0,
+      "3": 9
+     },
+     "gaps": {},
+     "gate": {
+      "before_pass_rejects": 0,
+      "first_pass": 1038,
+      "first_press": 1038,
+      "held": 9,
+      "predicted_errors": 0,
+      "time_checked": 9
+     },
+     "observed": {
+      "first_enemy": 1085,
+      "frames": 9600,
+      "pause_inputs": 249,
+      "second": 965,
+      "seq": 0,
+      "terminal": "budget",
+      "third": 1115,
+      "third_wall": 3.2708943,
+      "wall": 16.229624000028707
+     }
+    },
+    {
+     "flags": {
+      "0": 3276,
+      "1": 0,
+      "2": 6323,
+      "3": 1
+     },
+     "gaps": {
+      "managedGap": -142.59027671813965,
+      "policyGap": -142.5902614593506,
+      "unscaledGap": -142.54402542114258
+     },
+     "gate": {
+      "before_pass_rejects": 6323,
+      "first_pass": 7705,
+      "first_press": 7705,
+      "held": 1,
+      "predicted_errors": 0,
+      "time_checked": 6324
+     },
+     "observed": {
+      "first_enemy": 7753,
+      "frames": 9600,
+      "pause_inputs": 114,
+      "second": 965,
+      "seq": 1,
+      "terminal": "budget",
+      "third": 7783,
+      "third_wall": 6.5709446,
+      "wall": 9.109715599974152
+     }
+    },
+    {
+     "flags": {
+      "0": 3873,
+      "1": 0,
+      "2": 5726,
+      "3": 1
+     },
+     "gaps": {
+      "managedGap": -149.8094654083252,
+      "policyGap": -149.8094654083252,
+      "unscaledGap": -149.77050590515137
+     },
+     "gate": {
+      "before_pass_rejects": 5726,
+      "first_pass": 7107,
+      "first_press": 7107,
+      "held": 1,
+      "predicted_errors": 0,
+      "time_checked": 5727
+     },
+     "observed": {
+      "first_enemy": 7152,
+      "frames": 9600,
+      "pause_inputs": 110,
+      "second": 964,
+      "seq": 2,
+      "terminal": "budget",
+      "third": 7182,
+      "third_wall": 6.2426134,
+      "wall": 9.429088399978355
+     }
+    }
+   ]
+  },
+  {
+   "arm": "both",
+   "case": "mirror",
+   "observations": [
+    {
+     "flags": {
+      "0": 14387,
+      "1": 2,
+      "2": 0,
+      "3": 11
+     },
+     "gaps": {},
+     "gate": {
+      "before_pass_rejects": 0,
+      "first_pass": 303,
+      "first_press": 303,
+      "held": 11,
+      "predicted_errors": 0,
+      "time_checked": 11
+     },
+     "observed": {
+      "first_enemy": 3618,
+      "frames": 14400,
+      "pause_inputs": 223,
+      "second": 3414,
+      "seq": 0,
+      "terminal": "budget",
+      "third": 3593,
+      "third_wall": 5.1323271,
+      "wall": 23.546504499972798
+     }
+    },
+    {
+     "flags": {
+      "0": 14390,
+      "1": 2,
+      "2": 0,
+      "3": 8
+     },
+     "gaps": {
+      "managedGap": 0.884429931640625,
+      "policyGap": 0.884429931640625,
+      "unscaledGap": -215.4114055633545
+     },
+     "gate": {
+      "before_pass_rejects": 0,
+      "first_pass": 303,
+      "first_press": 303,
+      "held": 8,
+      "predicted_errors": 0,
+      "time_checked": 8
+     },
+     "observed": {
+      "first_enemy": 3617,
+      "frames": 14400,
+      "pause_inputs": 170,
+      "second": 3414,
+      "seq": 1,
+      "terminal": "budget",
+      "third": 3592,
+      "third_wall": 4.8471636,
+      "wall": 21.5262482999824
+     }
+    },
+    {
+     "flags": {
+      "0": 14387,
+      "1": 2,
+      "2": 0,
+      "3": 11
+     },
+     "gaps": {
+      "managedGap": 0.890838623046875,
+      "policyGap": 0.890838623046875,
+      "unscaledGap": -217.50304412841797
+     },
+     "gate": {
+      "before_pass_rejects": 0,
+      "first_pass": 303,
+      "first_press": 303,
+      "held": 11,
+      "predicted_errors": 0,
+      "time_checked": 11
+     },
+     "observed": {
+      "first_enemy": 3617,
+      "frames": 14400,
+      "pause_inputs": 220,
+      "second": 3413,
+      "seq": 2,
+      "terminal": "budget",
+      "third": 3592,
+      "third_wall": 4.8885218,
+      "wall": 23.39073719998123
+     }
+    }
+   ]
+  },
+  {
+   "arm": "policy",
+   "case": "castle",
+   "observations": [
+    {
+     "flags": {
+      "0": 9591,
+      "1": 0,
+      "2": 0,
+      "3": 9
+     },
+     "gaps": {},
+     "gate": {
+      "before_pass_rejects": 0,
+      "first_pass": 1031,
+      "first_press": 1031,
+      "held": 9,
+      "predicted_errors": 0,
+      "time_checked": 9
+     },
+     "observed": {
+      "first_enemy": 1073,
+      "frames": 9600,
+      "pause_inputs": 229,
+      "second": 958,
+      "seq": 0,
+      "terminal": "budget",
+      "third": 1103,
+      "third_wall": 3.0059513,
+      "wall": 15.26369039999554
+     }
+    },
+    {
+     "flags": {
+      "0": 9591,
+      "1": 0,
+      "2": 0,
+      "3": 9
+     },
+     "gaps": {
+      "managedGap": -143.63829612731934,
+      "policyGap": 0.967559814453125,
+      "unscaledGap": -143.56961822509766
+     },
+     "gate": {
+      "before_pass_rejects": 0,
+      "first_pass": 1032,
+      "first_press": 1032,
+      "held": 9,
+      "predicted_errors": 0,
+      "time_checked": 9
+     },
+     "observed": {
+      "first_enemy": 1077,
+      "frames": 9600,
+      "pause_inputs": 230,
+      "second": 959,
+      "seq": 1,
+      "terminal": "budget",
+      "third": 1107,
+      "third_wall": 2.9991248,
+      "wall": 15.28612120001344
+     }
+    },
+    {
+     "flags": {
+      "0": 9591,
+      "1": 0,
+      "2": 0,
+      "3": 9
+     },
+     "gaps": {
+      "managedGap": -143.49245071411133,
+      "policyGap": 0.999053955078125,
+      "unscaledGap": -143.50139999389648
+     },
+     "gate": {
+      "before_pass_rejects": 0,
+      "first_pass": 1030,
+      "first_press": 1030,
+      "held": 9,
+      "predicted_errors": 0,
+      "time_checked": 9
+     },
+     "observed": {
+      "first_enemy": 1072,
+      "frames": 9600,
+      "pause_inputs": 224,
+      "second": 957,
+      "seq": 2,
+      "terminal": "budget",
+      "third": 1102,
+      "third_wall": 2.9097968,
+      "wall": 15.43972769996617
+     }
+    }
+   ]
+  },
+  {
+   "arm": "managed",
+   "case": "mirror",
+   "observations": [
+    {
+     "flags": {
+      "0": 14387,
+      "1": 2,
+      "2": 0,
+      "3": 11
+     },
+     "gaps": {},
+     "gate": {
+      "before_pass_rejects": 0,
+      "first_pass": 303,
+      "first_press": 303,
+      "held": 11,
+      "predicted_errors": 0,
+      "time_checked": 11
+     },
+     "observed": {
+      "first_enemy": 3613,
+      "frames": 14400,
+      "pause_inputs": 209,
+      "second": 3413,
+      "seq": 0,
+      "terminal": "budget",
+      "third": 3588,
+      "third_wall": 4.8124839,
+      "wall": 22.801041800004896
+     }
+    },
+    {
+     "flags": {
+      "0": 12171,
+      "1": 0,
+      "2": 2228,
+      "3": 1
+     },
+     "gaps": {
+      "managedGap": 0.8876953125,
+      "policyGap": -216.20084381103516,
+      "unscaledGap": -216.11479377746582
+     },
+     "gate": {
+      "before_pass_rejects": 2228,
+      "first_pass": 10893,
+      "first_press": 10893,
+      "held": 1,
+      "predicted_errors": 0,
+      "time_checked": 2229
+     },
+     "observed": {
+      "first_enemy": 10995,
+      "frames": 14400,
+      "pause_inputs": 115,
+      "second": 8212,
+      "seq": 1,
+      "terminal": "budget",
+      "third": 10970,
+      "third_wall": 8.9913799,
+      "wall": 14.016326499986462
+     }
+    },
+    {
+     "flags": {
+      "0": 12567,
+      "1": 0,
+      "2": 1832,
+      "3": 1
+     },
+     "gaps": {
+      "managedGap": 0.900390625,
+      "policyGap": -225.00345611572266,
+      "unscaledGap": -225.0050277709961
+     },
+     "gate": {
+      "before_pass_rejects": 1832,
+      "first_pass": 10006,
+      "first_press": 10006,
+      "held": 1,
+      "predicted_errors": 0,
+      "time_checked": 1833
+     },
+     "observed": {
+      "first_enemy": 10109,
+      "frames": 14400,
+      "pause_inputs": 114,
+      "second": 8210,
+      "seq": 2,
+      "terminal": "budget",
+      "third": 10084,
+      "third_wall": 8.6485136,
+      "wall": 15.01899810001487
+     }
+    }
+   ]
+  },
+  {
+   "arm": "managed",
+   "case": "castle",
+   "observations": [
+    {
+     "flags": {
+      "0": 9591,
+      "1": 0,
+      "2": 0,
+      "3": 9
+     },
+     "gaps": {},
+     "gate": {
+      "before_pass_rejects": 0,
+      "first_pass": 1033,
+      "first_press": 1033,
+      "held": 9,
+      "predicted_errors": 0,
+      "time_checked": 9
+     },
+     "observed": {
+      "first_enemy": 1076,
+      "frames": 9600,
+      "pause_inputs": 232,
+      "second": 960,
+      "seq": 0,
+      "terminal": "budget",
+      "third": 1106,
+      "third_wall": 3.0561874,
+      "wall": 15.499332200037315
+     }
+    },
+    {
+     "flags": {
+      "0": 3549,
+      "1": 0,
+      "2": 6050,
+      "3": 1
+     },
+     "gaps": {
+      "managedGap": 0.987060546875,
+      "policyGap": -143.4285545349121,
+      "unscaledGap": -143.388671875
+     },
+     "gate": {
+      "before_pass_rejects": 6050,
+      "first_pass": 7427,
+      "first_press": 7427,
+      "held": 1,
+      "predicted_errors": 0,
+      "time_checked": 6051
+     },
+     "observed": {
+      "first_enemy": 7471,
+      "frames": 9600,
+      "pause_inputs": 105,
+      "second": 960,
+      "seq": 1,
+      "terminal": "budget",
+      "third": 7501,
+      "third_wall": 6.1845819,
+      "wall": 9.258730000001378
+     }
+    },
+    {
+     "flags": {
+      "0": 4152,
+      "1": 0,
+      "2": 5445,
+      "3": 3
+     },
+     "gaps": {
+      "managedGap": 0.963623046875,
+      "policyGap": -149.69517517089844,
+      "unscaledGap": -149.67250442504883
+     },
+     "gate": {
+      "before_pass_rejects": 5445,
+      "first_pass": 6822,
+      "first_press": 6822,
+      "held": 3,
+      "predicted_errors": 0,
+      "time_checked": 5448
+     },
+     "observed": {
+      "first_enemy": 6864,
+      "frames": 9600,
+      "pause_inputs": 103,
+      "second": 960,
+      "seq": 2,
+      "terminal": "budget",
+      "third": 6894,
+      "third_wall": 5.7111584,
+      "wall": 9.149027500010561
+     }
+    }
+   ]
+  },
+  {
+   "arm": "policy",
+   "case": "mirror",
+   "observations": [
+    {
+     "flags": {
+      "0": 14387,
+      "1": 2,
+      "2": 0,
+      "3": 11
+     },
+     "gaps": {},
+     "gate": {
+      "before_pass_rejects": 0,
+      "first_pass": 303,
+      "first_press": 303,
+      "held": 11,
+      "predicted_errors": 0,
+      "time_checked": 11
+     },
+     "observed": {
+      "first_enemy": 3613,
+      "frames": 14400,
+      "pause_inputs": 210,
+      "second": 3414,
+      "seq": 0,
+      "terminal": "budget",
+      "third": 3588,
+      "third_wall": 4.8230558,
+      "wall": 23.62029359996086
+     }
+    },
+    {
+     "flags": {
+      "0": 14387,
+      "1": 2,
+      "2": 0,
+      "3": 11
+     },
+     "gaps": {
+      "managedGap": -215.383207321167,
+      "policyGap": 0.91168212890625,
+      "unscaledGap": -215.3308868408203
+     },
+     "gate": {
+      "before_pass_rejects": 0,
+      "first_pass": 303,
+      "first_press": 303,
+      "held": 11,
+      "predicted_errors": 0,
+      "time_checked": 11
+     },
+     "observed": {
+      "first_enemy": 3727,
+      "frames": 14400,
+      "pause_inputs": 202,
+      "second": 3415,
+      "seq": 1,
+      "terminal": "budget",
+      "third": 3702,
+      "third_wall": 4.8104338,
+      "wall": 22.575731299992185
+     }
+    },
+    {
+     "flags": {
+      "0": 14387,
+      "1": 2,
+      "2": 0,
+      "3": 11
+     },
+     "gaps": {
+      "managedGap": -216.31454849243164,
+      "policyGap": 0.912872314453125,
+      "unscaledGap": -216.3089714050293
+     },
+     "gate": {
+      "before_pass_rejects": 0,
+      "first_pass": 303,
+      "first_press": 303,
+      "held": 11,
+      "predicted_errors": 0,
+      "time_checked": 11
+     },
+     "observed": {
+      "first_enemy": 3610,
+      "frames": 14400,
+      "pause_inputs": 206,
+      "second": 3412,
+      "seq": 2,
+      "terminal": "budget",
+      "third": 3585,
+      "third_wall": 4.7951743,
+      "wall": 23.105108099989593
+     }
+    }
+   ]
+  },
+  {
+   "arm": "both",
+   "case": "castle",
+   "observations": [
+    {
+     "flags": {
+      "0": 9591,
+      "1": 0,
+      "2": 0,
+      "3": 9
+     },
+     "gaps": {},
+     "gate": {
+      "before_pass_rejects": 0,
+      "first_pass": 1032,
+      "first_press": 1032,
+      "held": 9,
+      "predicted_errors": 0,
+      "time_checked": 9
+     },
+     "observed": {
+      "first_enemy": 1074,
+      "frames": 9600,
+      "pause_inputs": 232,
+      "second": 959,
+      "seq": 0,
+      "terminal": "budget",
+      "third": 1104,
+      "third_wall": 2.9985721,
+      "wall": 15.336651799967512
+     }
+    },
+    {
+     "flags": {
+      "0": 9591,
+      "1": 0,
+      "2": 0,
+      "3": 9
+     },
+     "gaps": {
+      "managedGap": 0.990753173828125,
+      "policyGap": 0.990753173828125,
+      "unscaledGap": -143.5340347290039
+     },
+     "gate": {
+      "before_pass_rejects": 0,
+      "first_pass": 1031,
+      "first_press": 1031,
+      "held": 9,
+      "predicted_errors": 0,
+      "time_checked": 9
+     },
+     "observed": {
+      "first_enemy": 1076,
+      "frames": 9600,
+      "pause_inputs": 231,
+      "second": 958,
+      "seq": 1,
+      "terminal": "budget",
+      "third": 1106,
+      "third_wall": 2.9876468,
+      "wall": 15.079065300000366
+     }
+    },
+    {
+     "flags": {
+      "0": 9591,
+      "1": 0,
+      "2": 0,
+      "3": 9
+     },
+     "gaps": {
+      "managedGap": 0.778472900390625,
+      "policyGap": 0.778472900390625,
+      "unscaledGap": -144.062744140625
+     },
+     "gate": {
+      "before_pass_rejects": 0,
+      "first_pass": 1031,
+      "first_press": 1031,
+      "held": 9,
+      "predicted_errors": 0,
+      "time_checked": 9
+     },
+     "observed": {
+      "first_enemy": 1073,
+      "frames": 9600,
+      "pause_inputs": 218,
+      "second": 958,
+      "seq": 2,
+      "terminal": "budget",
+      "third": 1103,
+      "third_wall": 3.0020006,
+      "wall": 15.297135599947069
+     }
+    }
+   ]
+  },
+  {
+   "arm": "none",
+   "case": "mirror",
+   "observations": [
+    {
+     "flags": {
+      "0": 14387,
+      "1": 2,
+      "2": 0,
+      "3": 11
+     },
+     "gaps": {},
+     "gate": {
+      "before_pass_rejects": 0,
+      "first_pass": 303,
+      "first_press": 303,
+      "held": 11,
+      "predicted_errors": 0,
+      "time_checked": 11
+     },
+     "observed": {
+      "first_enemy": 3727,
+      "frames": 14400,
+      "pause_inputs": 209,
+      "second": 3413,
+      "seq": 0,
+      "terminal": "budget",
+      "third": 3702,
+      "third_wall": 4.8936981,
+      "wall": 22.902279800036922
+     }
+    },
+    {
+     "flags": {
+      "0": 12097,
+      "1": 0,
+      "2": 2302,
+      "3": 1
+     },
+     "gaps": {
+      "managedGap": -216.13040161132812,
+      "policyGap": -216.13038635253906,
+      "unscaledGap": -216.08221054077148
+     },
+     "gate": {
+      "before_pass_rejects": 2302,
+      "first_pass": 10968,
+      "first_press": 10968,
+      "held": 1,
+      "predicted_errors": 0,
+      "time_checked": 2303
+     },
+     "observed": {
+      "first_enemy": 11070,
+      "frames": 14400,
+      "pause_inputs": 116,
+      "second": 8213,
+      "seq": 1,
+      "terminal": "budget",
+      "third": 11045,
+      "third_wall": 9.0652456,
+      "wall": 13.897111600032076
+     }
+    },
+    {
+     "flags": {
+      "0": 12600,
+      "1": 0,
+      "2": 1799,
+      "3": 1
+     },
+     "gaps": {
+      "managedGap": -225.0971565246582,
+      "policyGap": -225.0971565246582,
+      "unscaledGap": -225.09000778198242
+     },
+     "gate": {
+      "before_pass_rejects": 1799,
+      "first_pass": 10087,
+      "first_press": 10087,
+      "held": 1,
+      "predicted_errors": 0,
+      "time_checked": 1800
+     },
+     "observed": {
+      "first_enemy": 10189,
+      "frames": 14400,
+      "pause_inputs": 113,
+      "second": 8210,
+      "seq": 2,
+      "terminal": "budget",
+      "third": 10164,
+      "third_wall": 8.6420628,
+      "wall": 14.956385600031354
+     }
+    }
+   ]
+  }
+ ],
+ "source": "a658086d64d36a464bea732aeb6d79da5e160285b3a1f55d577511168ec7cf70",
+ "use_audit": "4c0a69a4cde9f9dbc48215cc065eb7ed755ae90f60ea17fae88f733aacfd95ff"
+}

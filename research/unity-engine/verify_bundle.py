@@ -13,7 +13,7 @@ def verify():
         process=subprocess.run([sys.executable,'-B',*args],cwd=home,env=environment,timeout=120,
                    creationflags=(subprocess.CREATE_NO_WINDOW if os.name=='nt'else 0))
         must(process.returncode==0,'offline check failed '+str(args))
-    for args in [('check_initial.py',),('verify_confirmation.py',),('experiment_digest.py',),('phase_pack.py',),('verify_holdout.py',),('-m','unittest','discover','-q')]:
+    for args in [('check_initial.py',),('verify_confirmation.py',),('experiment_digest.py',),('phase_pack.py',),('verify_holdout.py',),('epoch_digest.py',),('-m','unittest','discover','-q')]:
         test(*args)
     with tempfile.TemporaryDirectory(prefix='skul-review-')as tmp:
         temp=Path(tmp).resolve();html=temp/'report.html'

@@ -1,0 +1,60 @@
+// Preserve elapsed virtual time through the interval between two active sessions.
+// Only adjusted real-time readers in the private game domain see this mapping.
+// No inference, save, random state, control or global Unity clock is written.
+using System;
+using System.IO;
+using System.Globalization;
+using UnityEngine;
+
+namespace SkulGym {
+    internal static class ClockEpoch {
+        static readonly string mode=Environment.GetEnvironmentVariable("LAB_CONTINUITY")??"none";
+        static readonly bool game=mode=="both"||mode=="managed";
+        static readonly bool agent=mode=="both"||mode=="policy";
+        static bool enabled,prior;
+        static string output;
+        static int startFrame;
+        static float policyStart,gameStart,unscaledStart;
+        static double gameOffset,policyOffset,wallBegin;
+        static float previousGame,previousPolicy,previousUnscaled;
+        internal static bool Carrying{get{return enabled&&game&&prior;}}
+        internal static float ManagedNow(){
+            return (float)((double)Time.realtimeSinceStartup+gameOffset);
+        }
+        internal static float PolicyNow(){
+            return (float)((double)Time.realtimeSinceStartup+policyOffset);
+        }
+        internal static void Arm(string root,int seq,bool simulation){
+            if(!simulation||!Application.isBatchMode||Environment.GetEnvironmentVariable("LAB_WARM")!="1"||
+                    !(mode=="none"||mode=="both"||mode=="managed"||mode=="policy"))
+                throw new InvalidOperationException("private clock experiment only");
+            enabled=true;
+            output=Path.Combine(root,"epoch-"+seq.ToString("D3")+".tsv");
+        }
+        internal static void PolicyEntry(float value){policyStart=value;}
+        internal static void Begin(float value,float unscaled,int frame){
+            wallBegin=Time.realtimeSinceStartup;gameStart=value;unscaledStart=unscaled;startFrame=frame;
+        }
+        static string Number(double x){return x.ToString("R",CultureInfo.InvariantCulture);}
+        internal static void End(){
+            if(!enabled||output==null)return;
+            int frames=Time.frameCount-startFrame;
+            if(frames<=0)throw new InvalidDataException("empty session");
+            float real=Time.realtimeSinceStartup;
+            float elapsed=frames/60f;
+            float end=gameStart+elapsed,policyEnd=policyStart+elapsed,unscaledEnd=unscaledStart+elapsed;
+            double gameGap=(double)gameStart-previousGame,agentGap=(double)policyStart-previousPolicy;
+            if(prior&&((game&&gameGap<0)||(agent&&agentGap<0)))throw new InvalidDataException("carried clock moved backwards");
+            using(var f=new StreamWriter(File.Open(output,FileMode.CreateNew))){
+                f.WriteLine("mode\tprevious\tframes\twallStart\twallEnd\tmanagedStart\tmanagedEnd\tpolicyStart\tpolicyEnd\tunscaledStart\tunscaledEnd\tmanagedGap\tpolicyGap\tunscaledGap\tmanagedOffset\tpolicyOffset");
+                f.WriteLine(String.Join("\t",new string[]{mode,prior?"1":"0",frames.ToString(),Number(wallBegin),Number(real),
+                    Number(gameStart),Number(end),Number(policyStart),Number(policyEnd),Number(unscaledStart),Number(unscaledEnd),
+                    Number(gameGap),Number(agentGap),Number((double)unscaledStart-previousUnscaled),Number(gameOffset),Number(policyOffset)}));
+            }
+            previousGame=end;previousPolicy=policyEnd;previousUnscaled=unscaledEnd;
+            if(game)gameOffset=(double)end-real;
+            if(agent)policyOffset=(double)policyEnd-real;
+            prior=true;output=null;
+        }
+    }
+}

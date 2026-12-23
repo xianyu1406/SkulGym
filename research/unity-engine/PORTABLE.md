@@ -73,3 +73,55 @@ different 可作为否决条件，uncertain 需要补查，compatible 只能说�
 3. 将每个独立起点的全部重复作为一个统计单位。保留技术中断、自然失败、未进入的场景和缺失后缀。
 4. 优化按单项开关对照。只在硬件、数据和可见性边界内声明结论。先检查游戏机制与资源安全，再评估吞吐收益。
 5. 此包不负责启动游戏、控制桌面、创建进程副本、修改游戏文件或设置资源限制。子进程、存档隔离、监测和安全退出必须由接入方提供。Windows 上的工程保护实例见完整 SkulGym 仓库中的 resources.py、early_warning.py 和 engine_run.py。
+
+## 第二版增加的常驻进程与变步长核验
+
+每次重置都要记录三类采样。进程真实时间、游戏托管的时间、控制器使用的时间可能采用不同起点。还要独立记录引擎非缩放时间。跨局存活的记录若仍使用旧时间戳，虚拟时钟回退可能影响交互冷却、双击和等待中的协程。不要更改策略中的阈值来掩盖这个问题。
+
+以下检查也只用 Python 标准库。epoch_digest.py 会读取 8 个实机进程的 24 段匿名入口计数，复算不同计时条件的结果。
+
+```powershell
+python -B -S -m unittest -q test_session test_periods
+python -B -S epoch_digest.py
+```
+
+### 检查跨局读数
+
+对每个时钟域建立独立的 Window 序列。前两个参数为该计时域的原始起止读数，后两个为实际提供给调用者的虚拟起止读数。只有在区间之间应按真实时长推进时才使用这个检查。若原始来源换了进程、重新计时或暂停方式不同，必须先明确新的边界语义。
+
+```python
+from session_contract import Window, boundaries
+
+before = Window(5, 12, 5, 110)
+bad = Window(13, 20, 13, 118)
+good = Window(13, 20, 111, 216)
+assert next(boundaries([before, bad]))["backwards"]
+assert next(boundaries([before, good]))["continuous"]
+```
+
+### 别把清除输入历史误当作丢键
+
+对于会清空历史且在下一次提交后把历史设为新值的输入库，记录每个键的按住、按下、松开、采样位、重复更新、提交前清理标志、提交前当前位和提交后历史位。独立保留相邻掩码模型的差异与直接读到的原生历史证据。没有清空标志时返回历史不可确认，不能根据刚关闭的界面倒推存在清空。没有验证目标输入系统的语义前，不适用这一清空模型。
+
+```python
+from session_contract import Buttons, audit_buttons
+
+tick = Buttons(0, desired=2, held=2, down=0, up=0, sampled=3,
+               cleared=3, before=0, last=2)
+result = audit_buttons([tick], required=3, initial=1)
+assert not result["adjacent_ok"]
+assert result["native_history_ok"]
+```
+
+### 检查变化的物理周期
+
+clock_accounting.schedule 逐一读取区间的缩放增量和实际生效的固定周期，从首次游戏时钟减去物理时钟的余额开始，返回本区间可解释的物理步数和剩余时间。必须保留真实回调数作独立对照。高精度时间、观察时刻、周期更新位置、最大步数限制和重置都要在目标引擎上确认。
+
+```python
+from clock_accounting import schedule
+
+steps = list(schedule(.007, [.016, 0., .005, .016], [.016, 10., .005, .016]))
+assert [v.callbacks for v in steps] == [1, 0, 2, 1]
+```
+
+这些函数只复算观测数据，不写入引擎。一个游戏上通过的输入语义、采样频率和时钟阈值不能当作另一个游戏的默认值。

@@ -1,0 +1,58 @@
+// Observation of input transitions, including explicit clears by the game.
+// Only read live state. No patch returns a value, sets an argument or changes a control.
+using System;
+using System.IO;
+using HarmonyLib;
+using InControl;
+using UnityEngine;
+using System.Linq.Expressions;
+namespace SkulGym {
+    internal static class InputCheck {
+        static int current=-1,seen,duplicates,cleared,before,previous,repeat,enabled;
+        static int globalClears,dialogueCloses;
+        static readonly PlayerAction[] observed=new PlayerAction[18];
+        static Func<OneAxisInputControl,bool> flag;
+        internal static void Install(Harmony h){
+            if(!Application.isBatchMode)throw new InvalidOperationException("private worker required");
+            var p=Expression.Parameter(typeof(OneAxisInputControl),"value");
+            var f=AccessTools.Field(typeof(OneAxisInputControl),"clearInputState");
+            if(f==null||f.FieldType!=typeof(bool))throw new InvalidDataException("input state schema");
+            flag=Expression.Lambda<Func<OneAxisInputControl,bool>>(Expression.Field(p,f),p).Compile();
+            h.Patch(AccessTools.Method(typeof(InControl.InputManager),"ClearInputState",Type.EmptyTypes),
+                new HarmonyMethod(typeof(InputCheck),"ClearObserved"));
+            h.Patch(AccessTools.Method(typeof(UI.Dialogue),"OnDisable",Type.EmptyTypes),
+                new HarmonyMethod(typeof(InputCheck),"DialogObserved"));
+        }
+        static void ClearObserved(){globalClears++;}
+        static void DialogObserved(){dialogueCloses++;}
+        internal static void Before(PlayerAction value,int i){
+            if(i<0)return;
+            if(current!=Time.frameCount){
+                current=Time.frameCount;
+                seen=duplicates=cleared=before=previous=repeat=enabled=0;
+            }
+            int bit=1<<i;
+            duplicates|=seen&bit;seen|=bit;
+            if(value.IsPressed)before|=bit;
+            if(flag(value))cleared|=bit;
+            if(value.EnabledInHierarchy)enabled|=bit;
+            observed[i]=value;
+        }
+        internal static void After(PlayerAction value,int i){
+            if(i<0)return;
+            if(value.LastState)previous|=1<<i;
+            if(value.WasRepeated)repeat|=1<<i;
+        }
+        internal static void Observed(double[] row){
+            int twice=0;
+            for(int i=0;i<18;i++){
+                var item=observed[i];
+                if(item!=null&&item.IsDoublePressed)twice|=1<<i;
+                observed[i]=null;
+            }
+            row[81]=current;row[82]=seen;row[83]=duplicates;row[84]=cleared;row[85]=before;
+            row[86]=previous;row[87]=enabled;row[88]=repeat;row[89]=twice;
+            row[90]=globalClears;row[91]=dialogueCloses;
+        }
+    }
+}

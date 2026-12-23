@@ -4,7 +4,8 @@ from pathlib import Path
 import hashlib,zipfile,tempfile,sys,subprocess,os,json
 HERE=Path(__file__).resolve().parent
 FILES=['tick_contract.py','phase_gate.py','trace_exchange.py','phase_pack.py','test_tick.py',
-       'test_phase.py','test_exchange.py','PORTABLE.md','data/clock-intervals.json','data/clock-other-scenes.json']
+       'test_phase.py','test_exchange.py','PORTABLE.md','data/clock-intervals.json','data/clock-other-scenes.json',
+       'session_contract.py','clock_accounting.py','test_session.py','test_periods.py','epoch_digest.py','data/reset-intervals.json']
 def digest(data):return hashlib.sha256(data).hexdigest()
 def package(path):
     if path.exists()or path.suffix!='.zip'or path.absolute()!=path.resolve():raise ValueError('new package path only')
@@ -26,7 +27,7 @@ def package(path):
                 if member in sums and sums[member]!=digest(content):raise ValueError(member)
                 with p.open('xb')as f:f.write(content)
         env={k:v for k,v in os.environ.items()if not k.startswith(('PYTHONPATH','SKUL_','LAB_','PILOT_'))}
-        for parts in [('-m','unittest','-q','test_tick','test_phase','test_exchange'),('phase_pack.py',),
+        for parts in [('-m','unittest','-q','test_tick','test_phase','test_exchange','test_session','test_periods'),('phase_pack.py',),('epoch_digest.py',),
                       ('trace_exchange.py','phase','--period','0.02','--reference','0.002','--candidate','0.011','0.014','0.029','0.018')]:
             subprocess.run([sys.executable,'-B','-S',*parts],check=True,cwd=root,timeout=60,env=env,creationflags=(subprocess.CREATE_NO_WINDOW if os.name=='nt'else 0))
     print('PASS standalone package',len(FILES),path.stat().st_size,digest(path.read_bytes()))

@@ -96,7 +96,7 @@ def review(key,output):
                 g2=grouped[other]
                 rows=[paired(a,b)for a in g1 for b in g2]
                 def distance(x):
-                    between=statistics.mean((r['observations']if x=='core'else r['groups'][x])['changed']/n for r in rows)
+                    between=statistics.mean((r['observations']if x=='core'else r['groups']['random'if x=='rng'else x])['changed']/n for r in rows)
                     own=(means[case]['within_'+x]+means[other]['within_'+x])/2
                     return dict(gap=between-own,between=between,own=own)
                 pairs.append(dict(first=case,core=distance('core'),rng=distance('rng')))

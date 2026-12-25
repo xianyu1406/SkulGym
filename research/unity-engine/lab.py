@@ -82,7 +82,24 @@ def main():
     sm.add_argument('--boundary',choices=['fresh','reuse'],default='fresh',
                     help='Start a fresh process after each segment. Reuse only for failure diagnostics.')
     sr=subs.add_parser('sample-report');sr.add_argument('tag')
+    price=subs.add_parser('build-appraisal');price.add_argument('name')
+    arm=subs.add_parser('appraisal');arm.add_argument('tag');arm.add_argument('--build',required=True)
+    arm.add_argument('--case',default='castle');arm.add_argument('--frames',type=int,default=24000)
+    arm.add_argument('--variant',choices=['original','check','text','file','both'],required=True)
+    result=subs.add_parser('appraisal-report');result.add_argument('tag')
     a=p.parse_args()
+    if a.action=='build-appraisal':
+        from scan_waits import read_calls
+        from appraisal_service import generate
+        tag=slug(a.name);inventory=slug(tag+'_requests')
+        must(not(envroot('SKUL_LAB')/'builds'/tag).exists(),'build directory exists')
+        read_calls(inventory);generate(tag,inventory)
+    if a.action=='appraisal':
+        from appraisal_service import sample
+        sample(a.tag,a.build,a.case,a.frames,a.variant)
+    if a.action=='appraisal-report':
+        from appraisal_service import audit as app_report
+        app_report(a.tag)
     if a.action=='verify':verify()
     if a.action=='capacity':
         print(json.dumps(survey(envroot('SKUL_LAB'),envroot('SKUL_EVIDENCE')),indent=2))

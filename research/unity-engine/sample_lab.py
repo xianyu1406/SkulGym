@@ -31,6 +31,9 @@ def check_build(opt):
     must({'InputCheck.cs','ClockEpoch.cs','SimulationClock.cs','QueryPolicy.cs','CallbackWatch.cs','HeapWatch.cs'}<=set(manifest['sources']),'use a session build')
     must(all(sha(folder/'src'/k)==v for k,v in manifest['sources'].items()),'source changed')
     must(manifest['controller']==sha(e/'基准/controller.json'),'controller drift')
+    if 'JournalProbe.cs'in manifest['sources']:
+        from journal_trial import options as cost_options
+        must(opt.repeats==1 and opt.extra in [cost_options(k)for k in ('original','check','text','file','both')],'use the single-client appraisal interface for this build')
     if opt.extra.get('LAB_REQUEST_PACE')=='pace':
         must('PendingObservation.cs'in manifest['sources']and (folder/'calls.json').is_file(),'use build-service --requests')
         call_map=read(folder/'calls.json')

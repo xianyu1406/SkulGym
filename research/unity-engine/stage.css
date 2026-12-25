@@ -1,0 +1,17 @@
+nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(18rem,100%),1fr));gap:2px 20px;border-top:1px solid var(--line);margin-top:21px;padding-top:16px}
+nav a{font-weight:500;line-height:1.4;text-decoration:none;padding:7px 0;font-size:.93rem;overflow-wrap:anywhere}
+nav a:hover,nav a:focus-visible,summary:hover{text-decoration:underline}
+summary{cursor:pointer;min-height:42px}
+h3{margin:19px 0 8px}
+details summary:focus-visible,nav a:focus-visible{outline-offset:2px}
+section{scroll-margin-top:22px}
+.segments{font-variant-numeric:tabular-nums;margin:18px 0}
+.lane{display:grid;align-items:center;grid-template-columns:5rem minmax(0,1fr);gap:6px;margin-top:5px}
+.strips{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:3px}
+.strips span{font-weight:500;font-size:.84rem;display:grid;place-items:center;padding:6px 0;border-radius:3px;min-width:0}
+.healthy{background:color-mix(in srgb,var(--accent) 12%,var(--panel));color:var(--accent)}
+.failure{background:color-mix(in srgb,var(--warn) 11%,var(--panel));color:var(--warn)}
+.trigger{background:var(--inkblue);color:var(--panel)}
+@media(max-width:810px){.strips{grid-template-columns:repeat(12,minmax(0,1fr))}}
+@media(max-width:510px){.lane{grid-template-columns:minmax(0,1fr);margin-top:13px}nav a{padding:10px 0}}
+@media print{.lane{break-inside:avoid}.strips{print-color-adjust:exact}nav{display:none}table td,table th{white-space:normal;overflow-wrap:anywhere}details{break-inside:auto}}

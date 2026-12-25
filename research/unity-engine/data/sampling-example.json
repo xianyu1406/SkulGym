@@ -1,0 +1,214 @@
+{
+ "cases": [
+  {
+   "expected": {
+    "control_rate": 783.0120804964007,
+    "controls": 48000,
+    "eligible": 23816,
+    "outer_rate": 668.1688875762163,
+    "outer_usable": 331.523129719066,
+    "overlap": 0.9826576428998668,
+    "seconds": 61.3017361999955,
+    "speed": 12.719325025122485,
+    "steps": 46783,
+    "usable_rate": 388.50449393963083
+   },
+   "intervals": [
+    {
+     "controls": 24000,
+     "eligible": 12217,
+     "end": 30.377002399996854,
+     "engine_time": 389.4833536464721,
+     "index": 0,
+     "lane": 1,
+     "outcome": "budget",
+     "start": 0.0,
+     "steps": 23369
+    },
+    {
+     "controls": 24000,
+     "eligible": 11599,
+     "end": 61.3017361999955,
+     "engine_time": 390.23335368558764,
+     "index": 1,
+     "lane": 1,
+     "outcome": "budget",
+     "start": 31.440119000035338,
+     "steps": 23414
+    }
+   ],
+   "lanes": 1,
+   "lifecycle": 71.83812490000855,
+   "scene": "castle"
+  },
+  {
+   "expected": {
+    "control_rate": 1460.1795218315372,
+    "controls": 96000,
+    "eligible": 46214,
+    "outer_rate": 1198.8712986378198,
+    "outer_usable": 577.1316478671688,
+    "overlap": 0.9385694124742784,
+    "seconds": 65.7453406000277,
+    "speed": 23.67721778678418,
+    "steps": 93400,
+    "usable_rate": 702.924337728361
+   },
+   "intervals": [
+    {
+     "controls": 24000,
+     "eligible": 10992,
+     "end": 32.994124999968335,
+     "engine_time": 388.65002026967704,
+     "index": 0,
+     "lane": 1,
+     "outcome": "budget",
+     "start": 0.0,
+     "steps": 23319
+    },
+    {
+     "controls": 24000,
+     "eligible": 11683,
+     "end": 65.7453406000277,
+     "engine_time": 388.61668693460524,
+     "index": 1,
+     "lane": 1,
+     "outcome": "budget",
+     "start": 34.09570800000802,
+     "steps": 23317
+    },
+    {
+     "controls": 24000,
+     "eligible": 12883,
+     "end": 31.372215499985032,
+     "engine_time": 390.60002037137747,
+     "index": 0,
+     "lane": 2,
+     "outcome": "budget",
+     "start": 0.014203900005668402,
+     "steps": 23436
+    },
+    {
+     "controls": 24000,
+     "eligible": 10656,
+     "end": 63.93532229994889,
+     "engine_time": 388.80002027750015,
+     "index": 1,
+     "lane": 2,
+     "outcome": "budget",
+     "start": 32.48518519999925,
+     "steps": 23328
+    }
+   ],
+   "lanes": 2,
+   "lifecycle": 80.07531760004349,
+   "scene": "castle"
+  },
+  {
+   "expected": {
+    "control_rate": 739.9981876653704,
+    "controls": 40378,
+    "eligible": 26697,
+    "outer_rate": 623.1941060883514,
+    "outer_usable": 412.04153376196734,
+    "overlap": 0.9816119723716824,
+    "seconds": 54.564998500049114,
+    "speed": 12.121385247540783,
+    "steps": 39842,
+    "usable_rate": 489.269691814909
+   },
+   "intervals": [
+    {
+     "controls": 24000,
+     "eligible": 15364,
+     "end": 30.796401600004174,
+     "engine_time": 392.70335382886697,
+     "index": 0,
+     "lane": 1,
+     "outcome": "budget",
+     "start": 0.0,
+     "steps": 23668
+    },
+    {
+     "controls": 16378,
+     "eligible": 11333,
+     "end": 54.564998500049114,
+     "engine_time": 268.7000140217133,
+     "index": 1,
+     "lane": 1,
+     "outcome": "death",
+     "start": 31.799744299962185,
+     "steps": 16174
+    }
+   ],
+   "lanes": 1,
+   "lifecycle": 64.79201199999079,
+   "scene": "mirror"
+  },
+  {
+   "expected": {
+    "control_rate": 1472.0641916159348,
+    "controls": 96000,
+    "eligible": 55578,
+    "outer_rate": 1212.4422689775217,
+    "outer_usable": 701.928296096174,
+    "overlap": 0.9782715750307098,
+    "seconds": 65.21454740001354,
+    "speed": 24.09245295641654,
+    "steps": 94504,
+    "usable_rate": 852.2331629336503
+   },
+   "intervals": [
+    {
+     "controls": 24000,
+     "eligible": 14052,
+     "end": 32.32512910000514,
+     "engine_time": 392.97502050129697,
+     "index": 0,
+     "lane": 1,
+     "outcome": "budget",
+     "start": 0.0001227000029757619,
+     "steps": 23627
+    },
+    {
+     "controls": 24000,
+     "eligible": 14232,
+     "end": 65.21454740001354,
+     "engine_time": 392.9450205011526,
+     "index": 1,
+     "lane": 1,
+     "outcome": "budget",
+     "start": 33.6340156000806,
+     "steps": 23628
+    },
+    {
+     "controls": 24000,
+     "eligible": 14441,
+     "end": 32.37972750002518,
+     "engine_time": 392.6250204863027,
+     "index": 0,
+     "lane": 2,
+     "outcome": "budget",
+     "start": 0.0,
+     "steps": 23621
+    },
+    {
+     "controls": 24000,
+     "eligible": 12853,
+     "end": 65.10654720000457,
+     "engine_time": 392.6333538200706,
+     "index": 1,
+     "lane": 2,
+     "outcome": "budget",
+     "start": 33.633905600057915,
+     "steps": 23628
+    }
+   ],
+   "lanes": 2,
+   "lifecycle": 79.17902769998182,
+   "scene": "mirror"
+  }
+ ],
+ "note": "Same wall domain per cohort, offsets normalized to each first active input. Two segments per lane. The active denominator includes gaps between episodes. Exposure counts are task-specific.",
+ "total": 280378
+}

@@ -125,3 +125,38 @@ assert [v.callbacks for v in steps] == [1, 0, 2, 1]
 ```
 
 这些函数只复算观测数据，不写入引擎。一个游戏上通过的输入语义、采样频率和时钟阈值不能当作另一个游戏的默认值。
+
+## 第三版增加的多进程计量
+
+同一台机器、同一组进程使用同一单调时钟。每个采样段记录所在通道、从零开始的段编号、实际控制窗口、确认的输入次数、任务认可的有效观察、固定回调数、引擎时间增量和原生终止。接入方必须分别验证这些字段的采集方法。有效观察缺失、物理未知或引擎时间不可靠时传 None，不得填成零。
+
+```python
+from sampling_contract import Interval, aggregate
+
+a = Interval(1, 0, 0, 4, 400, 130, 440, 6.0, "budget")
+b = Interval(2, 0, 2, 5, 290, 118, 300, 4.8, "death")
+result = aggregate([a, b], expected_lanes=2, outer_duration=8)
+assert result["control_rate"] == 138
+assert result["overlap"] == 0.4
+```
+
+两路共同经历 5 秒，并非 7 秒。合计速率用所有完成的输入除以共同墙钟跨度，保留窗口间空档和不同时结束的时间。计入启动、退出等外部开销时再传 outer_duration。不同机器上互不相干的绝对时间不能直接用于这个接口。
+
+异步轮询的检查需要实际观测到原生请求的未完成次数、基础节奏是否需要等待、是否执行限速策略与实际支付的额外时间。必须按照读取结果在前、调节下一个真实更新在后的因果次序处理。多个请求不能重复累计同一个等待，无法直接观察的条件返回未知。
+
+```python
+from sampling_contract import PollFrame, check_pacing
+
+p = [PollFrame(0, 3, False, False, 0),
+     PollFrame(1, 0, False, True, 0.01)]
+assert check_pacing(p, enabled=True)["extra_ticks"] == 1
+```
+
+实机汇总样例只保留相对时间、计数、终止类型和对照结果。使用以下命令可从 4 个独立工作组、12 个自主片段重新核对 280,378 个输入的吞吐分母。该示例没有存档、策略权重、用户按键或原游戏资产，无法用于重放游戏。
+
+```powershell
+python -B -S -m unittest -q test_sampling_contract
+python -B -S sampling_contract.py
+```
+
+跨任务迁移应重新定义有效观察。以动作游戏中的可操作战斗为例，等待资源、角色被锁、过场和游戏提示可能仍在消耗真实输入。对别的任务，可以改用有明确观测证据的目标状态，始终保留总输入、未达标和缺失区间。

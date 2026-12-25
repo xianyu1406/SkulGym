@@ -1,0 +1,44 @@
+using System;
+using System.Diagnostics;
+using System.IO;
+namespace SkulGym {
+    // The owner calls Open just before PlanCore. These durations are CPU-side wall
+    // times, not CPU samples. Child durations are subtracted from their parent.
+    internal static class PlanBudget {
+        const int Count=__COUNT__;
+        static readonly long[] totals=new long[Count],own=new long[Count],calls=new long[Count],nested=new long[64];
+        static bool enabled;
+        static int depth;
+        internal static void Open(){
+            if(enabled||depth!=0)throw new InvalidDataException("plan scope");
+            Array.Clear(totals,0,Count);Array.Clear(own,0,Count);Array.Clear(calls,0,Count);
+            enabled=true;
+        }
+        internal static long Start(){
+            if(!enabled)return 0;
+            nested[depth++]=0;
+            return Stopwatch.GetTimestamp();
+        }
+        internal static void Finish(int stage,long start){
+            if(start==0)return;
+            long value=Stopwatch.GetTimestamp()-start;
+            if(--depth<0||value<nested[depth])throw new InvalidDataException("invalid nesting");
+            if(depth!=0)nested[depth-1]+=value;
+            totals[stage]+=value;own[stage]+=value-nested[depth];calls[stage]++;
+        }
+        internal static void Close(){
+            if(!enabled||depth!=0||calls[0]!=1)throw new InvalidDataException("plan not observed");
+            enabled=false;
+        }
+        internal static void Write(double[] row){
+            int start=row.Length-3*Count;
+            if(start!=99)throw new InvalidDataException("plan fields");
+            double us=1e6/Stopwatch.Frequency;
+            for(int k=0;k<Count;k++){
+                row[start+3*k]=totals[k]*us;
+                row[start+3*k+1]=own[k]*us;
+                row[start+3*k+2]=calls[k];
+            }
+        }
+    }
+}

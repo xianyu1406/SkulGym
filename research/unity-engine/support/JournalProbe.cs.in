@@ -1,0 +1,55 @@
+using System;
+using System.IO;
+using System.Text;
+using Stopwatch=System.Diagnostics.Stopwatch;
+namespace SkulGym {
+    // Keep a single writer only in the private episode. Complete each flush before returning.
+    // Record every append and measure bytes. No deferred work on a different thread.
+    internal static class JournalProbe {
+        static readonly string mode=Environment.GetEnvironmentVariable("LAB_ENTRYIO")??"";
+        static readonly Encoding utf8=new UTF8Encoding(false,true);
+        static StreamWriter measured,retained;
+        static string active,mirror;
+        static long size;
+        static int number;
+        internal static void Open(string root,int episode){
+            if(episode!=0||measured!=null||retained!=null||!UnityEngine.Application.isBatchMode||
+               (mode!="audit"&&mode!="original"&&mode!="stream"))
+                throw new InvalidOperationException("single private journal");
+            measured=new StreamWriter(File.Open(Path.Combine(root,"journal.tsv"),FileMode.CreateNew),utf8,65536);
+            measured.WriteLine("id\tframe\tbytes\tcumulative\tnativeTicks\tcandidateTicks\tfrequency");
+            mirror=Path.Combine(root,"mirror.jsonl");number=0;size=0;active=null;
+        }
+        static void Stream(string path,string text,int count){
+            if(retained==null){
+                retained=new StreamWriter(new FileStream(path,FileMode.CreateNew,FileAccess.Write,FileShare.Read),utf8,8192);
+                active=path;
+            }
+            if(active!=path)throw new InvalidDataException("changed journal");
+            retained.Write(text);retained.Flush();
+            if(retained.BaseStream.Position!=size+count)throw new InvalidDataException("unexpected byte position");
+        }
+        internal static void Write(string path,string text,int frame){
+            if(measured==null||!text.EndsWith("\n",StringComparison.Ordinal))throw new InvalidOperationException("inactive journal");
+            int count=utf8.GetByteCount(text);
+            long ordinary=-1,queued=-1;
+            if(mode!="stream"){
+                long t=Stopwatch.GetTimestamp();
+                File.AppendAllText(path,text);
+                ordinary=Stopwatch.GetTimestamp()-t;
+            }
+            if(mode!="original"){
+                long t=Stopwatch.GetTimestamp();
+                Stream(mode=="audit"?mirror:path,text,count);
+                queued=Stopwatch.GetTimestamp()-t;
+            }
+            size+=count;
+            measured.WriteLine((number++)+"\t"+frame+"\t"+count+"\t"+size+"\t"+ordinary+"\t"+queued+"\t"+Stopwatch.Frequency);
+        }
+        internal static void Close(){
+            if(retained!=null){retained.Dispose();retained=null;}
+            if(measured!=null){measured.Dispose();measured=null;}
+            active=mirror=null;
+        }
+    }
+}

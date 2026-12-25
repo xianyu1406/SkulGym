@@ -1,0 +1,117 @@
+using System;
+using System.IO;
+using System.Globalization;
+using System.Collections.Generic;
+using Stopwatch=System.Diagnostics.Stopwatch;
+namespace SkulGym {
+    // Bounded to a single pure historical appraisal. The player's build is not cached.
+    // A near match, a null, or an unseen pair always calls the original predicate.
+    internal static partial class Pilot {
+        sealed class MemoRound {
+            internal int calls,hits,checkedHits,disagreements,insertions,overflow,collections;
+            internal long ticks;
+            internal bool rngOK;
+            internal readonly int variant;
+            internal Dictionary<string,Dictionary<string,bool>> known;
+            internal MemoRound(int value){variant=value;}
+        }
+        [ThreadStatic] static MemoRound scope;
+        static StreamWriter logCost;
+        static int appraisal;
+        static readonly string evaluation=Environment.GetEnvironmentVariable("LAB_PREDICATE")??"";
+        internal static void OpenBudget(string home,int epoch){
+            if(!UnityEngine.Application.isBatchMode || epoch!=0 || logCost!=null ||
+             (evaluation!="audit"&&evaluation!="paired"&&evaluation!="native"&&evaluation!="memo"))
+                throw new InvalidDataException("one diagnostic episode required");
+            logCost=new StreamWriter(File.Open(Path.Combine(home,"budget.tsv"),FileMode.CreateNew),new System.Text.UTF8Encoding(false),65536);
+            logCost.WriteLine("event\tindex\tframe\tarm\tround\tticks\tfrequency\tcollections\tcalls\thits\tchecked\tincorrect\tadded\toverflow\trandom\tmatches\tcontexts\tcompetitors\tbits");
+            appraisal=0;
+        }
+        internal static void EndBudget(){
+            if(logCost!=null){logCost.Flush();logCost.Dispose();logCost=null;}
+        }
+        static bool Any(string str,string terms){
+            var a=scope;
+            if(a==null||terms==null||str==null)return OriginalTermTest(str,terms);
+            a.calls++;
+            if(a.variant==0)return OriginalTermTest(str,terms);
+            Dictionary<string,bool> inner;
+            bool answer;
+            if(a.known.TryGetValue(str,out inner)&&inner.TryGetValue(terms,out answer)){
+                a.hits++;
+                if(a.variant==1){
+                    bool control=OriginalTermTest(str,terms);a.checkedHits++;
+                    if(answer!=control)a.disagreements++;
+                    return control;
+                }
+                return answer;
+            }
+            bool v=OriginalTermTest(str,terms);
+            if(a.insertions>=8192){a.overflow++;return v;}
+            if(inner==null){
+                inner=new Dictionary<string,bool>(StringComparer.Ordinal);
+                a.known.Add(str,inner);
+            }
+            inner.Add(terms,v);a.insertions++;
+            return v;
+        }
+        static bool SameResult(PoolVerdict a,PoolVerdict b){
+            return a.contexts==b.contexts&&a.competitors==b.competitors&&
+              BitConverter.DoubleToInt64Bits(a.mean)==BitConverter.DoubleToInt64Bits(b.mean)&&
+              BitConverter.DoubleToInt64Bits(a.lower)==BitConverter.DoubleToInt64Bits(b.lower)&&
+              BitConverter.DoubleToInt64Bits(a.advantage)==BitConverter.DoubleToInt64Bits(b.advantage)&&
+              BitConverter.DoubleToInt64Bits(a.coverage)==BitConverter.DoubleToInt64Bits(b.coverage)&&
+              String.Equals(a.rest,b.rest,StringComparison.Ordinal);
+        }
+        static string RawScore(PoolVerdict x){
+            return BitConverter.DoubleToInt64Bits(x.mean)+","+BitConverter.DoubleToInt64Bits(x.lower)+","+
+              BitConverter.DoubleToInt64Bits(x.advantage)+","+BitConverter.DoubleToInt64Bits(x.coverage);
+        }
+        static PoolVerdict TimedScore(string[] gear,MemoRound trial){
+            if(scope!=null)throw new InvalidOperationException("nested scoring");
+            var startRng=UnityEngine.Random.state;
+            int before=GC.CollectionCount(0);
+            long started=Stopwatch.GetTimestamp();
+            try{
+                scope=trial;
+                if(trial.variant!=0)trial.known=new Dictionary<string,Dictionary<string,bool>>(StringComparer.Ordinal);
+                return PriceOriginal(gear);
+            }finally{
+                trial.known=null;scope=null;
+                trial.ticks=Stopwatch.GetTimestamp()-started;
+                trial.collections=GC.CollectionCount(0)-before;
+                trial.rngOK=startRng.Equals(UnityEngine.Random.state);
+            }
+        }
+        static PoolVerdict AssessPool(string[] gear){
+            if(logCost==null)return PriceOriginal(gear);
+            int id=appraisal++;
+            int[] order=evaluation=="paired"?((id%2==0)?new int[]{0,2,2,0}:new int[]{2,0,0,2}):
+                new int[]{evaluation=="native"?0:evaluation=="audit"?1:2};
+            var trials=new MemoRound[order.Length];
+            var results=new PoolVerdict[order.Length];PoolVerdict selected=null;
+            for(int i=0;i<order.Length;i++){
+                trials[i]=new MemoRound(order[i]);
+                var value=results[i]=TimedScore(gear,trials[i]);
+                if(selected==null&&(order[i]==0||order.Length==1))selected=value;
+            }
+            bool bad=false;
+            for(int i=0;i<order.Length;i++){
+                var w=trials[i];var value=results[i];bool same=SameResult(value,selected);
+                logCost.WriteLine("estimate\t"+id+"\t"+t+"\t"+w.variant+"\t"+i+"\t"+w.ticks+"\t"+Stopwatch.Frequency+
+                    "\t"+w.collections+"\t"+w.calls+"\t"+w.hits+"\t"+w.checkedHits+"\t"+w.disagreements+
+                    "\t"+w.insertions+"\t"+w.overflow+"\t"+(w.rngOK?1:0)+"\t"+(same?1:0)+
+                    "\t"+value.contexts+"\t"+value.competitors+"\t"+RawScore(value));
+                bad|=(!same||!w.rngOK||w.disagreements!=0);
+            }
+            if(bad)logCost.Flush();
+            return selected;
+        }
+        static void CostOfLogEntry(long stamp){
+            if(logCost==null)return;
+            long elapsed=Stopwatch.GetTimestamp()-stamp;
+            logCost.WriteLine("journal\t-1\t"+t+"\t-1\t0\t"+elapsed+"\t"+Stopwatch.Frequency+
+                "\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t-");
+        }
+    }
+}

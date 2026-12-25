@@ -223,13 +223,81 @@ def supervision(b,cut,token):
        sentence('未完成或拒绝的尝试包括 '+'、'.join(c['failed'])+'。')+
        caption('累计切面不能跨版本相加。包括历史、负结果与中断，没有对电费、用户已有硬件成本或所有研发时间定价。监督采样可能漏掉瞬时峰值。'))
     b.add('cost','整体成本、系统保护和异常',t)
+def guide(b,live_key,demand_key):
+    fixed=b.get('核验/fresh_main01/summary.json')
+    auto=b.get('核验/'+live_key+'.json')['all_blocks']['map_stock']
+    service=b.get('核验/'+demand_key+'.json')['all_blocks']['paired']['combat_rate']['ratio']
+    controls=auto['speed']['result'];combat=auto['fighting']['result']
+    rows=[]
+    for name,base,quantity,effect0 in [('相同按键重放','带相同仪表的原设置','输入率',fixed['ratios']['active']),
+            ('自主出发，仅等地图','原控制器二进制','输入率',controls),
+            ('自主出发，仅等地图','原控制器二进制','战斗观察率',combat),
+            ('另等未就绪资源','同一程序只记录资源','战斗观察率',service)]:
+        rows.append([name,base,quantity,pct(effect0['estimate']-1)if effect0 else'证据不足',ci(effect0)])
+    txt=reference('速度要看具体工作。固定按键适合测引擎成本，自主操作还会改变玩家所处的场景。')+tb(
+       ['测试条件','比较基准','计量口径','配对变化','95% 区间'],rows)
+    txt+=caption('每个起点分别合并重复，再跨起点得到配对几何均值。起点是重抽样单位，不能相加这些比例。战斗观察率只统计有战斗目标且能够行动的控制时刻。')
+    txt+=sentence('本机工程研究优先使用一个 Unity 工作线程、受检对象查询和独立进程。城堡交互加入按需资源等待。两路只在资源充足且工作量已受检时使用。完整轨迹、任意存档与胜率仍未获验证。')
+    b.add('guide','怎样读这几种速度',txt)
+
+def time_distribution(b,profile,stalls):
+    raw=b.get('核验/'+profile+'.json')['by_width']
+    minutes=b.get('核验/'+stalls+'.json')['panels']['all']
+    legend=[('engine_window','动作发出至回调'),('observe','状态采集'),('decide','规划推理'),('outside_window','控制窗口外'),('small','记录与其余控制器')]
+    body=sentence('按每个进程的活跃时间分摊。两路时各自的活跃时间可能重叠。首项还包括原生等待和游戏脚本。')
+    rows=[]
+    for width,title in [('1','单路'),('2','双路')]:
+        f=raw[width]['breakdown'];values=[f[k]['fraction']if k!='small'else f['record']['fraction']+f['agent_other']['fraction']for k,_ in legend]
+        if abs(sum(values)-1)>1e-6:raise ValueError('profile accounting')
+        rows.append([title,*[f'{v:.2%}'for v in values]])
+        bars=''.join(f'<span style="width:{100*v:.6f}%" class="weight w{i}"></span>'for i,v in enumerate(values))
+        body+=f'<div class="worktime" aria-hidden="true"><span>{title}</span><div>{bars}</div></div>'
+    body+='<div class="workkey" aria-hidden="true">'+''.join(f'<span><i class="w{i}"></i>{label}</span>'for i,(_,label)in enumerate(legend))+'</div>'
+    body+=tb(['工作量',*[l for _,l in legend]],rows)
+    top=raw['1']['groups']['slowest_one_percent'];s=minutes['bins']['500']
+    body+=sentence(f"逐段最慢的约 1% 间隔，占单路总活跃时间的 {top['us']/raw['1']['client_us']:.1%}。在所有长段中，策略主体有 {s['n']} 次超过半秒。其中 {s['no_network']} 次未记录五类网络调用，{s['with_gc']} 次伴随回收计数增长。重合不等于因果。")
+    t=[]
+    for key in ('10','50','100','250','500','1000'):
+        g=minutes['bins'][key]
+        t.append([key,g['n'],f"{g['time_s']:.2f}",g['no_network'],g['with_gc'],g['combat']])
+    body+=detail('按不同停顿阈值查看',tb(['超过毫秒','次数','合计秒','未调用网络','回收计数增加','战斗中'],t)+caption('相邻行存在包含关系，不能求和。回收计数在下一控制读取。'))
+    b.add('burden','长段的平均耗时和少数长停顿',body)
+
+def press_evidence(b,label,independent):
+    r=b.get('核验/'+label+'.json');a=r['totals'];x=r['conflicts']
+    q=b.get('核验/'+independent+'.json')
+    if q['counts']['pairs']!=a['paired']or q['counts']['flag_mismatch']!=a['native_flag_error']:raise ValueError('different press count')
+    rows=[]
+    for j,v in enumerate(r['observations'].values()):
+        z=v['total'];d=v['conflicts']
+        rows.append([('人工节奏'if v['role']=='regular'else'自主控制')+str(1+j//2),z['paired'],z['at30'],z['double30'],d['step_first_flag'],d['round_end_flag']])
+    body=sentence(f"从输入库直接读取 {a['presses']:,} 次按下，{a['paired']:,} 对有前次按下。按实测时间差和半秒阈值复算，{a['native_flag_error']} 次分类不符。")
+    body+=tb(['来源','可配对','间隔 30 帧','其中标双击','先除后加不符','末端舍入不符'],rows)
+    body+=caption(f"原先的单精度除法再相加，有 {x['step_first_timestamp']:,} 次读数不同。只在最后舍入时有 {x['round_end_timestamp']:,} 次不同。能区分两种分类的 {a['discriminating']} 对全部来自人工输入。")
+    body+=sentence('原来的两次警报没有直接读数，保持原验收结论。记录到双击标志也不等于角色已经发出了二次动作。')
+    b.add('precision','两次按键相隔半秒，输入库怎样判断',body)
+
+def incident_context(b,label):
+    g=b.get('核验/'+label+'.json')['overview'];rows=[]
+    for key,title in [('stock_0','旧程序默认队列'),('stock_1','旧程序单工作线程'),('candidate','独立进程候选')]:
+        if key not in g:continue
+        a=g[key]
+        rows.append([title,a['clients'],a['visible_ch3'],a['containing'],a['chest'],a['with_later_stage']])
+    b.add('incidents','宝箱异常出现在什么阶段',tb(['独立进程','总数','见到第三章','有异常的进程','出现次数','之后又加载场景'],rows)+
+          caption('只统计原生日志中能定位到宝箱丢弃的异常。后续加载记录表示客户端仍有推进，缺少下一条记录不能直接推断崩溃。观察时长、经历的场景和条件不同，不比较异常率。'))
+
 def write(args):
     root=args.evidence.resolve();b=Book(root)
+    if args.live and args.demand:guide(b,args.live,args.demand)
     open_study(b)
     if args.live:live(b,args.live,args.demand)
     scaling_page(b);reuse_page(b)
     if args.rotations:rotation_page(b,args.rotations)
-    demand_mechanism(b);clocks(b);cost_layers(b)
+    if args.incidents:incident_context(b,args.incidents)
+    demand_mechanism(b);clocks(b)
+    if args.press:press_evidence(b,*args.press)
+    cost_layers(b)
+    if args.cost_detail:time_distribution(b,*args.cost_detail)
     training_metrics(b,args.flow)
     credits(b);boundaries(b);supervision(b,args.cost,args.token)
     doc=b.render_stage(args.stamp)
@@ -248,5 +316,8 @@ if __name__=='__main__':
     p.add_argument('--cost',default='snapshot07');p.add_argument('--token',default='07')
     p.add_argument('--live');p.add_argument('--demand');p.add_argument('--rotations')
     p.add_argument('--flow',default='trainflow01')
+    p.add_argument('--cost-detail',nargs=2,metavar=('PROFILE','STALLS'))
+    p.add_argument('--press',nargs=2,metavar=('RECORDED','INDEPENDENT'))
+    p.add_argument('--incidents')
     p.add_argument('--stamp',default='Windows 11 · 独立环境实测')
     write(p.parse_args())

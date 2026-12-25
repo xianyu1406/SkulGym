@@ -35,6 +35,12 @@ def check_build(opt):
         must('PendingObservation.cs'in manifest['sources']and (folder/'calls.json').is_file(),'use build-service --requests')
         call_map=read(folder/'calls.json')
         must(call_map['library']==manifest['dll']and call_map['base']==sha(here/'support/PendingObservation.cs.in'),'request observer version')
+    if (folder/'calls.json').is_file():
+        evidence=read(folder/'calls.json')
+        if 'stamp'in evidence:
+            must(evidence['stamp']==manifest['sources']['InputCheck.cs']and
+                 evidence['input_library']==sha(d/'content/Skul_Data/Managed/InControl.dll')and
+                 evidence['time_audit']==sha(here/'press_contract.py'),'native time probe binding')
     must(opt.case in read(e/'基准/design02.json')['cases']and not(e/'实验'/opt.label).exists(),'new run and known starting condition required')
 def start(opt,boundary='fresh'):
     check_build(opt)
@@ -64,10 +70,13 @@ def report(tag):
     q,epochs=service(root)
     from session_health import lane
     health=lane(root/'slot01',len(epochs),False)
+    from press_service import observe,resolve
+    clock_reports=[]
     u=unscaled(tag);restarts=check_run(root)
     rows=[];prev=None;last=None;errors=[]
     for i,ep in enumerate(epochs):
         h=root/'slot01';t=Trace(h,i)
+        clock_reports.append(observe(t))
         r=analyze(t,prev);prev=r['epoch']
         use,last=single(h,i,last)
         wait=sidecar(t,i,catalog,True)if with_demand else None
@@ -81,7 +90,10 @@ def report(tag):
              clock_gap_s={k:prev[k]for k in ('policyGap','managedGap','unscaledGap')}if i else None,
              pre_action_differences=restarts['rows'][i]['aligned'],
              first_sample_differences=restarts['rows'][i]['changed_compact_vs_cold']))
-    for ident in ['within_errors','across_prediction_errors','across_negative','double_without_new_press','negative_within']:
+    if with_demand and 'stamp'in catalog:must(all(x is not None for x in clock_reports),'native timestamp fields absent')
+    recorded=resolve(clock_reports,u['counts'])
+    if recorded['within_errors']:errors.append(['double press','within_errors'])
+    for ident in ['across_prediction_errors','across_negative','double_without_new_press','negative_within']:
         if u['counts'][ident]:errors.append(['double press',ident])
     if q['controlled_inputs']!=q['callback_count']:errors.append(['callback coverage'])
     if any(t['kind'].endswith('IndexOutOfRangeException')for t in health['events']):errors.append(['engine index exception'])
@@ -92,7 +104,7 @@ def report(tag):
        input_count=q['controlled_inputs'],frames_per_second=q['effective_active_hz'],scaled_time_ratio=q['logic_speed'],
        including_startup=q['inclusive_hz'],latency_us=q['pacing_us'],active_cpu_per_10000=q['active_cpu_10k'],
        fixed_steps=q['fixed_steps'],frame_end=q['callback_count'],pressure_minimum_mib=q['resources']['minimum'],
-       peak_private_mib=q['resources']['peak_private'],timers=u['counts'],queries=q['sentinels'],sampling_issues=errors,
+       peak_private_mib=q['resources']['peak_private'],timers=u['counts'],press_timing=recorded,queries=q['sentinels'],sampling_issues=errors,
        native_warnings=health['types'],engine_log_has_exceptions=bool(health['events']),
        starts_with_distinct_rng=restarts['distinct_initial_rng'],episodes=rows,
        scope='Descriptive engine sampling only. Input checks do not establish gameplay equivalence or an independent, identical initial world.')

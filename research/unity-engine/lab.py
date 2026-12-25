@@ -75,6 +75,7 @@ def main():
     i=subs.add_parser('report');i.add_argument('tag')
     sb=subs.add_parser('build-service');sb.add_argument('name')
     sb.add_argument('--requests',action='store_true',help='Observe original resource-completion flags in this private assembly')
+    sb.add_argument('--native-press',action='store_true',help='Include async observation and direct per-button press timestamps')
     sm=subs.add_parser('sample');sm.add_argument('tag');sm.add_argument('--build',required=True)
     sm.add_argument('--case',default='castle');sm.add_argument('--frames',type=int,default=24000)
     sm.add_argument('--episodes',type=int,default=2);sm.add_argument('--pacing',choices=['load','map','required'],default='load')
@@ -89,9 +90,10 @@ def main():
         from build_candidate import make,candidate
         make(slug(a.name),candidate)
     if a.action=='build-service':
-        if a.requests:
+        if a.requests or a.native_press:
             from scan_waits import read_calls
-            from build_wait_probe import generate
+            if a.native_press:from press_service import generate
+            else:from build_wait_probe import generate
             tag=slug(a.name);inventory=slug(tag+'_requests')
             must(not(envroot('SKUL_LAB')/'builds'/tag).exists(),'build directory exists')
             read_calls(inventory);generate(tag,inventory)

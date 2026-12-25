@@ -138,3 +138,13 @@ plan_cost.py 对单独的控制器源码副本插入调用计时，保留每个�
 dash_study.py 预登记新的独立研究起点。reserve 接受本地已有研究排除的种子集合，生成不重复的新私有条件，原始行为策略不变。首先记录冻结控制器的真实行动，再用 replay 在独立文件中构造两种逐帧按键。只有首次合格的防御冲刺连续按住期间有一位差异。没有出现合格动作的起点不能替换。dash_effect.py 将同一动作的重复、完整可见状态、物理、随机状态、真实输入回读和末端时间窗分开审查。该分析在离线重放后筛查相同起点，不能将结果解释为可在线分支、改变神经网络的效果或胜率。
 
 上述测量都保留源代码版本和输入区域的独立性。原始样本、种子分配、游戏文件、存档和模型权重仅保存在研究者的本机。
+
+## 可选的输入库原生读表
+
+```powershell
+python -B lab.py build-service observed01 --requests --native-press
+python -B lab.py sample keycheck01 --build observed01 --case castle --frames 6000 --episodes 2 --pacing required --boundary fresh
+python -B lab.py sample-report keycheck01
+```
+
+额外读取每个按键最近一次按下时保存的单精度时间。诊断构建每个控制多写 18 个双精度字段，共 144 字节。显示的 timers 保留先用单精度除法再相加的旧计算结果。press_timing 对同一片段内有直接读数的按键配对，分别报告原生标记和两种舍入次序。读数缺失、时间倒退、原生分类不符或证据不全不能用一条拟合曲线消除。没有这个观测器的历史样本保持原先判定。跨段时钟和输入清除仍使用各自的独立检查。

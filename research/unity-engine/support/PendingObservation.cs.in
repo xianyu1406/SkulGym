@@ -1,0 +1,83 @@
+// Copy the returned completion bit for a private probe. Never change its original consumer.
+// All sites use the same rule, with no names from game rooms, actions, or selected assets.
+using System;
+using System.IO;
+using System.Reflection;
+using System.Reflection.Emit;
+using System.Collections.Generic;
+using System.Diagnostics;
+using HarmonyLib;
+
+namespace SkulGym {
+    internal static class PendingObservation {
+        static readonly string mode=Environment.GetEnvironmentVariable("LAB_REQUEST_PACE")??"record";
+        static readonly Dictionary<MethodBase,int> index=new Dictionary<MethodBase,int>();
+        static readonly bool[] installed=new bool[__COUNT__];
+        static BinaryWriter log;
+        static int previous=-1;
+        static long queue;
+        static long begin;
+        static void Register(Harmony h,Assembly assembly,string owner,int id){
+            var target=AccessTools.DeclaredMethod(assembly.GetType(owner,true),"MoveNext",Type.EmptyTypes);
+            if(target==null||target.GetMethodBody()==null||index.ContainsKey(target))
+                throw new InvalidOperationException("missing or ambiguous iterator");
+            index.Add(target,id);
+            h.Patch(target,null,null,new HarmonyMethod(typeof(PendingObservation),"TraceResult"));
+            if(!installed[id])throw new InvalidDataException("missing poll observation");
+        }
+        internal static void Install(Harmony h){
+            if(!UnityEngine.Application.isBatchMode||mode!="record"&&mode!="pace"||
+                (mode=="pace"&&Environment.GetEnvironmentVariable("LAB_PACE")=="60"))
+                throw new InvalidOperationException("private recording or paced requests only");
+            var assembly=Array.Find(AppDomain.CurrentDomain.GetAssemblies(),a=>a.GetName().Name=="Assembly-CSharp");
+            if(assembly==null)throw new InvalidOperationException("no active game assembly");
+__SITES__
+            if(index.Count!=installed.Length||installed.Length>62)throw new InvalidOperationException("site mismatch");
+        }
+        internal static IEnumerable<CodeInstruction> TraceResult(IEnumerable<CodeInstruction> instructions,MethodBase __originalMethod){
+            int site=index[__originalMethod],found=0;
+            foreach(var x in instructions){
+                yield return x;
+                var call=x.operand as MethodInfo;
+                if(call==null||call.Name!="get_isDone"||call.ReturnType!=typeof(bool)||call.IsStatic||
+                    call.GetParameters().Length!=0||!call.DeclaringType.IsGenericType||
+                    call.DeclaringType.GetGenericTypeDefinition().FullName!="GameResources.Request"+((char)96)+"1"||
+                    (x.opcode!=OpCodes.Call&&x.opcode!=OpCodes.Callvirt))continue;
+                found++;
+                // The original Boolean remains on the evaluation stack.
+                yield return new CodeInstruction(OpCodes.Dup);
+                yield return new CodeInstruction(OpCodes.Ldc_I4,site);
+                yield return new CodeInstruction(OpCodes.Call,AccessTools.Method(typeof(PendingObservation),"Read"));
+            }
+            if(found!=1)throw new InvalidOperationException("changed completion predicate count");
+            installed[site]=true;
+        }
+        internal static void Open(string root,int cycle){
+            if(log!=null)throw new InvalidOperationException("already armed");
+            previous=-1;queue=0;begin=Stopwatch.GetTimestamp();
+            log=new BinaryWriter(new FileStream(Path.Combine(root,"pending-"+cycle.ToString("D3")+".bin"),
+                FileMode.CreateNew,FileAccess.Write,FileShare.Read,32768));
+            log.Write(1);log.Write(index.Count);log.Write(Stopwatch.Frequency);log.Write(mode=="pace"?1:0);
+        }
+        static void Read(bool done,int site){
+            if(log==null||previous<0)return;
+            if(!done)queue|=1L<<site;
+            log.Write(previous);log.Write(site);log.Write(done?1:0);log.Write(0);
+            log.Write(Stopwatch.GetTimestamp()-begin);log.Write(0L);
+        }
+        internal static long Move(int n){
+            if(log==null||n!=previous+1)throw new InvalidOperationException("request interval order");
+            long claims=queue;queue=0;previous=n;return claims;
+        }
+        internal static bool Apply(long claims){return mode=="pace"&&claims!=0;}
+        internal static void Recovery(int n,long claims,bool otherwiseHeld,long elapsed){
+            if(claims==0)return;
+            log.Write(n);log.Write(-1);log.Write(otherwiseHeld?1:0);log.Write(Apply(claims)?1:0);
+            log.Write(elapsed);log.Write(claims);
+        }
+        internal static void Close(){
+            if(log!=null){log.Close();log=null;}
+            previous=-1;queue=0;
+        }
+    }
+}

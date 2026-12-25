@@ -9,14 +9,15 @@ def validate(home):
     must(layout[3]=='Null'and layout[4]=='learn'and int(layout[6])==(s['options']['threads'] or 31),'configuration')
     fields=layout[0].split();a=np.memmap(slot/'meter-000.f64',dtype='<f8',mode='r').reshape(-1,len(fields))
     def data(name):return a[:,fields.index(name)]
-    history=np.fromfile(slot/'actions.bin',dtype='<i4')
+    log=recording_root(slot,s['options']['extra'])
+    history=np.fromfile(log/'actions.bin',dtype='<i4')
     must(len(a)==v['frames']==len(history)and np.isfinite(a).all()and np.array_equal(data('tick'),np.arange(len(a))),'samples')
     for k in ('mask','proposed','held'):must(np.array_equal(data(k),history),'action stream mismatch')
     must(np.all(data('sampled')==262143)and np.all(data('readerr')==0),'readbacks')
     must(np.all((data('unity')==data('bind'))&(data('unityNext')==data('unity')+1))and np.all(np.diff(data('unity'))==1),'tick gaps')
     must(np.all(np.abs(data('delta')-data('speed')/60)<1e-5),'clock')
     must(v['controller']==sha(envroot('SKUL_LAB')/'stage9b/models/forecast.json')and v['scratch_hash']!=v['initial'],'frozen learner')
-    must(v['updates']==math.ceil(v['eligible']/v['batch'])and v['raw_samples']*224==(slot/'experience.f32').stat().st_size,'update count')
+    must(v['updates']==math.ceil(v['eligible']/v['batch'])and v['raw_samples']*224==(log/'experience.f32').stat().st_size,'update count')
     dt=np.diff(data('stamp'))*1e6/int(layout[1])
     return dict(tag=home.name,case=s['options']['case'],build=s['options']['build'],configuration=s['options']['extra'],
         frames=len(a),mode=v['mode'],eligible=v['eligible'],updates=v['updates'],controlled=v['active_throughput'],

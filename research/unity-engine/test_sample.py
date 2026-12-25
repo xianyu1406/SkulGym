@@ -20,6 +20,13 @@ class SampleBoundaries(TestCase):
         with self.assertRaises(RuntimeError):settings('off')
         for frames,r in ((0,1),(120001,1),(240,41),(240,0)):
             with self.assertRaises(RuntimeError):configure('candidate','build01','castle',frames,r,'load')
+    def test_request_pacing_is_explicit(self):
+        opt=configure('recording','checked','mirror',24000,2,'required')
+        self.assertEqual(opt.extra['LAB_WAIT_FOR'],'map')
+        self.assertEqual(opt.extra['LAB_REQUEST_PACE'],'pace')
+        self.assertEqual(opt.extra['LAB_UNSCALED_CARRY'],'1')
+        self.assertNotIn('LAB_REQUEST_PACE',settings('load'))
+        self.assertNotIn('LAB_REQUEST_PACE',settings('map'))
     def test_policy_time_bypass_disallowed(self):
         q=options('pace')
         self.assertEqual(q['LAB_CLOCK'],'wall')

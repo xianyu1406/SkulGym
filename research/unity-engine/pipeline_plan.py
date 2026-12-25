@@ -1,7 +1,7 @@
 """Calibrate the cost of learning on freshly emitted samples without deploying weights."""
 from trials import request
 from scratch_check import validate
-from scratch import independently_check
+from scratch import independently_check,recording_root
 from engine_run import *
 from time_review import table
 from contact_review import proof
@@ -35,7 +35,7 @@ def review(key,tag):
         must(proof(slot)['complete'],'callback')
         checks={k:table(slot/f'{k}-000.tsv')for k in ('sentinel','query-outcome','worker')}
         must(not any(r.get('faults',0) for r in checks.values()),'query drift')
-        independently_check(slot/'experience.f32',d/'stage9b/models/forecast.json',v)
+        independently_check(recording_root(slot,expected)/'experience.f32',d/'stage9b/models/forecast.json',v)
         arm=int(name.rsplit('_',1)[1]);a=arms.setdefault(arm,dict(rows=0,inputs=0,eligible=0,updates=0,seconds=0.,cpu=0.,extract=0.,optimizer=0.,drain=0.))
         a['rows']+=1;a['inputs']+=q['frames'];a['eligible']+=q['eligible'];a['updates']+=q['updates'];a['seconds']+=q['end_to_end']
         a['cpu']+=q['cpu'];a['extract']+=q['extraction'];a['optimizer']+=q['optimizer'];a['drain']+=q['wait']

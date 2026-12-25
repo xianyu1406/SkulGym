@@ -4,6 +4,8 @@ import unittest
 from unittest.mock import patch
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from contextlib import redirect_stdout
+import io
 
 from engine_run import save,read,sha,Guard
 from headroom_replay import capacity,quantiles
@@ -48,7 +50,7 @@ class ResumeWindow(unittest.TestCase):
         return cmd
     def renew(self,root):
         with patch('extend_window.envroot',return_value=root),patch('extend_window.check_version'),patch('extend_window.time.time',return_value=10):
-            renew('all','tail','revived','combined',20)
+            with redirect_stdout(io.StringIO()):renew('all','tail','revived','combined',20)
     def test_fresh_rows_only(self):
         with TemporaryDirectory()as tmp:
             base=Path(tmp);cmd=self.fixture(base)

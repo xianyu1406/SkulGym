@@ -1,0 +1,54 @@
+// Mechanism test for one input of the already isolated managed clock.
+// Only accepts a finite, pre-existing control tape and one measured float per tick.
+// No change to the capture interval, global speed, random state or native physics.
+using System;
+using System.IO;
+using UnityEngine;
+namespace SkulGym {
+    internal static class DeltaObservation {
+        static readonly string mode=Environment.GetEnvironmentVariable("LAB_DELTA_TEST");
+        static int[] reads;
+        static float[] values;
+        static int anchor=-1,steps,outside;
+        static string file;
+        internal static void Open(string folder,int stream){
+            if(stream!=0||!Application.isBatchMode||Environment.GetEnvironmentVariable("LAB_MODE")!="full"||
+              Environment.GetEnvironmentVariable("LAB_CLOCK")!="simulation"||Environment.GetEnvironmentVariable("LAB_PACE")!=null||
+              Environment.GetEnvironmentVariable("LAB_REQUEST_PACE")!="pace"|| (mode!="fixed"&&mode!="recorded"))
+                throw new InvalidOperationException("restricted finite clock observation");
+            string tape=Environment.GetEnvironmentVariable("LAB_TAPE");
+            if(String.IsNullOrEmpty(tape)||!Path.IsPathRooted(tape))throw new InvalidDataException("absolute private journal");
+            var lens=new FileInfo(tape).Length;
+            if(lens%4!=0||lens<4*1200||lens>4*7200)throw new InvalidDataException("input length");
+            int n=(int)(lens/4);reads=new int[n];values=new float[n];
+            using(var f=new BinaryReader(File.OpenRead(Path.ChangeExtension(tape,".delta")))){
+                if(f.BaseStream.Length!=lens)throw new InvalidDataException("clock sample count");
+                for(int j=0;j<n;j++){
+                    float value=f.ReadSingle();
+                    if(!(value>0f&&value<1f))throw new InvalidDataException("unsupported native interval");
+                    values[j]=mode=="recorded"?value:1f/60f;
+                }
+            }
+            file=Path.Combine(folder,"delta-test.bin");
+        }
+        internal static void Set(int n){
+            if(n==0)anchor=Time.frameCount;
+            if(n!=steps||n>=reads.Length||Time.frameCount-anchor!=n)throw new InvalidOperationException("clock frame mismatch");
+            steps++;
+        }
+        internal static float Next(){
+            int tick=Time.frameCount-anchor;
+            if(anchor<0||tick<0||tick>=steps){outside++;return 1f/60f;}
+            reads[tick]++;
+            return values[tick];
+        }
+        internal static void End(){
+            if(file==null)return;
+            using(var f=new BinaryWriter(File.Open(file,FileMode.CreateNew))){
+                f.Write(steps);f.Write(reads.Length);f.Write(outside);
+                for(int n=0;n<steps;n++){f.Write(reads[n]);f.Write(values[n]);}
+            }
+            anchor=-1;file=null;
+        }
+    }
+}

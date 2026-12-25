@@ -74,9 +74,12 @@ def main():
     c=subs.add_parser('compare');c.add_argument('first');c.add_argument('second')
     i=subs.add_parser('report');i.add_argument('tag')
     sb=subs.add_parser('build-service');sb.add_argument('name')
+    sb.add_argument('--requests',action='store_true',help='Observe original resource-completion flags in this private assembly')
     sm=subs.add_parser('sample');sm.add_argument('tag');sm.add_argument('--build',required=True)
     sm.add_argument('--case',default='castle');sm.add_argument('--frames',type=int,default=24000)
-    sm.add_argument('--episodes',type=int,default=2);sm.add_argument('--pacing',choices=['load','map'],default='load')
+    sm.add_argument('--episodes',type=int,default=2);sm.add_argument('--pacing',choices=['load','map','required'],default='load')
+    sm.add_argument('--boundary',choices=['fresh','reuse'],default='fresh',
+                    help='Start a fresh process after each segment. Reuse only for failure diagnostics.')
     sr=subs.add_parser('sample-report');sr.add_argument('tag')
     a=p.parse_args()
     if a.action=='verify':verify()
@@ -86,11 +89,18 @@ def main():
         from build_candidate import make,candidate
         make(slug(a.name),candidate)
     if a.action=='build-service':
-        from build_cadence import make,observed_only
-        make(slug(a.name),observed_only)
+        if a.requests:
+            from scan_waits import read_calls
+            from build_wait_probe import generate
+            tag=slug(a.name);inventory=slug(tag+'_requests')
+            must(not(envroot('SKUL_LAB')/'builds'/tag).exists(),'build directory exists')
+            read_calls(inventory);generate(tag,inventory)
+        else:
+            from build_cadence import make,observed_only
+            make(slug(a.name),observed_only)
     if a.action=='sample':
         from sample_lab import start,configure
-        start(configure(a.tag,a.build,a.case,a.frames,a.episodes,a.pacing))
+        start(configure(a.tag,a.build,a.case,a.frames,a.episodes,a.pacing),a.boundary)
     if a.action=='sample-report':
         from sample_lab import audit
         audit(a.tag)

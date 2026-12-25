@@ -107,6 +107,11 @@ class Online:
         marks['remainder']=time.perf_counter()-start
         return marks
 
+def recording_root(home,settings):
+    # The service retains each observation stream in a separate directory.
+    # Its CPU learning probe still runs one bounded episode.
+    return home/'sample-000'if settings.get('LAB_WARM')=='1'else home
+
 def independently_check(path,weights,stats):
     a=algo.getmatrix(path)
     x,y,mask,meta=algo.extract(a)
@@ -128,7 +133,8 @@ def run_one(label,case,budget,build,workers,mode,batch=3072,extra=None):
     game=None;start=time.perf_counter()
     try:
         h.open();game=Game(h,1,p,opt)
-        stream=Online(p/'experience.f32',weights,mode=='overlap',batch)
+        log=recording_root(p,settings)
+        stream=Online(log/'experience.f32',weights,mode=='overlap',batch)
         game.launch();h.phase[1]='reset'
         state=game.conn.call('reset',**v['request'])['state']
         from pilot.options import verify_profile
@@ -150,10 +156,10 @@ def run_one(label,case,budget,build,workers,mode,batch=3072,extra=None):
         status=game.close();game=None
         cold=time.perf_counter()-start
         must(status['code']==0 and not status['forced']and not status['error'],'shutdown')
-        must(t*4==(p/'actions.bin').stat().st_size and read(p/'latency.json')['frames']==t,'complete actor')
+        must(t*4==(log/'actions.bin').stat().st_size and read(log/'latency.json')['frames']==t,'complete actor')
         must(metrics['updates']>0,'no training opportunity')
         before=time.perf_counter()
-        independently_check(p/'experience.f32',weights,metrics)
+        independently_check(log/'experience.f32',weights,metrics)
         metrics.update(frames=t,active=final-started,actor_interval=last-started,drain=final-last,
                total_seconds=cold,active_throughput=t/(final-started),wall_throughput=t/cold,eligible_per_second=metrics['eligible']/(final-started),
                python_cpu=cputime,verification=time.perf_counter()-before,mode=mode,worker_count=workers,terminal=state['outcome']or('stalled'if state['stop']else'budget'))

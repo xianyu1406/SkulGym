@@ -16,7 +16,9 @@ def seal(tag):
         binary=b/'bin/SkulGym.dll'
         must(m['dll']==sha(binary),'overlay altered')
         ids[b.name]=m['dll']
-        for p in [binary,b/'manifest.json',*sorted((b/'src').glob('*.cs'))]:
+        extra=[b/k for k in ('calls.json','journal.json','planner.json','reuse.json','witness.json','split.json')if (b/k).is_file()]
+        for p in [binary,b/'manifest.json',*extra,*sorted((b/'src').glob('*.cs'))]:
+            must(p.resolve()==p and p.stat().st_size<2**24,'unexpected private build file')
             k='overlay/'+p.relative_to(builds).as_posix()
             units[k]=p
     audit=dest/'local-only.zip'

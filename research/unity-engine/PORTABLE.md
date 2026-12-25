@@ -160,3 +160,45 @@ python -B -S sampling_contract.py
 ```
 
 跨任务迁移应重新定义有效观察。以动作游戏中的可操作战斗为例，等待资源、角色被锁、过场和游戏提示可能仍在消耗真实输入。对别的任务，可以改用有明确观测证据的目标状态，始终保留总输入、未达标和缺失区间。
+
+## 第四版新增的时间精度和单动作检查
+
+下面两个接口只做核验。它们不会启动游戏、修改存档或向运行中的客户端发出指令。示例使用合成数据。运行单元测试可以检查时间缺失、先后顺序、浮点精度、回退、按钮冲突和不一致的观测窗口。
+
+```powershell
+python -B -S -m unittest -q test_press_contract test_action_contract
+```
+
+### 真实按下时间
+
+```python
+from press_contract import Press, audit
+
+events = [Press(0, 4, 1.0, False), Press(30, 4, 1.5, False)]
+report = audit(events, threshold=0.5, precision="binary32", inclusive=False,
+               origin=1.0, frequency=60)
+assert report["complete"] and report["counts"]["flag_mismatch"] == 0
+```
+
+Press 记录实际采样序号、按键标识、输入库保存的时间和双击标志。两个时间单位必须相同。每个按键只在发生按下时提交。历史确实清除时，给这次按下提供 reset=True。没有直接观测的时间或标志用 None。不能用外层请求时间代替原生读表。先确认本游戏的阈值、是否含等号和精度。未配对的首按不用于判断。时间倒退单独计数，不能判作正常的快速连按。
+
+只有验证了固定频率及初始单精度读数才传 origin 和 frequency，其他情况均省略。这两个参数仅提供舍入敏感性分析。complete 只说明所有存在前驱的按下都有可比较的时间差与标志，分类错误仍需另查 flag_mismatch。
+
+### 去掉一次按住
+
+```python
+from action_contract import omit_one_hold, Agreement, evidence
+
+v, stop = omit_one_hold([0, 6, 5, 1, 4], index=1, button=4, allowed=7)
+assert v == (0, 2, 1, 1, 4) and stop == 3
+whole = Agreement(5, 5)
+before = Agreement(2, 1)
+proof = evidence(position=1, horizon=4, originals=[whole, whole],
+                 changed=[before, before], repeat_changed=whole,
+                 readback=True, safe=True)
+assert proof["eligible"]
+```
+
+原始带至少要包含目标按键前一个时刻。button 是单个按键位，allowed 是合法位的掩码。特定游戏对组合键的额外限制由适配器验证。只从按下的起始位置到第一次松开前移除这一位。
+
+Agreement 的两个整数都是从第零个时刻开始连续验证相同的长度，依次对应产生动作前与执行动作后。未观测处必须截断，不能假设一致。干预位置为 i 时，至少验证至第 i 个动作之前和第 i−1 个动作之后。执行两个原始带、两个修改带，每个都要与自主来源核对。还要单独比较两次修改带。检查相同结局窗口时，原始重复和修改重复在各自方案内都要一致，允许不同方案在干预后产生不同结果。readback 和 safe 须由独立按键回读与资源监督证明。通过只说明这些观测范围内可以作局部比较，不能证明内部状态完整复制或策略在别的游戏有效。

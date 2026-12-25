@@ -1,0 +1,40 @@
+// Read-only, independent channel for a newly created private campaign.
+// No gameplay object is required for the control masks to be observed.
+using System;
+using System.IO;
+using UnityEngine;
+
+namespace SkulGym {
+    internal static class NativeInputLog {
+        static int tick=-1;
+        static bool inFlight;
+        static BinaryWriter log;
+        static int previousPlayer,requested,frame,live,history,sensor;
+        internal static void Open(){
+            if(!Application.isBatchMode||!NativeSlot.Enabled||
+               Environment.GetEnvironmentVariable("PILOT_NATIVE")!="blank"||log!=null)
+                throw new InvalidOperationException("new isolated blank slot required");
+            string dir=Environment.GetEnvironmentVariable("PILOT_LOG");
+            if(String.IsNullOrEmpty(dir))throw new InvalidDataException("missing evidence folder");
+            log=new BinaryWriter(new FileStream(Path.Combine(dir,"input-raw.i32"),
+                FileMode.CreateNew,FileAccess.Write,FileShare.Read,65536));
+        }
+        internal static void Before(int n,int command,bool player,State state){
+            if(inFlight||n!=tick+1||log==null)throw new InvalidDataException("input order");
+            frame=Time.frameCount;requested=command;tick=n;inFlight=true;
+            previousPlayer=player?1:0;live=state.held;history=state.pressed;sensor=state.sampled;
+        }
+        internal static void After(int next,bool player){
+            if(!inFlight||next!=tick+1)throw new InvalidDataException("input receipt");
+            log.Write(tick);log.Write(frame);log.Write(Time.frameCount);log.Write(requested);
+            log.Write(previousPlayer);log.Write(player?1:0);
+            log.Write(Bridge.bindFrame);log.Write(Bridge.sampled);log.Write(Bridge.held);
+            log.Write(Bridge.pressed);log.Write(Bridge.released);
+            log.Write(live);log.Write(history);log.Write(sensor);
+            inFlight=false;
+        }
+        internal static void Close(){
+            if(log!=null){log.Close();log=null;}
+        }
+    }
+}

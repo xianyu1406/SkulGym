@@ -7,11 +7,15 @@ using UnityEngine;
 using Stopwatch=System.Diagnostics.Stopwatch;
 
 namespace SkulGym {
+    internal static partial class Pilot {
+        internal static int MeterPredictions { get { return timeline.count; } }
+        internal static int MeterResponses { get { return timeline.Responded(); } }
+    }
     internal static class ActorReceipt {
         static readonly string[] fields=("tick unity fixed room requested held pressed released sampled bind unityAfter fixedAfter roomAfter "+
           "x y footX footY hp maxHp shield damage taken kills bosses gold bones enemyCount cleared blocked dialogue interacting "+
           "hasDash invulnerable dashCd risk9 expectedStrike skull second map "+
-          "time scale fixedDt step_dt globalDt reading planning journal before end work heap").Split(' ');
+          "time scale fixedDt step_dt globalDt reading planning journal before end work heap predictions0 predictions1 harm3 harm21 exposed9 legacyRisk impactOffset forecastActor guardResponses policyAction why hasInvulnerability").Split(' ');
         static readonly double[] row=new double[fields.Length];
         static readonly byte[] block=new byte[fields.Length*8];
         static readonly Dictionary<string,int> identifiers=new Dictionary<string,int>();
@@ -60,11 +64,19 @@ namespace SkulGym {
             row[22]=s.kills;row[23]=s.bossKills;row[24]=s.gold;row[25]=s.bones;
             row[26]=s.enemyCount;row[27]=s.cleared?1:0;row[28]=s.blocked?1:0;row[29]=s.dialogue?1:0;
             row[30]=s.interacting;row[31]=s.hasDash?1:0;row[32]=s.invulnerability?1:0;row[33]=s.dashCd;
-            row[34]=s.harm9;row[35]=s.expectedStrike;row[36]=Token(s.skull);row[37]=Token(s.nextSkull);
+            row[36]=Token(s.skull);row[37]=Token(s.nextSkull);
+            row[51]=Pilot.MeterPredictions;row[62]=s.hasInvulnerability?1:0;
             row[38]=Token(s.map);
             if(!String.IsNullOrEmpty(s.sensorError))throw new InvalidOperationException("incomplete observation");
         }
-        internal static void Planned(int action){planned=Stopwatch.GetTimestamp();row[4]=action;}
+        internal static void Planned(int action,State s){
+            planned=Stopwatch.GetTimestamp();row[4]=action;
+            // Both outputs are set inside Plan. The before/after counters identify absent predictions.
+            row[34]=s.harm9;row[35]=s.expectedStrike;
+            row[52]=Pilot.MeterPredictions;row[53]=s.harm3;row[54]=s.harm21;row[55]=s.exposed9;
+            row[56]=s.legacyRisk;row[57]=s.impactOffset;row[58]=s.forecastActor;row[59]=Pilot.MeterResponses;
+            row[60]=Token(s.policyAction);row[61]=Token(Pilot.Why);
+        }
         internal static void Issued(){
             long stamp=Stopwatch.GetTimestamp();
             row[44]=observed-started;row[45]=planned-observed;row[46]=stamp-planned;row[47]=started-t0;

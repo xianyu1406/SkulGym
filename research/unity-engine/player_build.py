@@ -27,7 +27,7 @@ def meter(s):
     s=after(s,'Setup.Validate(command,caps);Profile.configuring=command;','ActorReceipt.Open();')
     s=before(s,'            var s=Sensors.Read(Level,episodeFrame,room,outcome);','            ActorReceipt.Begin(instance,episodeFrame,room);\n')
     s=before(s,'            mask=Pilot.Plan(s);','            ActorReceipt.Sensed(s);\n')
-    s=after(s,'            mask=Pilot.Plan(s);','ActorReceipt.Planned(mask);')
+    s=after(s,'            mask=Pilot.Plan(s);','ActorReceipt.Planned(mask,s);')
     s=after(s,'            Pilot.Record(s,mask);','ActorReceipt.Issued();')
     s=after(s,'                episodeFrame++;','if(command.op=="auto")ActorReceipt.End(episodeFrame,room);')
     s=before(s,'Pilot.Close();Reply();quitting=true;','ActorReceipt.Close();')

@@ -8,10 +8,10 @@ import numpy as np
 FIELDS=('tick unity fixed room requested held pressed released sampled bind unityAfter fixedAfter roomAfter '
         'x y footX footY hp maxHp shield damage taken kills bosses gold bones enemyCount cleared blocked dialogue interacting '
         'hasDash invulnerable dashCd risk9 expectedStrike skull second map time scale fixedDt step_dt globalDt reading planning '
-        'journal before end work heap').split()
+        'journal before end work heap predictions0 predictions1 harm3 harm21 exposed9 legacyRisk impactOffset forecastActor guardResponses policyAction why hasInvulnerability').split()
 def load_actor(folder):
     info=(folder/'actor.columns').read_text(encoding='utf-8-sig').splitlines()
-    fields=info[0].split();must(fields==FIELDS and len(fields)==51,'schema')
+    fields=info[0].split();must(fields==FIELDS and len(fields)==63,'schema')
     hz,workers=map(int,info[1:]);must(hz>0 and workers>0,'runtime')
     arr=np.fromfile(folder/'actor.f64',dtype='<f8').reshape(-1,len(fields))
     must(len(arr)>0 and np.isfinite(arr).all(),'body')
@@ -88,7 +88,7 @@ def audit(tag,i):
             must(series['room'][index]==state['room']and abs(series['hp'][index]-state['hp'])<1.e-3,'state observation')
             last=index;entries+=1
     must(entries and live['wall']>0 and metrics['time_s']<=live['wall']+.01 and
-         all(set(v.astype(int))<=labels.keys()for v in [series[k]for k in ('map','skull','second')]),'emission')
+         all(set(v.astype(int))<=labels.keys()for v in [series[k]for k in ('map','skull','second','policyAction','why')]),'emission')
     resources=list(readrows(h/'resources.jsonl'))
     must(not any(z['pressure']or z.get('early')for z in resources)and len({z['page_total']for z in resources})==1,'guard alert')
     stats={k:min(x[k]for x in resources)for k in ('available','free','system_disk','gpu_free')}
@@ -96,6 +96,18 @@ def audit(tag,i):
     files=['actor.columns','actor.f64','actor.labels','actor.stop','actor-config.json','actions.bin','callbacks-000.tsv','states.jsonl.gz',
            'exit.json','admission.json','e000/entry.json','e000/latest.json','e000/result.json']
     initial=read(f/'e000/entry.json')
+    delta=series['predictions1']-series['predictions0']
+    must(np.all((delta>=0)&(delta==np.floor(delta))) and np.array_equal(series['predictions0'][1:],series['predictions1'][:-1])
+        and int(series['predictions0'][0])==0 and int(delta.sum())==int(series['predictions1'][-1]),'model invocation counters')
+    valid=delta>=1
+    if 'sequencePredictions'in final:must(int(delta.sum())==int(final['sequencePredictions']),'terminal counter')
+    metrics['observation']=dict(predictions=int(delta.sum()),frames_with_prediction=int(valid.sum()),more_than_one=int((delta>1).sum()),absent=int((~valid).sum()),
+      nonzero9=int(np.count_nonzero(valid&(series['risk9']!=0))),
+      nonzero21=int(np.count_nonzero(valid&(series['harm21']!=0))),
+      forecast=int(np.count_nonzero(series['forecastActor']!=0)),
+      guard_responses=int(series['guardResponses'][-1]),
+      nonempty_decisions=int(np.count_nonzero(series['why'])),
+      invulnerability_coverage=int(np.count_nonzero(series['hasInvulnerability'])))
     return dict(source=sha(rec),measurement={key:sha(f/key)for key in files},workers=workers,actual=n,target=r['frames'],
         case=r['case'],safety=stats,controls=metrics,events=entries,active_hz=n/live['wall'],active_s=live['wall'],
         startup=live['startup'],reset=live['reset'],inclusive=timing['wall'],cpu_s=live['process_cpu'],

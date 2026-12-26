@@ -1,0 +1,102 @@
+{
+ "attempts": {
+  "CPU_episodes": 108,
+  "CPU_hours_observed": 31.561723090277777,
+  "assigned_units": 96,
+  "client_hours": 19.47433857874983,
+  "closed": 95,
+  "cost_unknown": 0,
+  "max_private": 1380749312,
+  "recorded": 109,
+  "scheduled": 109,
+  "statuses": {
+   "audit_dispute": 1,
+   "death": 62,
+   "interrupted": 2,
+   "stalled": 1,
+   "startup_error": 5,
+   "user_stop": 6,
+   "victory": 32
+  },
+  "unmetered_CPU_count": 1,
+  "wait_seconds": 1879.4050000000002
+ },
+ "complete_blocks": 7,
+ "count": 1100,
+ "covered_cells": {
+  "base": 9,
+  "classical": 9,
+  "forecast-out": 9,
+  "gate": 9,
+  "guard-out": 8,
+  "impact-out": 9,
+  "joint": 8,
+  "no-neural": 9,
+  "risk-out": 8,
+  "transit-out": 8,
+  "weights": 9
+ },
+ "disputed": 1,
+ "elapsed": 709.0790988999652,
+ "history": [
+  {
+   "frame": 111360,
+   "milestones": {
+    "Castle": 0.0,
+    "Chapter1": 2.58,
+    "Chapter2": 101.3,
+    "Chapter3": 243.94
+   },
+   "room": 31,
+   "seconds": 245.43
+  },
+  {
+   "frame": 111360,
+   "milestones": {
+    "Castle": 0.0,
+    "Chapter1": 2.5,
+    "Chapter2": 100.83,
+    "Chapter3": 245.38
+   },
+   "room": 32,
+   "seconds": 257.41
+  }
+ ],
+ "inputs": 463224,
+ "minima": {
+  "available": 11474,
+  "free": 15378,
+  "gpu_free": 9205,
+  "system_disk": 22615
+ },
+ "n": 95,
+ "page_total": 8837,
+ "pairs": 8,
+ "peak_clients": 2,
+ "probes": 39636,
+ "runs": [
+  {
+   "engine_s": 703.23,
+   "inputs": 244476,
+   "matched": 21160,
+   "observed_cpu": 1256.859375,
+   "outcome": "death",
+   "private_mib": 1123.421875,
+   "terminal_chapter": 4,
+   "wrapper_s": 704.6000182999996
+  },
+  {
+   "engine_s": 643.8,
+   "inputs": 218748,
+   "matched": 18476,
+   "observed_cpu": 1161.84375,
+   "outcome": "death",
+   "private_mib": 1127.6640625,
+   "terminal_chapter": 4,
+   "wrapper_s": 645.2920973999426
+  }
+ ],
+ "telemetry": 2513,
+ "total_peak_sampled": 2100.15,
+ "untouched": 1004
+}

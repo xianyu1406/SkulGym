@@ -293,7 +293,7 @@ def write(args):
     root=args.evidence.resolve();b=Book(root)
     import stage_findings as facts
     if args.finalists:facts.confirmation(b,args.finalists)
-    if args.cold_width:facts.cold_width(b,args.cold_width)
+    if args.cold_width:facts.cold_width(b,args.cold_width,args.more_keys)
     if args.wave:facts.rotation_test(b,*args.wave)
     if args.room_check:facts.additional_width(b,args.room_check,args.larger or [])
     if args.late:facts.late_game(b,args.late)
@@ -356,7 +356,7 @@ if __name__=='__main__':
     p.add_argument('--burst')
     p.add_argument('--cold-width',nargs='+');p.add_argument('--recovery');p.add_argument('--held-clocks',nargs=2)
     p.add_argument('--wave',nargs=2);p.add_argument('--room-check');p.add_argument('--larger',nargs='+')
-    p.add_argument('--closing',nargs=2);p.add_argument('--direction',nargs=3);p.add_argument('--gate')
+    p.add_argument('--closing',nargs=2);p.add_argument('--direction',nargs=3);p.add_argument('--gate');p.add_argument('--more-keys')
     p.add_argument('--loops',nargs=2,metavar=('MAIN','CANVAS'))
     for field in ('finalists','common','routes','transactions','action','stream','networks','increment','donor','exposure','mesh','late','ending','mirror','curve','shifts','ready'):p.add_argument('--'+field)
     p.add_argument('--stamp',default='Windows 11 · 独立环境实测')

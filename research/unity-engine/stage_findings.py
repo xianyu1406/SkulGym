@@ -358,7 +358,7 @@ def recovery(b,name):
     t+=line(f"原分配中未执行的 {rest['additional']} 条补入独立队列，新增 {rest['added']:,} 个控制。与原队列合并后完成 {rest['replayed']} 条重放、{rest['frames']:,} 个控制，仍保留一次未就绪中断。补充执行的系统最低可提交量为 {rest['minimumCommit']:,} MiB。")
     b.add('recovery','系统余量恢复和原任务补足',t)
 
-def cold_width(b,names):
+def cold_width(b,names,expanded=None):
     files=[b.get('核验/'+k+'.json')for k in names]
     audit=files[-1];tested=files[:-1]
     if any(q['phase']not in ('fixed','auto','long')for q in tested):raise ValueError('unknown scaling study')
@@ -385,6 +385,11 @@ def cold_width(b,names):
     t=line(f"按可用战斗样本计，普通短段双路为单路的 {rates['auto_castle']['2']['combat']:.2f} 倍，魔镜 10 短段为 {rates['auto_mirror']['2']['combat']:.2f} 倍。每档分别测两次。",'lead')
     t+=tb(['条件','路数','控制总数','控制/秒','战斗/秒','含启停战斗/秒','控制扩展效率'],view)
     t+=line(f"共 {total['groups']} 个已启动的对照组、{total['clients']} 个客户端、{total['controls']:,} 个实际输入。{matches} 个固定输入配对共享同一场景，已核查的按键、随机数、物理步、策略建议与核心状态相同。另有 {holds} 组计划因资源或前置资格未获启动。",'caption')
+    if expanded:
+        extra=b.get('核验/'+expanded+'.json')['evidence']
+        parts=extra['pairs'];different=sum(v['additional']['inputRepeat']>0 for v in parts)
+        if not len(parts)==matches or not all(v['original']['aligned']for v in parts):raise ValueError('extended scope')
+        t+=line(f"加入输入库的长按重复标志后，{different}/{matches} 个配对存在分歧。按下与松开仍一致，两份单路之间也能见到标志差异。不能用原来较窄的投影证明全状态相同。",'key')
     t+=detail('检查延迟、各进程同时处于采样的比例和系统余量',tb(
          ['条件','路数','合计私有峰值','最低可提交','最低物理可用','并行时间','CPU 秒/万输入','均值','P95','P99'],load)+
          line('内存以 MiB 为单位，同时采样的私有峰值按最大值报告。延迟是控制间隔的毫秒数。速率、CPU 和间隔统计按两轮取几何均值。','caption'))
@@ -419,10 +424,14 @@ def log_boundaries(b,prior,new):
             data=v[which];q=data['totals']
             def amount(k):
                 return data['boundaries'].get(k,0)if q.get('marked')and q['marked']==q['clients']else'未标记'
-            rows.append([labels[name]+title,q['clients'],q['ability'],q['platform'],amount('before_close'),amount('between'),amount('after_quit_marker')])
+            if q.get('clients',0):
+                rows.append([labels[name]+title,q['clients'],q['ability'],q['platform'],amount('before_close'),amount('between'),amount('after_quit_marker')])
+            else:rows.append([labels[name]+title,'未启动','—','—','—','—','—'])
     text=line(f"历史扫描包括 {old['clients']} 个自主进程。{old['clients_affected']} 个进程的日志中出现过精华组件停用时的异常。历史范围包含最初的发现组，不能和下表累加。")
     text+=tb(['同一普通入口','进程','精华停用','平台初始化','退出指令前','两标记之间','调用前标记之后'],rows)
     text+=line('后面三列只统计前两类异常。控制器收到退出命令后写第一条标记，调用游戏退出接口前写第二条。记录顺序只对加了标记的进程成立，不足以确定报错根因、旧记录发生时刻或是否影响玩家。','caption')
+    if not current['valid']:
+        text+=line('原计划六个独立进程未取得全部有效标记，部分观察只支持对应日志的判断。','caption')
     b.add('shutdown','日志末尾的两类异常',text)
 def rotation_test(b,fixed,live):
     x=b.get('核验/'+fixed+'.json');y=b.get('核验/'+live+'.json')

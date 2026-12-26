@@ -1,0 +1,2609 @@
+{
+ "comparisons": [
+  {
+   "arms": [
+    "off",
+    "center"
+   ],
+   "case": 0,
+   "common": 6208,
+   "common_schedule": 4433,
+   "first_step_difference": 4433,
+   "pair": [
+    0,
+    1
+   ],
+   "physics_changes": 1,
+   "projection": {
+    "command_changes": 0,
+    "common": 6209,
+    "end": {
+     "damage": false,
+     "gold": false,
+     "hp": false,
+     "kills": false,
+     "taken": false
+    },
+    "equivalent": false,
+    "first": 627,
+    "groups": {
+     "combat": 5582,
+     "health": 5277,
+     "inventory": 5261,
+     "physics": 1,
+     "position": 5052,
+     "random": 5581,
+     "room": 0,
+     "scaled": 30
+    },
+    "other": {
+     "actualFixedTime": 6209,
+     "globalDt": 30,
+     "inputClear": 0,
+     "inputDouble": 0,
+     "inputRepeat": 2,
+     "inputTime": 6209
+    },
+    "projected_changes": 5582
+   },
+   "step_differences_matched_schedule": 0
+  },
+  {
+   "arms": [
+    "off",
+    "center"
+   ],
+   "case": 0,
+   "common": 6208,
+   "common_schedule": 4433,
+   "first_step_difference": 4433,
+   "pair": [
+    0,
+    2
+   ],
+   "physics_changes": 1,
+   "projection": {
+    "command_changes": 0,
+    "common": 6209,
+    "end": {
+     "damage": false,
+     "gold": false,
+     "hp": false,
+     "kills": false,
+     "taken": false
+    },
+    "equivalent": false,
+    "first": 126,
+    "groups": {
+     "combat": 6083,
+     "health": 5547,
+     "inventory": 5332,
+     "physics": 1,
+     "position": 5250,
+     "random": 5881,
+     "room": 0,
+     "scaled": 30
+    },
+    "other": {
+     "actualFixedTime": 6209,
+     "globalDt": 30,
+     "inputClear": 0,
+     "inputDouble": 0,
+     "inputRepeat": 0,
+     "inputTime": 6209
+    },
+    "projected_changes": 6083
+   },
+   "step_differences_matched_schedule": 0
+  },
+  {
+   "arms": [
+    "off",
+    "off"
+   ],
+   "case": 0,
+   "common": 4489,
+   "common_schedule": 2548,
+   "first_step_difference": 2548,
+   "pair": [
+    0,
+    3
+   ],
+   "physics_changes": 2,
+   "projection": {
+    "command_changes": 0,
+    "common": 4490,
+    "end": {
+     "damage": false,
+     "gold": false,
+     "kills": false,
+     "taken": false
+    },
+    "equivalent": false,
+    "first": 971,
+    "groups": {
+     "combat": 3392,
+     "health": 3135,
+     "inventory": 592,
+     "physics": 2,
+     "position": 2841,
+     "random": 3512,
+     "room": 0,
+     "scaled": 60
+    },
+    "other": {
+     "actualFixedTime": 4490,
+     "globalDt": 60,
+     "inputClear": 0,
+     "inputDouble": 0,
+     "inputRepeat": 4,
+     "inputTime": 4490
+    },
+    "projected_changes": 3519
+   },
+   "step_differences_matched_schedule": 0
+  },
+  {
+   "arms": [
+    "center",
+    "center"
+   ],
+   "case": 0,
+   "common": 7199,
+   "common_schedule": 7199,
+   "first_step_difference": null,
+   "pair": [
+    1,
+    2
+   ],
+   "physics_changes": 0,
+   "projection": {
+    "command_changes": 0,
+    "common": 7200,
+    "end": {
+     "damage": false,
+     "gold": false,
+     "hp": false,
+     "taken": false
+    },
+    "equivalent": false,
+    "first": 126,
+    "groups": {
+     "combat": 7074,
+     "health": 6230,
+     "inventory": 6494,
+     "physics": 0,
+     "position": 5070,
+     "random": 6872,
+     "room": 0,
+     "scaled": 0
+    },
+    "other": {
+     "actualFixedTime": 7200,
+     "globalDt": 0,
+     "inputClear": 0,
+     "inputDouble": 0,
+     "inputRepeat": 2,
+     "inputTime": 7200
+    },
+    "projected_changes": 7074
+   },
+   "step_differences_matched_schedule": 0
+  },
+  {
+   "arms": [
+    "center",
+    "off"
+   ],
+   "case": 0,
+   "common": 4489,
+   "common_schedule": 2548,
+   "first_step_difference": 2548,
+   "pair": [
+    1,
+    3
+   ],
+   "physics_changes": 1,
+   "projection": {
+    "command_changes": 0,
+    "common": 4490,
+    "end": {
+     "damage": false,
+     "gold": false,
+     "hp": false,
+     "kills": false,
+     "taken": false
+    },
+    "equivalent": false,
+    "first": 627,
+    "groups": {
+     "combat": 3863,
+     "health": 3558,
+     "inventory": 3543,
+     "physics": 1,
+     "position": 3614,
+     "random": 3862,
+     "room": 0,
+     "scaled": 30
+    },
+    "other": {
+     "actualFixedTime": 4490,
+     "globalDt": 30,
+     "inputClear": 0,
+     "inputDouble": 0,
+     "inputRepeat": 4,
+     "inputTime": 4490
+    },
+    "projected_changes": 3863
+   },
+   "step_differences_matched_schedule": 0
+  },
+  {
+   "arms": [
+    "center",
+    "off"
+   ],
+   "case": 0,
+   "common": 4489,
+   "common_schedule": 2548,
+   "first_step_difference": 2548,
+   "pair": [
+    2,
+    3
+   ],
+   "physics_changes": 1,
+   "projection": {
+    "command_changes": 0,
+    "common": 4490,
+    "end": {
+     "damage": false,
+     "gold": false,
+     "hp": false,
+     "kills": false,
+     "taken": false
+    },
+    "equivalent": false,
+    "first": 126,
+    "groups": {
+     "combat": 4364,
+     "health": 3828,
+     "inventory": 3616,
+     "physics": 1,
+     "position": 3797,
+     "random": 4156,
+     "room": 0,
+     "scaled": 30
+    },
+    "other": {
+     "actualFixedTime": 4490,
+     "globalDt": 30,
+     "inputClear": 0,
+     "inputDouble": 0,
+     "inputRepeat": 4,
+     "inputTime": 4490
+    },
+    "projected_changes": 4364
+   },
+   "step_differences_matched_schedule": 0
+  },
+  {
+   "arms": [
+    "off",
+    "center"
+   ],
+   "case": 2,
+   "common": 3122,
+   "common_schedule": 2551,
+   "first_step_difference": 2551,
+   "pair": [
+    0,
+    1
+   ],
+   "physics_changes": 2,
+   "projection": {
+    "command_changes": 0,
+    "common": 3123,
+    "end": {
+     "damage": false,
+     "taken": false
+    },
+    "equivalent": false,
+    "first": 1662,
+    "groups": {
+     "combat": 1452,
+     "health": 1372,
+     "inventory": 0,
+     "physics": 2,
+     "position": 1212,
+     "random": 1461,
+     "room": 0,
+     "scaled": 60
+    },
+    "other": {
+     "actualFixedTime": 3123,
+     "globalDt": 60,
+     "inputClear": 0,
+     "inputDouble": 0,
+     "inputRepeat": 25,
+     "inputTime": 3123
+    },
+    "projected_changes": 1461
+   },
+   "step_differences_matched_schedule": 0
+  },
+  {
+   "arms": [
+    "off",
+    "center"
+   ],
+   "case": 2,
+   "common": 3094,
+   "common_schedule": 2367,
+   "first_step_difference": 2367,
+   "pair": [
+    0,
+    2
+   ],
+   "physics_changes": 2,
+   "projection": {
+    "command_changes": 0,
+    "common": 3095,
+    "end": {
+     "damage": false,
+     "taken": false
+    },
+    "equivalent": false,
+    "first": 1662,
+    "groups": {
+     "combat": 1371,
+     "health": 1344,
+     "inventory": 0,
+     "physics": 2,
+     "position": 1313,
+     "random": 1395,
+     "room": 0,
+     "scaled": 60
+    },
+    "other": {
+     "actualFixedTime": 3095,
+     "globalDt": 60,
+     "inputClear": 0,
+     "inputDouble": 0,
+     "inputRepeat": 24,
+     "inputTime": 3095
+    },
+    "projected_changes": 1396
+   },
+   "step_differences_matched_schedule": 0
+  },
+  {
+   "arms": [
+    "off",
+    "off"
+   ],
+   "case": 2,
+   "common": 3100,
+   "common_schedule": 2358,
+   "first_step_difference": 2358,
+   "pair": [
+    0,
+    3
+   ],
+   "physics_changes": 2,
+   "projection": {
+    "command_changes": 0,
+    "common": 3101,
+    "end": {
+     "damage": false,
+     "taken": false
+    },
+    "equivalent": false,
+    "first": 1662,
+    "groups": {
+     "combat": 1430,
+     "health": 1350,
+     "inventory": 0,
+     "physics": 2,
+     "position": 1183,
+     "random": 1439,
+     "room": 0,
+     "scaled": 60
+    },
+    "other": {
+     "actualFixedTime": 3101,
+     "globalDt": 60,
+     "inputClear": 0,
+     "inputDouble": 0,
+     "inputRepeat": 0,
+     "inputTime": 3101
+    },
+    "projected_changes": 1439
+   },
+   "step_differences_matched_schedule": 0
+  },
+  {
+   "arms": [
+    "center",
+    "center"
+   ],
+   "case": 2,
+   "common": 3094,
+   "common_schedule": 2367,
+   "first_step_difference": 2367,
+   "pair": [
+    1,
+    2
+   ],
+   "physics_changes": 2,
+   "projection": {
+    "command_changes": 0,
+    "common": 3095,
+    "end": {
+     "damage": false,
+     "taken": false
+    },
+    "equivalent": false,
+    "first": 1663,
+    "groups": {
+     "combat": 1424,
+     "health": 1341,
+     "inventory": 0,
+     "physics": 2,
+     "position": 1143,
+     "random": 1410,
+     "room": 0,
+     "scaled": 60
+    },
+    "other": {
+     "actualFixedTime": 3095,
+     "globalDt": 60,
+     "inputClear": 0,
+     "inputDouble": 0,
+     "inputRepeat": 1,
+     "inputTime": 3095
+    },
+    "projected_changes": 1432
+   },
+   "step_differences_matched_schedule": 0
+  },
+  {
+   "arms": [
+    "center",
+    "off"
+   ],
+   "case": 2,
+   "common": 3100,
+   "common_schedule": 2358,
+   "first_step_difference": 2358,
+   "pair": [
+    1,
+    3
+   ],
+   "physics_changes": 2,
+   "projection": {
+    "command_changes": 0,
+    "common": 3101,
+    "end": {
+     "damage": false,
+     "taken": false
+    },
+    "equivalent": false,
+    "first": 1693,
+    "groups": {
+     "combat": 1046,
+     "health": 1165,
+     "inventory": 0,
+     "physics": 2,
+     "position": 851,
+     "random": 1253,
+     "room": 0,
+     "scaled": 60
+    },
+    "other": {
+     "actualFixedTime": 3101,
+     "globalDt": 60,
+     "inputClear": 0,
+     "inputDouble": 0,
+     "inputRepeat": 25,
+     "inputTime": 3101
+    },
+    "projected_changes": 1253
+   },
+   "step_differences_matched_schedule": 0
+  },
+  {
+   "arms": [
+    "center",
+    "off"
+   ],
+   "case": 2,
+   "common": 3094,
+   "common_schedule": 2358,
+   "first_step_difference": 2358,
+   "pair": [
+    2,
+    3
+   ],
+   "physics_changes": 2,
+   "projection": {
+    "command_changes": 0,
+    "common": 3095,
+    "end": {
+     "damage": false
+    },
+    "equivalent": false,
+    "first": 1663,
+    "groups": {
+     "combat": 1424,
+     "health": 975,
+     "inventory": 0,
+     "physics": 2,
+     "position": 1079,
+     "random": 1432,
+     "room": 0,
+     "scaled": 18
+    },
+    "other": {
+     "actualFixedTime": 3095,
+     "globalDt": 18,
+     "inputClear": 0,
+     "inputDouble": 0,
+     "inputRepeat": 24,
+     "inputTime": 3095
+    },
+    "projected_changes": 1432
+   },
+   "step_differences_matched_schedule": 0
+  },
+  {
+   "arms": [
+    "off",
+    "center"
+   ],
+   "case": 4,
+   "common": 3444,
+   "common_schedule": 1509,
+   "first_step_difference": 1509,
+   "pair": [
+    0,
+    1
+   ],
+   "physics_changes": 2,
+   "projection": {
+    "command_changes": 0,
+    "common": 3445,
+    "end": {
+     "damage": false,
+     "gold": false,
+     "hp": false,
+     "kills": false,
+     "taken": false
+    },
+    "equivalent": false,
+    "first": 94,
+    "groups": {
+     "combat": 3351,
+     "health": 2130,
+     "inventory": 2230,
+     "physics": 2,
+     "position": 2333,
+     "random": 3350,
+     "room": 0,
+     "scaled": 85
+    },
+    "other": {
+     "actualFixedTime": 3445,
+     "globalDt": 85,
+     "inputClear": 0,
+     "inputDouble": 0,
+     "inputRepeat": 0,
+     "inputTime": 3445
+    },
+    "projected_changes": 3351
+   },
+   "step_differences_matched_schedule": 0
+  },
+  {
+   "arms": [
+    "off",
+    "center"
+   ],
+   "case": 4,
+   "common": 7199,
+   "common_schedule": 1728,
+   "first_step_difference": 1509,
+   "pair": [
+    0,
+    2
+   ],
+   "physics_changes": 1,
+   "projection": {
+    "command_changes": 0,
+    "common": 7200,
+    "end": {
+     "damage": false,
+     "hp": false,
+     "kills": false,
+     "taken": false
+    },
+    "equivalent": false,
+    "first": 1509,
+    "groups": {
+     "combat": 5670,
+     "health": 5447,
+     "inventory": 245,
+     "physics": 1,
+     "position": 4345,
+     "random": 5669,
+     "room": 0,
+     "scaled": 216
+    },
+    "other": {
+     "actualFixedTime": 7200,
+     "globalDt": 216,
+     "inputClear": 0,
+     "inputDouble": 0,
+     "inputRepeat": 53,
+     "inputTime": 7200
+    },
+    "projected_changes": 5671
+   },
+   "step_differences_matched_schedule": 1
+  },
+  {
+   "arms": [
+    "off",
+    "off"
+   ],
+   "case": 4,
+   "common": 3445,
+   "common_schedule": 1509,
+   "first_step_difference": 1509,
+   "pair": [
+    0,
+    3
+   ],
+   "physics_changes": 2,
+   "projection": {
+    "command_changes": 0,
+    "common": 3446,
+    "end": {
+     "damage": false,
+     "gold": false,
+     "hp": false,
+     "kills": false,
+     "taken": false
+    },
+    "equivalent": false,
+    "first": 94,
+    "groups": {
+     "combat": 3332,
+     "health": 2479,
+     "inventory": 2263,
+     "physics": 2,
+     "position": 2596,
+     "random": 3351,
+     "room": 0,
+     "scaled": 85
+    },
+    "other": {
+     "actualFixedTime": 3446,
+     "globalDt": 85,
+     "inputClear": 0,
+     "inputDouble": 0,
+     "inputRepeat": 36,
+     "inputTime": 3446
+    },
+    "projected_changes": 3352
+   },
+   "step_differences_matched_schedule": 0
+  },
+  {
+   "arms": [
+    "center",
+    "center"
+   ],
+   "case": 4,
+   "common": 3444,
+   "common_schedule": 1509,
+   "first_step_difference": 1509,
+   "pair": [
+    1,
+    2
+   ],
+   "physics_changes": 2,
+   "projection": {
+    "command_changes": 0,
+    "common": 3445,
+    "end": {
+     "damage": false,
+     "gold": false,
+     "hp": false,
+     "taken": false
+    },
+    "equivalent": false,
+    "first": 94,
+    "groups": {
+     "combat": 3351,
+     "health": 2130,
+     "inventory": 2230,
+     "physics": 2,
+     "position": 2333,
+     "random": 3350,
+     "room": 0,
+     "scaled": 60
+    },
+    "other": {
+     "actualFixedTime": 3445,
+     "globalDt": 60,
+     "inputClear": 0,
+     "inputDouble": 0,
+     "inputRepeat": 24,
+     "inputTime": 3445
+    },
+    "projected_changes": 3351
+   },
+   "step_differences_matched_schedule": 0
+  },
+  {
+   "arms": [
+    "center",
+    "off"
+   ],
+   "case": 4,
+   "common": 3444,
+   "common_schedule": 2200,
+   "first_step_difference": 2200,
+   "pair": [
+    1,
+    3
+   ],
+   "physics_changes": 2,
+   "projection": {
+    "command_changes": 0,
+    "common": 3445,
+    "end": {
+     "damage": false,
+     "gold": false,
+     "kills": false,
+     "taken": false
+    },
+    "equivalent": false,
+    "first": 112,
+    "groups": {
+     "combat": 3333,
+     "health": 2455,
+     "inventory": 2167,
+     "physics": 2,
+     "position": 1813,
+     "random": 3270,
+     "room": 0,
+     "scaled": 2
+    },
+    "other": {
+     "actualFixedTime": 3445,
+     "globalDt": 2,
+     "inputClear": 0,
+     "inputDouble": 0,
+     "inputRepeat": 36,
+     "inputTime": 3445
+    },
+    "projected_changes": 3333
+   },
+   "step_differences_matched_schedule": 0
+  },
+  {
+   "arms": [
+    "center",
+    "off"
+   ],
+   "case": 4,
+   "common": 3445,
+   "common_schedule": 1509,
+   "first_step_difference": 1509,
+   "pair": [
+    2,
+    3
+   ],
+   "physics_changes": 2,
+   "projection": {
+    "command_changes": 0,
+    "common": 3446,
+    "end": {
+     "damage": false,
+     "gold": false,
+     "hp": false,
+     "kills": false,
+     "taken": false
+    },
+    "equivalent": false,
+    "first": 94,
+    "groups": {
+     "combat": 3332,
+     "health": 2479,
+     "inventory": 2263,
+     "physics": 2,
+     "position": 2596,
+     "random": 3351,
+     "room": 0,
+     "scaled": 60
+    },
+    "other": {
+     "actualFixedTime": 3446,
+     "globalDt": 60,
+     "inputClear": 0,
+     "inputDouble": 0,
+     "inputRepeat": 38,
+     "inputTime": 3446
+    },
+    "projected_changes": 3352
+   },
+   "step_differences_matched_schedule": 0
+  },
+  {
+   "arms": [
+    "off",
+    "center"
+   ],
+   "case": 8,
+   "common": 5210,
+   "common_schedule": 2663,
+   "first_step_difference": 2663,
+   "pair": [
+    0,
+    1
+   ],
+   "physics_changes": 2,
+   "projection": {
+    "command_changes": 0,
+    "common": 5211,
+    "end": {
+     "damage": false,
+     "kills": false,
+     "taken": false
+    },
+    "equivalent": false,
+    "first": 762,
+    "groups": {
+     "combat": 4413,
+     "health": 4376,
+     "inventory": 3682,
+     "physics": 2,
+     "position": 3990,
+     "random": 4449,
+     "room": 0,
+     "scaled": 60
+    },
+    "other": {
+     "actualFixedTime": 5211,
+     "globalDt": 60,
+     "inputClear": 0,
+     "inputDouble": 0,
+     "inputRepeat": 0,
+     "inputTime": 5211
+    },
+    "projected_changes": 4449
+   },
+   "step_differences_matched_schedule": 0
+  },
+  {
+   "arms": [
+    "off",
+    "center"
+   ],
+   "case": 8,
+   "common": 4879,
+   "common_schedule": 2434,
+   "first_step_difference": 2434,
+   "pair": [
+    0,
+    2
+   ],
+   "physics_changes": 2,
+   "projection": {
+    "command_changes": 0,
+    "common": 4880,
+    "end": {
+     "damage": false,
+     "gold": false,
+     "kills": false,
+     "taken": false
+    },
+    "equivalent": false,
+    "first": 762,
+    "groups": {
+     "combat": 4082,
+     "health": 4037,
+     "inventory": 3607,
+     "physics": 2,
+     "position": 3309,
+     "random": 4118,
+     "room": 0,
+     "scaled": 60
+    },
+    "other": {
+     "actualFixedTime": 4879,
+     "globalDt": 60,
+     "inputClear": 0,
+     "inputDouble": 0,
+     "inputRepeat": 0,
+     "inputTime": 4880
+    },
+    "projected_changes": 4118
+   },
+   "step_differences_matched_schedule": 0
+  },
+  {
+   "arms": [
+    "off",
+    "off"
+   ],
+   "case": 8,
+   "common": 4590,
+   "common_schedule": 2755,
+   "first_step_difference": 2755,
+   "pair": [
+    0,
+    3
+   ],
+   "physics_changes": 2,
+   "projection": {
+    "command_changes": 0,
+    "common": 4591,
+    "end": {
+     "damage": false,
+     "gold": false,
+     "kills": false
+    },
+    "equivalent": false,
+    "first": 849,
+    "groups": {
+     "combat": 3727,
+     "health": 3668,
+     "inventory": 2960,
+     "physics": 2,
+     "position": 3092,
+     "random": 3741,
+     "room": 0,
+     "scaled": 60
+    },
+    "other": {
+     "actualFixedTime": 4591,
+     "globalDt": 60,
+     "inputClear": 0,
+     "inputDouble": 0,
+     "inputRepeat": 0,
+     "inputTime": 4591
+    },
+    "projected_changes": 3742
+   },
+   "step_differences_matched_schedule": 0
+  },
+  {
+   "arms": [
+    "center",
+    "center"
+   ],
+   "case": 8,
+   "common": 4879,
+   "common_schedule": 2434,
+   "first_step_difference": 2434,
+   "pair": [
+    1,
+    2
+   ],
+   "physics_changes": 2,
+   "projection": {
+    "command_changes": 0,
+    "common": 4880,
+    "end": {
+     "damage": false,
+     "gold": false,
+     "kills": false,
+     "taken": false
+    },
+    "equivalent": false,
+    "first": 822,
+    "groups": {
+     "combat": 3968,
+     "health": 3965,
+     "inventory": 3543,
+     "physics": 2,
+     "position": 3583,
+     "random": 4032,
+     "room": 0,
+     "scaled": 60
+    },
+    "other": {
+     "actualFixedTime": 4879,
+     "globalDt": 60,
+     "inputClear": 0,
+     "inputDouble": 0,
+     "inputRepeat": 0,
+     "inputTime": 4880
+    },
+    "projected_changes": 4033
+   },
+   "step_differences_matched_schedule": 0
+  },
+  {
+   "arms": [
+    "center",
+    "off"
+   ],
+   "case": 8,
+   "common": 4590,
+   "common_schedule": 2663,
+   "first_step_difference": 2663,
+   "pair": [
+    1,
+    3
+   ],
+   "physics_changes": 2,
+   "projection": {
+    "command_changes": 0,
+    "common": 4591,
+    "end": {
+     "damage": false,
+     "gold": false,
+     "kills": false,
+     "taken": false
+    },
+    "equivalent": false,
+    "first": 762,
+    "groups": {
+     "combat": 3790,
+     "health": 3756,
+     "inventory": 2948,
+     "physics": 2,
+     "position": 3194,
+     "random": 3829,
+     "room": 0,
+     "scaled": 60
+    },
+    "other": {
+     "actualFixedTime": 4591,
+     "globalDt": 60,
+     "inputClear": 0,
+     "inputDouble": 0,
+     "inputRepeat": 0,
+     "inputTime": 4591
+    },
+    "projected_changes": 3829
+   },
+   "step_differences_matched_schedule": 0
+  },
+  {
+   "arms": [
+    "center",
+    "off"
+   ],
+   "case": 8,
+   "common": 4590,
+   "common_schedule": 2434,
+   "first_step_difference": 2434,
+   "pair": [
+    2,
+    3
+   ],
+   "physics_changes": 2,
+   "projection": {
+    "command_changes": 0,
+    "common": 4591,
+    "end": {
+     "damage": false,
+     "gold": false,
+     "kills": false,
+     "taken": false
+    },
+    "equivalent": false,
+    "first": 762,
+    "groups": {
+     "combat": 3793,
+     "health": 3737,
+     "inventory": 3220,
+     "physics": 2,
+     "position": 3283,
+     "random": 3826,
+     "room": 0,
+     "scaled": 60
+    },
+    "other": {
+     "actualFixedTime": 4591,
+     "globalDt": 60,
+     "inputClear": 0,
+     "inputDouble": 0,
+     "inputRepeat": 0,
+     "inputTime": 4591
+    },
+    "projected_changes": 3829
+   },
+   "step_differences_matched_schedule": 0
+  },
+  {
+   "arms": [
+    "center",
+    "off"
+   ],
+   "case": 11,
+   "common": 2505,
+   "common_schedule": 1514,
+   "first_step_difference": 1514,
+   "pair": [
+    0,
+    1
+   ],
+   "physics_changes": 2,
+   "projection": {
+    "command_changes": 0,
+    "common": 2506,
+    "end": {
+     "damage": false,
+     "gold": false,
+     "kills": false,
+     "taken": false
+    },
+    "equivalent": false,
+    "first": 223,
+    "groups": {
+     "combat": 2264,
+     "health": 2227,
+     "inventory": 2100,
+     "physics": 2,
+     "position": 2196,
+     "random": 2269,
+     "room": 0,
+     "scaled": 60
+    },
+    "other": {
+     "actualFixedTime": 2506,
+     "globalDt": 60,
+     "inputClear": 0,
+     "inputDouble": 0,
+     "inputRepeat": 0,
+     "inputTime": 2506
+    },
+    "projected_changes": 2271
+   },
+   "step_differences_matched_schedule": 0
+  },
+  {
+   "arms": [
+    "center",
+    "off"
+   ],
+   "case": 11,
+   "common": 2700,
+   "common_schedule": 1353,
+   "first_step_difference": 1353,
+   "pair": [
+    0,
+    2
+   ],
+   "physics_changes": 2,
+   "projection": {
+    "command_changes": 0,
+    "common": 2701,
+    "end": {
+     "damage": false,
+     "gold": false,
+     "kills": false,
+     "taken": false
+    },
+    "equivalent": false,
+    "first": 223,
+    "groups": {
+     "combat": 2459,
+     "health": 2393,
+     "inventory": 2295,
+     "physics": 2,
+     "position": 2391,
+     "random": 2463,
+     "room": 0,
+     "scaled": 60
+    },
+    "other": {
+     "actualFixedTime": 2701,
+     "globalDt": 60,
+     "inputClear": 0,
+     "inputDouble": 0,
+     "inputRepeat": 0,
+     "inputTime": 2701
+    },
+    "projected_changes": 2466
+   },
+   "step_differences_matched_schedule": 0
+  },
+  {
+   "arms": [
+    "center",
+    "center"
+   ],
+   "case": 11,
+   "common": 3189,
+   "common_schedule": 2261,
+   "first_step_difference": 2261,
+   "pair": [
+    0,
+    3
+   ],
+   "physics_changes": 2,
+   "projection": {
+    "command_changes": 0,
+    "common": 3190,
+    "end": {
+     "damage": false,
+     "gold": false,
+     "kills": false,
+     "taken": false
+    },
+    "equivalent": false,
+    "first": 197,
+    "groups": {
+     "combat": 2964,
+     "health": 2865,
+     "inventory": 2758,
+     "physics": 2,
+     "position": 2834,
+     "random": 2993,
+     "room": 0,
+     "scaled": 60
+    },
+    "other": {
+     "actualFixedTime": 3190,
+     "globalDt": 60,
+     "inputClear": 0,
+     "inputDouble": 0,
+     "inputRepeat": 0,
+     "inputTime": 3190
+    },
+    "projected_changes": 2993
+   },
+   "step_differences_matched_schedule": 0
+  },
+  {
+   "arms": [
+    "off",
+    "off"
+   ],
+   "case": 11,
+   "common": 2505,
+   "common_schedule": 1353,
+   "first_step_difference": 1353,
+   "pair": [
+    1,
+    2
+   ],
+   "physics_changes": 2,
+   "projection": {
+    "command_changes": 0,
+    "common": 2506,
+    "end": {
+     "damage": false,
+     "gold": false,
+     "kills": false,
+     "taken": false
+    },
+    "equivalent": false,
+    "first": 263,
+    "groups": {
+     "combat": 2122,
+     "health": 2227,
+     "inventory": 1966,
+     "physics": 2,
+     "position": 2069,
+     "random": 2204,
+     "room": 0,
+     "scaled": 60
+    },
+    "other": {
+     "actualFixedTime": 2506,
+     "globalDt": 60,
+     "inputClear": 0,
+     "inputDouble": 0,
+     "inputRepeat": 0,
+     "inputTime": 2506
+    },
+    "projected_changes": 2230
+   },
+   "step_differences_matched_schedule": 0
+  },
+  {
+   "arms": [
+    "off",
+    "center"
+   ],
+   "case": 11,
+   "common": 2505,
+   "common_schedule": 1514,
+   "first_step_difference": 1514,
+   "pair": [
+    1,
+    3
+   ],
+   "physics_changes": 2,
+   "projection": {
+    "command_changes": 0,
+    "common": 2506,
+    "end": {
+     "damage": false,
+     "gold": false,
+     "kills": false,
+     "taken": false
+    },
+    "equivalent": false,
+    "first": 197,
+    "groups": {
+     "combat": 2280,
+     "health": 2169,
+     "inventory": 2007,
+     "physics": 2,
+     "position": 2184,
+     "random": 2286,
+     "room": 0,
+     "scaled": 60
+    },
+    "other": {
+     "actualFixedTime": 2506,
+     "globalDt": 60,
+     "inputClear": 0,
+     "inputDouble": 0,
+     "inputRepeat": 0,
+     "inputTime": 2506
+    },
+    "projected_changes": 2309
+   },
+   "step_differences_matched_schedule": 0
+  },
+  {
+   "arms": [
+    "off",
+    "center"
+   ],
+   "case": 11,
+   "common": 2700,
+   "common_schedule": 1353,
+   "first_step_difference": 1353,
+   "pair": [
+    2,
+    3
+   ],
+   "physics_changes": 2,
+   "projection": {
+    "command_changes": 0,
+    "common": 2701,
+    "end": {
+     "damage": false,
+     "gold": false,
+     "taken": false
+    },
+    "equivalent": false,
+    "first": 197,
+    "groups": {
+     "combat": 2475,
+     "health": 2393,
+     "inventory": 2202,
+     "physics": 2,
+     "position": 2420,
+     "random": 2504,
+     "room": 0,
+     "scaled": 60
+    },
+    "other": {
+     "actualFixedTime": 2701,
+     "globalDt": 60,
+     "inputClear": 0,
+     "inputDouble": 0,
+     "inputRepeat": 0,
+     "inputTime": 2701
+    },
+    "projected_changes": 2504
+   },
+   "step_differences_matched_schedule": 0
+  },
+  {
+   "arms": [
+    "center",
+    "off"
+   ],
+   "case": 17,
+   "common": 7199,
+   "common_schedule": 7199,
+   "first_step_difference": 5227,
+   "pair": [
+    0,
+    1
+   ],
+   "physics_changes": 1,
+   "projection": {
+    "command_changes": 0,
+    "common": 7200,
+    "end": {},
+    "equivalent": false,
+    "first": 5227,
+    "groups": {
+     "combat": 0,
+     "health": 9,
+     "inventory": 0,
+     "physics": 1,
+     "position": 1058,
+     "random": 1576,
+     "room": 0,
+     "scaled": 0
+    },
+    "other": {
+     "actualFixedTime": 7200,
+     "globalDt": 0,
+     "inputClear": 0,
+     "inputDouble": 0,
+     "inputRepeat": 4,
+     "inputTime": 7200
+    },
+    "projected_changes": 1577
+   },
+   "step_differences_matched_schedule": 1
+  },
+  {
+   "arms": [
+    "center",
+    "off"
+   ],
+   "case": 17,
+   "common": 7199,
+   "common_schedule": 7199,
+   "first_step_difference": 5227,
+   "pair": [
+    0,
+    2
+   ],
+   "physics_changes": 1,
+   "projection": {
+    "command_changes": 0,
+    "common": 7200,
+    "end": {},
+    "equivalent": false,
+    "first": 5227,
+    "groups": {
+     "combat": 0,
+     "health": 9,
+     "inventory": 0,
+     "physics": 1,
+     "position": 1062,
+     "random": 1658,
+     "room": 0,
+     "scaled": 0
+    },
+    "other": {
+     "actualFixedTime": 7200,
+     "globalDt": 0,
+     "inputClear": 0,
+     "inputDouble": 0,
+     "inputRepeat": 134,
+     "inputTime": 7200
+    },
+    "projected_changes": 1659
+   },
+   "step_differences_matched_schedule": 1
+  },
+  {
+   "arms": [
+    "center",
+    "center"
+   ],
+   "case": 17,
+   "common": 7199,
+   "common_schedule": 7199,
+   "first_step_difference": null,
+   "pair": [
+    0,
+    3
+   ],
+   "physics_changes": 0,
+   "projection": {
+    "command_changes": 0,
+    "common": 7200,
+    "end": {},
+    "equivalent": true,
+    "first": null,
+    "groups": {
+     "combat": 0,
+     "health": 0,
+     "inventory": 0,
+     "physics": 0,
+     "position": 0,
+     "random": 0,
+     "room": 0,
+     "scaled": 0
+    },
+    "other": {
+     "actualFixedTime": 7200,
+     "globalDt": 0,
+     "inputClear": 0,
+     "inputDouble": 0,
+     "inputRepeat": 117,
+     "inputTime": 7200
+    },
+    "projected_changes": 0
+   },
+   "step_differences_matched_schedule": 0
+  },
+  {
+   "arms": [
+    "off",
+    "off"
+   ],
+   "case": 17,
+   "common": 7199,
+   "common_schedule": 7199,
+   "first_step_difference": 5227,
+   "pair": [
+    1,
+    2
+   ],
+   "physics_changes": 1,
+   "projection": {
+    "command_changes": 0,
+    "common": 7200,
+    "end": {},
+    "equivalent": false,
+    "first": 5227,
+    "groups": {
+     "combat": 0,
+     "health": 0,
+     "inventory": 0,
+     "physics": 1,
+     "position": 491,
+     "random": 1658,
+     "room": 0,
+     "scaled": 0
+    },
+    "other": {
+     "actualFixedTime": 7200,
+     "globalDt": 0,
+     "inputClear": 0,
+     "inputDouble": 0,
+     "inputRepeat": 134,
+     "inputTime": 7200
+    },
+    "projected_changes": 1659
+   },
+   "step_differences_matched_schedule": 1
+  },
+  {
+   "arms": [
+    "off",
+    "center"
+   ],
+   "case": 17,
+   "common": 7199,
+   "common_schedule": 7199,
+   "first_step_difference": 5227,
+   "pair": [
+    1,
+    3
+   ],
+   "physics_changes": 1,
+   "projection": {
+    "command_changes": 0,
+    "common": 7200,
+    "end": {},
+    "equivalent": false,
+    "first": 5227,
+    "groups": {
+     "combat": 0,
+     "health": 9,
+     "inventory": 0,
+     "physics": 1,
+     "position": 1058,
+     "random": 1576,
+     "room": 0,
+     "scaled": 0
+    },
+    "other": {
+     "actualFixedTime": 7200,
+     "globalDt": 0,
+     "inputClear": 0,
+     "inputDouble": 0,
+     "inputRepeat": 121,
+     "inputTime": 7200
+    },
+    "projected_changes": 1577
+   },
+   "step_differences_matched_schedule": 1
+  },
+  {
+   "arms": [
+    "off",
+    "center"
+   ],
+   "case": 17,
+   "common": 7199,
+   "common_schedule": 7199,
+   "first_step_difference": 5227,
+   "pair": [
+    2,
+    3
+   ],
+   "physics_changes": 1,
+   "projection": {
+    "command_changes": 0,
+    "common": 7200,
+    "end": {},
+    "equivalent": false,
+    "first": 5227,
+    "groups": {
+     "combat": 0,
+     "health": 9,
+     "inventory": 0,
+     "physics": 1,
+     "position": 1062,
+     "random": 1658,
+     "room": 0,
+     "scaled": 0
+    },
+    "other": {
+     "actualFixedTime": 7200,
+     "globalDt": 0,
+     "inputClear": 0,
+     "inputDouble": 0,
+     "inputRepeat": 81,
+     "inputTime": 7200
+    },
+    "projected_changes": 1659
+   },
+   "step_differences_matched_schedule": 1
+  },
+  {
+   "arms": [
+    "center",
+    "off"
+   ],
+   "case": 19,
+   "common": 6910,
+   "common_schedule": 3402,
+   "first_step_difference": 3402,
+   "pair": [
+    0,
+    1
+   ],
+   "physics_changes": 2,
+   "projection": {
+    "command_changes": 0,
+    "common": 6911,
+    "end": {
+     "damage": false,
+     "gold": false,
+     "hp": false,
+     "kills": false,
+     "taken": false
+    },
+    "equivalent": false,
+    "first": 1192,
+    "groups": {
+     "combat": 5719,
+     "health": 5592,
+     "inventory": 4497,
+     "physics": 2,
+     "position": 4766,
+     "random": 5696,
+     "room": 0,
+     "scaled": 60
+    },
+    "other": {
+     "actualFixedTime": 6911,
+     "globalDt": 60,
+     "inputClear": 0,
+     "inputDouble": 0,
+     "inputRepeat": 44,
+     "inputTime": 6911
+    },
+    "projected_changes": 5719
+   },
+   "step_differences_matched_schedule": 0
+  },
+  {
+   "arms": [
+    "center",
+    "off"
+   ],
+   "case": 19,
+   "common": 7199,
+   "common_schedule": 2906,
+   "first_step_difference": 2906,
+   "pair": [
+    0,
+    2
+   ],
+   "physics_changes": 2,
+   "projection": {
+    "command_changes": 0,
+    "common": 7200,
+    "end": {
+     "damage": false,
+     "gold": false,
+     "hp": false,
+     "kills": false,
+     "taken": false
+    },
+    "equivalent": false,
+    "first": 666,
+    "groups": {
+     "combat": 6534,
+     "health": 6213,
+     "inventory": 5220,
+     "physics": 2,
+     "position": 4927,
+     "random": 6533,
+     "room": 0,
+     "scaled": 65
+    },
+    "other": {
+     "actualFixedTime": 7200,
+     "globalDt": 65,
+     "inputClear": 0,
+     "inputDouble": 0,
+     "inputRepeat": 24,
+     "inputTime": 7200
+    },
+    "projected_changes": 6534
+   },
+   "step_differences_matched_schedule": 0
+  },
+  {
+   "arms": [
+    "center",
+    "center"
+   ],
+   "case": 19,
+   "common": 7199,
+   "common_schedule": 3756,
+   "first_step_difference": 3756,
+   "pair": [
+    0,
+    3
+   ],
+   "physics_changes": 2,
+   "projection": {
+    "command_changes": 0,
+    "common": 7200,
+    "end": {
+     "damage": false,
+     "gold": false,
+     "hp": false,
+     "taken": false
+    },
+    "equivalent": false,
+    "first": 666,
+    "groups": {
+     "combat": 6534,
+     "health": 6060,
+     "inventory": 5259,
+     "physics": 2,
+     "position": 5008,
+     "random": 6533,
+     "room": 0,
+     "scaled": 60
+    },
+    "other": {
+     "actualFixedTime": 7200,
+     "globalDt": 60,
+     "inputClear": 0,
+     "inputDouble": 0,
+     "inputRepeat": 44,
+     "inputTime": 7200
+    },
+    "projected_changes": 6534
+   },
+   "step_differences_matched_schedule": 0
+  },
+  {
+   "arms": [
+    "off",
+    "off"
+   ],
+   "case": 19,
+   "common": 6910,
+   "common_schedule": 2906,
+   "first_step_difference": 2906,
+   "pair": [
+    1,
+    2
+   ],
+   "physics_changes": 2,
+   "projection": {
+    "command_changes": 0,
+    "common": 6911,
+    "end": {
+     "damage": false,
+     "gold": false,
+     "hp": false,
+     "kills": false,
+     "taken": false
+    },
+    "equivalent": false,
+    "first": 666,
+    "groups": {
+     "combat": 6245,
+     "health": 5924,
+     "inventory": 5035,
+     "physics": 2,
+     "position": 4189,
+     "random": 6243,
+     "room": 0,
+     "scaled": 60
+    },
+    "other": {
+     "actualFixedTime": 6911,
+     "globalDt": 60,
+     "inputClear": 0,
+     "inputDouble": 0,
+     "inputRepeat": 28,
+     "inputTime": 6911
+    },
+    "projected_changes": 6245
+   },
+   "step_differences_matched_schedule": 0
+  },
+  {
+   "arms": [
+    "off",
+    "center"
+   ],
+   "case": 19,
+   "common": 6910,
+   "common_schedule": 3402,
+   "first_step_difference": 3402,
+   "pair": [
+    1,
+    3
+   ],
+   "physics_changes": 2,
+   "projection": {
+    "command_changes": 0,
+    "common": 6911,
+    "end": {
+     "damage": false,
+     "gold": false,
+     "hp": false,
+     "kills": false,
+     "taken": false
+    },
+    "equivalent": false,
+    "first": 666,
+    "groups": {
+     "combat": 6245,
+     "health": 5771,
+     "inventory": 5036,
+     "physics": 2,
+     "position": 5137,
+     "random": 6244,
+     "room": 0,
+     "scaled": 60
+    },
+    "other": {
+     "actualFixedTime": 6911,
+     "globalDt": 60,
+     "inputClear": 0,
+     "inputDouble": 0,
+     "inputRepeat": 32,
+     "inputTime": 6911
+    },
+    "projected_changes": 6245
+   },
+   "step_differences_matched_schedule": 0
+  },
+  {
+   "arms": [
+    "off",
+    "center"
+   ],
+   "case": 19,
+   "common": 7199,
+   "common_schedule": 2906,
+   "first_step_difference": 2906,
+   "pair": [
+    2,
+    3
+   ],
+   "physics_changes": 2,
+   "projection": {
+    "command_changes": 0,
+    "common": 7200,
+    "end": {
+     "damage": false,
+     "gold": false,
+     "hp": false,
+     "kills": false,
+     "taken": false
+    },
+    "equivalent": false,
+    "first": 666,
+    "groups": {
+     "combat": 6534,
+     "health": 6213,
+     "inventory": 5199,
+     "physics": 2,
+     "position": 5300,
+     "random": 6477,
+     "room": 0,
+     "scaled": 65
+    },
+    "other": {
+     "actualFixedTime": 7200,
+     "globalDt": 65,
+     "inputClear": 0,
+     "inputDouble": 0,
+     "inputRepeat": 66,
+     "inputTime": 7200
+    },
+    "projected_changes": 6534
+   },
+   "step_differences_matched_schedule": 0
+  },
+  {
+   "arms": [
+    "center",
+    "off"
+   ],
+   "case": 23,
+   "common": 4609,
+   "common_schedule": 2542,
+   "first_step_difference": 2542,
+   "pair": [
+    0,
+    1
+   ],
+   "physics_changes": 2,
+   "projection": {
+    "command_changes": 0,
+    "common": 4610,
+    "end": {
+     "damage": false,
+     "gold": false,
+     "hp": false,
+     "kills": false,
+     "taken": false
+    },
+    "equivalent": false,
+    "first": 246,
+    "groups": {
+     "combat": 4364,
+     "health": 4204,
+     "inventory": 4209,
+     "physics": 2,
+     "position": 3783,
+     "random": 4363,
+     "room": 0,
+     "scaled": 60
+    },
+    "other": {
+     "actualFixedTime": 4610,
+     "globalDt": 60,
+     "inputClear": 0,
+     "inputDouble": 0,
+     "inputRepeat": 0,
+     "inputTime": 4610
+    },
+    "projected_changes": 4364
+   },
+   "step_differences_matched_schedule": 0
+  },
+  {
+   "arms": [
+    "center",
+    "off"
+   ],
+   "case": 23,
+   "common": 4609,
+   "common_schedule": 2542,
+   "first_step_difference": 2542,
+   "pair": [
+    0,
+    2
+   ],
+   "physics_changes": 1,
+   "projection": {
+    "command_changes": 0,
+    "common": 4610,
+    "end": {
+     "damage": false,
+     "gold": false,
+     "hp": false,
+     "kills": false,
+     "taken": false
+    },
+    "equivalent": false,
+    "first": 282,
+    "groups": {
+     "combat": 4200,
+     "health": 4204,
+     "inventory": 4014,
+     "physics": 1,
+     "position": 3539,
+     "random": 4328,
+     "room": 0,
+     "scaled": 30
+    },
+    "other": {
+     "actualFixedTime": 4610,
+     "globalDt": 30,
+     "inputClear": 0,
+     "inputDouble": 0,
+     "inputRepeat": 0,
+     "inputTime": 4610
+    },
+    "projected_changes": 4328
+   },
+   "step_differences_matched_schedule": 0
+  },
+  {
+   "arms": [
+    "center",
+    "center"
+   ],
+   "case": 23,
+   "common": 4609,
+   "common_schedule": 4609,
+   "first_step_difference": null,
+   "pair": [
+    0,
+    3
+   ],
+   "physics_changes": 0,
+   "projection": {
+    "command_changes": 0,
+    "common": 4610,
+    "end": {},
+    "equivalent": true,
+    "first": null,
+    "groups": {
+     "combat": 0,
+     "health": 0,
+     "inventory": 0,
+     "physics": 0,
+     "position": 0,
+     "random": 0,
+     "room": 0,
+     "scaled": 0
+    },
+    "other": {
+     "actualFixedTime": 4610,
+     "globalDt": 0,
+     "inputClear": 0,
+     "inputDouble": 0,
+     "inputRepeat": 0,
+     "inputTime": 4610
+    },
+    "projected_changes": 0
+   },
+   "step_differences_matched_schedule": 0
+  },
+  {
+   "arms": [
+    "off",
+    "off"
+   ],
+   "case": 23,
+   "common": 7199,
+   "common_schedule": 3137,
+   "first_step_difference": 3137,
+   "pair": [
+    1,
+    2
+   ],
+   "physics_changes": 2,
+   "projection": {
+    "command_changes": 0,
+    "common": 7200,
+    "end": {
+     "damage": false,
+     "gold": false,
+     "hp": false,
+     "kills": false,
+     "taken": false
+    },
+    "equivalent": false,
+    "first": 246,
+    "groups": {
+     "combat": 6954,
+     "health": 6794,
+     "inventory": 6431,
+     "physics": 2,
+     "position": 5087,
+     "random": 6953,
+     "room": 0,
+     "scaled": 60
+    },
+    "other": {
+     "actualFixedTime": 7199,
+     "globalDt": 60,
+     "inputClear": 0,
+     "inputDouble": 0,
+     "inputRepeat": 69,
+     "inputTime": 7200
+    },
+    "projected_changes": 6954
+   },
+   "step_differences_matched_schedule": 0
+  },
+  {
+   "arms": [
+    "off",
+    "center"
+   ],
+   "case": 23,
+   "common": 4609,
+   "common_schedule": 2542,
+   "first_step_difference": 2542,
+   "pair": [
+    1,
+    3
+   ],
+   "physics_changes": 2,
+   "projection": {
+    "command_changes": 0,
+    "common": 4610,
+    "end": {
+     "damage": false,
+     "gold": false,
+     "hp": false,
+     "kills": false,
+     "taken": false
+    },
+    "equivalent": false,
+    "first": 246,
+    "groups": {
+     "combat": 4364,
+     "health": 4204,
+     "inventory": 4209,
+     "physics": 2,
+     "position": 3783,
+     "random": 4363,
+     "room": 0,
+     "scaled": 60
+    },
+    "other": {
+     "actualFixedTime": 4610,
+     "globalDt": 60,
+     "inputClear": 0,
+     "inputDouble": 0,
+     "inputRepeat": 0,
+     "inputTime": 4610
+    },
+    "projected_changes": 4364
+   },
+   "step_differences_matched_schedule": 0
+  },
+  {
+   "arms": [
+    "off",
+    "center"
+   ],
+   "case": 23,
+   "common": 4609,
+   "common_schedule": 2542,
+   "first_step_difference": 2542,
+   "pair": [
+    2,
+    3
+   ],
+   "physics_changes": 1,
+   "projection": {
+    "command_changes": 0,
+    "common": 4610,
+    "end": {
+     "damage": false,
+     "gold": false,
+     "hp": false,
+     "kills": false,
+     "taken": false
+    },
+    "equivalent": false,
+    "first": 282,
+    "groups": {
+     "combat": 4200,
+     "health": 4204,
+     "inventory": 4014,
+     "physics": 1,
+     "position": 3539,
+     "random": 4328,
+     "room": 0,
+     "scaled": 30
+    },
+    "other": {
+     "actualFixedTime": 4610,
+     "globalDt": 30,
+     "inputClear": 0,
+     "inputDouble": 0,
+     "inputRepeat": 0,
+     "inputTime": 4610
+    },
+    "projected_changes": 4328
+   },
+   "step_differences_matched_schedule": 0
+  }
+ ],
+ "result": {
+  "by_role": {
+   "center": {
+    "deaths": 9,
+    "frames": 86184
+   },
+   "off": {
+    "deaths": 10,
+    "frames": 86118
+   }
+  },
+  "equal_pairs": [
+   [
+    17,
+    "center",
+    "budget",
+    7200
+   ],
+   [
+    23,
+    "center",
+    "death",
+    4610
+   ]
+  ],
+  "frames": 172302,
+  "hits": 16,
+  "maximum_error": 5.582392925695956e-08,
+  "pairs": {
+   "across": {
+    "pairs": 32,
+    "repeat_differences": 18,
+    "same_schedule": 4,
+    "step_diff": 32,
+    "step_diff_same_schedule_prefix": 5
+   },
+   "center": {
+    "equal": 2,
+    "equal_completed": 1,
+    "equal_died": 1,
+    "pairs": 8,
+    "repeat_differences": 5,
+    "same_schedule": 3,
+    "step_diff": 5,
+    "step_diff_same_schedule_prefix": 0
+   },
+   "off": {
+    "pairs": 8,
+    "repeat_differences": 5,
+    "same_schedule": 1,
+    "step_diff": 8,
+    "step_diff_same_schedule_prefix": 1
+   }
+  },
+  "predicted": 172270,
+  "target_count": 16,
+  "trajectories": 32
+ },
+ "samples": [
+  {
+   "arm": "off",
+   "budget": 7200,
+   "callbacks": 6209,
+   "case": 0,
+   "frames": 6209,
+   "phase": 0.5698664491340255,
+   "terminal": "death",
+   "trace": "17d19f234b4374ec6a50979741d74eeeaea25ed83e60837231fd0bc424cd1579"
+  },
+  {
+   "arm": "center",
+   "budget": 7200,
+   "callbacks": 7200,
+   "case": 0,
+   "frames": 7200,
+   "phase": 0.49999998071729224,
+   "terminal": "budget",
+   "trace": "8ecff6d4cc4a8de5e905ea15662a4cd3774b18a91f12145b162fbb7f7a1f6a44"
+  },
+  {
+   "arm": "center",
+   "budget": 7200,
+   "callbacks": 7200,
+   "case": 0,
+   "frames": 7200,
+   "phase": 0.5000000180408213,
+   "terminal": "budget",
+   "trace": "29b46fc5ed839247670dd266311bcbbc42d90eee08ecf22aededecd87ee87df9"
+  },
+  {
+   "arm": "off",
+   "budget": 7200,
+   "callbacks": 4490,
+   "case": 0,
+   "frames": 4490,
+   "phase": 0.6566124967616337,
+   "terminal": "death",
+   "trace": "398341a4122261054aa6396388b3c40b0e8edb73e68e61b2a5cb53406f872ec0"
+  },
+  {
+   "arm": "off",
+   "budget": 3900,
+   "callbacks": 3195,
+   "case": 2,
+   "frames": 3195,
+   "phase": 0.97511048015319,
+   "terminal": "death",
+   "trace": "afec5cf1b4aac667d71d7437cb99bf1bbc1ba6327c0c96fdd41ae99d5e8c14bf"
+  },
+  {
+   "arm": "center",
+   "budget": 3900,
+   "callbacks": 3123,
+   "case": 2,
+   "frames": 3123,
+   "phase": 0.49999997189661516,
+   "terminal": "death",
+   "trace": "5200aa302dfe1fba5e8b1acc0eb6b41c5940d1effb065238ccc940efb8d39ac3"
+  },
+  {
+   "arm": "center",
+   "budget": 3900,
+   "callbacks": 3095,
+   "case": 2,
+   "frames": 3095,
+   "phase": 0.49999998498225373,
+   "terminal": "death",
+   "trace": "2195e64d34acd232c4c6efe84ea88ddf15d0dec4594a65c368cf5f3416e934f3"
+  },
+  {
+   "arm": "off",
+   "budget": 3900,
+   "callbacks": 3101,
+   "case": 2,
+   "frames": 3101,
+   "phase": 0.7667564388575215,
+   "terminal": "death",
+   "trace": "502c0d916a2dbe0380c633622058c55ae721a8dfe14557da4540bba27846df82"
+  },
+  {
+   "arm": "off",
+   "budget": 7200,
+   "callbacks": 7200,
+   "case": 4,
+   "frames": 7200,
+   "phase": 0.6076944993146535,
+   "terminal": "budget",
+   "trace": "97cd5a8b8613bfae3dd0d3e2cc0c7fd9f80c6afa0df454084cc08d7f783bc1c7"
+  },
+  {
+   "arm": "center",
+   "budget": 7200,
+   "callbacks": 3445,
+   "case": 4,
+   "frames": 3445,
+   "phase": 0.5000000558239293,
+   "terminal": "death",
+   "trace": "46d13ae66434ceb89facb56fcb6218cf200d8e140696c6cab6d3228b240a4205"
+  },
+  {
+   "arm": "center",
+   "budget": 7200,
+   "callbacks": 7200,
+   "case": 4,
+   "frames": 7200,
+   "phase": 0.49999995076578585,
+   "terminal": "budget",
+   "trace": "0217e4ac6e110ce985a258f6b4a0c64fc5e28d60350c0bbe391baecfcc7fa09b"
+  },
+  {
+   "arm": "off",
+   "budget": 7200,
+   "callbacks": 3446,
+   "case": 4,
+   "frames": 3446,
+   "phase": 0.8869004325920744,
+   "terminal": "death",
+   "trace": "0b6bcc195f509a29dd7bda473bdd46ccfe52e8b13daf7372e370492ace807f34"
+  },
+  {
+   "arm": "off",
+   "budget": 6001,
+   "callbacks": 5768,
+   "case": 8,
+   "frames": 5768,
+   "phase": 0.5503304501456575,
+   "terminal": "death",
+   "trace": "dee4617f6832f9314f9c5e66e072f8fb7c689df9544257ecd5791a5988610fdc"
+  },
+  {
+   "arm": "center",
+   "budget": 6001,
+   "callbacks": 5211,
+   "case": 8,
+   "frames": 5211,
+   "phase": 0.5000000121253401,
+   "terminal": "death",
+   "trace": "2734023cc1ee4bbf960374c6f2d58b4cefbe22d4eea0ac16406fc392ca753b33"
+  },
+  {
+   "arm": "center",
+   "budget": 6001,
+   "callbacks": 4880,
+   "case": 8,
+   "frames": 4880,
+   "phase": 0.5000000429431402,
+   "terminal": "death",
+   "trace": "a8e4a889a965414c4f3d36161e3ac559e453e0c8ec626c32e771a1a73c65f9d8"
+  },
+  {
+   "arm": "off",
+   "budget": 6001,
+   "callbacks": 4591,
+   "case": 8,
+   "frames": 4591,
+   "phase": 0.720496441276119,
+   "terminal": "death",
+   "trace": "6af249f3e84dc14e735fbda7904d85030f8f93731336038d00468a4fbb4d9cbd"
+  },
+  {
+   "arm": "center",
+   "budget": 7200,
+   "callbacks": 3620,
+   "case": 11,
+   "frames": 3620,
+   "phase": 0.4999999663392476,
+   "terminal": "death",
+   "trace": "9aa6f10a20c82a9707f12cfc5bdec197309eeedf49229c60e92a310a2aabea83"
+  },
+  {
+   "arm": "off",
+   "budget": 7200,
+   "callbacks": 2506,
+   "case": 11,
+   "frames": 2506,
+   "phase": 0.5701904491130269,
+   "terminal": "death",
+   "trace": "df1a807412eec57194049a67732993a5730b905f53e7092b9cc4679c70265b84"
+  },
+  {
+   "arm": "off",
+   "budget": 7200,
+   "callbacks": 2701,
+   "case": 11,
+   "frames": 2701,
+   "phase": 0.7038444942975196,
+   "terminal": "death",
+   "trace": "48beff4bd8cf5baaefb89dee458afa2d3ee798a31e53e2bd1b7764642bab08a4"
+  },
+  {
+   "arm": "center",
+   "budget": 7200,
+   "callbacks": 3190,
+   "case": 11,
+   "frames": 3190,
+   "phase": 0.5000000522577154,
+   "terminal": "death",
+   "trace": "be2b0d510b47d24516d39922b8a92c80f0548c0864051e87e2ea82cb05ba6c64"
+  },
+  {
+   "arm": "center",
+   "budget": 7200,
+   "callbacks": 7200,
+   "case": 17,
+   "frames": 7200,
+   "phase": 0.5000000314425802,
+   "terminal": "budget",
+   "trace": "9eda790b361be94ef48fe141249967627b8d075b5d3e87a16efdb3cc0cbb4671"
+  },
+  {
+   "arm": "off",
+   "budget": 7200,
+   "callbacks": 7200,
+   "case": 17,
+   "frames": 7200,
+   "phase": 0.8903384324190527,
+   "terminal": "budget",
+   "trace": "1a17a711a2977bb29987624ded185ff536e5c1e73ba1af57b7ab628be3cdb59c"
+  },
+  {
+   "arm": "off",
+   "budget": 7200,
+   "callbacks": 7200,
+   "case": 17,
+   "frames": 7200,
+   "phase": 0.14875241894168656,
+   "terminal": "budget",
+   "trace": "6cf1e082fb4dbd7c42c0b497031194d3ba9096e1c626987aa33c83465e170848"
+  },
+  {
+   "arm": "center",
+   "budget": 7200,
+   "callbacks": 7200,
+   "case": 17,
+   "frames": 7200,
+   "phase": 0.5000000073873704,
+   "terminal": "budget",
+   "trace": "0c29d4fb8e6e3b172058b8d7c8db86f5187181c8266b0fc4a97b0f68c0908825"
+  },
+  {
+   "arm": "center",
+   "budget": 7200,
+   "callbacks": 7200,
+   "case": 19,
+   "frames": 7200,
+   "phase": 0.49999999857820404,
+   "terminal": "budget",
+   "trace": "71c65fdc76c86d1ff1bf92c09be5248f2df076b220ae1e6412dbb9be5058fcb9"
+  },
+  {
+   "arm": "off",
+   "budget": 7200,
+   "callbacks": 6911,
+   "case": 19,
+   "frames": 6911,
+   "phase": 0.94151842974657,
+   "terminal": "death",
+   "trace": "2a0e114ca9690129d575c6838e22726ad40f0c0d055f862465f89739e06be845"
+  },
+  {
+   "arm": "off",
+   "budget": 7200,
+   "callbacks": 7200,
+   "case": 19,
+   "frames": 7200,
+   "phase": 0.6329285501530832,
+   "terminal": "budget",
+   "trace": "3fec689b6ba747bf1f1396df433f554b428eb74c36d0c51233b9879db2587f7e"
+  },
+  {
+   "arm": "center",
+   "budget": 7200,
+   "callbacks": 7200,
+   "case": 19,
+   "frames": 7200,
+   "phase": 0.5000000414294711,
+   "terminal": "budget",
+   "trace": "f507e43af46680fbba2c9bf9fa2125aa11d66f553b468698b6933870432cf814"
+  },
+  {
+   "arm": "center",
+   "budget": 7200,
+   "callbacks": 4610,
+   "case": 23,
+   "frames": 4610,
+   "phase": 0.5000000444286717,
+   "terminal": "death",
+   "trace": "d8005f665c38e41e1cb7cf1bf45e172356050c624cbb13e2c1272fec9d48663e"
+  },
+  {
+   "arm": "off",
+   "budget": 7200,
+   "callbacks": 7200,
+   "case": 23,
+   "frames": 7200,
+   "phase": 0.5391625028858724,
+   "terminal": "budget",
+   "trace": "e04c5d07da093e6a995eeee535be4bde334943a940966bac7db362301b6f7cfb"
+  },
+  {
+   "arm": "off",
+   "budget": 7200,
+   "callbacks": 7200,
+   "case": 23,
+   "frames": 7200,
+   "phase": 0.6435744974423059,
+   "terminal": "budget",
+   "trace": "c4d0a3f2e7761647752a6825149d7361a6a1e304fb04d7219d41c5a43ec36e0d"
+  },
+  {
+   "arm": "center",
+   "budget": 7200,
+   "callbacks": 4610,
+   "case": 23,
+   "frames": 4610,
+   "phase": 0.5000000110618709,
+   "terminal": "death",
+   "trace": "7ee50503908d7a279c28cd0ad51980ba04ccf1b6e8d8ef23a386e0409d4500ea"
+  }
+ ],
+ "schema": "initial-phase/v1",
+ "scope": "A single target clock on an isolated title. Eight selected scenarios. Agreement can include two identical deaths; reaching an input cap is not a win.",
+ "source": "19e16fbfef0b7af0e7e59fa3cf620a963437bfefbb4a78802367d5d3131d378e"
+}

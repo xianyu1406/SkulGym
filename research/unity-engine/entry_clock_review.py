@@ -5,7 +5,7 @@ from scene_review import extract
 from route_prefix import compare,at_prefix
 from engine_only_review import projection
 from null_draw_review import inspect as geometry
-import csv
+import csv,struct
 
 def reading(path):
     with path.open(encoding='utf-8-sig')as h:
@@ -22,6 +22,21 @@ def monitor(t,role,obs):
     must(row['handoffReal']==float(epoch['managedStart'])and row['handoffUnscaled']==float(epoch['unscaledStart'])
         and int(epoch['frames'])==t.num and abs(derived['real_s']-obs['reset_seconds'])<.1,'handoff chronology')
     must(np.all(np.abs(t('capture32')-1./60)<1.e-7)and np.all(np.diff(t('unity'))==1),'active clock')
+    cmp=reading(t.slot/'entry-compare.tsv')
+    must(cmp['mode']==role and cmp['frameOk']==cmp['clockOk']=='True','frame and Unity capture')
+    bits=lambda value:struct.unpack('<i',struct.pack('<f',value))[0]
+    f32=lambda value:struct.unpack('<f',struct.pack('<f',value))[0]
+    elapsed=f32(derived['frames']/60.)
+    facts=dict(r0=bits(row['initialReal']),u0=bits(row['initialUnscaled']),elapsed=bits(elapsed),
+       actualR=bits(row['handoffReal']),actualU=bits(row['handoffUnscaled']),
+       wantedR=bits(row['initialReal']+elapsed),wantedU=bits(row['initialUnscaled']+elapsed))
+    must(all(int(cmp[k])==v for k,v in facts.items()),'independently rounded clock values')
+    legacy=None
+    if role=='simulation':
+        must(facts['actualR']==facts['wantedR']and facts['actualU']==facts['wantedU'],'clock readback')
+        legacy=bool(cmp['oldR']=='True'or cmp['oldU']=='True')
+    derived['legacy_difference']=legacy
+    derived['attestation']=sha(t.slot/'entry-compare.tsv')
     return row,derived
 
 PROFILE='frame chapter room map seed traits difficulty tech items skull nextSkull hp maxHp gold bones unlocked darkQuartz rookie'.split()

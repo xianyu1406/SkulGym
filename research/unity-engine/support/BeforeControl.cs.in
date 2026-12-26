@@ -71,14 +71,26 @@ namespace SkulGym {
             if(!Virtual||Time.inFixedTimeStep)return Time.unscaledDeltaTime;
             dtReads++;return 1f/60f;
         }
+        static int Bits(float v){return BitConverter.ToInt32(BitConverter.GetBytes(v),0);}
         static string Num(double v){return v.ToString("R",CultureInfo.InvariantCulture);}
         internal static void Handoff(float real,float unscaled){
             if(!live)return;
             long stamp=Stopwatch.GetTimestamp();
             int entered=Time.frameCount;
-            if(entered<last||entered>last+1||Time.captureFramerate!=60||
-               (Virtual&&(real!=r0+Delta()||unscaled!=u0+Delta())))
-                throw new InvalidOperationException("unaccounted startup handoff");
+            // Persist both the original expression and the actual binary32 contract.
+            bool oldR=real!=r0+Delta(),oldU=unscaled!=u0+Delta();
+            float passed=Delta();
+            int actualR=Bits(real),actualU=Bits(unscaled);
+            int wantedR=Bits(r0+passed),wantedU=Bits(u0+passed);
+            bool clockOk=Time.captureFramerate==60;
+            bool positions=entered>=last&&entered<=last+1;
+            using(var log=new StreamWriter(File.Open(Path.Combine(folder,"entry-compare.tsv"),FileMode.CreateNew))){
+                log.WriteLine("mode	frameOk	clockOk	oldR	oldU	r0	u0	elapsed	wantedR	actualR	wantedU	actualU");
+                log.WriteLine(String.Join("\t",new object[]{mode,positions,clockOk,oldR,oldU,Bits(r0),Bits(u0),Bits(passed),
+                    wantedR,actualR,wantedU,actualU}));
+            }
+            if(!positions||!clockOk||(Virtual&&(actualR!=wantedR||actualU!=wantedU)))
+                throw new InvalidOperationException("startup frame or binary32 clock mismatch");
             live=false;ended=true;
             using(var w=new StreamWriter(File.Open(Path.Combine(folder,"before-control.tsv"),FileMode.CreateNew))){
                 w.WriteLine("mode\tfirst\tlast\tvisits\tskips\telapsed\tfrequency\tspent\tlate\tinitialReal\tinitialUnscaled\thandoffReal\thandoffUnscaled\ttime0\ttime1\tfixed0\tfixed1\tnativeSteps\trealReads\tunscaledReads\tdtReads");

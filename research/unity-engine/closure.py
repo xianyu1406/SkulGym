@@ -3,6 +3,16 @@ from __future__ import annotations
 from engine_run import *
 from collections import Counter
 import csv
+def peer_aborted(seat,v,declined,faults):
+    # A sibling can be denied while this path waits for the startup lock.
+    # Never infer absence from a missing READY report alone.
+    if (not declined or v['code']is not None or not v['exited']or not v['removed']or v['forced']or
+        v['error']or not v['profile_same']or not seat.name[4:].isdigit()or int(seat.name[4:])in declined):return False
+    names={x.name for x in seat.iterdir()}
+    if not {'failure.json','exit.json'}<=names or names-{'failure.json','start.json','exit.json'}:return False
+    reason=read(seat/'failure.json')
+    return bool(reason['kind']=='RuntimeError'and reason['message'].startswith('lab stopped ')and
+        any(row['why']=='slot '+str(k)+' RuntimeError' for k in declined for row in faults))
 def audit(cut,label):
     e=envroot('SKUL_EVIDENCE');folder=e/'成本'/slug(cut)
     doc=read(folder/'summary.json')
@@ -14,7 +24,7 @@ def audit(cut,label):
             safe=read(p/'safety.json');must(sha(p/'safety.json')==row['safety'],'receipt')
             closed=ready=active=0;manual=[];force=0
             declined={read(v)['slot']for v in p.glob('denied-*.json')}
-            no_process=[]
+            no_process=[];peer_cancelled=[]
             for seat in p.glob('slot*'):
                 ready+=int((seat/'ready.json').exists())
                 if not(seat/'exit.json').is_file():continue
@@ -30,13 +40,16 @@ def audit(cut,label):
                         not any((seat/k).exists() for k in ('admission.json','player.log','ready.json'))and
                         not any(seat.glob('meter-*.f64')))
                 if denied:no_process.append(seat.name)
-                elif not ended:manual.append(dict(seat=seat.name,exit=v))
+                elif not ended:
+                    if peer_aborted(seat,v,declined,safe['faults']):peer_cancelled.append(seat.name)
+                    else:manual.append(dict(seat=seat.name,exit=v))
             launched=safe['admissions']
             protected=all(safe[k]for k in ('no_clients','save_unchanged','original_binaries_unchanged'))
             complete=protected and launched==closed==active and not manual
             totals['admissions']+=launched;totals['clean_exits']+=closed
             totals['ready']+=ready;totals['forcibly_ended']+=force
             totals['declined_without_process']+=len(no_process)
+            totals['cancelled_after_other_refusal']+=len(peer_cancelled)
             totals['preflight_refusals']+=int(row['status']=='denied')
             totals['unconfirmed_exit']+=int(not complete)
             totals['save_or_binary_alerts']+=int(not protected)
@@ -57,7 +70,7 @@ def audit(cut,label):
             totals['gaps_over_two_seconds']+=int(peaks>2.)
             if row['status']in ('incomplete','quarantine','denied') or safe['faults']or peaks>2. or not complete:
                 incidents.append(dict(label=key,status=row['status'],admitted=launched,ready=ready,exited=closed,protected=protected,clean=complete,
-                        maximum_sample_interval=peaks,guard=safe['faults'],early=early,details=manual,refused_without_process=no_process,safety=sha(p/'safety.json')))
+                        maximum_sample_interval=peaks,guard=safe['faults'],early=early,details=manual,refused_without_process=no_process,peer_cancelled_without_process=peer_cancelled,safety=sha(p/'safety.json')))
             all_cases[row['status']]+=1
     must(totals['admissions']==doc['admitted']and totals['clean_exits']==doc['clean_exits']and all_cases==doc['counter'],'cut reconciliation')
     save(e/'核验'/(slug(label)+'.json'),dict(utc=stamp(),cut=cut,source=sha(folder/'summary.json'),program=sha(Path(__file__)),

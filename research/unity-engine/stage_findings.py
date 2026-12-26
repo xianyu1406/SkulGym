@@ -525,7 +525,7 @@ def fixed_queue(b,source,clock,keys):
     drift=sum(r['additional']['inputRepeat']>0 for r in pairs)
     change=x['by_variant']['independent']['vs_immediate']
     data+=line(f"先结束先接下一项，在树人同输入上的速率相对只等待上轮结束变化 {pct(change['ratio']-1)}。36 个进程的 {len(pairs)} 个配对中，{drift} 个在额外观察的长按标记上不一致。配对共享进程。")
-    data+=line('这组只测了相同控制长度，不能由此推断魔镜 10 提前结束片段的调度结果。')
+    data+=line('以上为首次完整的短段测量，只测了相同控制长度。后续若改动资源测量等待时间，须另列新版本，不直接拼接速率。')
     b.add('cold-queue','短工作之间的等待成本',data)
 def host_followup(b,label):
     v=b.get('核验/'+label+'.json');rows=[]
@@ -537,7 +537,7 @@ def host_followup(b,label):
     data+=line('主机读数还包含当时用户应用、实验及其他服务。存储服务一栏是服务所在进程的私有量。几次读数不能证明长期无增长。','caption')
     b.add('host-followup','服务恢复后的两次复查',data)
 
-def intake_checks(b,case,first,live=None):
+def intake_checks(b,case,first,live=None,interruption=None):
     old=b.get('核验/'+case+'.json');x=old['interruption'];r=x['measure']
     target=x['base']['commit']+2*x['base']['instance']+1408
     t=line(f"一次双路自主试验在第二个进程启动前被拦截。第一路已到入口，完成控制数为 {x['confirmed']}，正常退出。旧系统读数和同伴私有量相加为 {number(r['original'])} MiB，距额外要求少 {number(target-r['original'])} MiB。",'key')
@@ -547,6 +547,10 @@ def intake_checks(b,case,first,live=None):
        ['之后',number(r['second']['offset']*1000),r['second']['total'],number(sum(r['second']['private'])),number(r['second']['adjusted'])]])
     t+=line('调整后数值只在原预约范围内计入已有实例的私有量，避免同一份承诺算两次。此前的两侧值不能证明中间一定合格。旧准入决定保留。','caption')
     t+=line('新检查在系统读数前后分别读取同一批存活进程，按两侧较小的私有量向下取整。连续两次满足原保护要求才能启动。采样跨度过大、成员变化或附加预约不足都需要等待或停止。')
+    if interruption:
+        g=b.get('核验/'+interruption+'.json');p=g['totals'];event=g['trigger']
+        t+=line(f"第一版双侧检查有 {p['prior_clients']+p['tail_clients']} 个已完成的进程，另 {p['not_admitted']} 个没有创建进程。一次新增 CPU 读数与前次标签相距约 {event['recorded_elapsed_ms']:.3f} 毫秒，从 {event['before']:.1f}% 变到 {event['after']:.1f}%，导致拒绝。不能用这个短窗口推断持续负载。")
+        t+=line('本表采用独立的新版本。每次 CPU 观察前至少留出四分之一秒，内存则保持紧邻取样。不同版本的数值不合并。','caption')
     rows=[]
     for key,title in [(first,'树人同输入'),(live,'魔镜 10 自主')]:
         if not key:continue
@@ -556,3 +560,34 @@ def intake_checks(b,case,first,live=None):
     t+=tb(['复核','进程','新观察','跨度中位 μs','P99 μs','原余量不够','需追加观察','通过后最低余量 MiB'],rows)
     t+=line('最后一列从全机可提交量中扣除了系统保留、额外余量和未兑现的进程预约。原余量与新读数的变化还可能受到其他负载和时间变化影响。','caption')
     b.add('admission','把同一笔内存预约的读数放在一起',t)
+
+def timing_recovery(b,source):
+    z=b.get('核验/'+source+'.json');v=z['factors'];c=v['totals'];x=z['interrupted']
+    labels={'group':'两次都等齐','immediate':'只等上轮结束','independent':'各路独立接续'}
+    t=line(f"魔镜 10 实际开始 {c['started']}/{c['planned']} 个独立客户端，包含一次资源中断。{c['timed_groups']} 个连续完整工作组可以核对速度。分开的第 4 组保留实际输入，未给出跨暂停的批次速率。",'key')
+    rows=[];latency=[]
+    for i,(r,clock) in enumerate(zip(z['observed'],z['timing'],strict=True)):
+        no=i+1 if i<3 else i+2
+        rows.append([no,labels[r['variant']],f"{r['inputs']:,}",f"{r['usable']:,}",r['outcomes'].get('death',0),
+                     number(r['wall']),number(r['usable_hz'])])
+        latency.append([no,number(r['cpu_total_10k']),number(100*r['active']/r['wall']),number(clock['both_active']),number(clock['one_active']),
+           number(r['p95']/1000),number(r['p99']/1000),number(r['resource']['sum_private_peak_observed']),f"{r['resource']['minimum']['available']:,}"])
+    t+=tb(['组次','方式','控制','有效观察','阵亡','总秒数','战斗观察/秒'],rows)
+    t+=line('每个完整组两路，各依次启动三份独立进程。总秒数含本组的准入、启动、接续、退出和凭证写出，不含之后的离线复算。实际控制不补齐。','caption')
+    t+=detail('完整组成本与并行时段',tb(['组次','CPU 秒/万输入','活动跨度 %','两路秒','单路秒','P95 ms','P99 ms','私有峰值 MiB','最低可提交 MiB'],latency)+
+        line('活动跨度是从第一条控制至最后回复的区间，中间可能有零路活动。CPU 秒来自资源监测，是下界。','caption'))
+    s=x['active_before_exit']
+    t+=line(f"中断时已经执行 {s['inputs']:,} 个控制，观察到 {s['eligible']:,} 个战斗时刻。另一条路径的 {x['samples']} 次系统读数均未达到额外预约要求。实际退出正常，缺失最后的终态包。")
+    if z['remaining']:
+        u=z['remaining']
+        t+=line(f"该组的另外 {len(u['parts'])} 个未启动位置在恢复后执行，实际输入 {u['inputs']:,}，战斗观察 {u['usable']:,}。早先已执行的部分没有重跑。")
+    t+=line(f"所有这批实际执行的控制共 {c['controls_including_partial']:,} 个，含中断部分。未启动 {c['not_started']} 个，技术中断 {c['partial']} 个。")
+    meaning={'independent / group':'独立接续比两次都等齐','immediate / group':'只等上轮比两次都等齐','independent / immediate':'独立接续比只等上轮'}
+    effect=[]
+    for scope,report in [('第一轮',v['first_order']),('两轮',v.get('two_orders'))]:
+        if not report:continue
+        for k,m in report.items():
+            effect.append([scope,meaning[k],*[pct(m[tag]-1)if m[tag]is not None else'无比值'for tag in ('fraction','lane_hz','concurrency','usable_hz')]])
+    t+=detail('每秒有效观察数为何变化',tb(['范围','比较','有效占比','单路控制率','平均活动路数','战斗观察率'],effect)+
+        line('每秒有效观察数等于有效观察数除以输入数，再乘以每个活动进程秒的控制数、平均活动路数。三个比值相乘。第一轮可以同时比较三种方式，第二轮不把被中断的组当成完整对照。','caption'))
+    b.add('handoffs','提前结束的自主片段如何影响吞吐',t)

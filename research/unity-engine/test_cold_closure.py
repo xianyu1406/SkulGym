@@ -1,11 +1,22 @@
 from pathlib import Path
 from engine_run import save,read,sha
-from closure import audit
+from closure import audit,peer_aborted
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 import unittest,json,io,contextlib
 
 class Admission(unittest.TestCase):
+    def test_unlaunched_sibling(self):
+        with TemporaryDirectory()as tmp:
+            d=Path(tmp)/'slot06';d.mkdir()
+            x=dict(exited=True,profile_same=True,removed=True,forced=False,error='',code=None)
+            save(d/'exit.json',x);save(d/'failure.json',dict(kind='RuntimeError',message='lab stopped measured'))
+            fault=[dict(why='slot 5 RuntimeError')]
+            self.assertFalse(peer_aborted(d,x,{5},[]))
+            self.assertFalse(peer_aborted(d,dict(x,code=0),{5},fault))
+            self.assertTrue(peer_aborted(d,x,{5},fault))
+            (d/'admission.json').touch()
+            self.assertFalse(peer_aborted(d,x,{5},fault))
     def test_rotated_tickets_and_raw_digest(self):
         with TemporaryDirectory()as d:
             e=Path(d);base=e/'成本/demo';root=e/'实验/frame'

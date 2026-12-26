@@ -25,7 +25,7 @@ def observations(e,s):
             must(all(z['seconds']<=.025 and min(z['bounds']['commit'],z['bounds']['physical'])>=extra for z in aligned),'extra headroom')
             rows.append(dict(name=h.name,slot=ticket,physical=a['physical_lane'],measurement=sha(path),mode=measurement['variant'],
                peers=len(a['peers']),earlier=initial,minimum=min(values[-2:]),times_us=[z['seconds']*1e6 for z in points],
-               readings=len(points),lag_s=points[-1]['sample']['at']-a['sample']['at'],ever_held=any(z['bounds']['reasons']for z in points),
+               readings=len(points),minimum_cpu_seconds=min(v['cpu_minimum_seconds']for v in points),lag_s=points[-1]['sample']['at']-a['sample']['at'],ever_held=any(z['bounds']['reasons']for z in points),
                earlier_held=bool(p['legacy']['reasons']),first_held=bool(points[0]['bounds']['reasons']),
                peer_change=len(a['peers'])!=aligned[-1]['bounds']['held'],diff=values[0]-initial,
                gaps=[z['issue']for z in points if z['issue']]))
@@ -39,7 +39,7 @@ def distribution(rows):
             sign_change=int(r['first_held']!=r['earlier_held']),peer_change=r['peer_change'])
     spans=[x for r in rows for x in r['times_us']]
     gaps=[r['diff']for r in rows if r['peers']and not r['peer_change']]
-    return dict(totals=totals,bracket_us=summary(spans),first_difference_mib=summary(gaps),
+    return dict(totals=totals,minimum_cpu_seconds=min(r['minimum_cpu_seconds']for r in rows),bracket_us=summary(spans),first_difference_mib=summary(gaps),
            lowest_consecutive_commit_margin=min(r['minimum']for r in rows),
            decision_s=summary([r['lag_s']for r in rows]))
 def report(source,out):

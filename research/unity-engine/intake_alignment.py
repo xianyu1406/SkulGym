@@ -33,10 +33,16 @@ def screen(lab,prior):
         return dict(status='denied',legacy=earlier,attempts=[],reasons=earlier['reasons'])
     try:
         for i in range(33):
-            if i:time.sleep(.25)
+            # ResourceMeter primes a per-thread CPU counter at construction.
+            # Even the first interval must contain a quarter second before
+            # interpreting a sampled load as a reason to refuse admission.
+            previous=time.perf_counter()
+            while True:
+                left=.25-(time.perf_counter()-previous)
+                if left<=0:break
+                time.sleep(left)
             lab.protect()
-            # CPU, GPU and disk are freshly sampled but kept outside the short
-            # section. The previous 200 ms CPU sample is used on iteration zero.
+            cpu_span=time.perf_counter()-previous
             sensor=meter.sample(True)
             if i==0:sensor['cpu']=max(sensor['cpu'],prior['sample']['cpu'])
             with lab.mutex:
@@ -49,7 +55,7 @@ def screen(lab,prior):
             problems=guard['reasons'].copy()
             if problem:problems.append(problem)
             back,streak=transition(streak,problems)
-            points.append(dict(left=a,right=b,seconds=elapsed,sample=sensor,peers=credit,bounds=guard,issue=problem,state=back))
+            points.append(dict(left=a,right=b,seconds=elapsed,cpu_minimum_seconds=cpu_span,sample=sensor,peers=credit,bounds=guard,issue=problem,state=back))
             if back!='waiting':break
         return dict(status=back,legacy=earlier,attempts=points,reasons=problems or ([]if back=='admitted'else['no stable pair']))
     finally:meter.close()
@@ -58,6 +64,7 @@ def verify(result,guard,evaluator):
     if set(result['legacy']['reasons'])-{'reserve swing'}:raise ValueError('original guard')
     streak=0
     for i,p in enumerate(result['attempts']):
+        if not math.isfinite(p['cpu_minimum_seconds'])or p['cpu_minimum_seconds']<.25:raise ValueError('CPU sample interval')
         left={int(k):v for k,v in p['left'].items()};right={int(k):v for k,v in p['right'].items()}
         q,problem=evaluate(left,right,p['seconds'],guard.ceiling)
         actual=evaluator(p['sample'],q if q is not None else [])

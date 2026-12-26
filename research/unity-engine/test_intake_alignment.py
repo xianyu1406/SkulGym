@@ -24,11 +24,14 @@ class Sampling(unittest.TestCase):
         self.assertEqual(transition(1,[]),('admitted',2))
         self.assertEqual(transition(0,['paging']),('denied',0))
     def test_proof(self):
-        def p(label):return dict(left={'1':690*M},right={'1':693*M},sample={},peers=[690],seconds=.004,
+        def p(label):return dict(left={'1':690*M},right={'1':693*M},sample={},peers=[690],seconds=.004,cpu_minimum_seconds=.25,
                           state=label,issue=None,bounds=dict(reasons=[]))
         plan=dict(legacy=dict(reasons=['reserve swing']),attempts=[p('waiting'),p('admitted')],status='admitted')
         check=lambda x,q:dict(reasons=[])
         self.assertTrue(verify(plan,Guard(),check))
+        plan['attempts'][0]['cpu_minimum_seconds']=.002
+        with self.assertRaises(ValueError):verify(plan,Guard(),check)
+        plan['attempts'][0]['cpu_minimum_seconds']=.25
         plan['attempts'][0]['peers']=[693]
         with self.assertRaises(ValueError):verify(plan,Guard(),check)
         plan['attempts']=[p('admitted')]

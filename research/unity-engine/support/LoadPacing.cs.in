@@ -1,0 +1,73 @@
+// Wait only while the private, pre-control map is absent.
+// Never call a native update, alter timeScale, move the player or force a load.
+using System;
+using System.IO;
+using UnityEngine;
+using Stopwatch=System.Diagnostics.Stopwatch;
+
+namespace SkulGym {
+    internal static class LoadPacing {
+        static readonly string mode=Environment.GetEnvironmentVariable("LAB_WAIT_SETUP")??"off";
+        struct Record{
+            internal int frame,missing,loads,frozen;
+            internal long fixedSteps,before,after;
+        }
+        static bool live,enabled;
+        static int n,first,last;
+        static long origin,edge;
+        static Record[] rows;
+        internal static void Arm(){
+            string bridge=Environment.GetEnvironmentVariable("LAB_RESET_CLOCK");
+            if(live||rows!=null||NativeSlot.Enabled||!Application.isBatchMode||
+               Environment.GetEnvironmentVariable("LAB_MODE")!="engine"||
+               Environment.GetEnvironmentVariable("LAB_LOAD_TEST")!="passive"||
+               (mode!="trace"&&mode!="missing")||
+               (bridge!="simulation"&&bridge!="passive"&&bridge!="paced")||
+               (mode=="missing"&&bridge=="paced"))
+                throw new InvalidOperationException("map pacing assignment");
+            rows=new Record[16384];
+            live=true;enabled=mode=="missing";
+            first=last=Time.frameCount;
+            edge=origin=Stopwatch.GetTimestamp();
+        }
+        internal static void Sample(){
+            if(!live||last==Time.frameCount)return;
+            if(n>=rows.Length||Time.frameCount!=last+1)throw new InvalidOperationException("setup index");
+            Record r=new Record();
+            r.frame=last=Time.frameCount;
+            r.fixedSteps=Bench.physics;
+            r.loads=Bridge.PendingLoads;
+            r.missing=Bridge.MapPending?1:0;
+            r.frozen=Time.timeScale==0?1:0;
+            long now=r.before=Stopwatch.GetTimestamp();
+            if(enabled&&r.missing!=0){
+                long until=edge+Stopwatch.Frequency/60;
+                while(now<until){
+                    long remaining=until-now;
+                    if(remaining>Stopwatch.Frequency/500)
+                        System.Threading.Thread.Sleep(Math.Max(1,(int)(remaining*1000/Stopwatch.Frequency)-1));
+                    else System.Threading.Thread.Yield();
+                    now=Stopwatch.GetTimestamp();
+                }
+            }
+            edge=r.after=now;
+            rows[n++]=r;
+        }
+        internal static void Handoff(){
+            if(!live||Time.frameCount<last||Time.frameCount>last+1)
+                throw new InvalidOperationException("map pacing transfer");
+            live=false;
+            string dir=Environment.GetEnvironmentVariable("PILOT_LOG");
+            using(var w=new BinaryWriter(File.Open(Path.Combine(dir,"load-intervals.bin"),FileMode.CreateNew))){
+                w.Write(1);w.Write(first);w.Write(Time.frameCount);w.Write(n);w.Write(enabled?1:0);
+                w.Write(Stopwatch.Frequency);w.Write(origin);
+                for(int i=0;i<n;i++){
+                    Record r=rows[i];
+                    w.Write(r.frame);w.Write(r.missing);w.Write(r.loads);w.Write(r.frozen);
+                    w.Write(r.fixedSteps);w.Write(r.before);w.Write(r.after);
+                }
+            }
+            rows=null;
+        }
+    }
+}

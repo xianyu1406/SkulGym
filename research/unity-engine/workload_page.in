@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<title>小骨原版引擎实测 · 吞吐、并发与重放一致性</title>
+<style>
+:root{--paper:#f4f4ee;--card:#fff;--fg:#142e2b;--secondary:#506662;--stroke:#d7dfda;--mint:#ceede1;--green:#006852;--warm:#bd521e;--cool:#738e89;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;color:var(--fg);background:var(--paper);font-family:"Microsoft YaHei UI","PingFang SC",sans-serif;font-size:15px;line-height:1.72;font-variant-numeric:tabular-nums}
+main{width:min(1120px,93%);margin:auto;padding:0 0 48px}
+header{border-bottom:1px solid var(--stroke);display:flex;justify-content:space-between;align-items:center;gap:14px;padding:22px 0;font-size:12px}
+.logo{letter-spacing:.11em;font:700 15px ui-monospace,Consolas,monospace}
+.logo b{background:var(--green);color:white;padding:6px 9px;border-radius:6px;margin-right:10px}
+header span:last-child{color:var(--secondary)}
+h1,h2,h3,p,figure{margin:0}
+.head{padding:36px 0 26px}
+h1{font-size:clamp(28px,4.2vw,46px);letter-spacing:-.03em;line-height:1.28;font-weight:800}
+.head p{margin-top:10px;color:var(--secondary);max-width:850px}
+nav{display:flex;gap:19px;flex-wrap:wrap;margin-top:14px}
+a{color:var(--green);text-decoration:underline;text-underline-offset:4px;font-size:13px}
+.section{border-top:1px solid #b7c7c2;padding-top:26px;margin-top:38px}
+h2{font-size:23px;line-height:1.3}
+h2 span{display:inline-block;font:600 15px Consolas,monospace;color:var(--green);padding-right:14px;vertical-align:middle}
+h3{font-size:16px;line-height:1.5}
+.muted,small{color:var(--secondary);font-size:13px}
+#choose>.muted,.section>.muted{margin:10px 0 15px}
+.report{background:var(--card);border:1px solid var(--stroke);border-radius:18px;overflow:hidden}
+.toolbar{display:flex;align-items:end;gap:20px;padding:19px 25px;border-bottom:1px solid var(--stroke);flex-wrap:wrap}
+.control{flex:1;min-width:170px}
+.control b{font-size:13px;font-weight:600;color:var(--secondary);display:block;margin-bottom:7px}
+.control:nth-child(2){flex:1.35}
+.segment{display:flex;gap:4px;background:#eff3f0;border-radius:9px;padding:4px}
+button{cursor:pointer;color:var(--secondary);background:transparent;border:0;border-radius:6px;font:inherit;font-size:14px;white-space:nowrap;flex:1;padding:6px 5px}
+button[aria-pressed=true]{background:var(--fg);color:white;font-weight:600}
+button:focus-visible,input:focus-visible{outline-offset:3px;outline:3px solid #df7226}
+.range{display:flex;align-items:center;height:44px;gap:12px}
+input{accent-color:var(--green);width:100%;min-width:80px}
+output{min-width:42px;font:bold 17px Consolas,monospace}
+.fig{display:grid;grid-template-columns:1.65fr 1fr;gap:30px;padding:26px}
+.headline{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.graph{margin:18px 0 8px;display:grid;gap:9px;min-height:256px;align-content:start}
+.row{display:grid;grid-template-columns:36px 1fr 63px;align-items:center;font-size:13px;gap:12px;line-height:25px}
+.row .meter{border-radius:3px;background:#f0f4f2;overflow:hidden;height:18px}
+.meter div{background:#93aea7;height:100%;border-radius:3px}
+.row strong{text-align:right}
+.row.pick{color:var(--green);font-weight:bold}
+.row.pick .meter div{background:var(--green)}
+.row.ghost .meter{background:#f8f9f8}
+.row.ghost{color:#83938f}
+aside{background:var(--fg);color:#fff;padding:22px;border-radius:11px;display:flex;flex-direction:column;justify-content:center}
+aside small,aside .line{color:#c5ded6}
+.hero{font:700 54px/1.18 Consolas,monospace;color:#acf6d7}
+.hero span{font:400 19px "Microsoft YaHei UI",sans-serif;margin-left:9px}
+.rate{font-size:14px;margin:5px 0 14px}
+.line{display:flex;justify-content:space-between;gap:12px;font-size:13px;border-top:1px solid #365451;padding:7px 0}
+.line strong{color:white;text-align:right}
+.rule{background:#e9f1ec;border-radius:10px;margin-top:15px;padding:15px 20px;color:#33534b;font-size:14px}
+.rule b{color:var(--green)}
+.scroll{overflow:auto;border-radius:10px;background:white;border:1px solid var(--stroke);margin-top:14px}
+table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:right;font-size:14px}
+th,td{padding:12px 14px;line-height:1.5}
+tbody tr+tr{border-top:1px solid #e4ebe8}
+tbody th,thead th:first-child{text-align:left}
+tbody th{font-weight:600}
+thead{background:#edf2ef;color:#38564d;font-size:13px}
+thead th{font-weight:600}
+tr.sel{background:var(--mint)}
+.note{font-size:13px;margin-top:13px;color:var(--secondary)}
+.accent{color:var(--green);font-weight:bold}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:17px}
+.col{padding:21px;border-radius:14px;background:white;border:1px solid var(--stroke)}
+.col p{font-size:14px;color:var(--secondary);margin-top:9px}
+.big{font:bold 34px/1.4 Consolas,monospace;color:var(--green);margin-top:12px}
+.warn{color:var(--warm)}
+footer{border-top:1px solid var(--stroke);margin-top:26px;padding-top:18px;font-size:12px;color:var(--secondary)}
+details{margin-top:16px}
+summary{color:var(--green);cursor:pointer;font-size:14px}
+@media(max-width:750px){main{width:92%}.fig{grid-template-columns:1fr;gap:16px;padding:16px}.cols{grid-template-columns:1fr}.toolbar{padding:15px;gap:12px}.control{flex-basis:40%}.control:last-child{flex-basis:100%}.section{margin-top:28px}header{font-size:11px}.logo{font-size:11px;white-space:nowrap}.logo b{margin-right:4px}.head{padding-top:24px}.headline{display:block}.row{gap:6px}h2{font-size:20px}th,td{font-size:13px;padding:11px}aside{padding:17px}.graph{margin-top:11px}.muted,small{font-size:12px}.head p{font-size:14px}.hero{font-size:43px}}
+@media print{body{background:white;font-size:12px}.toolbar,nav{display:none}main{width:100%}.report,.cols,.scroll,figure{break-inside:avoid}aside{background:#f0f4f0;color:#183a31}aside small,.line,.line strong,.hero{color:#183a31}*{print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<main>
+<header><span class="logo"><b>SG</b> SKULGYM / 10</span><span>原版引擎实验　·　2026.12</span></header>
+<div class="head">
+<h1>同一段游戏，能跑多快？</h1>
+<p>在同一台电脑上重放固定按键，保留每个游戏更新、物理过程和帧末回调。所有客户端都以无图形方式运行，关闭逐帧玩家推理。本页离线复算历史数据，不会启动游戏。</p>
+<nav><a href="#choose">并发选择</a><a href="#versions">版本对照</a><a href="#replay">一致性与失败</a><a href="#limits">测量边界</a></nav>
+</div>
+<section id="choose">
+<h2><span>01</span>按工作量选并发</h2>
+<p class="muted">切换场景、计时范围或进程上限，查看吞吐、CPU 成本和延迟的变化。实机启动仍需重新检查当前资源。</p>
+<div class="report">
+<div class="toolbar">
+<div class="control"><b>场景</b><div class="segment" role="group" aria-label="场景"><button data-scene="0" aria-pressed="true">勇者</button><button data-scene="1" aria-pressed="false">树人</button></div></div>
+<div class="control"><b>计时范围</b><div class="segment" role="group" aria-label="计时范围"><button data-goal="throughput" aria-pressed="true">持续运行</button><button data-goal="cold" aria-pressed="false">计入启停</button></div></div>
+<div class="control"><label for="cap"><b>允许的进程上限</b></label><div class="range"><input id="cap" type="range" min="1" max="8" step="1" value="8"><output for="cap" id="limit">8 路</output></div></div>
+</div>
+<div class="fig">
+<figure><div class="headline"><h3 id="metric">活跃总吞吐</h3><small id="sceneNote">每路 12,000 帧</small></div><div id="bars" class="graph"></div>
+<figcaption class="muted">绿色为推荐值，灰色为可选值。柱长为同一时段所有进程合计的逻辑帧/秒。</figcaption></figure>
+<aside id="pick" aria-live="polite"></aside></div>
+</div>
+<noscript>交互图需要启用本地脚本。下方版本对照和一致性证据可直接阅读。</noscript>
+<div class="rule"><b>选择方法　</b>在最高观测速度的 97% 以上，先选每万帧 CPU 秒数较低的档位，再比较 P99 与内存。该范围是工程取舍。独立小样本复测仍可能改变排名。</div>
+<details open><summary>展开或收起每档资源明细</summary>
+<div class="scroll"><table><thead><tr><th>进程数</th><th>批次</th><th>活跃帧/秒</th><th>含启停帧/秒</th><th>CPU 秒/万帧</th><th>P99 毫秒</th><th>合计私有 MiB</th><th>同时加载上限</th></tr></thead><tbody id="rows"></tbody></table></div>
+</details>
+<p class="note" id="schedule"></p>
+</section>
+
+<section class="section" id="versions">
+<h2><span>02</span>同一时段的单路版本对照</h2>
+<p class="muted">@@CLIENTS@@ 次单客户端启动、@@INPUTS@@ 个实机逻辑帧。两种环境分别测默认的 @@WORKERS@@ 个 Unity 作业线程和 1 个作业线程。下表前四列均为活跃逻辑帧/秒，末两列比较新版单线程设置和旧版默认设置。</p>
+<div class="scroll"><table><thead><tr><th>场景</th><th>旧版 · 默认</th><th>旧版 · 1</th><th>新版 · 默认</th><th>新版 · 1</th><th>活跃变化</th><th>含启停变化</th></tr></thead><tbody>@@ERA@@</tbody></table></div>
+<p class="note">两版都保留测试仪表。单作业线程指 Unity 作业队列的设置，游戏进程内还有主线程和其他线程。旧版采用早期计量桥的实际配置，新版包括标题时钟与加载等待的组合改动。</p>
+<details open><summary>分开看线程数和版本变化</summary>
+<div class="scroll"><table><thead><tr><th>场景</th><th>旧版改为 1</th><th>新版改为 1</th><th>默认线程换版</th><th>1 线程换版</th><th>交互比</th></tr></thead><tbody>@@FACTORS@@</tbody></table></div>
+<p class="note">每个场景各四组，所有条件在每个位置都出现一次。表中采用组内比值的几何平均。交互比等于新版中的线程收益倍数除以旧版中的对应倍数。接近 1 表示两次改线程的相对效果接近。</p>
+</details>
+<h3 style="margin-top:23px">单独拿出高并发交错复测</h3>
+<div class="scroll"><table><thead><tr><th>活跃帧/秒</th><th>6 路</th><th>7 路</th><th>8 路</th><th>9 路</th></tr></thead><tbody>@@REPEAT@@</tbody></table></div>
+<p class="note">每个实测档位有两批。横线表示这一轮没有对应测量。勇者复测包含在上方全组内，不重复加总。树人九路只在特定余量窗口做了边界验证，不进入日常选择。短场景和长时间自主运行需要各自的预算。</p>
+</section>
+<section class="section" id="replay">
+<h2><span>03</span>时钟对准后，结果会一样吗？</h2>
+<div class="cols">
+<article class="col"><h3>追加组入场余量命中</h3><div class="big">@@HIT@@ / @@TARGET@@</div>
+<p>在隔离副本的标题阶段控制时钟余量。给定实际的游戏时间增量和固定周期，追加组 @@NATIVE@@ 个区间的物理步数均能复算。没有改写局内碰撞和固定步长。</p></article>
+<article class="col"><h3>核心投影相同的重复运行</h3><div class="big warn">@@SAME@@ / 8 对</div>
+<p>其中 @@DONE@@ 对跑满输入预算，@@FAILED@@ 对在相同时间阵亡。重复性可能表现为重复失败。达到帧数上限也不能算作通关。</p></article>
+</div>
+<div class="cols">
+<article class="col"><h3>内存与 CPU 的取舍</h3>
+<p>更频繁回收的峰值私有内存变化为 @@MEM@@，活跃吞吐变化为 @@HERTZ@@，P99 帧间隔变化为 @@TAIL@@。只允许单一缓存组的处理器分配，吞吐变化为 @@CPU@@，不同场景方向有别。</p></article>
+<article class="col"><h3>地图加载与进度</h3>
+<p>两条历史操作序列的地图缺失时长分别变化 @@LOAD1@@ 和 @@LOAD2@@。游戏已冻结、存在加载且地图尚未出现时才试验临时加载优先级。完整轨迹没有通过一致性核查，不计作整局提速。</p></article>
+</div>
+</section>
+<section class="section" id="limits">
+<h2><span>04</span>如何读这些数据</h2>
+<p class="note">活跃吞吐以同时执行的全部有效输入除以第一路开始到最后一路结束的墙钟秒数。含启停还计入装入、复位和退出。系统准入与事后分析另计。多路进程各自运行独立副本，总吞吐不代表单个角色的移动速度。</p>
+<p class="note">并发图按总时长合并同档各批。单路版本对照是另一项交错实验。跨时段的绝对数字会受机器负载影响。私有峰值取同时采样合计的最大值。每档 P99 是所选各批次帧间隔第 99 百分位的中位数。</p>
+<p class="note">按键、固定更新、原生回调、角色状态和可见随机状态均按限定范围核查。绝对时钟起点和底层长按重复标志仍有差异。现有结果不涵盖任意存档、AI 决策、隐藏首领、完整训练吞吐或稳定通关率。</p>
+</section>
+<footer>SkulGym　/　原版引擎与保真研究　·　离线复算　·　随页保存数据来源摘要</footer>
+</main>
+<script>
+'use strict';
+const data=@@DATA@@;
+const $=id=>document.getElementById(id);
+let scene=0,goal='throughput';
+const display=(value,digits=0)=>Number(value).toLocaleString('zh-CN',{minimumFractionDigits:digits,maximumFractionDigits:digits});
+function refresh(){
+ const limit=Number($('cap').value),p=data[scene].panels[goal][limit-1],x=p.selected;
+ const key=goal==='cold'?'cold_hz':'active_hz';
+ $('limit').textContent=limit+' 路';
+ $('metric').textContent=goal==='cold'?'含启停总吞吐':'活跃总吞吐';
+ $('sceneNote').textContent=scene?'树人 · 每路 6,000 帧':'勇者 · 每路 12,000 帧';
+ for(const b of document.querySelectorAll('button[data-scene]'))b.setAttribute('aria-pressed',String(Number(b.dataset.scene)===scene));
+ for(const b of document.querySelectorAll('button[data-goal]'))b.setAttribute('aria-pressed',String(b.dataset.goal===goal));
+ let html='',lines='';
+ for(let i=1;i<=8;++i){
+  const r=p.rows[i-1],pick=i===x.width;
+  html+='<div class="row '+(!r?'ghost':pick?'pick':'')+'"><span>'+i+' 路</span><div class="meter">'+
+    (r?'<div style="width:'+Math.min(100,r[key]*100/p.best).toFixed(3)+'%"></div>':'')+'</div><strong>'+(r?display(r[key]):'—')+'</strong></div>';
+  if(r)lines+='<tr class="'+(pick?'sel':'')+'"><th>'+i+' 路'+(pick?' · 推荐':'')+'</th><td>'+r.batches+'</td><td>'+display(r.active_hz)+'</td><td>'+display(r.cold_hz)+'</td><td>'+display(r.cpu10k,2)+'</td><td>'+display(r.p99/1000,2)+'</td><td>'+display(r.group_private)+'</td><td>'+r.depth+'</td></tr>';
+ }
+ $('bars').innerHTML=html;$('rows').innerHTML=lines;
+ const items=[['与最高吞吐相差',display(100*(1-x[key]/p.best),2)+'%'],['每万帧 CPU',display(x.cpu10k,2)+' 秒'],['P99 间隔',display(x.p99/1000,2)+' 毫秒'],['合计私有峰值',display(x.group_private/1024,2)+' GiB'],['同时进行初始化',x.depth+' 个']];
+ $('pick').innerHTML='<small>按历史测量推荐</small><div class="hero">'+x.width+'<span>路并发</span></div><div class="rate">'+display(x[key])+' 逻辑帧 / 秒</div>'+items.map(([label,value])=>'<div class="line"><span>'+label+'</span><strong>'+value+'</strong></div>').join('');
+ $('schedule').textContent=scene?'树人战允许已验证的多种加载方式。每档显示在该宽度内按相同原则选出的方案。不同时间批次可有负载差异。':'勇者战对照均按顺序初始化，全部到齐后共同开始控制。该组有 99 个客户端，计量 1,188,000 个控制。';
+}
+for(const b of document.querySelectorAll('button[data-scene]'))b.onclick=()=>{scene=Number(b.dataset.scene);refresh()};
+for(const b of document.querySelectorAll('button[data-goal]'))b.onclick=()=>{goal=b.dataset.goal;refresh()};
+$('cap').oninput=refresh;refresh();
+</script>
+</body>
+</html>

@@ -1,0 +1,621 @@
+{
+ "method": "edcbce2ca78523ca70508d254e63b04f05253fff4b99a0545a75fc91e5e62008",
+ "rows": [
+  {
+   "case": "tree",
+   "frames": 6000,
+   "method": "dual_dual",
+   "points": [
+    {
+     "play": 0,
+     "tick": 0,
+     "wall": 0
+    },
+    {
+     "play": 100,
+     "tick": 6000,
+     "wall": 8.260311900055967
+    }
+   ],
+   "receipt": "14eec866c61fd7b13e7a95f4f0e60403e32338e2b7faedd31092cebabae51820",
+   "start_stop": 21.55460689996835
+  },
+  {
+   "case": "hero",
+   "frames": 12000,
+   "method": "dual_dual",
+   "points": [
+    {
+     "play": 0,
+     "tick": 0,
+     "wall": 0
+    },
+    {
+     "play": 200,
+     "tick": 12000,
+     "wall": 15.629283100017346
+    }
+   ],
+   "receipt": "f693f9bfaec8de24f0bfe31e58794033a4ead0222b71a50af37b4b490b849e01",
+   "start_stop": 29.12914540001657
+  },
+  {
+   "case": "chimera",
+   "frames": 4800,
+   "method": "dual_dual",
+   "points": [
+    {
+     "play": 0,
+     "tick": 0,
+     "wall": 0
+    },
+    {
+     "play": 76,
+     "tick": 4800,
+     "wall": 7.812476900056936
+    }
+   ],
+   "receipt": "fc6077dd496dd036ff893442161d23ec2c2ae0c690caf15090368929e4838a1b",
+   "start_stop": 21.219010299886577
+  },
+  {
+   "case": "twins",
+   "frames": 4800,
+   "method": "dual_dual",
+   "points": [
+    {
+     "play": 0,
+     "tick": 0,
+     "wall": 0
+    },
+    {
+     "play": 80,
+     "tick": 4800,
+     "wall": 5.284541599918157
+    }
+   ],
+   "receipt": "722510a6b959ed046e9ca7e48850cf7ba01189015fb1f2bf758f1a9ec30d9e81",
+   "start_stop": 18.89607460005209
+  },
+  {
+   "case": "castle",
+   "frames": 4800,
+   "method": "dual_dual",
+   "points": [
+    {
+     "play": 0,
+     "tick": 0,
+     "wall": 0
+    },
+    {
+     "play": 0,
+     "tick": 4800,
+     "wall": 3.312786200083792
+    }
+   ],
+   "receipt": "38cfb4ea3ce6ee6bf538713c426b2f3df8c26a3deed11a2a62854fe9074d9a1c",
+   "start_stop": 16.8177977000596
+  },
+  {
+   "case": "mirror",
+   "frames": 4800,
+   "method": "dual_dual",
+   "points": [
+    {
+     "play": 0,
+     "tick": 0,
+     "wall": 0
+    },
+    {
+     "play": 0,
+     "tick": 4800,
+     "wall": 4.193175600026734
+    }
+   ],
+   "receipt": "9259b314d66fb945c18fd20b145464016d0b5e25f39f58cd255fe8b2176489ba",
+   "start_stop": 17.731054899981245
+  },
+  {
+   "case": "tree",
+   "frames": 6000,
+   "method": "speed_off",
+   "points": [
+    {
+     "play": 0,
+     "tick": 0,
+     "wall": 0
+    },
+    {
+     "play": 100,
+     "tick": 6000,
+     "wall": 7.5941592999733984
+    }
+   ],
+   "receipt": "5e57119a5a7b7aa22665fc99988a4c528ea913d3b35b0e4890d2ed7f12188980",
+   "start_stop": 20.854434399981983
+  },
+  {
+   "case": "tree",
+   "frames": 6000,
+   "method": "speed_guarded",
+   "points": [
+    {
+     "play": 0,
+     "tick": 0,
+     "wall": 0
+    },
+    {
+     "play": 100,
+     "tick": 6000,
+     "wall": 6.208274899981916
+    }
+   ],
+   "receipt": "82be831be301f408d5e51fc4e500fb87f1597abeca1cf75f8e1316666fdb7f64",
+   "start_stop": 19.690382200060412
+  },
+  {
+   "case": "hero",
+   "frames": 12000,
+   "method": "speed_guarded",
+   "points": [
+    {
+     "play": 0,
+     "tick": 0,
+     "wall": 0
+    },
+    {
+     "play": 200,
+     "tick": 12000,
+     "wall": 12.070562800043263
+    }
+   ],
+   "receipt": "94cee0ad9c3fae3a884ae8ffeca24fbe9d2219100a8335379737fc4fda6f39b1",
+   "start_stop": 25.838881900068372
+  },
+  {
+   "case": "hero",
+   "frames": 12000,
+   "method": "speed_off",
+   "points": [
+    {
+     "play": 0,
+     "tick": 0,
+     "wall": 0
+    },
+    {
+     "play": 200,
+     "tick": 12000,
+     "wall": 15.704594600014389
+    }
+   ],
+   "receipt": "46f2fdc10eea76150c8d6e8f09dabc15185beea63ab706b88cf3ae006a785780",
+   "start_stop": 29.33086850005202
+  },
+  {
+   "case": "hero",
+   "frames": 12000,
+   "method": "speed_off",
+   "points": [
+    {
+     "play": 0,
+     "tick": 0,
+     "wall": 0
+    },
+    {
+     "play": 200,
+     "tick": 12000,
+     "wall": 16.1957623999333
+    }
+   ],
+   "receipt": "f4b57dad0d1bd5df2ed995eb34774467e6ef39f7647ae1d0ae3ee8b0a25bf156",
+   "start_stop": 29.824129600077868
+  },
+  {
+   "case": "hero",
+   "frames": 12000,
+   "method": "speed_guarded",
+   "points": [
+    {
+     "play": 0,
+     "tick": 0,
+     "wall": 0
+    },
+    {
+     "play": 200,
+     "tick": 12000,
+     "wall": 12.351533700013533
+    }
+   ],
+   "receipt": "065246f42304300d37b6ec2176eccfc5b96059a29edf6660df5915c8abd2cf46",
+   "start_stop": 26.020693100057542
+  },
+  {
+   "case": "tree",
+   "frames": 6000,
+   "method": "speed_guarded",
+   "points": [
+    {
+     "play": 0,
+     "tick": 0,
+     "wall": 0
+    },
+    {
+     "play": 100,
+     "tick": 6000,
+     "wall": 6.73259400005918
+    }
+   ],
+   "receipt": "9d98c6cac66dfc163077978b254cbb6c3b8bf62887f3dcf42102a7cd383d37d9",
+   "start_stop": 20.235465200035833
+  },
+  {
+   "case": "tree",
+   "frames": 6000,
+   "method": "speed_off",
+   "points": [
+    {
+     "play": 0,
+     "tick": 0,
+     "wall": 0
+    },
+    {
+     "play": 100,
+     "tick": 6000,
+     "wall": 8.120862500043586
+    }
+   ],
+   "receipt": "847702bbde5144e71b453cc7bf5671ba581e37837615422ff5e9f9e6b567d57d",
+   "start_stop": 21.695523699978366
+  },
+  {
+   "case": "tree",
+   "frames": 6000,
+   "method": "speed_guarded",
+   "points": [
+    {
+     "play": 0,
+     "tick": 0,
+     "wall": 0
+    },
+    {
+     "play": 100,
+     "tick": 6000,
+     "wall": 6.68750480003655
+    }
+   ],
+   "receipt": "c081cf297136be6a7fb0754227acfddbad603f5bc2af9ce808e387bba5addd04",
+   "start_stop": 20.047434499952942
+  },
+  {
+   "case": "tree",
+   "frames": 6000,
+   "method": "speed_off",
+   "points": [
+    {
+     "play": 0,
+     "tick": 0,
+     "wall": 0
+    },
+    {
+     "play": 100,
+     "tick": 6000,
+     "wall": 7.965308199985884
+    }
+   ],
+   "receipt": "ddb08d2e415dc1db7f4a5f757d2e8433fb7f4cb6387298f36eece4c23a82893d",
+   "start_stop": 21.451425799983554
+  },
+  {
+   "case": "hero",
+   "frames": 12000,
+   "method": "speed_off",
+   "points": [
+    {
+     "play": 0,
+     "tick": 0,
+     "wall": 0
+    },
+    {
+     "play": 200,
+     "tick": 12000,
+     "wall": 16.429731199983507
+    }
+   ],
+   "receipt": "ba0cb226135fb88c293f3756f9842422e9336bfa0b97e98995e79a1d518c2ddf",
+   "start_stop": 30.25157219998073
+  },
+  {
+   "case": "hero",
+   "frames": 12000,
+   "method": "speed_guarded",
+   "points": [
+    {
+     "play": 0,
+     "tick": 0,
+     "wall": 0
+    },
+    {
+     "play": 200,
+     "tick": 12000,
+     "wall": 12.065885899937712
+    }
+   ],
+   "receipt": "815471fe01b8b6dfa2d245cc1429ebfbd4379a40bd827dcc3ce9cd6788b7050c",
+   "start_stop": 25.942588399979286
+  },
+  {
+   "case": "hero",
+   "frames": 12000,
+   "method": "speed_guarded",
+   "points": [
+    {
+     "play": 0,
+     "tick": 0,
+     "wall": 0
+    },
+    {
+     "play": 200,
+     "tick": 12000,
+     "wall": 12.275647699949332
+    }
+   ],
+   "receipt": "c28386e44f9784f3fb12344b5ed58c8d5180ffec6f04ebf804c1e4b207b2eec4",
+   "start_stop": 26.239340999978594
+  },
+  {
+   "case": "hero",
+   "frames": 12000,
+   "method": "speed_off",
+   "points": [
+    {
+     "play": 0,
+     "tick": 0,
+     "wall": 0
+    },
+    {
+     "play": 200,
+     "tick": 12000,
+     "wall": 16.14629590010736
+    }
+   ],
+   "receipt": "eea8f38cc417394dd03bd0583a4dfb852820783073711f1059be81d8c2ee3a9b",
+   "start_stop": 29.800557699985802
+  },
+  {
+   "case": "tree",
+   "frames": 6000,
+   "method": "speed_off",
+   "points": [
+    {
+     "play": 0,
+     "tick": 0,
+     "wall": 0
+    },
+    {
+     "play": 100,
+     "tick": 6000,
+     "wall": 7.9328542000148445
+    }
+   ],
+   "receipt": "1977f9948ab26f6079f1e052b7461735558a23d66350509c9b7ffcc6ed850af6",
+   "start_stop": 21.320102800033055
+  },
+  {
+   "case": "tree",
+   "frames": 6000,
+   "method": "speed_guarded",
+   "points": [
+    {
+     "play": 0,
+     "tick": 0,
+     "wall": 0
+    },
+    {
+     "play": 100,
+     "tick": 6000,
+     "wall": 6.721747600007802
+    }
+   ],
+   "receipt": "93233b6414bb5ee736550d0acd54c358778d2f31236856c08dcdde147ed52e5b",
+   "start_stop": 20.146089799934998
+  },
+  {
+   "case": "castle",
+   "frames": 38400,
+   "method": "stages_dual",
+   "points": [
+    {
+     "play": 0,
+     "tick": 0,
+     "wall": 0
+    },
+    {
+     "play": 282,
+     "tick": 38400,
+     "wall": 37.298885100055486
+    }
+   ],
+   "receipt": "bab3b74d1aa5989a84e30cff07f701b2fa09e7f6c51312160cc2eb2fc7555305",
+   "start_stop": 50.74188599991612
+  },
+  {
+   "case": "mirror",
+   "frames": 38400,
+   "method": "stages_dual",
+   "points": [
+    {
+     "play": 0,
+     "tick": 0,
+     "wall": 0
+    },
+    {
+     "play": 343,
+     "tick": 38400,
+     "wall": 46.98014570004307
+    }
+   ],
+   "receipt": "04a57972748ab52b608aae7742d4dae5e62026aeeb4e3c1eac56dd0807c6b587",
+   "start_stop": 60.26472590002231
+  }
+ ],
+ "schema": "engine-clock-comparison/v1",
+ "scope": "Endpoint differences of the in-game integer counter. This does not verify every intervening increment or exclude unobserved resets. Never pool with prior timings as new work. Independent players on the same profiling scopes.",
+ "summary": {
+  "castle": {
+   "dual_dual": {
+    "active_seconds": 3.312786200083792,
+    "attempts": 1,
+    "control_multiple": 24.148856934376422,
+    "control_rate": 1448.9314160625852,
+    "net_including_start": 0.0,
+    "net_per_second": 0.0,
+    "observed_per_nominal": 0.0,
+    "observed_play": 0,
+    "seconds_including_start": 16.8177977000596,
+    "total": 4800
+   },
+   "stages_dual": {
+    "active_seconds": 37.298885100055486,
+    "attempts": 1,
+    "control_multiple": 17.15868981829293,
+    "control_rate": 1029.5213890975758,
+    "net_including_start": 5.557538795472958,
+    "net_per_second": 7.560547701185323,
+    "observed_per_nominal": 0.440625,
+    "observed_play": 282,
+    "seconds_including_start": 50.74188599991612,
+    "total": 38400
+   }
+  },
+  "chimera": {
+   "dual_dual": {
+    "active_seconds": 7.812476900056936,
+    "attempts": 1,
+    "control_multiple": 10.240030277646898,
+    "control_rate": 614.4018166588139,
+    "net_including_start": 3.5816939115396087,
+    "net_per_second": 9.728028763764552,
+    "observed_per_nominal": 0.95,
+    "observed_play": 76,
+    "seconds_including_start": 21.219010299886577,
+    "total": 4800
+   }
+  },
+  "hero": {
+   "dual_dual": {
+    "active_seconds": 15.629283100017346,
+    "attempts": 1,
+    "control_multiple": 12.796492246005705,
+    "control_rate": 767.7895347603423,
+    "net_including_start": 6.8659755462611765,
+    "net_per_second": 12.796492246005705,
+    "observed_per_nominal": 1.0,
+    "observed_play": 200,
+    "seconds_including_start": 29.12914540001657,
+    "total": 12000
+   },
+   "speed_guarded": {
+    "active_seconds": 48.76363009994384,
+    "attempts": 4,
+    "control_multiple": 16.405669519688228,
+    "control_rate": 984.3401711812936,
+    "net_including_start": 7.689239064860693,
+    "net_per_second": 16.405669519688228,
+    "observed_per_nominal": 1.0,
+    "observed_play": 800,
+    "seconds_including_start": 104.0415044000838,
+    "total": 48000
+   },
+   "speed_off": {
+    "active_seconds": 64.47638410003856,
+    "attempts": 4,
+    "control_multiple": 12.407643684837494,
+    "control_rate": 744.4586210902496,
+    "net_including_start": 6.711008086692206,
+    "net_per_second": 12.407643684837494,
+    "observed_per_nominal": 1.0,
+    "observed_play": 800,
+    "seconds_including_start": 119.20712800009642,
+    "total": 48000
+   }
+  },
+  "mirror": {
+   "dual_dual": {
+    "active_seconds": 4.193175600026734,
+    "attempts": 1,
+    "control_multiple": 19.078619077982317,
+    "control_rate": 1144.7171446789391,
+    "net_including_start": 0.0,
+    "net_per_second": 0.0,
+    "observed_per_nominal": 0.0,
+    "observed_play": 0,
+    "seconds_including_start": 17.731054899981245,
+    "total": 4800
+   },
+   "stages_dual": {
+    "active_seconds": 46.98014570004307,
+    "attempts": 1,
+    "control_multiple": 13.622775971923248,
+    "control_rate": 817.3665583153949,
+    "net_including_start": 5.691554966482856,
+    "net_per_second": 7.300956497452615,
+    "observed_per_nominal": 0.5359375,
+    "observed_play": 343,
+    "seconds_including_start": 60.26472590002231,
+    "total": 38400
+   }
+  },
+  "tree": {
+   "dual_dual": {
+    "active_seconds": 8.260311900055967,
+    "attempts": 1,
+    "control_multiple": 12.106080401070868,
+    "control_rate": 726.364824064252,
+    "net_including_start": 4.639379435871171,
+    "net_per_second": 12.106080401070868,
+    "observed_per_nominal": 1.0,
+    "observed_play": 100,
+    "seconds_including_start": 21.55460689996835,
+    "total": 6000
+   },
+   "speed_guarded": {
+    "active_seconds": 26.350121300085448,
+    "attempts": 4,
+    "control_multiple": 15.180195773850304,
+    "control_rate": 910.8117464310183,
+    "net_including_start": 4.992550384666571,
+    "net_per_second": 15.180195773850304,
+    "observed_per_nominal": 1.0,
+    "observed_play": 400,
+    "seconds_including_start": 80.11937169998419,
+    "total": 24000
+   },
+   "speed_off": {
+    "active_seconds": 31.613184200017713,
+    "attempts": 4,
+    "control_multiple": 12.652948765590525,
+    "control_rate": 759.1769259354314,
+    "net_including_start": 4.688150845361536,
+    "net_per_second": 12.652948765590525,
+    "observed_per_nominal": 1.0,
+    "observed_play": 400,
+    "seconds_including_start": 85.32148669997696,
+    "total": 24000
+   }
+  },
+  "twins": {
+   "dual_dual": {
+    "active_seconds": 5.284541599918157,
+    "attempts": 1,
+    "control_multiple": 15.1384937534107,
+    "control_rate": 908.309625204642,
+    "net_including_start": 4.233683539743195,
+    "net_per_second": 15.1384937534107,
+    "observed_per_nominal": 1.0,
+    "observed_play": 80,
+    "seconds_including_start": 18.89607460005209,
+    "total": 4800
+   }
+  }
+ }
+}

@@ -1,0 +1,38 @@
+// Sample already-observed state only. No callbacks, input or game-side decisions.
+using System;
+using System.IO;
+using UnityEngine;
+
+namespace SkulGym {
+    internal static class ImpactOpportunity {
+        static BinaryWriter sink;
+        static int count;
+        internal static void Open(string folder){
+            if(sink!=null || Environment.GetEnvironmentVariable("LAB_OPPORTUNITY")!="observe"||
+               Environment.GetEnvironmentVariable("LAB_ACTOR_RECEIPT")!="1"||
+               Environment.GetEnvironmentVariable("LAB_MODE")!="auto"||
+               Environment.GetEnvironmentVariable("LAB_QUERY")!="guarded"||NativeSlot.Enabled||
+               !Application.isBatchMode||SystemInfo.graphicsDeviceType!=UnityEngine.Rendering.GraphicsDeviceType.Null)
+                throw new InvalidOperationException("Experimental actor role");
+            count=0;
+            sink=new BinaryWriter(new FileStream(Path.Combine(folder,"options.bin"),FileMode.CreateNew,
+                 FileAccess.Write,FileShare.Read,262144));
+        }
+        internal static void Store(State s,int request){
+            if(sink==null||s.frame!=count)throw new InvalidOperationException("Observation sequence");
+            int flags=(s.dashReady?1:0) | (s.hasDash?2:0) | (s.invulnerability?4:0) | (s.evasion?8:0) |
+                (s.swapReady?16:0) | (s.grounded?32:0) | (s.blocked?64:0) | (s.dialogue?128:0) |
+                (s.basicReady?256:0) | (s.skill1Ready?512:0) | (s.skill2Ready?1024:0) |
+                (s.interacting!=0?2048:0) | (s.hasCollider?4096:0) | (s.combat?8192:0) |
+                (s.hasEvasion?16384:0) | (s.hasInvulnerability?32768:0);
+            sink.Write(s.frame);sink.Write(s.unityFrame);sink.Write(request);sink.Write(flags);
+            sink.Write(s.hp);sink.Write(s.shield);sink.Write(s.taken);sink.Write(s.damage);
+            sink.Write(s.dashCd);sink.Write(s.footX);sink.Write(s.footY);sink.Write(s.recurrence);
+            sink.Write(s.rhythmRisk);sink.Write(s.harm9);sink.Write(s.expectedStrike);sink.Write(s.avoidableExposure);
+            count++;
+        }
+        internal static void Close(){
+            if(sink!=null){sink.Dispose();sink=null;}
+        }
+    }
+}

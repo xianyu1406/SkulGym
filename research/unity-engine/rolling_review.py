@@ -51,6 +51,13 @@ def verify(p,s,i):
         a=read(h/'admission.json');ready=read(h/'ready.json')
         must(q['slot']==j and q['records']==[end]and a['dll']==s['program']and a['physical_lane']==physical(j)
             and not a['full_reserve']['reasons']and t.num==end['frames']and ready['isolated'],'logical and physical identity')
+        from intake_alignment import verify as verify_alignment
+        from rolling_lab import active_limits
+        from capacity import needed_disk
+        guard=Guard();page=read(root/'preflight.json')['facts']['page_total']
+        extra=512 if opt.mode=='full'else 1408
+        def verify_margin(sample,held):return active_limits(sample,held,guard,page,extra,e.drive[:1],needed_disk(opt.frames,960,1,1)*WAVES)
+        must(verify_margin(a['sample'],a['peers'])==a['paired']['legacy']and verify_alignment(a['paired'],guard,verify_margin),'paired intake')
         if j>LANES:
             intake0=read(root/('next-%02d.json'%j))
             must(intake0['ticket']==j and intake0['accepted']and len(intake0['windows'])>=2 and
@@ -84,6 +91,8 @@ def verify(p,s,i):
         private=max(private,max(k['peak_private']for x in rows for n,k in x['processes'].items()if int(n)==j))
         starts.append(ready['startup'])
         items.append(dict(ticket=j,lane=physical(j),time=dataclasses.asdict(records[-1]),fixed=fixed,readback=keys,
+            sampling_steps=len(a['paired']['attempts']),initial_reserve_hold=bool(a['paired']['legacy']['reasons']),
+            maximum_skew=max(z['seconds']for z in a['paired']['attempts']),
             chapter=t.latest['chapter'],room=t.latest['room'],started=ready['startup'],reset=z['reset'],quit=t.exit['quit'],
             log=notes['version'],meter=sha(h/'meter-000.f64'),ledger=ledger,query=status,receipt=sha(h/'admission.json')))
     summary=combine(records,expected_width=LANES,inclusive=safe['elapsed'],dispatch=rec['seconds'])

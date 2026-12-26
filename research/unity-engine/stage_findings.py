@@ -536,3 +536,23 @@ def host_followup(b,label):
     data=tb(['约过了几分钟','可提交 GiB','物理可用 GiB','系统盘可用 GiB','进程对象','进程清单','存储服务 MiB'],rows)
     data+=line('主机读数还包含当时用户应用、实验及其他服务。存储服务一栏是服务所在进程的私有量。几次读数不能证明长期无增长。','caption')
     b.add('host-followup','服务恢复后的两次复查',data)
+
+def intake_checks(b,case,first,live=None):
+    old=b.get('核验/'+case+'.json');x=old['interruption'];r=x['measure']
+    target=x['base']['commit']+2*x['base']['instance']+1408
+    t=line(f"一次双路自主试验在第二个进程启动前被拦截。第一路已到入口，完成控制数为 {x['confirmed']}，正常退出。旧系统读数和同伴私有量相加为 {number(r['original'])} MiB，距额外要求少 {number(target-r['original'])} MiB。",'key')
+    t+=tb(['观察','相对时间 毫秒','可提交 MiB','已用私有 MiB','调整后 MiB'],[
+       ['之前',number(r['first']['offset']*1000),r['first']['total'],number(sum(r['first']['private'])),number(r['first']['adjusted'])],
+       ['拒绝',0,x['host'],number(sum(x['peers'])),number(r['original'])],
+       ['之后',number(r['second']['offset']*1000),r['second']['total'],number(sum(r['second']['private'])),number(r['second']['adjusted'])]])
+    t+=line('调整后数值只在原预约范围内计入已有实例的私有量，避免同一份承诺算两次。此前的两侧值不能证明中间一定合格。旧准入决定保留。','caption')
+    t+=line('新检查在系统读数前后分别读取同一批存活进程，按两侧较小的私有量向下取整。连续两次满足原保护要求才能启动。采样跨度过大、成员变化或附加预约不足都需要等待或停止。')
+    rows=[]
+    for key,title in [(first,'树人同输入'),(live,'魔镜 10 自主')]:
+        if not key:continue
+        q=b.get('核验/'+key+'.json')['metrics'];c=q['totals']
+        rows.append([title,c['clients'],c['windows'],number(q['bracket_us']['median']),number(q['bracket_us']['p99']),
+              c['original_deferred'],c['extra_client'],number(q['lowest_consecutive_commit_margin'])])
+    t+=tb(['复核','进程','新观察','跨度中位 μs','P99 μs','原余量不够','需追加观察','通过后最低余量 MiB'],rows)
+    t+=line('最后一列从全机可提交量中扣除了系统保留、额外余量和未兑现的进程预约。原余量与新读数的变化还可能受到其他负载和时间变化影响。','caption')
+    b.add('admission','把同一笔内存预约的读数放在一起',t)

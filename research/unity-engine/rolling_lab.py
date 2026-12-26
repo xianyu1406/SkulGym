@@ -46,11 +46,15 @@ class QueueController(Controller):
         self.protect()
         with self.mutex:must(clear_identity([*self.live,slot]),'overlapping launches')
         r=super().admit(slot)
-        check=self.condition(r['sample'],r['peers'])
-        if check['reasons']:
-            save(self.out/('denied-'+uuid.uuid4().hex[:12]+'.json'),dict(at=stamp(),slot=slot,sample=r['sample'],peers=r['peers'],why=check['reasons']))
+        from intake_alignment import screen
+        qualification=screen(self,r)
+        if qualification['status']!='admitted':
+            save(self.out/('denied-'+uuid.uuid4().hex[:12]+'.json'),dict(at=stamp(),slot=slot,sample=r['sample'],peers=r['peers'],why=qualification['reasons'],evidence=qualification))
             raise RuntimeError('additional headroom check')
-        r['physical_lane']=physical(slot);r['full_reserve']=check
+        self.protect()
+        must(not self.unrelated(),'other client appeared during wait')
+        final=qualification['attempts'][-1]
+        r.update(physical_lane=physical(slot),full_reserve=final['bounds'],paired=qualification)
         return r
     def next_window(self,ticket):
         # No game in the assigned lane until 16 stable observations pass.
@@ -94,10 +98,10 @@ def synchronize(mode,lane,client,title,wave,check,stop):
         raise
     return output
 def versions():
-    return {k:sha(here/k)for k in ('rolling_lab.py','rolling_review.py','engine_run.py','resources.py','capacity.py','early_warning.py',
+    return {k:sha(here/k)for k in ('rolling_lab.py','rolling_review.py','intake_alignment.py','intake_evidence.py','engine_run.py','resources.py','capacity.py','early_warning.py',
         'envelope.py','width_trials.py','fidelity.py','scaling_witness.py','evidence.py','time_review.py','decision_pass.py','session_health.py',
         'cohort_contract.py','contact_review.py','split_review.py','key_review.py','confirmation_review.py','journal_trial.py')}
-def planning(name,base,phase,prior,until):
+def planning(name,base,phase,prior,until,withheld,identity):
     e=envroot('SKUL_EVIDENCE');d=envroot('SKUL_LAB')
     p=e/'work'/(slug(name)+'.json')
     tag=slug(base);v=d/'builds'/tag/'bin/SkulGym.dll'
@@ -108,16 +112,24 @@ def planning(name,base,phase,prior,until):
     else:must(proof['phase']=='fixed'and proof['qualified']and proof['methods']==versions(),'cold comparison')
     ref=e/'实验/steady_fixed26_00_w1/slot01'
     tape=e/'实验/tree01/slot01/actions.bin'
+    from intake_evidence import certified_empty
+    event=e/'核验'/(slug(identity)+'.json')
+    must(certified_empty(e,withheld)==read(event)['interruption']and sha(here/'intake_evidence.py')==read(event)['program'],'previously zero controls')
+    earlier=read(e/'work'/(slug(withheld)+'.json'))
+    must(earlier['phase']=='auto'and earlier['until']==until and earlier['program']==sha(v),'same pending assignment')
     choices=dispatch(phase);assignments=[]
     for i,variant in enumerate(choices):
         key=slug(f'{name}_{i:02d}')
         must(not(e/'实验'/key).exists(),'used name')
         stage,n=('tree',6000)if phase=='fixed'else ('mirror',38400)
         command=job(key,stage,n,LANES,base,phase)
+        if phase=='auto':must(command[1:]==earlier['assignments'][i]['args'][1:]and variant==earlier['assignments'][i]['variant'],'no changes to game, schedule or controls')
         assignments.append(dict(key=key,variant=variant,args=command))
     save(p,dict(issued=stamp(),until=until,program=sha(v),base=tag,phase=phase,inventory=sha(e/'基准/design02.json'),
+        timing_method='bracket peer samples and require two consecutive passes',earlier=sha(ref/'meter-000.f64'),
+        observed_interruption=sha(event),prior_allocation=sha(e/'work'/(withheld+'.json')),
         methods=versions(),assignments=assignments,width=LANES,rounds=WAVES,prior=prior,study=sha(f),input=sha(tape),
-        earlier=sha(ref/'meter-000.f64'),commission={i:sha(d/'instances'/str(i)/'prepared.json')for i in range(1,LANES+1)},
+        commission={i:sha(d/'instances'/str(i)/'prepared.json')for i in range(1,LANES+1)},
         criteria='Same treatment order reversed, 3 cold clients per physical lane. Primary rate is usable combat observations divided by elapsed time including admission, startup, handoffs and shutdown. Full fixed-input comparison against same single-client trajectory is required before autonomous measurements. Session branch only.'))
     print('FROZEN ROTATION',name,choices)
 def options_for(entry,s,e):

@@ -232,7 +232,7 @@ def ending_events(b,key):
         t+=line(f"首条核对相符的记录从城堡开始，普通通关标志由未完成变为已完成，终点来源为游戏结算界面。{a['frames']:,} 次控制有 {a['callbacks']:,} 次帧末回调和 {a['fixed']:,} 次固定更新。")
     t+=line('这些是同一普通满天赋工程起点的长段性能记录。实际标志与结算界面同属一个引擎。三种时间使用不同分母。没有恢复个人进度、评估稳定胜率或验证其他难度。','caption')
     b.add('events','长段中的游戏结算证据',t)
-def mirror_events(b,key):
+def mirror_events(b,key,comparison=None):
     v=b.get('核验/'+key+'.json');rows=[]
     for j,x in enumerate(v['observations']):
         start=x['state']['start'];end=x['state']['end'];r=x['read'];m=x['verification']
@@ -241,4 +241,67 @@ def mirror_events(b,key):
         rows.append([j+1,'满'if x['role']=='full'else'零',len(start['tech']),f"{r['frames']:,}",chapter,end['room'],number(r['wall']),status])
     t=tb(['进程','魔女天赋','魔镜科技','实际控制','最后章节','房间','活跃秒','状态'],rows)
     t+=line('魔镜 10 的两个新起点各自用两个独立构建。保留全部可用科技。天赋与种子没有完全交叉，不估计天赋效应或稳定胜率。只有结算回调、等级和完成次数均有对应证据时才记为结算。','caption')
+    if comparison:
+        c=b.get('核验/'+comparison+'.json')['rows']
+        full=[r for g in c.values()for z in g.values()for r in z]
+        losses=sum(r['terminal']=='death'and r['end']['chapter']=='HardmodeChapter1'for r in full)
+        table=[]
+        for trait,l in [('full','满'),('none','零')]:
+            for role,short in [('stock','旧程序'),('reference','同仪表参考'),('candidate','候选')]:
+                items=c[trait][role]
+                def pair(fn):return '、'.join(str(fn(v))for v in items)
+                def early(v):return v['window']['observed']['1000']
+                table.append([l,short,pair(lambda v:v['end']['room']),pair(lambda v:early(v)['first']if early(v)else'未达'),
+                    pair(lambda v:round(early(v)['taken'])if early(v)else'未达'),pair(lambda v:early(v)['defensive_edges']if early(v)else'未达')])
+        t+=line(f"追加旧程序与未启用交易优化的参考后，共 {len(full)} 次启动，{losses} 次在第一章自然阵亡。各次都观察到相同的开局头骨搭配。现有证据不能把失利归到某个优化开关。",'key')
+        t+=detail('三个程序下的首次接敌和受伤',tb(['天赋','程序','末房间','首次战斗序号','前千次决定受伤','对应冲刺边沿'],table)+
+                 line('两组各有两个重复，按第一条和第 1,000 条可用战斗观察之前的累计受伤差计算。按键边沿不等于有效闪避。','caption'))
     b.add('mirror','最高难度的边界观察',t)
+def response(b,key,contrast):
+    z=b.get('核验/'+key+'.json')['cases'];a=b.get('核验/'+contrast+'.json')
+    kinds={'same':('两项相同','neutral'),'keep':('保留更有利','gain'),'omit':('移除更有利','loss'),
+         'less_harm_less_gross':('少受伤，进度伤害也少','trade'),
+         'more_harm_more_gross':('多受伤，进度伤害也多','trade')}
+    rows=[];strips=[];found={}
+    for case,v in z.items():
+        p=a['metadata'][case];title=f"第 {p['chapter']} 章 · "+('普通'if p['difficulty']<0 else'魔镜 10')
+        bar='';s=[];stop=0
+        for left,right,status in v['bands']:
+            if left!=stop+1 or right<left:raise ValueError('noncontiguous horizons')
+            label,style=kinds[status];found[status]=(label,style);stop=right
+            bar+=f'<i class="period-{style}" style="width:{(right-left+1)*100/180:.6f}%"></i>'
+            s.append(f'{left}–{right} {label}')
+        if stop!=180:raise ValueError('incomplete response')
+        strips.append(f'<div class="windowTitle">{esc(title)}</div><div class="outlook" aria-hidden="true">{bar}</div>'+
+                      line('　'.join(s),'caption'))
+        def score(h):
+            q=v['curve'][h-1]
+            return f"{q['avoided']:+.0f} / {q['gross']:+.0f}"
+        rows.append([title,*[score(h)for h in (12,24,60,180)]])
+    if not rows:return
+    legends=''.join(f'<span><i class="period-{color}"></i>{name}</span>'for code,(name,color)in kinds.items()if code in found)
+    text=line('保留冲刺相对移除冲刺。每条横轴从动作后的第 1 个控制到第 180 个控制。两项都不更差且至少一项更好时标为更有利。')
+    text+=f'<div class="workkey">{legends}</div>'+''.join(strips)
+    text+=tb(['通过重复核验的入口','12 个控制','24 个控制','60 个控制','180 个控制'],rows)
+    text+=line('每格左边是少受的伤害，右边是进度伤害差。两个数都越大越有利。只取通过 180 个控制的三组，逐时刻分析是补充观察。进度伤害可能含非玩家来源。','caption')
+    b.add('horizon','只看前 60 个控制会漏掉什么',text)
+
+def shifted_presses(b,key,contrast):
+    z=b.get('核验/'+key+'.json');a=b.get('核验/'+contrast+'.json')
+    rows=[]
+    for case,v in z['series'].items():
+        p=a['metadata'][case];title=f"第 {p['chapter']} 章 · "+('普通'if p['difficulty']<0 else'魔镜 10')
+        for d,w in sorted(v['groups'].items(),key=lambda x:int(x[0])):
+            short=w['scores']['60'];long=w['scores']['180']
+            def show(x):
+                if not x['accepted']:return '未通过'
+                if int(d)==0:return '对照'
+                m=x['difference']
+                return f"{m['avoided']:+.0f} / {m['gross']:+.0f}"
+            acted=sum(r['action']is True for r in w['timing'])
+            rows.append([title,f'{int(d):+d}'if int(d)else'原始',f'{acted}/2',show(short),show(long)])
+    if not rows:return
+    text=line(f"共有 {z['trials']} 条新重放，按键移动 3 或 6 个控制时刻。角色是否进入冲刺按之后三个动作前状态单独检查。")
+    text+=tb(['入口','移动量','看到冲刺','60 个控制','180 个控制'],rows)
+    text+=line('负值为提前，正值为推后。两项差值都相对于重新实测的原时机，依次为少受伤害与进度伤害变化。后续所有其他输入保持原样。不能据此给首领设置固定的闪避偏移。','caption')
+    b.add('timing','提前或推后一次冲刺',text)

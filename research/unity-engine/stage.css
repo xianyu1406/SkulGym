@@ -32,3 +32,11 @@ section{scroll-margin-top:22px}
 .contents nav{margin:0 0 10px;padding-top:8px}
 @media (pointer:coarse){.quick a,.contents summary{min-height:44px}}
 @media print{.quick,.contents{display:none}}
+.windowTitle{font-weight:600;line-height:1.45;margin:14px 0 6px}
+.outlook{display:flex;height:19px;margin:0;overflow:hidden;border-radius:3px}
+.outlook+.caption{margin-top:5px;font-variant-numeric:tabular-nums}
+.period-neutral{background:var(--line)}
+.period-gain{background:var(--accent)}
+.period-loss{background:var(--warn)}
+.period-trade{background:repeating-linear-gradient(120deg,var(--inkblue),var(--inkblue) 5px,color-mix(in srgb,var(--inkblue) 72%,var(--panel)) 5px,color-mix(in srgb,var(--inkblue) 72%,var(--panel)) 8px)}
+@media print{.outlook{print-color-adjust:exact}}

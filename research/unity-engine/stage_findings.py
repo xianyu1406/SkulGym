@@ -465,3 +465,37 @@ def additional_width(b,checks,names):
         if entries:t+=tb(['独立追加','路数','组数','控制/秒','战斗/秒','控制扩展效率','合计峰值 MiB','最低可提交 MiB'],entries)
         t+=line('附加对照只使用同时期的单路读数，缺少完整重复的档位不参与推荐。','caption')
     b.add('larger','增加进程需要多大的稳定余量',t)
+
+def directional(b,static,history,result,gate=None):
+    a=b.get('核验/'+static+'.json')['views']['managed'];x=b.get('核验/'+history+'.json')['conditions']
+    measurements=b.get('核验/'+result+'.json')
+    direct=a['outside_library'].get('repeat',0);double=a['outside_library'].get('double',0)
+    content=line(f"对 {len(a['hashes'])} 个游戏托管程序集的 {sum(a['methods'].values()):,} 个方法体做只读查找。输入库之外，直接引用长按重复标志的有 {direct} 处，引用双击标志的有 {double} 处。方向双击属性在动作处理方法中被引用。静态查找无法证明运行时一定会读。")
+    samples=[]
+    for key,title in [('fixed_tree','树人重放'),('auto_castle','普通短段'),('auto_mirror','魔镜 10 短段'),('long_castle','普通长段')]:
+        z=x[key]['counts']
+        samples.append([title,z['pairs'],z['at30'],z['at30_double'],z['possible']])
+    content+=detail('寻找对实际起始读数敏感的左右方向按键',tb(['历史组','相邻按下对','间隔 30 次控制','其中属于双击','换起点可能翻转'],samples)+
+        line('每次将同组别其他进程的起点代入实际控制，未改写游戏。左右方向计时和上面的长按重复是两条不同路径。','caption'))
+    rows=[]
+    for r in measurements['records']:
+        if not r['target']:continue
+        v=r['target'];q=v['consumption']
+        rows.append(['来源'if r['role']=='reference'else'另一实测起点',f"{v['elapsed']:.9f}",'是'if v['double']else'否',q.get('calls',0),q.get('true',0)])
+    if rows:content+=tb(['计时起点','两次按下相隔秒数','原生双击','该标记被读取次数','其中为真'],rows)
+    readers=[]
+    for key,title in [('fixed','新重放'),('castle','普通自主'),('mirror','魔镜 10 自主')]:
+        v=measurements['reports'].get(key)
+        if not v:continue
+        readers.append([title,v['processes'],v['inputs'],v.get('flagged',0),v.get('flagged_with_read',0),v.get('calls',0),v.get('positive',0),v.get('conflicts',0)])
+    if readers:content+=tb(['组别','进程','控制','方向双击','其中有读取','实际调用','其中为真','与标记不符'],readers)
+    content+=line('同一个按键可能被多个动作重复查询。查询返回真不证明角色执行了动作。新重放的观测不能补出原始记录中没有保存的程序调用。','caption')
+    if gate:
+        q=b.get('核验/'+gate+'.json')
+        header=q['totals']
+        content+=line(f"另做四个新进程，直接观察方向键冲刺的前置选项。累计 {header['controls']:,} 个控制，动作代码读取选项 {header.get('calls',0):,} 次，其中 {header.get('positive',0):,} 次返回开启。方向双击的两个后续读取点合计 {header['action_reads']:,} 次。")
+        content+=detail('每份前置选项复核记录',tb(['条件','控制','选项读取','返回开启','出现双击标志','动作读取'],[
+            [dict(reference='来源起点',alternate='另一实测起点').get(r['role'],'普通自主'if r['case']=='castle'else'魔镜 10 自主'),
+             r['frames'],r['counts'].get('calls',0),r['counts'].get('positive',0),r['reads'].get('flagged',0),r['reads'].get('calls',0)]for r in q['observations']])+
+            line('以上是额外四次实测。没有调整设置或输入，不能据此判断用户存档中的选择或启用该选项后的行为。','caption'))
+    b.add('direct-read','角色动作实际读取了哪些双击标记',content)

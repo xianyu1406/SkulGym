@@ -14,7 +14,9 @@ def events(file):
     with gzip.open(file,'rb')as stream:
         return hashlib.sha256(stream.read()).hexdigest()
 def audit(tag,i):
-    d,e,p,s,r,g,book=links(tag,i);k=r['label'];n=r['width'];h=e/'实验'/k
+    return inspect_group(i,*links(tag,i))
+def inspect_group(i,d,e,p,s,r,g,book):
+    k=r['label'];n=r['width'];h=e/'实验'/k
     v=read(book/(k+'.entry.json'));f=book/(k+'.json');rec=read(f)
     assets=read(h/'manifest.json');pre=read(h/'preflight.json');monitor=read(h/'safety.json');opt=assets['options']
     must(rec['study']==sha(p)==v['study']==assets['study']and not rec['code']and len(rec['members'])==5 and
@@ -57,6 +59,8 @@ def audit(tag,i):
         final=read(slot/'exit.json')
         must(not final['forced']and not final['code']and final['removed']and not final['error']and final['profile_same']and final['exited'],'unloaded')
         result=entry['records'][0];count=result['frames']
+        final_state=read(slot/'e000/latest.json')
+        must(all(final_state[x]==v for x,v in result['endpoint'].items()),'serialized summary')
         must(result==read(slot/'e000/result.json')and count==read(slot/'e000/latest.json')['frame'],'native result')
         with (slot/'callbacks-000.tsv').open(encoding='utf-8-sig')as stream:cb=list(csv.DictReader(stream,delimiter='\t'))
         must(len(cb)==1 and int(cb[0]['callbacks'])==int(cb[0]['frames'])==count and
@@ -70,7 +74,7 @@ def audit(tag,i):
         active=(m['scale']>0)&(m['blocked']==0)&(m['dialogue']==0)&(m['interacting']==0)&(m['enemyCount']>0)
         aligned=(not delta['core']['changes'] and count==r['work'] and result['terminal']=='budget'
            and sha(slot/'actions.bin')==raw and events(slot/'states.jsonl.gz')==sparse and verified['verified']
-           and all(result['endpoint'][t]==source['progress'][t]for t in ['hp','damage','taken','kills','room','gold','bones','skull']))
+           and all(final_state[t]==source['progress'][t]for t in ['hp','damage','taken','kills','room','gold','bones','skull']))
         metrics=dict(slot=j,n=count,observed=int(active.sum()),frames=sha(slot/'actor.f64'),events=sha(slot/'states.jsonl.gz'),
             actions=sha(slot/'actions.bin'),cb=sha(slot/'callbacks-000.tsv'),fixed=verified['fixed_steps'],controls=verified['errors'],
             comparable=aligned,projection=delta,samples_with_forecasts=int((m['predictions1']>m['predictions0']).sum()),
@@ -93,6 +97,9 @@ def summarize(tag):
         a=audit(tag,i)
         must(a==read(book/(s['label']+'.verified.json')),'repeat audit')
         rows.append(a)
+    if q.get('recovery') is not None:
+        from actor_recovery import certify
+        rows=[certify(q,e),*rows]
     all_groups=list(rows)
     for k in q['previous']:all_groups+=read(e/'核验'/(k+'_players.json'))['groups']
     must(len(set(v['receipt']for v in all_groups))==len(all_groups),'duplicate amount')

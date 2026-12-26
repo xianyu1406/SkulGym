@@ -3,7 +3,7 @@
 The current measure is original Unity loop throughput with fixed inputs. It is independent of the player's routing, action selection, builds, tactical efficiency and episode survival. The native enemy AI, collisions, physics, cooldowns, damage and game callbacks continue to run. Gameplay here is headless, so this does not measure displayed frame rate.
 
 ```
-python -B -S pure_result.py field-results/no-planner26.json
+python -B -S pure_result.py matched-results/no-planner26.json
 python -B -S -m unittest -q test_pure_result
 ```
 

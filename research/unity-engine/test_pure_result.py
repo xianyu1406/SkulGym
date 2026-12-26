@@ -4,7 +4,7 @@ from pure_result import audit,pair
 
 class Records(unittest.TestCase):
     def setUp(self):
-        self.p=Path(__file__).parent/'field-results/no-planner26.json'
+        self.p=Path(__file__).parent/'matched-results/no-planner26.json'
         self.g=json.loads(self.p.read_bytes())['panels'][0]
     def test_unchanged(self):
         with contextlib.redirect_stdout(io.StringIO()):

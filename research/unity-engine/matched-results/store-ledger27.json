@@ -1,0 +1,1931 @@
+{
+ "attempts": [
+  {
+   "blocks": [
+    {
+     "actions": [
+      {
+       "aligned": true,
+       "cash": 1113,
+       "cost": 760,
+       "currency": "Gold",
+       "debit_after": 1,
+       "effect_after": 1,
+       "kind": "Item",
+       "matched": 1,
+       "pressed": true,
+       "quote": {
+        "cost": 190,
+        "net": 82.46722412109375,
+        "scored": true,
+        "value": 75.0
+       },
+       "reserve": 0,
+       "room": 1,
+       "tick": 157,
+       "value": 135.10549926757812,
+       "window": 1140
+      },
+      {
+       "aligned": true,
+       "cash": 353,
+       "cost": 0,
+       "currency": "",
+       "debit_after": null,
+       "effect_after": null,
+       "kind": "gate",
+       "matched": 1,
+       "pressed": true,
+       "quote": {
+        "cost": 190,
+        "net": -5.481499671936035,
+        "scored": true,
+        "value": -100.0
+       },
+       "reserve": 0,
+       "room": 1,
+       "tick": 350,
+       "value": 31.0,
+       "window": 947
+      },
+      {
+       "aligned": true,
+       "cash": 353,
+       "cost": 0,
+       "currency": "",
+       "debit_after": null,
+       "effect_after": null,
+       "kind": "gate",
+       "matched": 1,
+       "pressed": true,
+       "quote": {
+        "cost": 190,
+        "net": -5.481499671936035,
+        "scored": true,
+        "value": -100.0
+       },
+       "reserve": 0,
+       "room": 1,
+       "tick": 635,
+       "value": 31.0,
+       "window": 662
+      }
+     ],
+     "bone_quotes": 0,
+     "bone_samples": 0,
+     "currency_samples": 0,
+     "min_tick": 0,
+     "room_ids": [
+      1
+     ],
+     "samples": 193,
+     "ticks": 1297,
+     "wallet_quotes": 0
+    },
+    {
+     "actions": [
+      {
+       "aligned": true,
+       "cash": 2466,
+       "cost": 830,
+       "currency": "Gold",
+       "debit_after": 1,
+       "effect_after": null,
+       "kind": "food",
+       "matched": 1,
+       "pressed": true,
+       "quote": {
+        "cost": 320,
+        "net": 78.4486083984375,
+        "scored": true,
+        "value": 75.0
+       },
+       "reserve": 830,
+       "room": 10,
+       "tick": 36122,
+       "value": 370.0,
+       "window": 203
+      },
+      {
+       "aligned": true,
+       "cash": 1636,
+       "cost": 940,
+       "currency": "Gold",
+       "debit_after": 1,
+       "effect_after": 1,
+       "kind": "Item",
+       "matched": 1,
+       "pressed": true,
+       "quote": {
+        "cost": 320,
+        "net": 78.4486083984375,
+        "scored": true,
+        "value": 75.0
+       },
+       "reserve": 0,
+       "room": 10,
+       "tick": 36325,
+       "value": 253.60235595703125,
+       "window": 804
+      },
+      {
+       "aligned": true,
+       "cash": 696,
+       "cost": 0,
+       "currency": "Gold",
+       "debit_after": null,
+       "effect_after": null,
+       "kind": "Weapon",
+       "matched": 1,
+       "pressed": true,
+       "quote": {
+        "cost": 320,
+        "net": -9.231999397277832,
+        "scored": true,
+        "value": -100.0
+       },
+       "reserve": 0,
+       "room": 10,
+       "tick": 36448,
+       "value": 93.89019012451172,
+       "window": 681
+      },
+      {
+       "aligned": true,
+       "cash": 696,
+       "cost": 0,
+       "currency": "",
+       "debit_after": null,
+       "effect_after": null,
+       "kind": "gate",
+       "matched": 1,
+       "pressed": true,
+       "quote": {
+        "cost": 320,
+        "net": -9.231999397277832,
+        "scored": true,
+        "value": -100.0
+       },
+       "reserve": 0,
+       "room": 10,
+       "tick": 36638,
+       "value": 22.33861541748047,
+       "window": 491
+      }
+     ],
+     "bone_quotes": 0,
+     "bone_samples": 0,
+     "currency_samples": 0,
+     "min_tick": 35510,
+     "room_ids": [
+      9,
+      10
+     ],
+     "samples": 159,
+     "ticks": 1619,
+     "wallet_quotes": 0
+    },
+    {
+     "actions": [
+      {
+       "aligned": true,
+       "cash": 2033,
+       "cost": 1140,
+       "currency": "Gold",
+       "debit_after": 27,
+       "effect_after": 27,
+       "kind": "Item",
+       "matched": 1,
+       "pressed": true,
+       "quote": {
+        "cost": 320,
+        "net": 7.999509811401367,
+        "scored": true,
+        "value": 51.439788818359375
+       },
+       "reserve": 0,
+       "room": 17,
+       "tick": 65315,
+       "value": 115.60614776611328,
+       "window": 702
+      },
+      {
+       "aligned": true,
+       "cash": 893,
+       "cost": 0,
+       "currency": "",
+       "debit_after": null,
+       "effect_after": null,
+       "kind": "gate",
+       "matched": 1,
+       "pressed": true,
+       "quote": {
+        "cost": 320,
+        "net": -9.231999397277832,
+        "scored": true,
+        "value": -100.0
+       },
+       "reserve": 0,
+       "room": 17,
+       "tick": 65557,
+       "value": 25.52880859375,
+       "window": 460
+      }
+     ],
+     "bone_quotes": 0,
+     "bone_samples": 0,
+     "currency_samples": 0,
+     "min_tick": 64598,
+     "room_ids": [
+      16,
+      17
+     ],
+     "samples": 109,
+     "ticks": 1419,
+     "wallet_quotes": 0
+    },
+    {
+     "actions": [
+      {
+       "aligned": true,
+       "cash": 3984,
+       "cost": 0,
+       "currency": "Gold",
+       "debit_after": null,
+       "effect_after": null,
+       "kind": "Weapon",
+       "matched": 1,
+       "pressed": true,
+       "quote": {
+        "cost": 430,
+        "net": -2.48215651512146,
+        "scored": true,
+        "value": -100.0
+       },
+       "reserve": 0,
+       "room": 27,
+       "tick": 100716,
+       "value": 109.08831787109375,
+       "window": 757
+      },
+      {
+       "aligned": true,
+       "cash": 3984,
+       "cost": 0,
+       "currency": "",
+       "debit_after": null,
+       "effect_after": null,
+       "kind": "gate",
+       "matched": 1,
+       "pressed": true,
+       "quote": {
+        "cost": 430,
+        "net": -2.48584246635437,
+        "scored": true,
+        "value": -100.0
+       },
+       "reserve": 0,
+       "room": 27,
+       "tick": 101010,
+       "value": 23.470062255859375,
+       "window": 463
+      }
+     ],
+     "bone_quotes": 0,
+     "bone_samples": 0,
+     "currency_samples": 0,
+     "min_tick": 100002,
+     "room_ids": [
+      26,
+      27
+     ],
+     "samples": 129,
+     "ticks": 1471,
+     "wallet_quotes": 0
+    },
+    {
+     "actions": [
+      {
+       "aligned": true,
+       "cash": 7376,
+       "cost": 0,
+       "currency": "",
+       "debit_after": null,
+       "effect_after": null,
+       "kind": "gate",
+       "matched": 1,
+       "pressed": true,
+       "quote": {
+        "cost": 430,
+        "net": -0.9269483089447021,
+        "scored": true,
+        "value": -100.0
+       },
+       "reserve": 0,
+       "room": 35,
+       "tick": 138997,
+       "value": 19.0,
+       "window": 450
+      }
+     ],
+     "bone_quotes": 0,
+     "bone_samples": 0,
+     "currency_samples": 0,
+     "min_tick": 138074,
+     "room_ids": [
+      34,
+      35
+     ],
+     "samples": 99,
+     "ticks": 1373,
+     "wallet_quotes": 0
+    },
+    {
+     "actions": [
+      {
+       "aligned": true,
+       "cash": 10984,
+       "cost": 0,
+       "currency": "",
+       "debit_after": null,
+       "effect_after": null,
+       "kind": "gate",
+       "matched": 1,
+       "pressed": true,
+       "quote": {
+        "cost": 550,
+        "net": -0.6895943284034729,
+        "scored": true,
+        "value": -100.0
+       },
+       "reserve": 0,
+       "room": 45,
+       "tick": 175437,
+       "value": 19.0,
+       "window": 436
+      }
+     ],
+     "bone_quotes": 0,
+     "bone_samples": 0,
+     "currency_samples": 0,
+     "min_tick": 174521,
+     "room_ids": [
+      44,
+      45
+     ],
+     "samples": 48,
+     "ticks": 1352,
+     "wallet_quotes": 0
+    },
+    {
+     "actions": [
+      {
+       "aligned": true,
+       "cash": 14708,
+       "cost": 1460,
+       "currency": "Gold",
+       "debit_after": 1,
+       "effect_after": null,
+       "kind": "food",
+       "matched": 1,
+       "pressed": true,
+       "quote": {
+        "cost": 550,
+        "net": -0.5252317190170288,
+        "scored": true,
+        "value": -100.0
+       },
+       "reserve": 1460,
+       "room": 54,
+       "tick": 224053,
+       "value": 210.0,
+       "window": 832
+      },
+      {
+       "aligned": true,
+       "cash": 13248,
+       "cost": 0,
+       "currency": "",
+       "debit_after": null,
+       "effect_after": null,
+       "kind": "gate",
+       "matched": 1,
+       "pressed": true,
+       "quote": {
+        "cost": 550,
+        "net": -0.5252317190170288,
+        "scored": true,
+        "value": -100.0
+       },
+       "reserve": 0,
+       "room": 54,
+       "tick": 224460,
+       "value": 19.0,
+       "window": 425
+      }
+     ],
+     "bone_quotes": 0,
+     "bone_samples": 0,
+     "currency_samples": 0,
+     "min_tick": 223454,
+     "room_ids": [
+      53,
+      54
+     ],
+     "samples": 111,
+     "ticks": 1431,
+     "wallet_quotes": 0
+    },
+    {
+     "actions": [
+      {
+       "aligned": true,
+       "cash": 17382,
+       "cost": 2280,
+       "currency": "Gold",
+       "debit_after": 1,
+       "effect_after": null,
+       "kind": "food",
+       "matched": 1,
+       "pressed": true,
+       "quote": {
+        "cost": 1300,
+        "net": 0.26009783148765564,
+        "scored": true,
+        "value": 48.11184310913086
+       },
+       "reserve": 2280,
+       "room": 63,
+       "tick": 263161,
+       "value": 99.0,
+       "window": 333
+      },
+      {
+       "aligned": true,
+       "cash": 15102,
+       "cost": 1300,
+       "currency": "",
+       "debit_after": 1,
+       "effect_after": 14,
+       "kind": "refresh",
+       "matched": 1,
+       "pressed": true,
+       "quote": {
+        "cost": 1300,
+        "net": 0.26009783148765564,
+        "scored": true,
+        "value": 48.11184310913086
+       },
+       "reserve": 0,
+       "room": 63,
+       "tick": 263494,
+       "value": 48.11184310913086,
+       "window": 173
+      },
+      {
+       "aligned": true,
+       "cash": 13802,
+       "cost": 1710,
+       "currency": "",
+       "debit_after": 1,
+       "effect_after": 5,
+       "kind": "refresh",
+       "matched": 1,
+       "pressed": true,
+       "quote": {
+        "cost": 1710,
+        "net": 0.2231978327035904,
+        "scored": true,
+        "value": 48.09597396850586
+       },
+       "reserve": 0,
+       "room": 63,
+       "tick": 263667,
+       "value": 48.09597396850586,
+       "window": 163
+      },
+      {
+       "aligned": true,
+       "cash": 12092,
+       "cost": 2240,
+       "currency": "",
+       "debit_after": 1,
+       "effect_after": 10,
+       "kind": "refresh",
+       "matched": 1,
+       "pressed": true,
+       "quote": {
+        "cost": 2240,
+        "net": 0.17549782991409302,
+        "scored": true,
+        "value": 48.075462341308594
+       },
+       "reserve": 0,
+       "room": 63,
+       "tick": 263830,
+       "value": 48.075462341308594,
+       "window": 169
+      },
+      {
+       "aligned": true,
+       "cash": 9852,
+       "cost": 2950,
+       "currency": "",
+       "debit_after": 1,
+       "effect_after": 5,
+       "kind": "refresh",
+       "matched": 1,
+       "pressed": true,
+       "quote": {
+        "cost": 2950,
+        "net": 0.11159783601760864,
+        "scored": true,
+        "value": 48.04798889160156
+       },
+       "reserve": 0,
+       "room": 63,
+       "tick": 263999,
+       "value": 48.04798889160156,
+       "window": 646
+      },
+      {
+       "aligned": true,
+       "cash": 6902,
+       "cost": 0,
+       "currency": "",
+       "debit_after": null,
+       "effect_after": null,
+       "kind": "gate",
+       "matched": 1,
+       "pressed": true,
+       "quote": {
+        "cost": 3890,
+        "net": -0.3499404191970825,
+        "scored": true,
+        "value": -100.0
+       },
+       "reserve": 0,
+       "room": 63,
+       "tick": 264221,
+       "value": 9.0,
+       "window": 424
+      }
+     ],
+     "bone_quotes": 0,
+     "bone_samples": 0,
+     "currency_samples": 0,
+     "min_tick": 262559,
+     "room_ids": [
+      62,
+      63
+     ],
+     "samples": 284,
+     "ticks": 2086,
+     "wallet_quotes": 0
+    }
+   ],
+   "source": {
+    "actions": "fb745fbe1c462e581981733c1a520cda3e23f681fb5ba0b3e47fdc91623b00f3",
+    "decisions": "ee83ea987ef00bbbd1fe33eaec8a0afc1f565dc7be3bf60ef2550a6e3d0fe576",
+    "end": "487e44094d36f84182bfacfdf2a5279e6836cbcd8b2966e7f315e6374a04bf16",
+    "guard": "d6f0ca1f0d480fd785daa7654b9495015954dbb06f4c12eddee6008a9407b5b0",
+    "sample": "e8f89469fb49d3a965644382e5614cec0be0384fb7fe7296d67b801742eb3ade"
+   },
+   "summary": {
+    "totals": {
+     "actions": 21,
+     "bone_seen": 0,
+     "changed_bone": 0,
+     "confirmed_shelf": 4,
+     "departures": {
+      "nonpositive_net": 8
+     },
+     "gate_attempts": 9,
+     "higher_priority": {
+      "Item": 3,
+      "food": 2
+     },
+     "higher_unverified_paid": 0,
+     "issued_bone": 0,
+     "items_changed": 3,
+     "paid_refreshes": 4,
+     "payments": {
+      "Item": 2840,
+      "food": 4570,
+      "refresh": 8200
+     },
+     "positive": 9,
+     "preferred_to_refresh": {
+      "Item": 3,
+      "food": 2
+     },
+     "priced_bone": 0,
+     "purchases_before_next_refresh": 0,
+     "receipts": {
+      "debit_only": 3,
+      "effect": 7,
+      "zero_price": 11
+     },
+     "recorded_active_room_ids": 15,
+     "same_visit_purchase": 0,
+     "shops_with_payment": 1,
+     "visits": 8,
+     "wallet_quotes": 0
+    },
+    "visits": [
+     {
+      "actions": 3,
+      "bone_seen": false,
+      "changed_bone": 0,
+      "confirmed_shelf": 0,
+      "gate_attempts": 2,
+      "higher_priority": {
+       "Item": 1
+      },
+      "higher_unverified_paid": 0,
+      "issued_bone": 0,
+      "items_changed": 1,
+      "last_gate": "nonpositive_net",
+      "paid_refreshes": 0,
+      "payments": {
+       "Item": 760
+      },
+      "positive": 1,
+      "preferred_to_refresh": {
+       "Item": 1
+      },
+      "priced_bone": false,
+      "purchases_before_next_refresh": 0,
+      "receipts": {
+       "effect": 1,
+       "zero_price": 2
+      },
+      "same_visit_purchase": false,
+      "wallet_after_refresh_at_gate": 163,
+      "wallet_quotes": 0
+     },
+     {
+      "actions": 4,
+      "bone_seen": false,
+      "changed_bone": 0,
+      "confirmed_shelf": 0,
+      "gate_attempts": 1,
+      "higher_priority": {
+       "Item": 1,
+       "food": 1
+      },
+      "higher_unverified_paid": 0,
+      "issued_bone": 0,
+      "items_changed": 1,
+      "last_gate": "nonpositive_net",
+      "paid_refreshes": 0,
+      "payments": {
+       "Item": 940,
+       "food": 830
+      },
+      "positive": 2,
+      "preferred_to_refresh": {
+       "Item": 1,
+       "food": 1
+      },
+      "priced_bone": false,
+      "purchases_before_next_refresh": 0,
+      "receipts": {
+       "debit_only": 1,
+       "effect": 1,
+       "zero_price": 2
+      },
+      "same_visit_purchase": false,
+      "wallet_after_refresh_at_gate": 376,
+      "wallet_quotes": 0
+     },
+     {
+      "actions": 2,
+      "bone_seen": false,
+      "changed_bone": 0,
+      "confirmed_shelf": 0,
+      "gate_attempts": 1,
+      "higher_priority": {
+       "Item": 1
+      },
+      "higher_unverified_paid": 0,
+      "issued_bone": 0,
+      "items_changed": 1,
+      "last_gate": "nonpositive_net",
+      "paid_refreshes": 0,
+      "payments": {
+       "Item": 1140
+      },
+      "positive": 1,
+      "preferred_to_refresh": {
+       "Item": 1
+      },
+      "priced_bone": false,
+      "purchases_before_next_refresh": 0,
+      "receipts": {
+       "effect": 1,
+       "zero_price": 1
+      },
+      "same_visit_purchase": false,
+      "wallet_after_refresh_at_gate": 573,
+      "wallet_quotes": 0
+     },
+     {
+      "actions": 2,
+      "bone_seen": false,
+      "changed_bone": 0,
+      "confirmed_shelf": 0,
+      "gate_attempts": 1,
+      "higher_priority": {},
+      "higher_unverified_paid": 0,
+      "issued_bone": 0,
+      "items_changed": 0,
+      "last_gate": "nonpositive_net",
+      "paid_refreshes": 0,
+      "payments": {},
+      "positive": 0,
+      "preferred_to_refresh": {},
+      "priced_bone": false,
+      "purchases_before_next_refresh": 0,
+      "receipts": {
+       "zero_price": 2
+      },
+      "same_visit_purchase": false,
+      "wallet_after_refresh_at_gate": 3554,
+      "wallet_quotes": 0
+     },
+     {
+      "actions": 1,
+      "bone_seen": false,
+      "changed_bone": 0,
+      "confirmed_shelf": 0,
+      "gate_attempts": 1,
+      "higher_priority": {},
+      "higher_unverified_paid": 0,
+      "issued_bone": 0,
+      "items_changed": 0,
+      "last_gate": "nonpositive_net",
+      "paid_refreshes": 0,
+      "payments": {},
+      "positive": 0,
+      "preferred_to_refresh": {},
+      "priced_bone": false,
+      "purchases_before_next_refresh": 0,
+      "receipts": {
+       "zero_price": 1
+      },
+      "same_visit_purchase": false,
+      "wallet_after_refresh_at_gate": 6946,
+      "wallet_quotes": 0
+     },
+     {
+      "actions": 1,
+      "bone_seen": false,
+      "changed_bone": 0,
+      "confirmed_shelf": 0,
+      "gate_attempts": 1,
+      "higher_priority": {},
+      "higher_unverified_paid": 0,
+      "issued_bone": 0,
+      "items_changed": 0,
+      "last_gate": "nonpositive_net",
+      "paid_refreshes": 0,
+      "payments": {},
+      "positive": 0,
+      "preferred_to_refresh": {},
+      "priced_bone": false,
+      "purchases_before_next_refresh": 0,
+      "receipts": {
+       "zero_price": 1
+      },
+      "same_visit_purchase": false,
+      "wallet_after_refresh_at_gate": 10434,
+      "wallet_quotes": 0
+     },
+     {
+      "actions": 2,
+      "bone_seen": false,
+      "changed_bone": 0,
+      "confirmed_shelf": 0,
+      "gate_attempts": 1,
+      "higher_priority": {},
+      "higher_unverified_paid": 0,
+      "issued_bone": 0,
+      "items_changed": 0,
+      "last_gate": "nonpositive_net",
+      "paid_refreshes": 0,
+      "payments": {
+       "food": 1460
+      },
+      "positive": 0,
+      "preferred_to_refresh": {},
+      "priced_bone": false,
+      "purchases_before_next_refresh": 0,
+      "receipts": {
+       "debit_only": 1,
+       "zero_price": 1
+      },
+      "same_visit_purchase": false,
+      "wallet_after_refresh_at_gate": 12698,
+      "wallet_quotes": 0
+     },
+     {
+      "actions": 6,
+      "bone_seen": false,
+      "changed_bone": 0,
+      "confirmed_shelf": 4,
+      "gate_attempts": 1,
+      "higher_priority": {
+       "food": 1
+      },
+      "higher_unverified_paid": 0,
+      "issued_bone": 0,
+      "items_changed": 0,
+      "last_gate": "nonpositive_net",
+      "paid_refreshes": 4,
+      "payments": {
+       "food": 2280,
+       "refresh": 8200
+      },
+      "positive": 5,
+      "preferred_to_refresh": {
+       "food": 1
+      },
+      "priced_bone": false,
+      "purchases_before_next_refresh": 0,
+      "receipts": {
+       "debit_only": 1,
+       "effect": 4,
+       "zero_price": 1
+      },
+      "same_visit_purchase": false,
+      "wallet_after_refresh_at_gate": 3012,
+      "wallet_quotes": 0
+     }
+    ]
+   },
+   "unlocated": []
+  },
+  {
+   "blocks": [
+    {
+     "actions": [
+      {
+       "aligned": true,
+       "cash": 1143,
+       "cost": 400,
+       "currency": "Gold",
+       "debit_after": 1,
+       "effect_after": null,
+       "kind": "food",
+       "matched": 1,
+       "pressed": true,
+       "quote": {
+        "cost": 190,
+        "net": 32.64999771118164,
+        "scored": true,
+        "value": 62.03949737548828
+       },
+       "reserve": 400,
+       "room": 7,
+       "tick": 31187,
+       "value": 210.0,
+       "window": 203
+      },
+      {
+       "aligned": true,
+       "cash": 743,
+       "cost": 510,
+       "currency": "Gold",
+       "debit_after": 1,
+       "effect_after": 1,
+       "kind": "Item",
+       "matched": 1,
+       "pressed": true,
+       "quote": {
+        "cost": 190,
+        "net": 32.64999771118164,
+        "scored": true,
+        "value": 62.03949737548828
+       },
+       "reserve": 0,
+       "room": 7,
+       "tick": 31390,
+       "value": 127.0220718383789,
+       "window": 1079
+      },
+      {
+       "aligned": true,
+       "cash": 233,
+       "cost": 0,
+       "currency": "Gold",
+       "debit_after": null,
+       "effect_after": null,
+       "kind": "Weapon",
+       "matched": 1,
+       "pressed": true,
+       "quote": {
+        "cost": 190,
+        "net": -5.481499671936035,
+        "scored": true,
+        "value": -100.0
+       },
+       "reserve": 0,
+       "room": 7,
+       "tick": 31596,
+       "value": 96.72700500488281,
+       "window": 873
+      },
+      {
+       "aligned": true,
+       "cash": 233,
+       "cost": 0,
+       "currency": "",
+       "debit_after": null,
+       "effect_after": null,
+       "kind": "gate",
+       "matched": 1,
+       "pressed": true,
+       "quote": {
+        "cost": 190,
+        "net": -5.481499671936035,
+        "scored": true,
+        "value": -100.0
+       },
+       "reserve": 0,
+       "room": 7,
+       "tick": 31888,
+       "value": 22.0,
+       "window": 581
+      }
+     ],
+     "bone_quotes": 0,
+     "bone_samples": 0,
+     "currency_samples": 0,
+     "min_tick": 30490,
+     "room_ids": [
+      6,
+      7
+     ],
+     "samples": 230,
+     "ticks": 1979,
+     "wallet_quotes": 0
+    },
+    {
+     "actions": [
+      {
+       "aligned": true,
+       "cash": 1186,
+       "cost": 660,
+       "currency": "Gold",
+       "debit_after": 1,
+       "effect_after": null,
+       "kind": "food",
+       "matched": 1,
+       "pressed": true,
+       "quote": {
+        "cost": 190,
+        "net": -5.481499671936035,
+        "scored": true,
+        "value": -100.0
+       },
+       "reserve": 660,
+       "room": 12,
+       "tick": 50983,
+       "value": 370.0,
+       "window": 1086
+      },
+      {
+       "aligned": true,
+       "cash": 526,
+       "cost": 0,
+       "currency": "Gold",
+       "debit_after": null,
+       "effect_after": null,
+       "kind": "Weapon",
+       "matched": 1,
+       "pressed": true,
+       "quote": {
+        "cost": 190,
+        "net": -5.481499671936035,
+        "scored": true,
+        "value": -100.0
+       },
+       "reserve": 0,
+       "room": 12,
+       "tick": 51298,
+       "value": 98.84065246582031,
+       "window": 771
+      },
+      {
+       "aligned": true,
+       "cash": 526,
+       "cost": 0,
+       "currency": "",
+       "debit_after": null,
+       "effect_after": null,
+       "kind": "gate",
+       "matched": 1,
+       "pressed": true,
+       "quote": {
+        "cost": 190,
+        "net": -5.481499671936035,
+        "scored": true,
+        "value": -100.0
+       },
+       "reserve": 0,
+       "room": 12,
+       "tick": 51517,
+       "value": 9.0,
+       "window": 552
+      }
+     ],
+     "bone_quotes": 0,
+     "bone_samples": 0,
+     "currency_samples": 0,
+     "min_tick": 50324,
+     "room_ids": [
+      11,
+      12
+     ],
+     "samples": 179,
+     "ticks": 1745,
+     "wallet_quotes": 0
+    },
+    {
+     "actions": [
+      {
+       "aligned": true,
+       "cash": 2476,
+       "cost": 790,
+       "currency": "Gold",
+       "debit_after": 1,
+       "effect_after": null,
+       "kind": "food",
+       "matched": 1,
+       "pressed": true,
+       "quote": {
+        "cost": 320,
+        "net": 66.38487243652344,
+        "scored": true,
+        "value": 75.0
+       },
+       "reserve": 790,
+       "room": 21,
+       "tick": 86301,
+       "value": 370.0,
+       "window": 284
+      },
+      {
+       "aligned": true,
+       "cash": 1686,
+       "cost": 1000,
+       "currency": "Gold",
+       "debit_after": 1,
+       "effect_after": 1,
+       "kind": "Item",
+       "matched": 1,
+       "pressed": true,
+       "quote": {
+        "cost": 320,
+        "net": 66.38487243652344,
+        "scored": true,
+        "value": 75.0
+       },
+       "reserve": 0,
+       "room": 21,
+       "tick": 86585,
+       "value": 134.33172607421875,
+       "window": 584
+      },
+      {
+       "aligned": true,
+       "cash": 686,
+       "cost": 0,
+       "currency": "",
+       "debit_after": null,
+       "effect_after": null,
+       "kind": "gate",
+       "matched": 1,
+       "pressed": true,
+       "quote": {
+        "cost": 320,
+        "net": -9.231999397277832,
+        "scored": true,
+        "value": -100.0
+       },
+       "reserve": 0,
+       "room": 21,
+       "tick": 86715,
+       "value": 21.0,
+       "window": 454
+      }
+     ],
+     "bone_quotes": 0,
+     "bone_samples": 0,
+     "currency_samples": 0,
+     "min_tick": 85719,
+     "room_ids": [
+      20,
+      21
+     ],
+     "samples": 123,
+     "ticks": 1450,
+     "wallet_quotes": 0
+    },
+    {
+     "actions": [
+      {
+       "aligned": true,
+       "cash": 3020,
+       "cost": 1310,
+       "currency": "Gold",
+       "debit_after": 1,
+       "effect_after": 1,
+       "kind": "Item",
+       "matched": 1,
+       "pressed": true,
+       "quote": {
+        "cost": 320,
+        "net": 77.546875,
+        "scored": true,
+        "value": 75.0
+       },
+       "reserve": 0,
+       "room": 28,
+       "tick": 121858,
+       "value": 124.40910339355469,
+       "window": 158
+      },
+      {
+       "aligned": true,
+       "cash": 1710,
+       "cost": 1380,
+       "currency": "Gold",
+       "debit_after": 35,
+       "effect_after": 35,
+       "kind": "Item",
+       "matched": 1,
+       "pressed": true,
+       "quote": {
+        "cost": 320,
+        "net": 41.02604675292969,
+        "scored": true,
+        "value": 65.64120483398438
+       },
+       "reserve": 0,
+       "room": 28,
+       "tick": 122016,
+       "value": 76.38059997558594,
+       "window": 637
+      },
+      {
+       "aligned": true,
+       "cash": 330,
+       "cost": 0,
+       "currency": "",
+       "debit_after": null,
+       "effect_after": null,
+       "kind": "gate",
+       "matched": 1,
+       "pressed": true,
+       "quote": {
+        "cost": 320,
+        "net": -9.231999397277832,
+        "scored": true,
+        "value": -100.0
+       },
+       "reserve": 0,
+       "room": 28,
+       "tick": 122183,
+       "value": 21.0,
+       "window": 470
+      }
+     ],
+     "bone_quotes": 0,
+     "bone_samples": 0,
+     "currency_samples": 0,
+     "min_tick": 121375,
+     "room_ids": [
+      27,
+      28
+     ],
+     "samples": 115,
+     "ticks": 1278,
+     "wallet_quotes": 0
+    },
+    {
+     "actions": [
+      {
+       "aligned": true,
+       "cash": 2676,
+       "cost": 1300,
+       "currency": "Gold",
+       "debit_after": 1,
+       "effect_after": null,
+       "kind": "food",
+       "matched": 1,
+       "pressed": true,
+       "quote": {
+        "cost": 430,
+        "net": -10.857817649841309,
+        "scored": true,
+        "value": -100.0
+       },
+       "reserve": 1300,
+       "room": 37,
+       "tick": 160384,
+       "value": 210.0,
+       "window": 945
+      },
+      {
+       "aligned": true,
+       "cash": 1376,
+       "cost": 0,
+       "currency": "",
+       "debit_after": null,
+       "effect_after": null,
+       "kind": "gate",
+       "matched": 1,
+       "pressed": true,
+       "quote": {
+        "cost": 430,
+        "net": -10.857817649841309,
+        "scored": true,
+        "value": -100.0
+       },
+       "reserve": 0,
+       "room": 37,
+       "tick": 160862,
+       "value": 21.0,
+       "window": 467
+      }
+     ],
+     "bone_quotes": 0,
+     "bone_samples": 0,
+     "currency_samples": 0,
+     "min_tick": 159810,
+     "room_ids": [
+      36,
+      37
+     ],
+     "samples": 139,
+     "ticks": 1519,
+     "wallet_quotes": 0
+    },
+    {
+     "actions": [
+      {
+       "aligned": true,
+       "cash": 3987,
+       "cost": 1330,
+       "currency": "Gold",
+       "debit_after": 1,
+       "effect_after": null,
+       "kind": "food",
+       "matched": 1,
+       "pressed": true,
+       "quote": {
+        "cost": 430,
+        "net": 2.2752039432525635,
+        "scored": true,
+        "value": 48.978336334228516
+       },
+       "reserve": 1330,
+       "room": 44,
+       "tick": 189618,
+       "value": 99.0,
+       "window": 332
+      },
+      {
+       "aligned": true,
+       "cash": 2657,
+       "cost": 430,
+       "currency": "",
+       "debit_after": 1,
+       "effect_after": 10,
+       "kind": "refresh",
+       "matched": 1,
+       "pressed": true,
+       "quote": {
+        "cost": 430,
+        "net": 2.2752039432525635,
+        "scored": true,
+        "value": 48.978336334228516
+       },
+       "reserve": 0,
+       "room": 44,
+       "tick": 189950,
+       "value": 48.978336334228516,
+       "window": 683
+      },
+      {
+       "aligned": true,
+       "cash": 2227,
+       "cost": 0,
+       "currency": "",
+       "debit_after": null,
+       "effect_after": null,
+       "kind": "gate",
+       "matched": 1,
+       "pressed": true,
+       "quote": {
+        "cost": 580,
+        "net": -5.300100803375244,
+        "scored": true,
+        "value": -100.0
+       },
+       "reserve": 0,
+       "room": 44,
+       "tick": 190132,
+       "value": 19.0,
+       "window": 501
+      }
+     ],
+     "bone_quotes": 0,
+     "bone_samples": 0,
+     "currency_samples": 0,
+     "min_tick": 189061,
+     "room_ids": [
+      43,
+      44
+     ],
+     "samples": 158,
+     "ticks": 1572,
+     "wallet_quotes": 0
+    },
+    {
+     "actions": [
+      {
+       "aligned": true,
+       "cash": 4287,
+       "cost": 0,
+       "currency": "",
+       "debit_after": null,
+       "effect_after": null,
+       "kind": "gate",
+       "matched": 1,
+       "pressed": true,
+       "quote": {
+        "cost": 550,
+        "net": -0.45725834369659424,
+        "scored": true,
+        "value": -100.0
+       },
+       "reserve": 0,
+       "room": 53,
+       "tick": 226552,
+       "value": 9.0,
+       "window": 437
+      }
+     ],
+     "bone_quotes": 0,
+     "bone_samples": 0,
+     "currency_samples": 0,
+     "min_tick": 225737,
+     "room_ids": [
+      52,
+      53
+     ],
+     "samples": 75,
+     "ticks": 1252,
+     "wallet_quotes": 0
+    },
+    {
+     "actions": [
+      {
+       "aligned": true,
+       "cash": 7277,
+       "cost": 1780,
+       "currency": "Gold",
+       "debit_after": 1,
+       "effect_after": null,
+       "kind": "food",
+       "matched": 1,
+       "pressed": true,
+       "quote": {
+        "cost": 550,
+        "net": 1.837629795074463,
+        "scored": true,
+        "value": 48.79018020629883
+       },
+       "reserve": 1780,
+       "room": 61,
+       "tick": 272767,
+       "value": 370.0,
+       "window": 347
+      },
+      {
+       "aligned": true,
+       "cash": 5497,
+       "cost": 1910,
+       "currency": "Gold",
+       "debit_after": 1,
+       "effect_after": 1,
+       "kind": "Quintessence",
+       "matched": 1,
+       "pressed": true,
+       "quote": {
+        "cost": 550,
+        "net": 1.837629795074463,
+        "scored": true,
+        "value": 48.79018020629883
+       },
+       "reserve": 0,
+       "room": 61,
+       "tick": 273114,
+       "value": 79.50241088867188,
+       "window": 903
+      },
+      {
+       "aligned": true,
+       "cash": 3587,
+       "cost": 0,
+       "currency": "Gold",
+       "debit_after": null,
+       "effect_after": null,
+       "kind": "salvage",
+       "matched": 1,
+       "pressed": true,
+       "quote": {
+        "cost": 550,
+        "net": 0.618789553642273,
+        "scored": true,
+        "value": -100.0
+       },
+       "reserve": 0,
+       "room": 61,
+       "tick": 273282,
+       "value": 46.34230041503906,
+       "window": 735
+      },
+      {
+       "aligned": true,
+       "cash": 3587,
+       "cost": 0,
+       "currency": "",
+       "debit_after": null,
+       "effect_after": null,
+       "kind": "gate",
+       "matched": 1,
+       "pressed": true,
+       "quote": {
+        "cost": 550,
+        "net": 0.618789553642273,
+        "scored": true,
+        "value": -100.0
+       },
+       "reserve": 0,
+       "room": 61,
+       "tick": 273558,
+       "value": 9.0,
+       "window": 459
+      }
+     ],
+     "bone_quotes": 0,
+     "bone_samples": 0,
+     "currency_samples": 0,
+     "min_tick": 272196,
+     "room_ids": [
+      60,
+      61
+     ],
+     "samples": 217,
+     "ticks": 1821,
+     "wallet_quotes": 0
+    },
+    {
+     "actions": [
+      {
+       "aligned": true,
+       "cash": 5929,
+       "cost": 2150,
+       "currency": "Gold",
+       "debit_after": 1,
+       "effect_after": null,
+       "kind": "food",
+       "matched": 1,
+       "pressed": true,
+       "quote": {
+        "cost": 1300,
+        "net": -0.11699999868869781,
+        "scored": true,
+        "value": -100.0
+       },
+       "reserve": 2150,
+       "room": 70,
+       "tick": 309069,
+       "value": 99.0,
+       "window": 964
+      },
+      {
+       "aligned": true,
+       "cash": 3779,
+       "cost": 0,
+       "currency": "",
+       "debit_after": null,
+       "effect_after": null,
+       "kind": "gate",
+       "matched": 1,
+       "pressed": true,
+       "quote": {
+        "cost": 1300,
+        "net": -0.11699999868869781,
+        "scored": true,
+        "value": -100.0
+       },
+       "reserve": 0,
+       "room": 70,
+       "tick": 309547,
+       "value": 9.0,
+       "window": 486
+      }
+     ],
+     "bone_quotes": 0,
+     "bone_samples": 0,
+     "currency_samples": 0,
+     "min_tick": 308450,
+     "room_ids": [
+      69,
+      70
+     ],
+     "samples": 119,
+     "ticks": 1583,
+     "wallet_quotes": 0
+    }
+   ],
+   "source": {
+    "actions": "ae381d93ca043dd62faeef65133120f700115a02cc9eb00593e5990dabf47be4",
+    "decisions": "94820013bca392bbe5edc23e1eb5023519fc306784d673ffe35f1227ef13eb35",
+    "end": "255627018be768c3d48d8d872d57c6e3e562a14084edef962977f6a00e832bb2",
+    "guard": "d6f0ca1f0d480fd785daa7654b9495015954dbb06f4c12eddee6008a9407b5b0",
+    "sample": "4156cebafae8b3e58bd824d7a2015ad178cbf3b4d868e1ea9ee697bdb76da542"
+   },
+   "summary": {
+    "totals": {
+     "actions": 25,
+     "bone_seen": 0,
+     "changed_bone": 0,
+     "confirmed_shelf": 1,
+     "departures": {
+      "below_acceptance": 1,
+      "nonpositive_net": 8
+     },
+     "gate_attempts": 9,
+     "higher_priority": {
+      "Item": 4,
+      "Quintessence": 1,
+      "food": 4
+     },
+     "higher_unverified_paid": 0,
+     "issued_bone": 0,
+     "items_changed": 4,
+     "paid_refreshes": 1,
+     "payments": {
+      "Item": 4200,
+      "Quintessence": 1910,
+      "food": 8410,
+      "refresh": 430
+     },
+     "positive": 10,
+     "preferred_to_refresh": {
+      "Item": 4,
+      "Quintessence": 1,
+      "food": 4
+     },
+     "priced_bone": 0,
+     "purchases_before_next_refresh": 0,
+     "receipts": {
+      "debit_only": 7,
+      "effect": 6,
+      "zero_price": 12
+     },
+     "recorded_active_room_ids": 18,
+     "same_visit_purchase": 0,
+     "shops_with_payment": 1,
+     "visits": 9,
+     "wallet_quotes": 0
+    },
+    "visits": [
+     {
+      "actions": 4,
+      "bone_seen": false,
+      "changed_bone": 0,
+      "confirmed_shelf": 0,
+      "gate_attempts": 1,
+      "higher_priority": {
+       "Item": 1,
+       "food": 1
+      },
+      "higher_unverified_paid": 0,
+      "issued_bone": 0,
+      "items_changed": 1,
+      "last_gate": "nonpositive_net",
+      "paid_refreshes": 0,
+      "payments": {
+       "Item": 510,
+       "food": 400
+      },
+      "positive": 2,
+      "preferred_to_refresh": {
+       "Item": 1,
+       "food": 1
+      },
+      "priced_bone": false,
+      "purchases_before_next_refresh": 0,
+      "receipts": {
+       "debit_only": 1,
+       "effect": 1,
+       "zero_price": 2
+      },
+      "same_visit_purchase": false,
+      "wallet_after_refresh_at_gate": 43,
+      "wallet_quotes": 0
+     },
+     {
+      "actions": 3,
+      "bone_seen": false,
+      "changed_bone": 0,
+      "confirmed_shelf": 0,
+      "gate_attempts": 1,
+      "higher_priority": {},
+      "higher_unverified_paid": 0,
+      "issued_bone": 0,
+      "items_changed": 0,
+      "last_gate": "nonpositive_net",
+      "paid_refreshes": 0,
+      "payments": {
+       "food": 660
+      },
+      "positive": 0,
+      "preferred_to_refresh": {},
+      "priced_bone": false,
+      "purchases_before_next_refresh": 0,
+      "receipts": {
+       "debit_only": 1,
+       "zero_price": 2
+      },
+      "same_visit_purchase": false,
+      "wallet_after_refresh_at_gate": 336,
+      "wallet_quotes": 0
+     },
+     {
+      "actions": 3,
+      "bone_seen": false,
+      "changed_bone": 0,
+      "confirmed_shelf": 0,
+      "gate_attempts": 1,
+      "higher_priority": {
+       "Item": 1,
+       "food": 1
+      },
+      "higher_unverified_paid": 0,
+      "issued_bone": 0,
+      "items_changed": 1,
+      "last_gate": "nonpositive_net",
+      "paid_refreshes": 0,
+      "payments": {
+       "Item": 1000,
+       "food": 790
+      },
+      "positive": 2,
+      "preferred_to_refresh": {
+       "Item": 1,
+       "food": 1
+      },
+      "priced_bone": false,
+      "purchases_before_next_refresh": 0,
+      "receipts": {
+       "debit_only": 1,
+       "effect": 1,
+       "zero_price": 1
+      },
+      "same_visit_purchase": false,
+      "wallet_after_refresh_at_gate": 366,
+      "wallet_quotes": 0
+     },
+     {
+      "actions": 3,
+      "bone_seen": false,
+      "changed_bone": 0,
+      "confirmed_shelf": 0,
+      "gate_attempts": 1,
+      "higher_priority": {
+       "Item": 2
+      },
+      "higher_unverified_paid": 0,
+      "issued_bone": 0,
+      "items_changed": 2,
+      "last_gate": "nonpositive_net",
+      "paid_refreshes": 0,
+      "payments": {
+       "Item": 2690
+      },
+      "positive": 2,
+      "preferred_to_refresh": {
+       "Item": 2
+      },
+      "priced_bone": false,
+      "purchases_before_next_refresh": 0,
+      "receipts": {
+       "effect": 2,
+       "zero_price": 1
+      },
+      "same_visit_purchase": false,
+      "wallet_after_refresh_at_gate": 10,
+      "wallet_quotes": 0
+     },
+     {
+      "actions": 2,
+      "bone_seen": false,
+      "changed_bone": 0,
+      "confirmed_shelf": 0,
+      "gate_attempts": 1,
+      "higher_priority": {},
+      "higher_unverified_paid": 0,
+      "issued_bone": 0,
+      "items_changed": 0,
+      "last_gate": "nonpositive_net",
+      "paid_refreshes": 0,
+      "payments": {
+       "food": 1300
+      },
+      "positive": 0,
+      "preferred_to_refresh": {},
+      "priced_bone": false,
+      "purchases_before_next_refresh": 0,
+      "receipts": {
+       "debit_only": 1,
+       "zero_price": 1
+      },
+      "same_visit_purchase": false,
+      "wallet_after_refresh_at_gate": 946,
+      "wallet_quotes": 0
+     },
+     {
+      "actions": 3,
+      "bone_seen": false,
+      "changed_bone": 0,
+      "confirmed_shelf": 1,
+      "gate_attempts": 1,
+      "higher_priority": {
+       "food": 1
+      },
+      "higher_unverified_paid": 0,
+      "issued_bone": 0,
+      "items_changed": 0,
+      "last_gate": "nonpositive_net",
+      "paid_refreshes": 1,
+      "payments": {
+       "food": 1330,
+       "refresh": 430
+      },
+      "positive": 2,
+      "preferred_to_refresh": {
+       "food": 1
+      },
+      "priced_bone": false,
+      "purchases_before_next_refresh": 0,
+      "receipts": {
+       "debit_only": 1,
+       "effect": 1,
+       "zero_price": 1
+      },
+      "same_visit_purchase": false,
+      "wallet_after_refresh_at_gate": 1647,
+      "wallet_quotes": 0
+     },
+     {
+      "actions": 1,
+      "bone_seen": false,
+      "changed_bone": 0,
+      "confirmed_shelf": 0,
+      "gate_attempts": 1,
+      "higher_priority": {},
+      "higher_unverified_paid": 0,
+      "issued_bone": 0,
+      "items_changed": 0,
+      "last_gate": "nonpositive_net",
+      "paid_refreshes": 0,
+      "payments": {},
+      "positive": 0,
+      "preferred_to_refresh": {},
+      "priced_bone": false,
+      "purchases_before_next_refresh": 0,
+      "receipts": {
+       "zero_price": 1
+      },
+      "same_visit_purchase": false,
+      "wallet_after_refresh_at_gate": 3737,
+      "wallet_quotes": 0
+     },
+     {
+      "actions": 4,
+      "bone_seen": false,
+      "changed_bone": 0,
+      "confirmed_shelf": 0,
+      "gate_attempts": 1,
+      "higher_priority": {
+       "Quintessence": 1,
+       "food": 1
+      },
+      "higher_unverified_paid": 0,
+      "issued_bone": 0,
+      "items_changed": 0,
+      "last_gate": "below_acceptance",
+      "paid_refreshes": 0,
+      "payments": {
+       "Quintessence": 1910,
+       "food": 1780
+      },
+      "positive": 2,
+      "preferred_to_refresh": {
+       "Quintessence": 1,
+       "food": 1
+      },
+      "priced_bone": false,
+      "purchases_before_next_refresh": 0,
+      "receipts": {
+       "debit_only": 1,
+       "effect": 1,
+       "zero_price": 2
+      },
+      "same_visit_purchase": false,
+      "wallet_after_refresh_at_gate": 3037,
+      "wallet_quotes": 0
+     },
+     {
+      "actions": 2,
+      "bone_seen": false,
+      "changed_bone": 0,
+      "confirmed_shelf": 0,
+      "gate_attempts": 1,
+      "higher_priority": {},
+      "higher_unverified_paid": 0,
+      "issued_bone": 0,
+      "items_changed": 0,
+      "last_gate": "nonpositive_net",
+      "paid_refreshes": 0,
+      "payments": {
+       "food": 2150
+      },
+      "positive": 0,
+      "preferred_to_refresh": {},
+      "priced_bone": false,
+      "purchases_before_next_refresh": 0,
+      "receipts": {
+       "debit_only": 1,
+       "zero_price": 1
+      },
+      "same_visit_purchase": false,
+      "wallet_after_refresh_at_gate": 2479,
+      "wallet_quotes": 0
+     }
+    ]
+   },
+   "unlocated": []
+  },
+  {
+   "blocks": [],
+   "source": {
+    "actions": "eb2578f086601dc0cf63738bec439e6a2a837b3608972cf32be20c7aba0ffb44",
+    "decisions": "ece63c0d3e999e62b64590f7bbd319d61f3d46660098f64c464c3dfaa0ab5061",
+    "end": "60f0a91e6105713886637165b045a17f82b639a6faf8146328f482920717a2e6",
+    "guard": "d6f0ca1f0d480fd785daa7654b9495015954dbb06f4c12eddee6008a9407b5b0",
+    "sample": "cb133dd628450464bd861026aff42ed7b99fb44d7eabee211b1f108618663e85"
+   },
+   "summary": {
+    "totals": {
+     "actions": 0,
+     "bone_seen": 0,
+     "changed_bone": 0,
+     "confirmed_shelf": 0,
+     "departures": {},
+     "gate_attempts": 0,
+     "higher_priority": {},
+     "higher_unverified_paid": 0,
+     "issued_bone": 0,
+     "items_changed": 0,
+     "paid_refreshes": 0,
+     "payments": {},
+     "positive": 0,
+     "preferred_to_refresh": {},
+     "priced_bone": 0,
+     "purchases_before_next_refresh": 0,
+     "receipts": {},
+     "recorded_active_room_ids": 0,
+     "same_visit_purchase": 0,
+     "shops_with_payment": 0,
+     "visits": 0,
+     "wallet_quotes": 0
+    },
+    "visits": []
+   },
+   "unlocated": []
+  }
+ ],
+ "code": "3404025d8bd38d87bc2ba3db1ba04f3dd190635a2a80abbca46434a190a37729",
+ "protocol": "0fc96dffb9f0b2ef163d7d50bb31e59fa5cce45a841e986f16d15d91af28b108",
+ "schema": "visible-opportunities/v1",
+ "scope": "Events under the same logged actor. No state interpolation or access to future offers. A visible interaction does not imply payment. A debit alone is not a receipt for delivery. Sparse sampling can miss effects. One continuous market visit can span two room identifiers. Self-reported expected utility is not a measured gain."
+}

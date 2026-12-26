@@ -1,0 +1,91 @@
+// Only the existing managed-game clock readers can use this startup clock.
+// Unity physics, time scale, native loading state and all callbacks are untouched.
+using System;
+using System.IO;
+using System.Globalization;
+using UnityEngine;
+using Stopwatch=System.Diagnostics.Stopwatch;
+namespace SkulGym {
+    internal static class BeforeControl {
+        static readonly string mode=Environment.GetEnvironmentVariable("LAB_RESET_CLOCK")??"off";
+        static bool live,ended;
+        static int initial,last,visits,skips,slow,realReads,unscaledReads,dtReads;
+        static long wall,edge,spent;
+        static float r0,u0;
+        static double start,physics;
+        static long fixed0;
+        static string folder;
+        internal static bool Virtual {get{return live&&mode=="simulation";}}
+        internal static void Arm(){
+            if(mode=="off")return;
+            if(live||ended||NativeSlot.Enabled||!Application.isBatchMode||
+               Environment.GetEnvironmentVariable("LAB_MODE")!="engine"||
+               Environment.GetEnvironmentVariable("PILOT_DECISION_LOG")!="no"||
+               Environment.GetEnvironmentVariable("LAB_LOAD_TEST")!="passive"||
+               Environment.GetEnvironmentVariable("LAB_CALLBACKS")!="1"||
+               Environment.GetEnvironmentVariable("LAB_CLOCK")!="simulation"||
+               Environment.GetEnvironmentVariable("LAB_PRESENT_PATH")!="original"||
+               Environment.GetEnvironmentVariable("LAB_WARM")!=null||
+               String.IsNullOrEmpty(Environment.GetEnvironmentVariable("LAB_TAPE"))||
+               SystemInfo.graphicsDeviceType!=UnityEngine.Rendering.GraphicsDeviceType.Null||
+               (mode!="passive"&&mode!="simulation"&&mode!="paced"))
+                throw new InvalidOperationException("startup clock scope");
+            folder=Environment.GetEnvironmentVariable("PILOT_LOG");
+            wall=edge=Stopwatch.GetTimestamp();
+            last=initial=Time.frameCount;
+            r0=ClockEpoch.ManagedNow();u0=ClockEpoch.NowUnscaled();
+            start=Time.timeAsDouble;physics=Time.fixedTimeAsDouble;fixed0=Bench.physics;
+            live=true;
+        }
+        internal static void Update(){
+            if(!live)return;
+            int current=Time.frameCount;
+            if(current==last)return;
+            if(current!=last+1)skips++;
+            last=current;visits++;
+            if(mode!="paced")return;
+            // Pace only this real update. Late frames start a new period, without catch-up.
+            long startTick=Stopwatch.GetTimestamp();
+            long until=edge+Stopwatch.Frequency/60;
+            if(startTick>until)slow++;
+            long now=startTick;
+            while(now<until){
+                long left=until-now;
+                if(left>Stopwatch.Frequency/500)
+                    System.Threading.Thread.Sleep(Math.Max(1,(int)(left*1000/Stopwatch.Frequency)-1));
+                else System.Threading.Thread.Yield();
+                now=Stopwatch.GetTimestamp();
+            }
+            spent+=now-startTick;edge=now;
+        }
+        static float Delta(){return (Time.frameCount-initial)/60f;}
+        internal static float Real(){
+            if(!Virtual)return ClockEpoch.ManagedNow();
+            realReads++;return r0+Delta();
+        }
+        internal static float Unscaled(){
+            if(!Virtual)return ClockEpoch.NowUnscaled();
+            unscaledReads++;return u0+Delta();
+        }
+        internal static float UnscaledDt(){
+            if(!Virtual||Time.inFixedTimeStep)return Time.unscaledDeltaTime;
+            dtReads++;return 1f/60f;
+        }
+        static string Num(double v){return v.ToString("R",CultureInfo.InvariantCulture);}
+        internal static void Handoff(float real,float unscaled){
+            if(!live)return;
+            long stamp=Stopwatch.GetTimestamp();
+            int entered=Time.frameCount;
+            if(entered<last||entered>last+1||Time.captureFramerate!=60||
+               (Virtual&&(real!=r0+Delta()||unscaled!=u0+Delta())))
+                throw new InvalidOperationException("unaccounted startup handoff");
+            live=false;ended=true;
+            using(var w=new StreamWriter(File.Open(Path.Combine(folder,"before-control.tsv"),FileMode.CreateNew))){
+                w.WriteLine("mode\tfirst\tlast\tvisits\tskips\telapsed\tfrequency\tspent\tlate\tinitialReal\tinitialUnscaled\thandoffReal\thandoffUnscaled\ttime0\ttime1\tfixed0\tfixed1\tnativeSteps\trealReads\tunscaledReads\tdtReads");
+                w.WriteLine(String.Join("\t",new object[]{mode,initial,entered,visits,skips,stamp-wall,Stopwatch.Frequency,spent,slow,
+                    Num(r0),Num(u0),Num(real),Num(unscaled),Num(start),Num(Time.timeAsDouble),Num(physics),Num(Time.fixedTimeAsDouble),
+                    Bench.physics-fixed0,realReads,unscaledReads,dtReads}));
+            }
+        }
+    }
+}

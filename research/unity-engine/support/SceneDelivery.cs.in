@@ -1,0 +1,108 @@
+// Private, no-user-profile diagnostics. Mark the original seed writes without
+// generating values. The candidate never sets any clocks or random state.
+using System;
+using System.IO;
+using System.Reflection;
+using UnityEngine;
+using Stopwatch=System.Diagnostics.Stopwatch;
+
+namespace SkulGym {
+    internal static class SceneDelivery {
+        static readonly string mode=Environment.GetEnvironmentVariable("LAB_LOAD_TEST")??"disabled";
+        struct Visit {
+            internal int kind,step,unity,physics,loads,missing,scaleOff,priority;
+            internal long ticks;
+            internal double time,fixedTime;
+            internal UnityEngine.Random.State state;
+        }
+        static string root;
+        static Visit[] trace;
+        static int size,steps,writes,restores,eligible;
+        static bool owned;
+        static ThreadPriority prior;
+        static ThreadPriority requested;
+        internal static void Open(){
+            if(mode=="disabled")return;
+            if(trace!=null||root!=null||!Application.isBatchMode||NativeSlot.Enabled||
+              (mode!="passive"&&mode!="high"&&mode!="normal")||
+              Environment.GetEnvironmentVariable("LAB_MODE")!="engine"||
+              Environment.GetEnvironmentVariable("PILOT_DECISION_LOG")!="no"||
+              Environment.GetEnvironmentVariable("LAB_CALLBACKS")!="1"||
+              Environment.GetEnvironmentVariable("LAB_PRESENT_PATH")!="original"||
+              Environment.GetEnvironmentVariable("LAB_WAIT_FOR")!="map"||
+              Environment.GetEnvironmentVariable("LAB_WARM")!=null||
+              String.IsNullOrEmpty(Environment.GetEnvironmentVariable("LAB_TAPE"))||
+              SystemInfo.graphicsDeviceType!=UnityEngine.Rendering.GraphicsDeviceType.Null)
+                throw new InvalidOperationException("isolated scene delivery only");
+            requested=mode=="high"?ThreadPriority.High:ThreadPriority.Normal;
+            trace=new Visit[32768];root=Environment.GetEnvironmentVariable("PILOT_LOG");
+            Mark(0);
+        }
+        // 0 reset, 1 starting seed, 2 chapter seed, 3 castle seed, 4 load start,
+        // 5 load end, 6 map entered, 7 control handoff, 8 pre-action tick,
+        // 9 waiting for the first state, 10 set loading priority, 11 restore.
+        internal static void Mark(int kind){
+            if(trace==null)return;
+            Write(kind,-1);
+        }
+        static void Write(int kind,int missing){
+            if(size>=trace.Length)throw new InvalidOperationException("scene trace bound");
+            Visit item=new Visit();
+            item.ticks=Stopwatch.GetTimestamp();
+            item.kind=kind;item.step=steps;item.missing=missing;
+            item.unity=Time.frameCount;item.physics=checked((int)Bench.physics);
+            item.time=Time.timeAsDouble;item.fixedTime=Time.fixedTimeAsDouble;
+            item.loads=Bridge.PendingLoads;item.scaleOff=Time.timeScale==0?1:0;
+            item.state=UnityEngine.Random.state;
+            item.priority=(int)Application.backgroundLoadingPriority;
+            trace[size++]=item;
+        }
+        static void Restore(){
+            if(!owned)return;
+            if(Application.backgroundLoadingPriority!=requested)
+                throw new InvalidOperationException("loader changed by game");
+            Application.backgroundLoadingPriority=prior;
+            if(Application.backgroundLoadingPriority!=prior)throw new InvalidOperationException("restore");
+            owned=false;restores++;Mark(11);
+        }
+        internal static void Frame(int step){
+            if(trace==null)return;
+            if(step!=steps)throw new InvalidOperationException("scene trace index");
+            bool missing=Bridge.MapPending;
+            bool pending=missing&&Time.timeScale==0f&&Bridge.PendingLoads>0;
+            if(owned&&!pending)Restore();
+            if(pending){
+                eligible++;
+                if(mode!="passive"&&!owned&&Application.backgroundLoadingPriority!=requested){
+                    prior=Application.backgroundLoadingPriority;
+                    Application.backgroundLoadingPriority=requested;
+                    owned=true;writes++;Mark(10);
+                }
+                if(mode!="passive"&&Application.backgroundLoadingPriority!=requested)
+                    throw new InvalidOperationException("loader value");
+            }
+            Write(8,missing?1:0);steps++;
+        }
+        internal static void Close(){
+            if(trace==null)return;
+            Restore();
+            if(writes!=restores||owned)throw new InvalidOperationException("not restored");
+            var fields=typeof(UnityEngine.Random.State).GetFields(BindingFlags.NonPublic|BindingFlags.Instance|BindingFlags.Public);
+            if(fields.Length!=4)throw new InvalidOperationException("unknown random layout");
+            Array.Sort(fields,(a,b)=>String.CompareOrdinal(a.Name,b.Name));
+            using(var w=new BinaryWriter(File.Open(Path.Combine(root,"scene-delivery.bin"),FileMode.CreateNew))){
+                w.Write(1);w.Write(steps);w.Write(size);w.Write(eligible);w.Write(writes);w.Write(restores);
+                w.Write((int)requested);w.Write(Stopwatch.Frequency);
+                for(int i=0;i<size;i++){
+                    var t=trace[i];
+                    w.Write(t.kind);w.Write(t.step);w.Write(t.unity);w.Write(t.physics);w.Write(t.loads);
+                    w.Write(t.missing);w.Write(t.scaleOff);w.Write(t.priority);w.Write(t.ticks);
+                    w.Write(t.time);w.Write(t.fixedTime);
+                    object state=t.state;
+                    foreach(var f in fields)w.Write(Convert.ToDouble(f.GetValue(state)));
+                }
+            }
+            trace=null;
+        }
+    }
+}

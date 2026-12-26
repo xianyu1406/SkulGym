@@ -1,0 +1,48 @@
+// Diagnostic only. No pixel reads, object names, texture limit writes or unload calls.
+using System;
+using System.IO;
+using UnityEngine;
+using UnityEngine.Profiling;
+using Stopwatch=System.Diagnostics.Stopwatch;
+namespace SkulGym {
+    internal static class TextureInventory {
+        static readonly bool enabled=Environment.GetEnvironmentVariable("LAB_MIP_SCAN")=="1";
+        static StreamWriter writer;
+        static int last=-1;
+        internal static void Open(string directory,int epoch){
+            if(!enabled)return;
+            if(writer!=null||epoch!=0||!Application.isBatchMode||NativeSlot.Enabled||
+               Environment.GetEnvironmentVariable("LAB_MODE")!="engine"||
+               Environment.GetEnvironmentVariable("LAB_CALLBACKS")!="1"||
+               Environment.GetEnvironmentVariable("PILOT_DECISION_LOG")!="no"||
+               String.IsNullOrEmpty(Environment.GetEnvironmentVariable("LAB_TAPE"))||
+               SystemInfo.graphicsDeviceType!=UnityEngine.Rendering.GraphicsDeviceType.Null)
+                throw new InvalidOperationException("texture inventory scope");
+            writer=new StreamWriter(File.Open(Path.Combine(directory,"texture-inventory.tsv"),FileMode.CreateNew));
+            writer.WriteLine("tick\troom\tlimit\tregistered\tmissing\tflat\tpyramid\tflatNative\tpyramidNative\tflatZero\tpyramidZero\tflatReadable\tpyramidReadable\tflatPixels\tpyramidPixels\tticks\tfrequency");
+        }
+        internal static void Frame(int tick,int room){
+            if(writer==null||room==last&&tick!=240&&tick%3600!=0)return;
+            last=room;
+            long start=Stopwatch.GetTimestamp();
+            int limit=QualitySettings.masterTextureLimit;
+            int[] seen=new int[2],zero=new int[2],readable=new int[2];int missing=0;
+            long[] bytes=new long[2],pixels=new long[2];
+            var all=Resources.FindObjectsOfTypeAll<Texture2D>();
+            foreach(var t in all){
+                if(t==null){missing++;continue;}
+                int j=t.mipmapCount>1?1:0;
+                long v=Profiler.GetRuntimeMemorySizeLong(t);
+                if(v<0)throw new InvalidOperationException("unavailable native counter");
+                seen[j]++;if(v==0)zero[j]++;if(t.isReadable)readable[j]++;
+                bytes[j]+=v;pixels[j]+=(long)t.width*t.height;
+            }
+            long elapsed=Stopwatch.GetTimestamp()-start;
+            writer.WriteLine(String.Join("\t",new object[]{tick,room,limit,all.Length,missing,seen[0],seen[1],bytes[0],bytes[1],
+               zero[0],zero[1],readable[0],readable[1],pixels[0],pixels[1],elapsed,Stopwatch.Frequency}));
+        }
+        internal static void Close(){
+            if(writer!=null){writer.Dispose();writer=null;}
+        }
+    }
+}

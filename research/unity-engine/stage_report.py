@@ -288,9 +288,12 @@ def incident_context(b,label):
 
 def write(args):
     root=args.evidence.resolve();b=Book(root)
+    import stage_findings as facts
+    if args.finalists:facts.confirmation(b,args.finalists)
     if args.live and args.demand:guide(b,args.live,args.demand)
     open_study(b)
     if args.live:live(b,args.live,args.demand)
+    if args.common:facts.common_exposure(b,args.common)
     scaling_page(b);reuse_page(b)
     if args.rotations:rotation_page(b,args.rotations)
     if args.incidents:incident_context(b,args.incidents)
@@ -298,8 +301,15 @@ def write(args):
     if args.press:press_evidence(b,*args.press)
     cost_layers(b)
     if args.cost_detail:time_distribution(b,*args.cost_detail)
+    if args.routes:facts.query(b,args.routes)
+    if args.transactions:facts.cost_paths(b,args.transactions)
     training_metrics(b,args.flow)
-    credits(b);boundaries(b);supervision(b,args.cost,args.token)
+    if args.stream:facts.final_samples(b,args.stream)
+    if args.networks:facts.network_time(b,args.networks)
+    credits(b);boundaries(b)
+    if args.action:facts.decisions(b,args.action)
+    if args.increment:facts.delta_cost(b,args.increment)
+    supervision(b,args.cost,args.token)
     doc=b.render_stage(args.stamp)
     output=args.output
     if output.suffix!='.html'or output.exists()or output.absolute()!=output.resolve():raise ValueError('new output file only')
@@ -307,7 +317,7 @@ def write(args):
     metadata=output.with_suffix('.sources.json')
     if metadata.exists():raise ValueError('source manifest exists')
     with output.open('x',encoding='utf8',newline='\n')as f:f.write(doc)
-    manifest=dict(report=sha(output),data=b.refs,sections=b.count,code={f:sha(HERE/f)for f in ['research_report.py','stage_report.py','report.css','stage.css']})
+    manifest=dict(report=sha(output),data=b.refs,sections=b.count,code={f:sha(HERE/f)for f in ['research_report.py','stage_report.py','stage_findings.py','report.css','stage.css']})
     with metadata.open('x',encoding='utf8',newline='\n')as f:json.dump(manifest,f,ensure_ascii=False,sort_keys=True,indent=2)
     print('PASS static book',b.count,len(b.refs),output.stat().st_size)
 if __name__=='__main__':
@@ -319,5 +329,6 @@ if __name__=='__main__':
     p.add_argument('--cost-detail',nargs=2,metavar=('PROFILE','STALLS'))
     p.add_argument('--press',nargs=2,metavar=('RECORDED','INDEPENDENT'))
     p.add_argument('--incidents')
+    for field in ('finalists','common','routes','transactions','action','stream','networks','increment'):p.add_argument('--'+field)
     p.add_argument('--stamp',default='Windows 11 · 独立环境实测')
     write(p.parse_args())

@@ -1,0 +1,153 @@
+"""Optional measured additions to the standalone research report. No game or network I/O."""
+from research_report import esc,tb,detail,pct
+
+def line(s,cls=''):
+    return '<p'+(f' class="{cls}"'if cls else'')+'>'+esc(s)+'</p>'
+def number(v):return '未测'if v is None else f'{v:,.1f}'
+def span(v):
+    if not v or not v.get('interval'):return '无完整区间'
+    return ' 至 '.join(pct(a-1.)for a in v['interval'])
+def effect(v):return pct(v['estimate']-1)if v else'无法计算'
+def confirmation(b,key):
+    v=b.get('核验/'+key+'.json')
+    labels={'stock':'封存旧程序','reference':'增强环境原路径','candidate':'追加优化'}
+    arm=v['by_arm'];rows=[];metrics=[]
+    for k,title in labels.items():
+        if k not in arm:continue
+        q=arm[k];z=q['median']
+        rows.append([title,f"{q['inputs']:,}",number(q['rate']),number(q['combat']),number(q['combat_inclusive']),
+            f"{q['room10']}/{q['episodes']}",q['terminal'].get('death',0)])
+        metrics.append([title,number(q['average_cpu']),number(q['max_private']),f"{z['start']:.2f}",f"{z['reset']:.2f}",
+                number(z.get('max_core')),number(z.get('p99',0)/1000)if 'p99'in z else '未测'])
+    contrasts=[]
+    for group,y in v['all_blocks'].items():
+        a,c=group.split('_');x=y['metrics']
+        for k,tag in [('rate','输入'),('inclusive','含启停输入'),('combat','战斗观察'),('combat_inclusive','含启停战斗观察')]:
+            r=x[k]
+            contrasts.append([labels[a]+' 比 '+labels[c],tag,effect(r['registered']),span(r['registered']),number(r['absolute']['mean'])])
+    name='candidate'if 'candidate'in arm else'reference'
+    main=v['all_blocks'][name+'_stock']['metrics'];a=main['rate']['registered'];d=main['combat']['registered']
+    top=line(f"六个新的城堡起点，{labels[name]}相对旧程序每秒实际控制变化 {effect(a)}，可用战斗观察变化 {effect(d)}。",'lead')
+    top+=tb(['条件','总输入','输入/秒','战斗观察/秒','含启停战斗观察/秒','房间 10','提前死亡'],rows)
+    top+=line(f"独立起点包括普通零与满天赋、魔镜 0、4、7、10，魔镜保留对应科技。两次重复按相反顺序运行。完成且无所列警报的起点为 {len(v['accepted'])}/6。表中速度以总量除以总时长，首行文字按起点配对。",'caption')
+    choice=v['choice'];cost={'original':'沿用旧估值和文件追加','both':'报价内复用相同的文本判定，单段保持写入文件打开'}[choice['transactions']]
+    index='独立对象池和场景树查询'if choice['index']else'只用受检的场景树查询'
+    top+=line(f"本次配置使用{index}，{cost}。统一按需等待，保留原生回调。追加优化只在程序测试许可范围内使用。")
+    top+=detail('按起点配对的速率对照',tb(['版本','单位时间工作','相对变化','95% 区间','每秒绝对差'],contrasts)+
+        line('配对变化按六个起点几何平均，绝对差是起点内重复值的算术均值差。自主运行的场景和动作可能变化。试验未估计胜率。','caption'))
+    top+=detail('启动、重置、资源和延迟',tb(['条件','CPU 秒/万输入','峰值 MiB','启动秒','重置秒','最慢策略毫秒','间隔 P99 毫秒'],metrics)+
+        line('CPU 值按输入量加权，峰值为各独立进程的最大记录，时间项为单独进程数值的中位数。旧二进制的内部计时缺失。','caption'))
+    b.add('independent','新起点上的直接复验',top)
+
+def common_exposure(b,key):
+    v=b.get('核验/'+key+'.json')['analyses']['map_stock'];e=v['contrasts']
+    labels=[('observed','观察到的全部输入'),('local','同起点的共同长度'),('shared','前 4,800 个输入')]
+    rows=[]
+    for k,title in labels:
+        a=e[k]
+        rows.append([title,f"{a['reference']['eligible']:,}",f"{a['candidate']['eligible']:,}",number(a['reference']['combat']),number(a['candidate']['combat']),effect(a['hz']['ratio'])])
+    x=v['first_summary']
+    lo,hi=x['mean_bounds']
+    b.add('common','提前死亡能解释多出的战斗观察吗',
+       tb(['范围','旧战斗观察','新战斗观察','旧每秒','新每秒','输入速率变化'],rows)+
+       line('只等待地图的早期研究版本和封存旧程序。同样数量的输入可能对应不同场景。前 4,800 次控制中旧程序在全部起点都还没有可用战斗观察，不用零作分母。','caption')+
+       line(f"每次都达到了 1,000 次可用战斗观察。{x['faster']}/{x['valid']} 个起点上，新版本的时间上界早于原版本下界。六个起点平均提前 {-hi:.2f} 至 {-lo:.2f} 秒，这是批次的时间界限。"))
+
+def query(b,key):
+    x=b.get('核验/'+key+'.json');a=b.get('核验/split_check25.json')['totals']['native_checks']
+    z=x['all_cases'];r=z['ratios']
+    rows=[[title,effect(r[k]),span(r[k]),f"{r[k]['gt1']}/{r[k]['n']}"]for k,title in
+         [('common_rate','共同前缀速度'),('active','全部活跃速度'),('inclusive','含启停速度'),('cpu','每万输入 CPU'),('private','私有内存'),('refresh','对象刷新耗时'),('p99','P99 间隔')]]
+    txt=line(f"先用 Unity 原查找直接核对 {a['typed_sampled']+a['pool_sampled']:,} 次，未见数量、身份或次序错误。再在 24 个既有工程起点上各用两种配置重复两次，测试把有生命周期观察的调用交给对象池索引。")
+    txt+=tb(['指标','配对变化','95% 区间','数值增加的起点'],rows)
+    costs=['observable_drift','physics','terminal_disagreement'];names=['核心分歧','物理分歧','终止原因分歧'];d=[]
+    for k,title in zip(costs,names):
+        q=z['drift'][k]['ab_minus_within']
+        d.append([title,f"{q['mean']*100:+.2f}",' 至 '.join(f'{v*100:+.2f}'for v in q['interval'])])
+    txt+=detail('额外分歧及异常',tb(['跨组减组内均值','百分点','95% 区间'],d)+
+       line(f"96 次运行中有 {sum(bool(r['issues'])for r in x['rows'])} 次被标记。未逐次核对的调用不能按成功核对计数。不能从没有显著差异推出等价。",'caption'))
+    b.add('query','两条查询路径组合还有多少收益',txt)
+
+def cost_paths(b,key):
+    x=b.get('核验/'+key+'.json');t=b.get('核验/pred_double25.json');p=t['by_mode']
+    q=b.get('核验/journal_check25.json')['by_arm']['check']
+    text=line(f"三个进程内 12 个报价分别用两种方法交错计算。分数与解释相同，等量估值时间从 {p['native']['seconds']:.3f} 秒变为 {p['memo']['seconds']:.3f} 秒。")
+    text+=line(f"另将相同的 {q['lines']} 条交易记录写到两个文件。镜像总是后写，保持文件打开且逐条刷新。{q['bytes']:,} 字节一致。原追加调用累计 {q['writing']['nativeTicks']:.3f} 秒，镜像累计 {q['writing']['candidateTicks']*1000:.1f} 毫秒。")
+    labels=[('original','基线'),('text','只复用判定'),('file','只复用文件句柄'),('both','同时启用')];rows=[]
+    for k,title in labels:
+        s=x['by_arm'][k]
+        rows.append([title,number(s['rate']),number(s['combat']),number(s['max_core_median_ms']),s['inputs_above_100ms'],number(s['cpu_10k']),number(s['peak_private'])])
+    text+=tb(['自主条件','输入/秒','战斗观察/秒','最慢决策毫秒','超过 100 毫秒','CPU 秒/万输入','私有峰值 MiB'],rows)
+    text+=line('四轮平衡顺序，每种条件各四次。每一轮都从同一普通城堡起点出发。最慢决策取每个进程最大值的中位数。局部估值的加速不能等同于游戏加速。','caption')
+    meters=[]
+    for code,meaning in [('rate','活跃输入率'),('combat','可用战斗观察率'),('max_core','最长决策耗时')]:
+        w=x['contrast'][code]['ratios']
+        if w:meters.append([meaning,*[effect(w[k])for k in ['text','file','interaction','both_vs_old']],span(w['both_vs_old'])])
+    if meters:text+=detail('单独影响和组合表现',tb(['指标','判定主效应','写入主效应','交互比变化','联合比原版','联合 95% 区间'],meters)+
+       line('主效应在另一开关两个取值上按乘法合并。区间反映相同起点的四次顺序轮换，不能外推至其他难度。','caption'))
+    b.add('price','局部提速是否带来实际收益',text)
+
+def decisions(b,key):
+    raw=b.get('核验/'+key+'.json');p=raw['description'];q=p['totals']
+    t=line(f"重新录制 {q['assigned']} 个未使用过的工程入口，其中 {q['observed_action']} 个出现符合条件的首次防御冲刺。{q['replayed']} 组进入重放，{q['same_pre_action']} 组在动作前满足可见状态、按键、建议、随机状态与物理的一致性检查。")
+    rows=[]
+    for k in ('12','24','60','180'):
+        x=p['windows'][k]
+        rows.append([k,x['complete'],x['accepted'],x['better_taken'],x['more_taken'],x['higher_progress'],x['lower_progress']])
+    t+=tb(['控制时刻','记录够长','允许比较','少受伤','多受伤','进度输出增','进度输出减'],rows)
+    t+=line('均指保留防御冲刺相对于只去掉该次冲刺。之后的按键仍来自原始文件。只解释可比的动作后果，不能归因为神经网络，也不能当作更换整局策略的收益。','caption')
+    cases=[]
+    for k,x in raw['cases'].items():
+        m=raw['metadata'][k];a=x['context']['selected']['index']
+        rate=x['windows']['60']if x.get('checked')else None
+        r=rate['results']if rate else None
+        label='无合格动作'if a is None else '来源未过检'if not x.get('checked')else '保护或回读警报'if x['flags']else '动作前不同'if not x['prefix']else '未确认按键'if not x['observed']else '观察不足'if not rate['complete']else '重复不一致'if not rate['repeatable']else '允许比较'
+        title=('第'+str(m['chapter'])+'章首领'if m['scene']=='boss'else'普通房')
+        cases.append([title,'普通模式'if m['difficulty']<0 else '魔镜 10','零'if m['traits']=='none'else'满',a if a is not None else '—',label,
+              number(r['avoided'])if r else'—',number(r['gross'])if r else'—'])
+    t+=detail('主要窗口的全部尝试',tb(['入口','难度','天赋','按下序号','60 帧条件','少受伤','进度伤害差'],cases)+
+         line('进度累计伤害包含非玩家来源。末端没有对应状态时不补齐，不用短窗口代替主要窗口。','caption'))
+    b.add('intervention','保留一次冲刺，后续会怎样',t)
+
+def network_time(b,key):
+    data=b.get('核验/'+key+'.json')['groups']
+    kinds=[('Risk','风险'),('Forecast','短期预测'),('Guard','防御'),('Impact','接触时间'),('Transit','地形移动')]
+    scope=[(name,label)for name,label in [('stock','旧程序'),('reference','同仪表参考'),('candidate','新配置')]if name in data]
+    rows=[]
+    for key,label in kinds:
+        values=[]
+        for tag,_ in scope:
+            v=data[tag]['scope'][key];values.append(number(v['us_per_call']))
+        item=data[scope[-1][0]]['scope'][key]
+        bins=item['active_input_us']or{}
+        rows.append([label,*values,f"{item['calls']:,}",number(bins.get('p95')),number(bins.get('p99'))])
+    t=tb(['调用类别',*[label+'均值'for _,label in scope],'末组调用数','末组 P95','末组 P99'],rows)
+    t+=line('时间单位为微秒。均值为每次调用的累计计时除以调用次数。P95 与 P99 是该类网络发生过调用的控制时刻内的合计时间，一个时刻可以调用多次。','caption')
+    t+=detail('所有调用相对自主时长的比重',tb(['条件','实际输入','网络调用','时长占比','计数核对警报'],[
+         [name,f"{data[k]['frames']:,}",f"{data[k]['entries']:,}",f"{data[k]['raw_time_share']:.2%}",len(data[k]['precision_flags'])]for k,name in scope])+
+          line('网络观测窗口包括原程序计量边界内的记账与部分转换。各组遭遇与调用组合不同。不能把差异当作关停网络或迁移到显卡后的收益。'))
+    b.add('networks','五类网络在真实决策里用了多久',t)
+
+def delta_cost(b,key):
+    v=b.get('核验/'+key+'.json');a=v['totals'];m=v['measured'];limit=v['standard_limits']
+    t=line(f"本次恢复后执行 {v['attempts']} 个新登记任务，准入 {a['admissions']} 个客户端，确认退出 {a['closed']} 个。记录到 {a['frames']:,} 个完成输入。重复启动、多个客户端和完整游戏的数量各不相同。")
+    t+=tb(['标准预算','启动前读数','可准入','提交约束','物理约束'],[
+        [k+' 路',info['total'],info['reasons'].get('eligible',0),info['reasons'].get('commit',0),info['reasons'].get('physical',0)]
+        for k,info in sorted(limit.items(),key=lambda kv:int(kv[0]))])
+    t+=line('资源不足原因可以重叠。这里只统计标准每实例预算的预检，选好固定案例的短回放另有专用预算。实际准入还受后续预约、负载和安全检查影响。','caption')
+    t+=line(f"本次累计有 {len(v['quarantines'])} 条任务记录出现预留或压力警告。最低系统盘余量 {m['system_disk']['min']/1024:.2f} GiB，最低可提交 {m['virtual_available']['min']/1024:.2f} GiB，最低物理可用 {m['physical_free']['min']/1024:.2f} GiB。")
+    t+=detail('任务与进程的计数口径',tb(['同一次准入','任务数'],[[k,n]for k,n in sorted(v['admitted_width'].items())])+
+       line(f"本批启动器累计 {a['elapsed']/3600:.2f} 小时，已记录客户端 CPU 下界 {a['cpu_low']/3600:.2f} 小时。只对比两次已封存的任务清单，包含拒绝和各类工程工作。"))
+    b.add('delta','本次资源边界与准入次数',t)
+
+def final_samples(b,key):
+    z=b.get('核验/'+key+'/totals.json')['arms'];x=b.get('核验/'+key+'/scope.json')
+    g=b.get('核验/'+key+'_proof.json')
+    rows=[]
+    for i,title in enumerate(['旧设置同步','当前环境原路径','新配置同步','新配置流水线']):
+        v=z[str(i)];m=g['totals'][str(i)]
+        rows.append([title,f"{v['inputs']:,}",f"{v['eligible']:,}",v['updates'],number(v['samples_per_second']),
+                     number(m['inclusive_samples_s']),number(1000*v['drain'])])
+    t=tb(['普通模式同起点','控制','样本','批次','采样更新/秒','含启停样本/秒','总排空毫秒'],rows)
+    t+=line(f"每组两个新进程，单段上限 38,400 次控制。用冻结的真实玩家产生样本，仅更新独立内存副本并离线重算结果。首列速率按合格样本计。另有 {len(x['not_qualified'])} 段需复查。未测长期学习或策略反馈。",'caption')
+    b.add('stream','新配置上的样本提取和临时更新',t)

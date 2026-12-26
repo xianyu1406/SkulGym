@@ -1,0 +1,2883 @@
+{
+ "blocks": [
+  {
+   "category": "combat",
+   "chapter": 1,
+   "limit": 7200,
+   "order": "ABBA",
+   "pairs": [
+    [
+     0,
+     1,
+     126,
+     4551,
+     2523,
+     false
+    ],
+    [
+     0,
+     2,
+     126,
+     7074,
+     0,
+     false
+    ],
+    [
+     0,
+     3,
+     126,
+     4551,
+     2523,
+     false
+    ],
+    [
+     1,
+     2,
+     627,
+     4050,
+     2523,
+     false
+    ],
+    [
+     1,
+     3,
+     4677,
+     0,
+     2523,
+     true
+    ],
+    [
+     2,
+     3,
+     627,
+     4050,
+     2523,
+     false
+    ]
+   ],
+   "runs": [
+    {
+     "callbacks": 7200,
+     "canvas": 144.55838888888889,
+     "complete_checks": true,
+     "cpu": 19.249131944444443,
+     "frames": 7200,
+     "inclusive": 371.5198343925142,
+     "off": true,
+     "p99": 4018.615999999995,
+     "peak": 794.43,
+     "prefix": 126,
+     "rate": 609.3557537201623,
+     "receipt": "357d7c8a3ac7a0c18078e5e94c02a73d07ba9dc92269f44b1e78dc6e92cebd5e",
+     "shared": 466.1561393688467
+    },
+    {
+     "callbacks": 4677,
+     "canvas": 111.50168911695532,
+     "complete_checks": true,
+     "cpu": 13.363267051528759,
+     "frames": 4677,
+     "inclusive": 352.82437686463953,
+     "off": true,
+     "p99": 3338.325,
+     "peak": 789.2,
+     "prefix": 126,
+     "rate": 832.6858668208037,
+     "receipt": "70abcf751875fac6607b97a0f24787bb6765676f98a53da82de60fa6fbd92f2f",
+     "shared": 521.8141074514641
+    },
+    {
+     "callbacks": 7200,
+     "canvas": 103.90765277777778,
+     "complete_checks": true,
+     "cpu": 16.62326388888889,
+     "frames": 7200,
+     "inclusive": 393.59077869325125,
+     "off": true,
+     "p99": 3347.2139999999877,
+     "peak": 795.25,
+     "prefix": 126,
+     "rate": 681.5929076110791,
+     "receipt": "36a81fb540766ee149d0f787ae59a6e73c00295884a1b21c5d55e57707cab3c5",
+     "shared": 508.3143690386525
+    },
+    {
+     "callbacks": 4677,
+     "canvas": 150.4510369895232,
+     "complete_checks": true,
+     "cpu": 13.463491554415224,
+     "frames": 4677,
+     "inclusive": 354.2922916415275,
+     "off": true,
+     "p99": 3080.85,
+     "peak": 781.32,
+     "prefix": 126,
+     "rate": 846.0075588373988,
+     "receipt": "f36530652aa2c5343f0e2669529025bb85d99bf5e0dff1dae3d8565ceb3bc5c9",
+     "shared": 497.8000005531111
+    }
+   ],
+   "tier": 6
+  },
+  {
+   "category": "combat",
+   "chapter": 1,
+   "limit": 4792,
+   "order": "BAAB",
+   "pairs": [
+    [
+     0,
+     1,
+     373,
+     1178,
+     3241,
+     false
+    ],
+    [
+     0,
+     2,
+     373,
+     1178,
+     3241,
+     false
+    ],
+    [
+     0,
+     3,
+     373,
+     1178,
+     3241,
+     false
+    ],
+    [
+     1,
+     2,
+     1551,
+     0,
+     3241,
+     true
+    ],
+    [
+     1,
+     3,
+     1551,
+     0,
+     3241,
+     true
+    ],
+    [
+     2,
+     3,
+     1551,
+     0,
+     3241,
+     true
+    ]
+   ],
+   "runs": [
+    {
+     "callbacks": 1688,
+     "canvas": 152.75017772511848,
+     "complete_checks": true,
+     "cpu": 18.975859004739338,
+     "frames": 1688,
+     "inclusive": 160.889398118219,
+     "off": true,
+     "p99": 4758.833999999988,
+     "peak": 776.62,
+     "prefix": 373,
+     "rate": 588.6749130067271,
+     "receipt": "fa8941ffe6ca9db1d2a37acab8a5e838e1f205a5a982f880ba1078eb321d6cf2",
+     "shared": 498.0503265834829
+    },
+    {
+     "callbacks": 1551,
+     "canvas": 213.65235332043844,
+     "complete_checks": true,
+     "cpu": 18.536428110896196,
+     "frames": 1551,
+     "inclusive": 154.07545369935139,
+     "off": true,
+     "p99": 4958.473999999999,
+     "peak": 778.45,
+     "prefix": 373,
+     "rate": 561.5662942156924,
+     "receipt": "31904d0bba5af591a4b018cb7c934a185b5a7411b0b2c9fc827c8bd0aaf72619",
+     "shared": 484.57347985207133
+    },
+    {
+     "callbacks": 1551,
+     "canvas": 215.5346872985171,
+     "complete_checks": true,
+     "cpu": 19.140876853642812,
+     "frames": 1551,
+     "inclusive": 154.9582565829971,
+     "off": true,
+     "p99": 4556.267999999998,
+     "peak": 773.16,
+     "prefix": 373,
+     "rate": 581.9604638402016,
+     "receipt": "10a1d3b33ae68eea9b89644f6f8fb2760a33c6af3a033f30bc153aacf552f9bc",
+     "shared": 506.50168924423974
+    },
+    {
+     "callbacks": 1551,
+     "canvas": 144.49883945841393,
+     "complete_checks": true,
+     "cpu": 17.93197936814958,
+     "frames": 1551,
+     "inclusive": 158.49770256916375,
+     "off": true,
+     "p99": 4861.338999999998,
+     "peak": 772.74,
+     "prefix": 373,
+     "rate": 624.3364915261861,
+     "receipt": "ea9b92a7aba329aa0be4707081269ff3380df815384d9e88f1a3bc92cc783a35",
+     "shared": 522.9868860687791
+    }
+   ],
+   "tier": 3
+  },
+  {
+   "category": "boss",
+   "chapter": 4,
+   "limit": 3900,
+   "order": "ABBA",
+   "pairs": [
+    [
+     0,
+     1,
+     1663,
+     1428,
+     809,
+     false
+    ],
+    [
+     0,
+     2,
+     1662,
+     1392,
+     809,
+     false
+    ],
+    [
+     0,
+     3,
+     1697,
+     1394,
+     809,
+     false
+    ],
+    [
+     1,
+     2,
+     1662,
+     1429,
+     809,
+     false
+    ],
+    [
+     1,
+     3,
+     1663,
+     1466,
+     771,
+     false
+    ],
+    [
+     2,
+     3,
+     1662,
+     1202,
+     809,
+     false
+    ]
+   ],
+   "runs": [
+    {
+     "callbacks": 3091,
+     "canvas": 136.9232934325461,
+     "complete_checks": true,
+     "cpu": 10.463846651569071,
+     "frames": 3091,
+     "inclusive": 276.44510942894925,
+     "off": true,
+     "p99": 3495.7670000000026,
+     "peak": 823.82,
+     "prefix": 1662,
+     "rate": 1057.1034565102934,
+     "receipt": "c4b244821c323cec9ffe4e662ee215d34cf0a0ac234947cf26ec04de941b6a11",
+     "shared": 1576.7450782689807
+    },
+    {
+     "callbacks": 3129,
+     "canvas": 94.3919782678172,
+     "complete_checks": true,
+     "cpu": 9.487855544902525,
+     "frames": 3129,
+     "inclusive": 311.81462939902815,
+     "off": true,
+     "p99": 3628.304000000002,
+     "peak": 827.73,
+     "prefix": 1662,
+     "rate": 1113.6908194344737,
+     "receipt": "c69f4a219b9637fc971854369ef9aba28ebbe610a3009469c5ecb89d3975ab76",
+     "shared": 1695.8856609806198
+    },
+    {
+     "callbacks": 3091,
+     "canvas": 107.63416370106762,
+     "complete_checks": true,
+     "cpu": 11.677046263345195,
+     "frames": 3091,
+     "inclusive": 283.5757728830304,
+     "off": true,
+     "p99": 3998.1310000000053,
+     "peak": 824.05,
+     "prefix": 1662,
+     "rate": 978.6858000566133,
+     "receipt": "18daba15957ee7d85a92e3461c8655e75e9a9eedb7017795f8ce61821a865a00",
+     "shared": 1498.7168927396635
+    },
+    {
+     "callbacks": 3148,
+     "canvas": 134.65257306226175,
+     "complete_checks": true,
+     "cpu": 11.316709021601017,
+     "frames": 3148,
+     "inclusive": 301.32402138688377,
+     "off": true,
+     "p99": 3474.0219999999995,
+     "peak": 814.77,
+     "prefix": 1662,
+     "rate": 1069.691306069531,
+     "receipt": "cbf4e2ff7c13a9328340d1237ad721567a49efa0527e6b263d92e314cfb2b70c",
+     "shared": 1684.3776305732174
+    }
+   ],
+   "tier": 7
+  },
+  {
+   "category": "boss",
+   "chapter": 3,
+   "limit": 3067,
+   "order": "BAAB",
+   "pairs": [
+    [
+     0,
+     1,
+     924,
+     1481,
+     662,
+     false
+    ],
+    [
+     0,
+     2,
+     822,
+     1150,
+     1095,
+     false
+    ],
+    [
+     0,
+     3,
+     924,
+     896,
+     1247,
+     false
+    ],
+    [
+     1,
+     2,
+     822,
+     1150,
+     1095,
+     false
+    ],
+    [
+     1,
+     3,
+     925,
+     895,
+     1247,
+     false
+    ],
+    [
+     2,
+     3,
+     822,
+     998,
+     1247,
+     false
+    ]
+   ],
+   "runs": [
+    {
+     "callbacks": 2405,
+     "canvas": 97.28066528066527,
+     "complete_checks": true,
+     "cpu": 14.293139293139292,
+     "frames": 2405,
+     "inclusive": 224.71350756548426,
+     "off": true,
+     "p99": 5759.511999999956,
+     "peak": 820.5,
+     "prefix": 822,
+     "rate": 766.0632148448007,
+     "receipt": "9d380d085572eeb19a347fba9a27f111c77072a5741688e5a6b43dae06a73ab4",
+     "shared": 887.4142314685075
+    },
+    {
+     "callbacks": 2413,
+     "canvas": 142.14799005387485,
+     "complete_checks": true,
+     "cpu": 13.662971404890179,
+     "frames": 2413,
+     "inclusive": 236.38768889709542,
+     "off": true,
+     "p99": 5204.993999999986,
+     "peak": 823.95,
+     "prefix": 822,
+     "rate": 817.8300646511997,
+     "receipt": "6ba855b588ca21d824045b5799a281559bc11d2875c26a45ba296f8c855d3f51",
+     "shared": 963.5596283988921
+    },
+    {
+     "callbacks": 1972,
+     "canvas": 159.49802231237322,
+     "complete_checks": true,
+     "cpu": 15.133747464503042,
+     "frames": 1972,
+     "inclusive": 190.771175450671,
+     "off": true,
+     "p99": 4991.249999999999,
+     "peak": 812.79,
+     "prefix": 822,
+     "rate": 743.7840193120179,
+     "receipt": "abaf4249ed06073b91f9f40435de3b8cbb999fe4b07d2df6f358ef8594458c9a",
+     "shared": 890.9331939922489
+    },
+    {
+     "callbacks": 1820,
+     "canvas": 96.31021978021978,
+     "complete_checks": true,
+     "cpu": 14.251373626373626,
+     "frames": 1820,
+     "inclusive": 189.2716541804098,
+     "off": true,
+     "p99": 5418.123999999992,
+     "peak": 808.05,
+     "prefix": 822,
+     "rate": 804.523650808031,
+     "receipt": "f74fd496bc828ebb37cd068d76ed506cbd8da3d67cea1776f5a82256336cff10",
+     "shared": 948.6860121671866
+    }
+   ],
+   "tier": 6
+  },
+  {
+   "category": "combat",
+   "chapter": 1,
+   "limit": 7200,
+   "order": "ABBA",
+   "pairs": [
+    [
+     0,
+     1,
+     3382,
+     62,
+     3756,
+     false
+    ],
+    [
+     0,
+     2,
+     112,
+     3333,
+     3755,
+     false
+    ],
+    [
+     0,
+     3,
+     3445,
+     0,
+     3755,
+     true
+    ],
+    [
+     1,
+     2,
+     112,
+     3332,
+     3756,
+     false
+    ],
+    [
+     1,
+     3,
+     3382,
+     62,
+     3756,
+     false
+    ],
+    [
+     2,
+     3,
+     112,
+     3333,
+     3755,
+     false
+    ]
+   ],
+   "runs": [
+    {
+     "callbacks": 3445,
+     "canvas": 133.39204644412192,
+     "complete_checks": true,
+     "cpu": 12.971698113207546,
+     "frames": 3445,
+     "inclusive": 313.86193988611234,
+     "off": true,
+     "p99": 2520.930000000013,
+     "peak": 782.76,
+     "prefix": 112,
+     "rate": 869.9186523825887,
+     "receipt": "ee660ac4a15ff3218e671498322a1364fb5e3de3eeb126d671d695c686ffbe7c",
+     "shared": null
+    },
+    {
+     "callbacks": 3444,
+     "canvas": 91.84790940766551,
+     "complete_checks": true,
+     "cpu": 12.748620789779327,
+     "frames": 3444,
+     "inclusive": 308.2674786795515,
+     "off": true,
+     "p99": 2371.493999999997,
+     "peak": 796.22,
+     "prefix": 112,
+     "rate": 891.496651775319,
+     "receipt": "427b1180adef4b5174d5c996902338d031f94a94f256884767c7664627878d69",
+     "shared": null
+    },
+    {
+     "callbacks": 3446,
+     "canvas": 91.39442832269297,
+     "complete_checks": true,
+     "cpu": 12.242455020313407,
+     "frames": 3446,
+     "inclusive": 316.09951616378595,
+     "off": true,
+     "p99": 2580.303999999995,
+     "peak": 782.83,
+     "prefix": 112,
+     "rate": 898.2932844736058,
+     "receipt": "31a2ba98e0b665f1b68540bfc2921989f3c33fd66b87b39d4431b46e2320fe18",
+     "shared": null
+    },
+    {
+     "callbacks": 3445,
+     "canvas": 138.00597968069667,
+     "complete_checks": true,
+     "cpu": 13.425253991291727,
+     "frames": 3445,
+     "inclusive": 306.68004782623785,
+     "off": true,
+     "p99": 2492.508000000014,
+     "peak": 781.68,
+     "prefix": 112,
+     "rate": 832.7083387775384,
+     "receipt": "297ec359a9e7ca08867fca8957048bbea6c647023f9b0f118555063fd3fa6f1d",
+     "shared": null
+    }
+   ],
+   "tier": 4
+  },
+  {
+   "category": "combat",
+   "chapter": 1,
+   "limit": 2067,
+   "order": "BAAB",
+   "pairs": [
+    [
+     0,
+     1,
+     1438,
+     0,
+     629,
+     true
+    ],
+    [
+     0,
+     2,
+     1438,
+     0,
+     629,
+     true
+    ],
+    [
+     0,
+     3,
+     1438,
+     0,
+     629,
+     true
+    ],
+    [
+     1,
+     2,
+     1438,
+     0,
+     629,
+     true
+    ],
+    [
+     1,
+     3,
+     1438,
+     0,
+     629,
+     true
+    ],
+    [
+     2,
+     3,
+     1438,
+     0,
+     629,
+     true
+    ]
+   ],
+   "runs": [
+    {
+     "callbacks": 1438,
+     "canvas": 122.6250347705146,
+     "complete_checks": true,
+     "cpu": 13.799547983310154,
+     "frames": 1438,
+     "inclusive": 156.8321938510587,
+     "off": true,
+     "p99": 6011.752000000066,
+     "peak": 793.2,
+     "prefix": 1438,
+     "rate": 782.8593649727726,
+     "receipt": "44585d1520c010c7195b27b865b68fa0521aeb14f3b3d7a1ae7261104778ab73",
+     "shared": 789.7552813099525
+    },
+    {
+     "callbacks": 1438,
+     "canvas": 177.00667593880388,
+     "complete_checks": true,
+     "cpu": 15.53807371349096,
+     "frames": 1438,
+     "inclusive": 158.6294101273561,
+     "off": true,
+     "p99": 6233.256000000053,
+     "peak": 795.27,
+     "prefix": 1438,
+     "rate": 725.4662621610257,
+     "receipt": "13dc4ad50419df7fe91dc13550ab20d373893427e2ee73e0c00539ced4e07757",
+     "shared": 733.5071952822123
+    },
+    {
+     "callbacks": 1438,
+     "canvas": 164.6135605006954,
+     "complete_checks": true,
+     "cpu": 14.451495132127956,
+     "frames": 1438,
+     "inclusive": 161.46856898687315,
+     "off": true,
+     "p99": 5513.724000000007,
+     "peak": 777.51,
+     "prefix": 1438,
+     "rate": 796.694129358328,
+     "receipt": "53ede676ed521198bcf9d92bfa888f2939d169bb34f02c6a7289800c474d9d1d",
+     "shared": 803.3884444025307
+    },
+    {
+     "callbacks": 1438,
+     "canvas": 112.97510431154382,
+     "complete_checks": true,
+     "cpu": 13.582232267037552,
+     "frames": 1438,
+     "inclusive": 161.69051367440153,
+     "off": true,
+     "p99": 5663.260000000004,
+     "peak": 779.57,
+     "prefix": 1438,
+     "rate": 802.2310726793648,
+     "receipt": "d248e01a13970acbfce9b05edba6bccbddcbd9c2c158c2ee9ae1a783e569145b",
+     "shared": 810.0034411064129
+    }
+   ],
+   "tier": 7
+  },
+  {
+   "category": "boss",
+   "chapter": 1,
+   "limit": 7200,
+   "order": "ABBA",
+   "pairs": [
+    [
+     0,
+     1,
+     7200,
+     0,
+     0,
+     true
+    ],
+    [
+     0,
+     2,
+     7200,
+     0,
+     0,
+     true
+    ],
+    [
+     0,
+     3,
+     7200,
+     0,
+     0,
+     true
+    ],
+    [
+     1,
+     2,
+     7200,
+     0,
+     0,
+     true
+    ],
+    [
+     1,
+     3,
+     7200,
+     0,
+     0,
+     true
+    ],
+    [
+     2,
+     3,
+     7200,
+     0,
+     0,
+     true
+    ]
+   ],
+   "runs": [
+    {
+     "callbacks": 7200,
+     "canvas": 103.56815277777778,
+     "complete_checks": true,
+     "cpu": 9.049479166666666,
+     "frames": 7200,
+     "inclusive": 551.3725692573829,
+     "off": true,
+     "p99": 1925.3679999999983,
+     "peak": 759.52,
+     "prefix": 7200,
+     "rate": 1200.039481296875,
+     "receipt": "9c6e5d050a95b0ed1249984ecd8f40a902efb992315168c1a8ea18101f6aeeac",
+     "shared": 1202.5561332742855
+    },
+    {
+     "callbacks": 7200,
+     "canvas": 63.3535,
+     "complete_checks": true,
+     "cpu": 8.072916666666666,
+     "frames": 7200,
+     "inclusive": 589.4301566892992,
+     "off": true,
+     "p99": 1824.4199999999948,
+     "peak": 752.59,
+     "prefix": 7200,
+     "rate": 1291.6695512448237,
+     "receipt": "014309b4d316dec7ad56f6ea91e4335e56f019367e82bd442f589bd526d09077",
+     "shared": 1294.790373168836
+    },
+    {
+     "callbacks": 7200,
+     "canvas": 61.48336111111111,
+     "complete_checks": true,
+     "cpu": 7.790798611111111,
+     "frames": 7200,
+     "inclusive": 598.4253036595767,
+     "off": true,
+     "p99": 1791.9539999999797,
+     "peak": 752.37,
+     "prefix": 7200,
+     "rate": 1349.9187854917998,
+     "receipt": "19b9689abb8167d56c6bee5d50a815112c5409ae9c078dfd777f906e811a466b",
+     "shared": 1352.7250476995275
+    },
+    {
+     "callbacks": 7200,
+     "canvas": 103.4504861111111,
+     "complete_checks": true,
+     "cpu": 8.637152777777779,
+     "frames": 7200,
+     "inclusive": 557.3400672785388,
+     "off": true,
+     "p99": 1936.8179999999925,
+     "peak": 759.42,
+     "prefix": 7200,
+     "rate": 1210.7218296504839,
+     "receipt": "e5b2bb49bbc2c4cf9a96e13ae8c4d6225f12dcee616e200e87ad4d2cc4e91129",
+     "shared": 1214.9795845461686
+    }
+   ],
+   "tier": -1
+  },
+  {
+   "category": "boss",
+   "chapter": 2,
+   "limit": 7200,
+   "order": "BAAB",
+   "pairs": [
+    [
+     0,
+     1,
+     7200,
+     0,
+     0,
+     true
+    ],
+    [
+     0,
+     2,
+     7200,
+     0,
+     0,
+     true
+    ],
+    [
+     0,
+     3,
+     7200,
+     0,
+     0,
+     true
+    ],
+    [
+     1,
+     2,
+     7200,
+     0,
+     0,
+     true
+    ],
+    [
+     1,
+     3,
+     7200,
+     0,
+     0,
+     true
+    ],
+    [
+     2,
+     3,
+     7200,
+     0,
+     0,
+     true
+    ]
+   ],
+   "runs": [
+    {
+     "callbacks": 7200,
+     "canvas": 60.937152777777776,
+     "complete_checks": true,
+     "cpu": 7.335069444444445,
+     "frames": 7200,
+     "inclusive": 593.4406901583045,
+     "off": true,
+     "p99": 1648.3079999999998,
+     "peak": 802.88,
+     "prefix": 7200,
+     "rate": 1428.9081859203784,
+     "receipt": "b7dc1d91408ebfe16ff7234f0bc6f051387332c6b930460817c2d5509d94aa84",
+     "shared": 1433.7853149039615
+    },
+    {
+     "callbacks": 7200,
+     "canvas": 101.94226388888889,
+     "complete_checks": true,
+     "cpu": 7.747395833333333,
+     "frames": 7200,
+     "inclusive": 587.0300935212229,
+     "off": true,
+     "p99": 1569.9999999999977,
+     "peak": 802.84,
+     "prefix": 7200,
+     "rate": 1425.5312851365616,
+     "receipt": "e49dd5aebc4facb7165b697b97e40c6265652fc5186613f253a4bae7d7b5d247",
+     "shared": 1430.4257598699776
+    },
+    {
+     "callbacks": 7200,
+     "canvas": 110.316125,
+     "complete_checks": true,
+     "cpu": 8.37673611111111,
+     "frames": 7200,
+     "inclusive": 553.3429352714198,
+     "off": true,
+     "p99": 1747.7759999999982,
+     "peak": 791.46,
+     "prefix": 7200,
+     "rate": 1314.043563168903,
+     "receipt": "7640639f0928431d516cdfefbc9c2b03b87ef9b128b0c7776f303a0fa84ca439",
+     "shared": 1318.4618648090222
+    },
+    {
+     "callbacks": 7200,
+     "canvas": 58.04931944444444,
+     "complete_checks": true,
+     "cpu": 6.987847222222222,
+     "frames": 7200,
+     "inclusive": 620.1294056743131,
+     "off": true,
+     "p99": 1457.7279999999969,
+     "peak": 803.38,
+     "prefix": 7200,
+     "rate": 1567.257483550574,
+     "receipt": "55d7831e601d92a26a38dba6e10f7ae3b327c6f7d5bd8d09c2563951af978d05",
+     "shared": 1581.752620568654
+    }
+   ],
+   "tier": 10
+  },
+  {
+   "category": "boss",
+   "chapter": 3,
+   "limit": 6001,
+   "order": "ABBA",
+   "pairs": [
+    [
+     0,
+     1,
+     852,
+     3923,
+     1226,
+     false
+    ],
+    [
+     0,
+     2,
+     762,
+     4013,
+     1226,
+     false
+    ],
+    [
+     0,
+     3,
+     1584,
+     3191,
+     1226,
+     false
+    ],
+    [
+     1,
+     2,
+     762,
+     4806,
+     433,
+     false
+    ],
+    [
+     1,
+     3,
+     852,
+     5034,
+     115,
+     false
+    ],
+    [
+     2,
+     3,
+     762,
+     4806,
+     433,
+     false
+    ]
+   ],
+   "runs": [
+    {
+     "callbacks": 4775,
+     "canvas": 184.91089005235602,
+     "complete_checks": true,
+     "cpu": 20.026178010471206,
+     "frames": 4775,
+     "inclusive": 301.74137951696997,
+     "off": true,
+     "p99": 4884.696999999976,
+     "peak": 828.8,
+     "prefix": 762,
+     "rate": 567.7135288265974,
+     "receipt": "674608903e4e525a76f6764fbfb5d857e27d64eef81bd2d892b165a0be6e2a71",
+     "shared": 936.5519255360101
+    },
+    {
+     "callbacks": 5886,
+     "canvas": 101.23946653075093,
+     "complete_checks": true,
+     "cpu": 17.732755691471286,
+     "frames": 5886,
+     "inclusive": 359.1119414264615,
+     "off": true,
+     "p99": 4657.503999999999,
+     "peak": 823.18,
+     "prefix": 762,
+     "rate": 645.7378700512461,
+     "receipt": "c53aa6084d32bf8598556bd746d100bb3d16a4e3b40593af7514ab19362fc832",
+     "shared": 865.2845128152952
+    },
+    {
+     "callbacks": 5568,
+     "canvas": 101.88256106321839,
+     "complete_checks": true,
+     "cpu": 16.584725215517242,
+     "frames": 5568,
+     "inclusive": 358.5741915494678,
+     "off": true,
+     "p99": 4464.044000000021,
+     "peak": 823.51,
+     "prefix": 762,
+     "rate": 685.1250781498552,
+     "receipt": "c726d189ff961e47f0da254f64d5238da15e0d97abf78d42fb72ac319f36336d",
+     "shared": 1001.3187973031147
+    },
+    {
+     "callbacks": 6001,
+     "canvas": 143.99943342776203,
+     "complete_checks": true,
+     "cpu": 16.03899350108315,
+     "frames": 6001,
+     "inclusive": 385.4719681262969,
+     "off": true,
+     "p99": 4383.082000000002,
+     "peak": 832.55,
+     "prefix": 762,
+     "rate": 717.3234656945402,
+     "receipt": "24cff423c191b9c4df1b9b995bd3c7f7f031c01cb452be5c92d1934ab4faee5f",
+     "shared": 983.9067969107908
+    }
+   ],
+   "tier": 1
+  },
+  {
+   "category": "combat",
+   "chapter": 1,
+   "limit": 7200,
+   "order": "BAAB",
+   "pairs": [
+    [
+     0,
+     1,
+     203,
+     5220,
+     1777,
+     false
+    ],
+    [
+     0,
+     2,
+     358,
+     3841,
+     3001,
+     false
+    ],
+    [
+     0,
+     3,
+     341,
+     6859,
+     0,
+     false
+    ],
+    [
+     1,
+     2,
+     203,
+     3996,
+     3001,
+     false
+    ],
+    [
+     1,
+     3,
+     203,
+     5220,
+     1777,
+     false
+    ],
+    [
+     2,
+     3,
+     341,
+     3858,
+     3001,
+     false
+    ]
+   ],
+   "runs": [
+    {
+     "callbacks": 7200,
+     "canvas": 65.74148611111112,
+     "complete_checks": true,
+     "cpu": 8.072916666666666,
+     "frames": 7200,
+     "inclusive": 559.1675839931828,
+     "off": true,
+     "p99": 1797.1119999999974,
+     "peak": 741.31,
+     "prefix": 203,
+     "rate": 1249.6127502196373,
+     "receipt": "d28fac0d1e5e2453931e25ffbf7d0704d3a51d23f990d34bc449eba91231d835",
+     "shared": 692.8152667816581
+    },
+    {
+     "callbacks": 5423,
+     "canvas": 95.48926793287848,
+     "complete_checks": true,
+     "cpu": 9.652175917388899,
+     "frames": 5423,
+     "inclusive": 475.6311690522896,
+     "off": true,
+     "p99": 1836.1259999999986,
+     "peak": 752.06,
+     "prefix": 203,
+     "rate": 1177.4236537665747,
+     "receipt": "53d9c2cd5d959bb1aefeda7cb7d63964b2ae545aa3ae2c4553134c36404b7a4d",
+     "shared": 755.4314778993498
+    },
+    {
+     "callbacks": 4199,
+     "canvas": 103.96734936889736,
+     "complete_checks": true,
+     "cpu": 9.674922600619196,
+     "frames": 4199,
+     "inclusive": 402.50056471427473,
+     "off": true,
+     "p99": 2033.3749999999739,
+     "peak": 740.32,
+     "prefix": 203,
+     "rate": 1121.2595320029857,
+     "receipt": "18d5f95a51044353bb9d9717cc6ec50996cf973e6ee14b91962850a24c958bc7",
+     "shared": 696.0681749058165
+    },
+    {
+     "callbacks": 7200,
+     "canvas": 64.68745833333334,
+     "complete_checks": true,
+     "cpu": 8.37673611111111,
+     "frames": 7200,
+     "inclusive": 567.4391365373212,
+     "off": true,
+     "p99": 1735.1499999999894,
+     "peak": 745.14,
+     "prefix": 203,
+     "rate": 1228.7228086823518,
+     "receipt": "07bbf99771902cd09469de6f85a5722f417bdada77513a32161b94f303da6cdc",
+     "shared": 661.4558284359534
+    }
+   ],
+   "tier": -1
+  },
+  {
+   "category": "boss",
+   "chapter": 1,
+   "limit": 3830,
+   "order": "ABBA",
+   "pairs": [
+    [
+     0,
+     1,
+     3830,
+     0,
+     0,
+     true
+    ],
+    [
+     0,
+     2,
+     3830,
+     0,
+     0,
+     true
+    ],
+    [
+     0,
+     3,
+     3830,
+     0,
+     0,
+     true
+    ],
+    [
+     1,
+     2,
+     3830,
+     0,
+     0,
+     true
+    ],
+    [
+     1,
+     3,
+     3830,
+     0,
+     0,
+     true
+    ],
+    [
+     2,
+     3,
+     3830,
+     0,
+     0,
+     true
+    ]
+   ],
+   "runs": [
+    {
+     "callbacks": 3830,
+     "canvas": 107.56355091383811,
+     "complete_checks": true,
+     "cpu": 10.525456919060053,
+     "frames": 3830,
+     "inclusive": 332.3594334150952,
+     "off": true,
+     "p99": 2566.471999999995,
+     "peak": 816.23,
+     "prefix": 3830,
+     "rate": 1063.47330715952,
+     "receipt": "b4bc054e80f34014b99e3ce1b2c0cc0916a4bcd473960920f1a026657be2217e",
+     "shared": 1068.2549656284084
+    },
+    {
+     "callbacks": 3830,
+     "canvas": 74.47490861618799,
+     "complete_checks": true,
+     "cpu": 10.362271540469974,
+     "frames": 3830,
+     "inclusive": 355.4642333195075,
+     "off": true,
+     "p99": 2502.9319999999916,
+     "peak": 805.12,
+     "prefix": 3830,
+     "rate": 1045.7801596718189,
+     "receipt": "3100c525094a04df5067210e426c0d6dc58f896705efae56dcddf1ffd8d11bd9",
+     "shared": 1050.3126928972617
+    },
+    {
+     "callbacks": 3830,
+     "canvas": 73.48809399477807,
+     "complete_checks": true,
+     "cpu": 10.484660574412533,
+     "frames": 3830,
+     "inclusive": 354.67606920678924,
+     "off": true,
+     "p99": 1936.5879999999938,
+     "peak": 798.79,
+     "prefix": 3830,
+     "rate": 1051.9019981060349,
+     "receipt": "4c18dea2bfade375fd991af88465e9a2a8aeaab5bf17bb7132374461f6c2353f",
+     "shared": 1057.9224706351245
+    },
+    {
+     "callbacks": 3830,
+     "canvas": 111.96475195822454,
+     "complete_checks": true,
+     "cpu": 10.68864229765013,
+     "frames": 3830,
+     "inclusive": 350.86929195400126,
+     "off": true,
+     "p99": 2061.6879999999983,
+     "peak": 811.81,
+     "prefix": 3830,
+     "rate": 1050.0235610992988,
+     "receipt": "097f7e5b7759c30d7732bf1180c2bad6f70708bb5ff74e2b0339b8acd445cdbd",
+     "shared": 1054.8216130029155
+    }
+   ],
+   "tier": 4
+  },
+  {
+   "category": "combat",
+   "chapter": 1,
+   "limit": 7200,
+   "order": "BAAB",
+   "pairs": [
+    [
+     0,
+     1,
+     231,
+     2495,
+     4466,
+     false
+    ],
+    [
+     0,
+     2,
+     242,
+     2955,
+     4003,
+     false
+    ],
+    [
+     0,
+     3,
+     242,
+     2955,
+     4003,
+     false
+    ],
+    [
+     1,
+     2,
+     231,
+     2463,
+     4466,
+     false
+    ],
+    [
+     1,
+     3,
+     231,
+     2463,
+     4466,
+     false
+    ],
+    [
+     2,
+     3,
+     288,
+     3161,
+     3641,
+     false
+    ]
+   ],
+   "runs": [
+    {
+     "callbacks": 3197,
+     "canvas": 121.96237097278699,
+     "complete_checks": true,
+     "cpu": 18.474350954019393,
+     "frames": 3197,
+     "inclusive": 259.4647287283206,
+     "off": true,
+     "p99": 4108.625000000049,
+     "peak": 795.48,
+     "prefix": 231,
+     "rate": 626.3038119346988,
+     "receipt": "82ac1d9800e10a38fd76e4ce58faee3c78f7a44e893e44230d13b953a6cc3f6c",
+     "shared": 513.1182797609713
+    },
+    {
+     "callbacks": 2734,
+     "canvas": 175.17721287490855,
+     "complete_checks": true,
+     "cpu": 18.002468910021946,
+     "frames": 2734,
+     "inclusive": 235.48967571544324,
+     "off": true,
+     "p99": 4303.851999999994,
+     "peak": 785.56,
+     "prefix": 231,
+     "rate": 616.6232748727997,
+     "receipt": "e8735cce1cea6bddecf102dd8b856c39e24f9d79f4df7f6dafffc4a0b7eaa57a",
+     "shared": 474.98299519753124
+    },
+    {
+     "callbacks": 3741,
+     "canvas": 152.77455225875434,
+     "complete_checks": true,
+     "cpu": 15.662590216519646,
+     "frames": 3741,
+     "inclusive": 316.7755839212068,
+     "off": true,
+     "p99": 3087.498000000019,
+     "peak": 785.19,
+     "prefix": 231,
+     "rate": 746.9927402208092,
+     "receipt": "b5f3f8d1c7177970156bab568aa20e859faf475e90f57bb895f4248e549bae97",
+     "shared": 547.1593311391691
+    },
+    {
+     "callbacks": 3559,
+     "canvas": 105.53506602978365,
+     "complete_checks": true,
+     "cpu": 15.014751334644563,
+     "frames": 3559,
+     "inclusive": 305.73815800815976,
+     "off": true,
+     "p99": 3849.113999999998,
+     "peak": 783.57,
+     "prefix": 231,
+     "rate": 747.436030839097,
+     "receipt": "64cd63bcb7ce4d8967d8531bcdb0be541b051b27bbaf21ed75da1a14aeb3ed1f",
+     "shared": 547.2828708516669
+    }
+   ],
+   "tier": 8
+  },
+  {
+   "category": "combat",
+   "chapter": 1,
+   "limit": 7200,
+   "order": "ABBA",
+   "pairs": [
+    [
+     0,
+     1,
+     3180,
+     0,
+     4020,
+     true
+    ],
+    [
+     0,
+     2,
+     1883,
+     1220,
+     4020,
+     false
+    ],
+    [
+     0,
+     3,
+     2342,
+     838,
+     4020,
+     false
+    ],
+    [
+     1,
+     2,
+     1883,
+     1220,
+     4020,
+     false
+    ],
+    [
+     1,
+     3,
+     2342,
+     838,
+     4020,
+     false
+    ],
+    [
+     2,
+     3,
+     1883,
+     1220,
+     4020,
+     false
+    ]
+   ],
+   "runs": [
+    {
+     "callbacks": 3180,
+     "canvas": 121.59,
+     "complete_checks": true,
+     "cpu": 15.821540880503145,
+     "frames": 3180,
+     "inclusive": 286.3768351159206,
+     "off": true,
+     "p99": 3032.5219999999968,
+     "peak": 783.55,
+     "prefix": 1883,
+     "rate": 733.3488981669335,
+     "receipt": "9ca101ed0037da07974b8fb8894df92f3830e343a5e7b8d8b1369f971ddc4f99",
+     "shared": 707.2194220556311
+    },
+    {
+     "callbacks": 3180,
+     "canvas": 90.04147798742139,
+     "complete_checks": true,
+     "cpu": 16.11635220125786,
+     "frames": 3180,
+     "inclusive": 271.643204339446,
+     "off": true,
+     "p99": 3255.2639999999865,
+     "peak": 782.93,
+     "prefix": 1883,
+     "rate": 715.8063848212475,
+     "receipt": "35b305d5b8b5b6be7eb5d09075e84ec38158a7d62834643b0cb9e2bc84ec216d",
+     "shared": 676.949881693751
+    },
+    {
+     "callbacks": 3180,
+     "canvas": 91.18977987421384,
+     "complete_checks": true,
+     "cpu": 15.919811320754716,
+     "frames": 3180,
+     "inclusive": 270.63376734827165,
+     "off": true,
+     "p99": 3050.025999999996,
+     "peak": 793.13,
+     "prefix": 1883,
+     "rate": 666.6890852992439,
+     "receipt": "e59e26aca9a426c318c8d57060d7999b018f13126b0ba165943a5c5554e97087",
+     "shared": 681.3379262432699
+    },
+    {
+     "callbacks": 3180,
+     "canvas": 124.08735849056603,
+     "complete_checks": true,
+     "cpu": 15.526729559748428,
+     "frames": 3180,
+     "inclusive": 273.61230292970276,
+     "off": true,
+     "p99": 3071.2279999999923,
+     "peak": 782.32,
+     "prefix": 1883,
+     "rate": 708.06156367904,
+     "receipt": "b7421c7e550e88c8090c2339425115e8c4f00169cb8a148502a591692c820f44",
+     "shared": 676.907149045392
+    }
+   ],
+   "tier": 1
+  },
+  {
+   "category": "boss",
+   "chapter": 4,
+   "limit": 3576,
+   "order": "BAAB",
+   "pairs": [
+    [
+     0,
+     1,
+     1720,
+     806,
+     1050,
+     false
+    ],
+    [
+     0,
+     2,
+     1720,
+     807,
+     1049,
+     false
+    ],
+    [
+     0,
+     3,
+     1723,
+     1082,
+     771,
+     false
+    ],
+    [
+     1,
+     2,
+     1723,
+     782,
+     1050,
+     false
+    ],
+    [
+     1,
+     3,
+     1720,
+     806,
+     1050,
+     false
+    ],
+    [
+     2,
+     3,
+     1720,
+     807,
+     1049,
+     false
+    ]
+   ],
+   "runs": [
+    {
+     "callbacks": 3360,
+     "canvas": 90.40559523809524,
+     "complete_checks": true,
+     "cpu": 9.719122023809524,
+     "frames": 3360,
+     "inclusive": 325.70766703585326,
+     "off": true,
+     "p99": 3010.2360000000035,
+     "peak": 836.32,
+     "prefix": 1720,
+     "rate": 1139.0880400211997,
+     "receipt": "6e17d0f2a70d98490e410a2de79c053d567f85ff5a8b74a7589d35c0a553a8ee",
+     "shared": 1705.5005168063194
+    },
+    {
+     "callbacks": 2526,
+     "canvas": 119.00146476642914,
+     "complete_checks": true,
+     "cpu": 8.474366587490103,
+     "frames": 2526,
+     "inclusive": 280.286035115157,
+     "off": true,
+     "p99": 3237.3639999999646,
+     "peak": 825.62,
+     "prefix": 1720,
+     "rate": 1287.9285657520131,
+     "receipt": "ee3b98f3e5b6d5cc668f6cac4e2145f62d0fa72c20bb78cf929770d73d800eb4",
+     "shared": 1638.991376141946
+    },
+    {
+     "callbacks": 2527,
+     "canvas": 134.1664424218441,
+     "complete_checks": true,
+     "cpu": 9.954986149584487,
+     "frames": 2527,
+     "inclusive": 261.7676497108688,
+     "off": true,
+     "p99": 3525.525,
+     "peak": 819.02,
+     "prefix": 1720,
+     "rate": 1064.6280184980278,
+     "receipt": "43c06209cee1ef66ca6dd8a0ded6ba74a1dce3334291f2ecc41c225906d29c3f",
+     "shared": 1335.1087174371255
+    },
+    {
+     "callbacks": 2805,
+     "canvas": 89.74081996434937,
+     "complete_checks": true,
+     "cpu": 8.57843137254902,
+     "frames": 2805,
+     "inclusive": 298.92718072199443,
+     "off": true,
+     "p99": 2946.942999999998,
+     "peak": 823.55,
+     "prefix": 1720,
+     "rate": 1283.325222375339,
+     "receipt": "a328040eeac1509deec63e4fc43b3b7e845b777e8b002999354efcb4b604ce41",
+     "shared": 1716.586567610307
+    }
+   ],
+   "tier": 2
+  },
+  {
+   "category": "boss",
+   "chapter": 5,
+   "limit": 2693,
+   "order": "ABBA",
+   "pairs": [
+    [
+     0,
+     1,
+     2693,
+     0,
+     0,
+     true
+    ],
+    [
+     0,
+     2,
+     2693,
+     0,
+     0,
+     true
+    ],
+    [
+     0,
+     3,
+     2693,
+     0,
+     0,
+     true
+    ],
+    [
+     1,
+     2,
+     2693,
+     0,
+     0,
+     true
+    ],
+    [
+     1,
+     3,
+     2693,
+     0,
+     0,
+     true
+    ],
+    [
+     2,
+     3,
+     2693,
+     0,
+     0,
+     true
+    ]
+   ],
+   "runs": [
+    {
+     "callbacks": 2693,
+     "canvas": 133.41715558856293,
+     "complete_checks": true,
+     "cpu": 10.443743037504643,
+     "frames": 2693,
+     "inclusive": 277.0198905825157,
+     "off": true,
+     "p99": 2432.678000000005,
+     "peak": 878.5,
+     "prefix": 2693,
+     "rate": 1192.6998619363453,
+     "receipt": "41dd955e135fe9d9d9ad790944f47d47b19364963f271266889536150925de8c",
+     "shared": 1204.8550154069774
+    },
+    {
+     "callbacks": 2693,
+     "canvas": 75.04363163757891,
+     "complete_checks": true,
+     "cpu": 8.238952840698106,
+     "frames": 2693,
+     "inclusive": 287.15596066168837,
+     "off": true,
+     "p99": 2187.7740000000026,
+     "peak": 877.95,
+     "prefix": 2693,
+     "rate": 1355.9049636291347,
+     "receipt": "4bd2a20c19eacdff5e1acfd91aa4a3d457ff1d4b298e584deba6413f0a0b0987",
+     "shared": 1370.6374044148367
+    },
+    {
+     "callbacks": 2693,
+     "canvas": 91.79873746750836,
+     "complete_checks": true,
+     "cpu": 10.037597474935017,
+     "frames": 2693,
+     "inclusive": 271.10935400743085,
+     "off": true,
+     "p99": 2733.8330000000105,
+     "peak": 876.61,
+     "prefix": 2693,
+     "rate": 1102.2466594570608,
+     "receipt": "442ea8c43e9a8250fa8bcf7cfcbb335c572959735fcd07eb67bcf5f7a7336191",
+     "shared": 1112.5237413103448
+    },
+    {
+     "callbacks": 2693,
+     "canvas": 130.18031934645376,
+     "complete_checks": true,
+     "cpu": 9.341347939101373,
+     "frames": 2693,
+     "inclusive": 276.1377449322579,
+     "off": true,
+     "p99": 2328.3670000000025,
+     "peak": 870.27,
+     "prefix": 2693,
+     "rate": 1199.8970040102686,
+     "receipt": "9bef588bd2b8b6741a4bd6f6df4ec305816baacf11c0f77e5dd1bf4452702bb6",
+     "shared": 1211.4283441933785
+    }
+   ],
+   "tier": 8
+  },
+  {
+   "category": "combat",
+   "chapter": 1,
+   "limit": 5753,
+   "order": "BAAB",
+   "pairs": [
+    [
+     0,
+     1,
+     1088,
+     0,
+     4665,
+     true
+    ],
+    [
+     0,
+     2,
+     1088,
+     0,
+     4665,
+     true
+    ],
+    [
+     0,
+     3,
+     1088,
+     0,
+     4665,
+     true
+    ],
+    [
+     1,
+     2,
+     1088,
+     0,
+     4665,
+     true
+    ],
+    [
+     1,
+     3,
+     1088,
+     0,
+     4665,
+     true
+    ],
+    [
+     2,
+     3,
+     1088,
+     0,
+     4665,
+     true
+    ]
+   ],
+   "runs": [
+    {
+     "callbacks": 1088,
+     "canvas": 135.70891544117646,
+     "complete_checks": true,
+     "cpu": 17.233455882352942,
+     "frames": 1088,
+     "inclusive": 128.06575498604067,
+     "off": true,
+     "p99": 5947.822000000031,
+     "peak": 779.54,
+     "prefix": 1088,
+     "rate": 686.1995124169636,
+     "receipt": "52d0c3dadd586c522d8300845dec1695e07e78c13b70947fa3c48b75f09360c3",
+     "shared": 690.644734633726
+    },
+    {
+     "callbacks": 1088,
+     "canvas": 206.62904411764706,
+     "complete_checks": true,
+     "cpu": 17.08984375,
+     "frames": 1088,
+     "inclusive": 124.59589645757416,
+     "off": true,
+     "p99": 5953.9380000000465,
+     "peak": 781.32,
+     "prefix": 1088,
+     "rate": 647.8510785640692,
+     "receipt": "7f516cb649f7276bed2c558068f3bf72bd45be64acb4357382e29835eca0b296",
+     "shared": 651.9121217666386
+    },
+    {
+     "callbacks": 1088,
+     "canvas": 206.63419117647058,
+     "complete_checks": true,
+     "cpu": 17.377068014705884,
+     "frames": 1088,
+     "inclusive": 126.56214238947939,
+     "off": true,
+     "p99": 6685.014000000071,
+     "peak": 784.33,
+     "prefix": 1088,
+     "rate": 641.7997196818367,
+     "receipt": "193494352956e1b583f9eea30fdbdaa737910a27eef3cc5218a146f60399ac4e",
+     "shared": 645.7877013293611
+    },
+    {
+     "callbacks": 1088,
+     "canvas": 134.83658088235293,
+     "complete_checks": true,
+     "cpu": 15.797334558823529,
+     "frames": 1088,
+     "inclusive": 127.71736147842346,
+     "off": true,
+     "p99": 5483.460000000033,
+     "peak": 773.06,
+     "prefix": 1088,
+     "rate": 697.8777524783044,
+     "receipt": "51538717d0c7c1703bc8cdf0c5c0a59ba48a73e41d0f35f0b31d9efe10bcccde",
+     "shared": 702.54828728026
+    }
+   ],
+   "tier": 9
+  },
+  {
+   "category": "boss",
+   "chapter": 5,
+   "limit": 7200,
+   "order": "ABBA",
+   "pairs": [
+    [
+     0,
+     1,
+     7200,
+     0,
+     0,
+     true
+    ],
+    [
+     0,
+     2,
+     7200,
+     0,
+     0,
+     true
+    ],
+    [
+     0,
+     3,
+     7200,
+     0,
+     0,
+     true
+    ],
+    [
+     1,
+     2,
+     7200,
+     0,
+     0,
+     true
+    ],
+    [
+     1,
+     3,
+     7200,
+     0,
+     0,
+     true
+    ],
+    [
+     2,
+     3,
+     7200,
+     0,
+     0,
+     true
+    ]
+   ],
+   "runs": [
+    {
+     "callbacks": 7200,
+     "canvas": 121.51002777777778,
+     "complete_checks": true,
+     "cpu": 9.613715277777779,
+     "frames": 7200,
+     "inclusive": 537.5019957573996,
+     "off": true,
+     "p99": 1786.2139999999997,
+     "peak": 891.05,
+     "prefix": 7200,
+     "rate": 1191.1984727311606,
+     "receipt": "d3fd0ef6942c6e3ce3ffc8a389d0953ea26300dc984aec25cac0991e8860785c",
+     "shared": 1196.4698953384636
+    },
+    {
+     "callbacks": 7200,
+     "canvas": 71.49165277777777,
+     "complete_checks": true,
+     "cpu": 9.00607638888889,
+     "frames": 7200,
+     "inclusive": 541.6608798623761,
+     "off": true,
+     "p99": 1769.2779999999934,
+     "peak": 889.85,
+     "prefix": 7200,
+     "rate": 1266.1554622618605,
+     "receipt": "190658fd01f161fb20415b231209f2ca1a8ca6634ec23e77a57f58bb75332dab",
+     "shared": 1272.1817926578678
+    },
+    {
+     "callbacks": 7200,
+     "canvas": 68.55525,
+     "complete_checks": true,
+     "cpu": 8.506944444444445,
+     "frames": 7200,
+     "inclusive": 559.567851346794,
+     "off": true,
+     "p99": 1660.8279999999922,
+     "peak": 889.99,
+     "prefix": 7200,
+     "rate": 1322.4973290088517,
+     "receipt": "6815189198a0dea2a70c27747e3ae97ba44e92190061420899a642ac110bc1f7",
+     "shared": 1328.6339305167635
+    },
+    {
+     "callbacks": 7200,
+     "canvas": 119.05716666666666,
+     "complete_checks": true,
+     "cpu": 9.74392361111111,
+     "frames": 7200,
+     "inclusive": 538.5316476895491,
+     "off": true,
+     "p99": 1775.923999999997,
+     "peak": 871.37,
+     "prefix": 7200,
+     "rate": 1203.2255066704681,
+     "receipt": "8cccd11e67f9b6b160c454a9b31633ea14f1a1bcddc2a1ddb64a4e0cd615fa6e",
+     "shared": 1208.386139388046
+    }
+   ],
+   "tier": 3
+  },
+  {
+   "category": "combat",
+   "chapter": 1,
+   "limit": 7200,
+   "order": "BAAB",
+   "pairs": [
+    [
+     0,
+     1,
+     127,
+     7073,
+     0,
+     false
+    ],
+    [
+     0,
+     2,
+     2840,
+     4360,
+     0,
+     false
+    ],
+    [
+     0,
+     3,
+     1268,
+     5932,
+     0,
+     false
+    ],
+    [
+     1,
+     2,
+     127,
+     7073,
+     0,
+     false
+    ],
+    [
+     1,
+     3,
+     127,
+     7073,
+     0,
+     false
+    ],
+    [
+     2,
+     3,
+     1268,
+     5932,
+     0,
+     false
+    ]
+   ],
+   "runs": [
+    {
+     "callbacks": 7200,
+     "canvas": 74.24280555555555,
+     "complete_checks": true,
+     "cpu": 13.28125,
+     "frames": 7200,
+     "inclusive": 460.872241168,
+     "off": true,
+     "p99": 2129.039999999999,
+     "peak": 792.45,
+     "prefix": 127,
+     "rate": 832.2352355342632,
+     "receipt": "9e7a6bd4923c7552d8438008b0c78284be015db66236f3d1c674eff24cce4fd0",
+     "shared": 517.1894216437664
+    },
+    {
+     "callbacks": 7200,
+     "canvas": 92.17308333333334,
+     "complete_checks": true,
+     "cpu": 13.49826388888889,
+     "frames": 7200,
+     "inclusive": 460.75790220791134,
+     "off": true,
+     "p99": 2251.389999999998,
+     "peak": 788.72,
+     "prefix": 127,
+     "rate": 819.7963325228133,
+     "receipt": "611b67869f22b854b5a2f81ca58b12dee23d11ea109fb334841989e74d6b3fd3",
+     "shared": 475.4307140220615
+    },
+    {
+     "callbacks": 7200,
+     "canvas": 93.2076111111111,
+     "complete_checks": true,
+     "cpu": 13.216145833333334,
+     "frames": 7200,
+     "inclusive": 467.221143520446,
+     "off": true,
+     "p99": 2066.0959999999955,
+     "peak": 798.4,
+     "prefix": 127,
+     "rate": 848.341795776148,
+     "receipt": "5ed4111985c97585bd026a3a8294ac8acaf2fd5cb1bfebf32d1b4ffc0d873e0f",
+     "shared": 507.9453450808693
+    },
+    {
+     "callbacks": 7200,
+     "canvas": 69.057625,
+     "complete_checks": true,
+     "cpu": 12.369791666666666,
+     "frames": 7200,
+     "inclusive": 488.87892451002415,
+     "off": true,
+     "p99": 1945.4219999999996,
+     "peak": 795.62,
+     "prefix": 127,
+     "rate": 891.1025416113516,
+     "receipt": "9c746bfbd548fad1a8e31238fd837d3664044cd12b61dfd9e6b13dd7e47eee20",
+     "shared": 541.3797425078585
+    }
+   ],
+   "tier": 0
+  },
+  {
+   "category": "boss",
+   "chapter": 2,
+   "limit": 7200,
+   "order": "ABBA",
+   "pairs": [
+    [
+     0,
+     1,
+     7200,
+     0,
+     0,
+     true
+    ],
+    [
+     0,
+     2,
+     7200,
+     0,
+     0,
+     true
+    ],
+    [
+     0,
+     3,
+     7200,
+     0,
+     0,
+     true
+    ],
+    [
+     1,
+     2,
+     7200,
+     0,
+     0,
+     true
+    ],
+    [
+     1,
+     3,
+     7200,
+     0,
+     0,
+     true
+    ],
+    [
+     2,
+     3,
+     7200,
+     0,
+     0,
+     true
+    ]
+   ],
+   "runs": [
+    {
+     "callbacks": 7200,
+     "canvas": 105.38780555555556,
+     "complete_checks": true,
+     "cpu": 7.725694444444445,
+     "frames": 7200,
+     "inclusive": 609.1829507162648,
+     "off": true,
+     "p99": 1688.6659999999983,
+     "peak": 797.35,
+     "prefix": 7200,
+     "rate": 1410.3001230239695,
+     "receipt": "5a677af19eacbb1dbfb9940d6313f74358f369b2f4f649927714e822fe6d998e",
+     "shared": 1415.2329701478618
+    },
+    {
+     "callbacks": 7200,
+     "canvas": 59.97947222222222,
+     "complete_checks": true,
+     "cpu": 7.009548611111111,
+     "frames": 7200,
+     "inclusive": 631.4660368062969,
+     "off": true,
+     "p99": 1515.8219999999994,
+     "peak": 801.04,
+     "prefix": 7200,
+     "rate": 1559.8397758545796,
+     "receipt": "b3afa6086f9d677eeb7c97678b30532c2e206bab4dfc826eedb0ecd0d3508f60",
+     "shared": 1566.3121072662743
+    },
+    {
+     "callbacks": 7200,
+     "canvas": 59.08148611111111,
+     "complete_checks": true,
+     "cpu": 6.727430555555555,
+     "frames": 7200,
+     "inclusive": 638.646404552975,
+     "off": true,
+     "p99": 1530.335999999999,
+     "peak": 793.31,
+     "prefix": 7200,
+     "rate": 1576.1140614623635,
+     "receipt": "9e642b4d134f3d1bb6bb8f2d2cf449e9735636e611139f380c4b790587451631",
+     "shared": 1582.2875566335329
+    },
+    {
+     "callbacks": 7200,
+     "canvas": 107.90038888888888,
+     "complete_checks": true,
+     "cpu": 7.855902777777778,
+     "frames": 7200,
+     "inclusive": 594.3435139093515,
+     "off": true,
+     "p99": 1617.9,
+     "peak": 797.82,
+     "prefix": 7200,
+     "rate": 1375.774498964599,
+     "receipt": "a6d95904d2bb677e90d20a617be503a3d5bf8784222ec70e8697041180cb3879",
+     "shared": 1380.2823333005708
+    }
+   ],
+   "tier": 0
+  },
+  {
+   "category": "combat",
+   "chapter": 1,
+   "limit": 7200,
+   "order": "BAAB",
+   "pairs": [
+    [
+     0,
+     1,
+     666,
+     6352,
+     182,
+     false
+    ],
+    [
+     0,
+     2,
+     666,
+     6534,
+     0,
+     false
+    ],
+    [
+     0,
+     3,
+     666,
+     5910,
+     624,
+     false
+    ],
+    [
+     1,
+     2,
+     666,
+     6352,
+     182,
+     false
+    ],
+    [
+     1,
+     3,
+     666,
+     5910,
+     624,
+     false
+    ],
+    [
+     2,
+     3,
+     666,
+     5910,
+     624,
+     false
+    ]
+   ],
+   "runs": [
+    {
+     "callbacks": 7200,
+     "canvas": 79.55030555555555,
+     "complete_checks": true,
+     "cpu": 11.827256944444445,
+     "frames": 7200,
+     "inclusive": 500.43618573887613,
+     "off": true,
+     "p99": 2197.8059999999973,
+     "peak": 797.29,
+     "prefix": 666,
+     "rate": 929.5697892934644,
+     "receipt": "842d460b87cd51e926853fe84f9625c1590f477251e19941389ce0366d505d4e",
+     "shared": 802.4919181472703
+    },
+    {
+     "callbacks": 7018,
+     "canvas": 122.17888287261329,
+     "complete_checks": true,
+     "cpu": 13.180393274437161,
+     "frames": 7018,
+     "inclusive": 481.42298922176866,
+     "off": true,
+     "p99": 2448.0600000000013,
+     "peak": 784.47,
+     "prefix": 666,
+     "rate": 873.7444934133215,
+     "receipt": "43c91ff19f259ea0b36737a298552b0966fdd1a55a3e2ca99f48338c6a48f155",
+     "shared": 743.524388213955
+    },
+    {
+     "callbacks": 7200,
+     "canvas": 119.42113888888889,
+     "complete_checks": true,
+     "cpu": 12.999131944444445,
+     "frames": 7200,
+     "inclusive": 482.95415652383724,
+     "off": true,
+     "p99": 2356.239999999978,
+     "peak": 796.83,
+     "prefix": 666,
+     "rate": 876.3559600086469,
+     "receipt": "8b82060c0047f6a84e620267b1e31e0df7d2a8d0e1d7979cb06952cee33760e3",
+     "shared": 772.4069336627699
+    },
+    {
+     "callbacks": 6576,
+     "canvas": 81.33792579075426,
+     "complete_checks": true,
+     "cpu": 12.212971411192214,
+     "frames": 6576,
+     "inclusive": 477.70742974081037,
+     "off": true,
+     "p99": 2399.1000000000013,
+     "peak": 797.71,
+     "prefix": 666,
+     "rate": 921.4886099224968,
+     "receipt": "0367723355bb7a9bf326fe3ab44e888438a58937d68cf570ec811db3accd251a",
+     "shared": 802.3576303126376
+    }
+   ],
+   "tier": 10
+  },
+  {
+   "category": "boss",
+   "chapter": 1,
+   "limit": 7200,
+   "order": "ABBA",
+   "pairs": [
+    [
+     0,
+     1,
+     6046,
+     1041,
+     0,
+     false
+    ],
+    [
+     0,
+     2,
+     6046,
+     1041,
+     0,
+     false
+    ],
+    [
+     0,
+     3,
+     6046,
+     1041,
+     0,
+     false
+    ],
+    [
+     1,
+     2,
+     7200,
+     0,
+     0,
+     true
+    ],
+    [
+     1,
+     3,
+     7200,
+     0,
+     0,
+     true
+    ],
+    [
+     2,
+     3,
+     7200,
+     0,
+     0,
+     true
+    ]
+   ],
+   "runs": [
+    {
+     "callbacks": 7200,
+     "canvas": 93.68420833333333,
+     "complete_checks": true,
+     "cpu": 9.15798611111111,
+     "frames": 7200,
+     "inclusive": 570.8466793196544,
+     "off": true,
+     "p99": 1533.5019999999977,
+     "peak": 813.54,
+     "prefix": 6046,
+     "rate": 1209.3340838832592,
+     "receipt": "fe6825257559857794396e6e2cda5baf5af548021ec277b49594d2d64f88b589",
+     "shared": 1211.911069300246
+    },
+    {
+     "callbacks": 7200,
+     "canvas": 59.62613888888889,
+     "complete_checks": true,
+     "cpu": 8.940972222222221,
+     "frames": 7200,
+     "inclusive": 565.0666829723987,
+     "off": true,
+     "p99": 1562.6139999999996,
+     "peak": 811.14,
+     "prefix": 6046,
+     "rate": 1215.9534100683793,
+     "receipt": "9dc8dcdc95fb42717c6ec38fd5824a74e4cd134da3a435dba0489283e051b7e1",
+     "shared": 1218.639950649718
+    },
+    {
+     "callbacks": 7200,
+     "canvas": 59.96361111111111,
+     "complete_checks": true,
+     "cpu": 8.875868055555555,
+     "frames": 7200,
+     "inclusive": 560.6929304906814,
+     "off": true,
+     "p99": 1647.1479999999847,
+     "peak": 812.15,
+     "prefix": 6046,
+     "rate": 1159.287279856657,
+     "receipt": "1c785ee2bec74b38ecbdad2e5a1fde1dba5f82bbaf7926781f96e18c23e10eee",
+     "shared": 1211.9732857513877
+    },
+    {
+     "callbacks": 7200,
+     "canvas": 93.53569444444445,
+     "complete_checks": true,
+     "cpu": 9.526909722222221,
+     "frames": 7200,
+     "inclusive": 555.1031507731778,
+     "off": true,
+     "p99": 1676.8899999999956,
+     "peak": 811.19,
+     "prefix": 6046,
+     "rate": 1157.803708761293,
+     "receipt": "b1475e36217f78c4ae444edfd802b0c6d56d85e26e7415118439811a848966e5",
+     "shared": 1181.1826083891824
+    }
+   ],
+   "tier": 9
+  },
+  {
+   "category": "boss",
+   "chapter": 2,
+   "limit": 7200,
+   "order": "BAAB",
+   "pairs": [
+    [
+     0,
+     1,
+     7200,
+     0,
+     0,
+     true
+    ],
+    [
+     0,
+     2,
+     7200,
+     0,
+     0,
+     true
+    ],
+    [
+     0,
+     3,
+     7200,
+     0,
+     0,
+     true
+    ],
+    [
+     1,
+     2,
+     7200,
+     0,
+     0,
+     true
+    ],
+    [
+     1,
+     3,
+     7200,
+     0,
+     0,
+     true
+    ],
+    [
+     2,
+     3,
+     7200,
+     0,
+     0,
+     true
+    ]
+   ],
+   "runs": [
+    {
+     "callbacks": 7200,
+     "canvas": 59.52529166666667,
+     "complete_checks": true,
+     "cpu": 6.792534722222222,
+     "frames": 7200,
+     "inclusive": 633.7972153873574,
+     "off": true,
+     "p99": 1506.635999999999,
+     "peak": 802.44,
+     "prefix": 7200,
+     "rate": 1593.8125716433442,
+     "receipt": "d18862b0f98de5d369c40d0e9df3f6c7eda57e1a7abe548cb9b1502280484ebb",
+     "shared": 1604.2004384279796
+    },
+    {
+     "callbacks": 7200,
+     "canvas": 98.76806944444445,
+     "complete_checks": true,
+     "cpu": 7.682291666666667,
+     "frames": 7200,
+     "inclusive": 637.7557177848968,
+     "off": true,
+     "p99": 1503.6479999999988,
+     "peak": 805.09,
+     "prefix": 7200,
+     "rate": 1530.5507821068763,
+     "receipt": "473525a0c83751880b018ac448cbb9c4cbb5f457ab8fde458d296f55fe79918c",
+     "shared": 1535.8832892527719
+    },
+    {
+     "callbacks": 7200,
+     "canvas": 103.08933333333333,
+     "complete_checks": true,
+     "cpu": 7.6171875,
+     "frames": 7200,
+     "inclusive": 614.1935785488054,
+     "off": true,
+     "p99": 1549.4159999999972,
+     "peak": 801.92,
+     "prefix": 7200,
+     "rate": 1439.5101346913875,
+     "receipt": "b74871c56562b9af457cb5653965fe80deb259827db075bc73751a79f371a2ac",
+     "shared": 1444.6014891233044
+    },
+    {
+     "callbacks": 7200,
+     "canvas": 60.19820833333333,
+     "complete_checks": true,
+     "cpu": 7.074652777777778,
+     "frames": 7200,
+     "inclusive": 635.312629542034,
+     "off": true,
+     "p99": 1524.113999999995,
+     "peak": 799.2,
+     "prefix": 7200,
+     "rate": 1539.9365541771754,
+     "receipt": "f1b043a94465c2bce0f21a5ef1513667ccb8f0cd828f085675203456e234006c",
+     "shared": 1551.23376084474
+    }
+   ],
+   "tier": 5
+  },
+  {
+   "category": "combat",
+   "chapter": 1,
+   "limit": 2251,
+   "order": "ABBA",
+   "pairs": [
+    [
+     0,
+     1,
+     1038,
+     697,
+     516,
+     false
+    ],
+    [
+     0,
+     2,
+     641,
+     1040,
+     570,
+     false
+    ],
+    [
+     0,
+     3,
+     1735,
+     0,
+     516,
+     true
+    ],
+    [
+     1,
+     2,
+     641,
+     1040,
+     570,
+     false
+    ],
+    [
+     1,
+     3,
+     1038,
+     697,
+     516,
+     false
+    ],
+    [
+     2,
+     3,
+     641,
+     1040,
+     570,
+     false
+    ]
+   ],
+   "runs": [
+    {
+     "callbacks": 1735,
+     "canvas": 166.63533141210374,
+     "complete_checks": true,
+     "cpu": 15.940201729106628,
+     "frames": 1735,
+     "inclusive": 191.89552743091122,
+     "off": true,
+     "p99": 4272.710000000003,
+     "peak": 777.06,
+     "prefix": 641,
+     "rate": 692.4512358763225,
+     "receipt": "7aa45adb6aaa06ca4ef7c3d5579e56297e8d15158628eaf5a5a685904fbaf0ca",
+     "shared": 665.786913911467
+    },
+    {
+     "callbacks": 1880,
+     "canvas": 116.86638297872341,
+     "complete_checks": true,
+     "cpu": 15.292553191489361,
+     "frames": 1880,
+     "inclusive": 201.79321176338834,
+     "off": true,
+     "p99": 4049.9940000000074,
+     "peak": 776.73,
+     "prefix": 641,
+     "rate": 711.9745830919009,
+     "receipt": "c6c248c1b241bc7dd52abf295bf76825420d63528a3e1d315cd6f0d96abd5cd8",
+     "shared": 677.9739894908744
+    },
+    {
+     "callbacks": 1681,
+     "canvas": 146.48280785246877,
+     "complete_checks": true,
+     "cpu": 18.032421177870315,
+     "frames": 1681,
+     "inclusive": 174.0083652993785,
+     "off": true,
+     "p99": 5277.366000000011,
+     "peak": 781.3,
+     "prefix": 641,
+     "rate": 577.3129936967847,
+     "receipt": "c3cb18ae170ce7ad4c50e45f4a595e2825d3e37c5fd7283fca38c2729c871b9c",
+     "shared": 563.6276234513759
+    },
+    {
+     "callbacks": 1735,
+     "canvas": 187.3950432276657,
+     "complete_checks": true,
+     "cpu": 17.381123919308358,
+     "frames": 1735,
+     "inclusive": 183.96078859301085,
+     "off": true,
+     "p99": 4749.374000000007,
+     "peak": 777.77,
+     "prefix": 641,
+     "rate": 646.8663668092805,
+     "receipt": "8a64bcb622a26030e78263ef52816fed951299857f0ad0a6c7520bf9b29b53aa",
+     "shared": 568.9869617658514
+    }
+   ],
+   "tier": 5
+  },
+  {
+   "category": "combat",
+   "chapter": 1,
+   "limit": 7200,
+   "order": "BAAB",
+   "pairs": [
+    [
+     0,
+     1,
+     246,
+     4395,
+     2559,
+     false
+    ],
+    [
+     0,
+     2,
+     246,
+     4364,
+     2590,
+     false
+    ],
+    [
+     0,
+     3,
+     246,
+     6562,
+     392,
+     false
+    ],
+    [
+     1,
+     2,
+     4033,
+     577,
+     2590,
+     false
+    ],
+    [
+     1,
+     3,
+     282,
+     4359,
+     2559,
+     false
+    ],
+    [
+     2,
+     3,
+     282,
+     4328,
+     2590,
+     false
+    ]
+   ],
+   "runs": [
+    {
+     "callbacks": 6808,
+     "canvas": 85.50922444183314,
+     "complete_checks": true,
+     "cpu": 13.403349001175089,
+     "frames": 6808,
+     "inclusive": 464.3481688038635,
+     "off": true,
+     "p99": 2694.3459999999736,
+     "peak": 794.66,
+     "prefix": 246,
+     "rate": 835.7317041019451,
+     "receipt": "dde7fd6d7bceb32daa7be15508e47b272c53f2d8d23faaf82c9bd8c0cd51b1ee",
+     "shared": 598.3408446189092
+    },
+    {
+     "callbacks": 4641,
+     "canvas": 133.58939883645766,
+     "complete_checks": true,
+     "cpu": 14.678948502477914,
+     "frames": 4641,
+     "inclusive": 369.6948784916247,
+     "off": true,
+     "p99": 2786.6919999999977,
+     "peak": 795.33,
+     "prefix": 246,
+     "rate": 789.292251453402,
+     "receipt": "b69e11035976510c306491053d070f9e59379d2b595d8e893c3a8ef0f9dd213e",
+     "shared": 566.9364070197789
+    },
+    {
+     "callbacks": 4610,
+     "canvas": 131.67032537960955,
+     "complete_checks": true,
+     "cpu": 14.065889370932755,
+     "frames": 4610,
+     "inclusive": 372.5179015054254,
+     "off": true,
+     "p99": 2618.476000000004,
+     "peak": 794.45,
+     "prefix": 246,
+     "rate": 803.9342484312365,
+     "receipt": "b2aa461e8b46ac0a731d071ce52c9bbdd8be3bd1bda56034a0abf362b693a2f4",
+     "shared": 579.3438483456789
+    },
+    {
+     "callbacks": 7200,
+     "canvas": 80.88895833333333,
+     "complete_checks": true,
+     "cpu": 11.870659722222221,
+     "frames": 7200,
+     "inclusive": 513.7058357967553,
+     "off": true,
+     "p99": 2184.199999999988,
+     "peak": 797.9,
+     "prefix": 246,
+     "rate": 979.9324799350269,
+     "receipt": "1e22bdfb7c4a50710b1625a138826e91b10bce4d731f49cf012d9e6f3e3e3fdd",
+     "shared": 556.5682634368815
+    }
+   ],
+   "tier": 2
+  }
+ ],
+ "expected": {
+  "all_match": 7,
+  "attempts": 96,
+  "cases": 24,
+  "effects": {
+   "canvas": 0.5990175243855456,
+   "cpu": 0.9110751062346628,
+   "inclusive": 1.039300195220785,
+   "p99": 0.9613209596690537,
+   "peak": 0.9989515737791206,
+   "rate": 1.0656032273387224,
+   "shared": 1.0377926890922886
+  },
+  "frames": 444445,
+  "pooled_excess": 0.010108299564844806,
+  "reference_excess": 0.04145342501153996,
+  "shared": 23,
+  "shared_positions": 60557
+ },
+ "review": "5b3407d195e1d23fa4c429f9d026d40c46e117def23921f3805855477538bcb1",
+ "schema": "censored-work/1",
+ "scope": "Limited historical engineering inputs. Complete comparisons require four equal workloads. Shorter or nonmatching suffixes stay in the agreement denominator. No architecture or win-rate inference.",
+ "source": "2f9ee16bd9e487ec8fa2d7b0a124c3dc273b209d2785002c56b6144618a35a4f"
+}

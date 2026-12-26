@@ -1,0 +1,1500 @@
+{
+ "code": "ed943d6fd0ecb8991cb3fa79384cbfa7f7c33b277469ec814c677b2b3a7b9851",
+ "groups": [
+  {
+   "end": "665e9ed0c3a3370b9b7a43d75f0d19573ec3a0aa2bbbae7ab5c27ed5a0defcc4",
+   "label": "normal",
+   "sample": {
+    "alarms": 0,
+    "all_busy": 200,
+    "coincident": 868.01,
+    "count": 203,
+    "lanes": [
+     {
+      "frames": 38400,
+      "phases": [
+       {
+        "a": -1,
+        "b": -1,
+        "begin": 80.08,
+        "end": 569.38,
+        "high": 577.55,
+        "low": 80.08,
+        "n": 42,
+        "peak": 595.78,
+        "phase": "boot",
+        "resident": 564.87,
+        "room": -1
+       },
+       {
+        "a": -1,
+        "b": -1,
+        "begin": 569.44,
+        "end": 718.38,
+        "high": 718.38,
+        "low": 569.44,
+        "n": 6,
+        "peak": 729.46,
+        "phase": "reset0",
+        "resident": 700.84,
+        "room": -1
+       },
+       {
+        "a": -1,
+        "b": -1,
+        "begin": 718.69,
+        "end": 718.69,
+        "high": 718.69,
+        "low": 718.69,
+        "n": 1,
+        "peak": 729.46,
+        "phase": "active",
+        "resident": 704.23,
+        "room": -1
+       },
+       {
+        "a": 360,
+        "b": 2880,
+        "begin": 718.82,
+        "end": 737.08,
+        "high": 737.08,
+        "low": 718.82,
+        "n": 8,
+        "peak": 740.33,
+        "phase": "Castle",
+        "resident": 714.4,
+        "room": 1
+       },
+       {
+        "a": 3600,
+        "b": 5040,
+        "begin": 736.68,
+        "end": 758.69,
+        "high": 758.69,
+        "low": 736.68,
+        "n": 5,
+        "peak": 758.69,
+        "phase": "Chapter1",
+        "resident": 733.2,
+        "room": 1
+       },
+       {
+        "a": 5400,
+        "b": 6480,
+        "begin": 758.69,
+        "end": 764.31,
+        "high": 764.31,
+        "low": 758.69,
+        "n": 5,
+        "peak": 779.23,
+        "phase": "Chapter1",
+        "resident": 746.59,
+        "room": 2
+       },
+       {
+        "a": 6840,
+        "b": 10800,
+        "begin": 764.75,
+        "end": 765.66,
+        "high": 770.61,
+        "low": 764.75,
+        "n": 20,
+        "peak": 781.62,
+        "phase": "Chapter1",
+        "resident": 755.27,
+        "room": 3
+       },
+       {
+        "a": 11160,
+        "b": 14760,
+        "begin": 765.66,
+        "end": 767.68,
+        "high": 767.68,
+        "low": 765.66,
+        "n": 15,
+        "peak": 782.7,
+        "phase": "Chapter1",
+        "resident": 757.37,
+        "room": 4
+       },
+       {
+        "a": 15120,
+        "b": 18720,
+        "begin": 767.68,
+        "end": 770.25,
+        "high": 770.25,
+        "low": 767.68,
+        "n": 16,
+        "peak": 785.77,
+        "phase": "Chapter1",
+        "resident": 759.08,
+        "room": 5
+       },
+       {
+        "a": 19080,
+        "b": 22320,
+        "begin": 786.28,
+        "end": 787.16,
+        "high": 787.16,
+        "low": 786.28,
+        "n": 16,
+        "peak": 818.91,
+        "phase": "Chapter1",
+        "resident": 767.54,
+        "room": 6
+       },
+       {
+        "a": 22680,
+        "b": 25200,
+        "begin": 787.16,
+        "end": 796.01,
+        "high": 796.01,
+        "low": 787.16,
+        "n": 11,
+        "peak": 818.91,
+        "phase": "Chapter1",
+        "resident": 776.45,
+        "room": 7
+       },
+       {
+        "a": 25560,
+        "b": 30600,
+        "begin": 796.01,
+        "end": 861.59,
+        "high": 863.6,
+        "low": 796.01,
+        "n": 18,
+        "peak": 925.4,
+        "phase": "Chapter1",
+        "resident": 843.3,
+        "room": 8
+       },
+       {
+        "a": 30960,
+        "b": 32760,
+        "begin": 844.48,
+        "end": 837.06,
+        "high": 844.57,
+        "low": 836.64,
+        "n": 8,
+        "peak": 925.4,
+        "phase": "Chapter1",
+        "resident": 829.53,
+        "room": 9
+       },
+       {
+        "a": 33120,
+        "b": 36360,
+        "begin": 837.07,
+        "end": 842.89,
+        "high": 858.82,
+        "low": 837.07,
+        "n": 18,
+        "peak": 925.4,
+        "phase": "Chapter1",
+        "resident": 833.52,
+        "room": 10
+       },
+       {
+        "a": 36720,
+        "b": 38160,
+        "begin": 843.33,
+        "end": 846.44,
+        "high": 846.44,
+        "low": 843.33,
+        "n": 9,
+        "peak": 925.4,
+        "phase": "Chapter1",
+        "resident": 836.85,
+        "room": 11
+       },
+       {
+        "a": 38400,
+        "b": 38400,
+        "begin": 868.01,
+        "end": 502.3,
+        "high": 868.01,
+        "low": 502.3,
+        "n": 2,
+        "peak": 925.4,
+        "phase": "after_last_ack",
+        "resident": 836.25,
+        "room": 11
+       }
+      ],
+      "slot": 1
+     }
+    ],
+    "minima": {
+     "available": 15831,
+     "free": 17342,
+     "gpu_free": 9605,
+     "system_disk": 19793
+    },
+    "page_range": [
+     8837,
+     8837
+    ]
+   },
+   "summary": {
+    "coincident": 868.01,
+    "highest": 925.4,
+    "pressure": false,
+    "rows": [
+     {
+      "blocks": 12,
+      "closing_low": 502.3,
+      "closing_max": 868.01,
+      "closing_samples": 2,
+      "distinct_rooms": 11,
+      "frames": 38400,
+      "last_active_ack": 38160,
+      "live_max": 863.6,
+      "observations": 200,
+      "observed_change": 127.62,
+      "peak": 925.4,
+      "resident_max": 843.3,
+      "slot": 1,
+      "start_max": 718.69
+     }
+    ],
+    "total": 38400,
+    "width": 1
+   },
+   "watch": "4e759843591c91d8d637c52f9a1a6fad9003d33d3487fdbc8cd70e7003602730"
+  },
+  {
+   "end": "aadd7d70be8b35fd58bc644a0a0900706bafaa54bba14fad47331bf6b6e6f069",
+   "label": "mirror",
+   "sample": {
+    "alarms": 0,
+    "all_busy": 238,
+    "coincident": 915.06,
+    "count": 241,
+    "lanes": [
+     {
+      "frames": 38400,
+      "phases": [
+       {
+        "a": -1,
+        "b": -1,
+        "begin": 79.92,
+        "end": 579.43,
+        "high": 579.43,
+        "low": 79.92,
+        "n": 42,
+        "peak": 592.26,
+        "phase": "boot",
+        "resident": 571.06,
+        "room": -1
+       },
+       {
+        "a": -1,
+        "b": -1,
+        "begin": 667.72,
+        "end": 702.06,
+        "high": 702.06,
+        "low": 667.72,
+        "n": 5,
+        "peak": 759.02,
+        "phase": "reset0",
+        "resident": 671.1,
+        "room": -1
+       },
+       {
+        "a": -1,
+        "b": -1,
+        "begin": 702.38,
+        "end": 702.77,
+        "high": 702.77,
+        "low": 702.38,
+        "n": 2,
+        "peak": 759.02,
+        "phase": "active",
+        "resident": 672.88,
+        "room": -1
+       },
+       {
+        "a": 360,
+        "b": 7200,
+        "begin": 719.05,
+        "end": 724.61,
+        "high": 724.61,
+        "low": 719.05,
+        "n": 19,
+        "peak": 759.02,
+        "phase": "HardmodeCastle",
+        "resident": 681.64,
+        "room": 1
+       },
+       {
+        "a": 7560,
+        "b": 9000,
+        "begin": 745.16,
+        "end": 786.45,
+        "high": 786.45,
+        "low": 745.16,
+        "n": 4,
+        "peak": 786.45,
+        "phase": "HardmodeChapter1",
+        "resident": 735.87,
+        "room": 1
+       },
+       {
+        "a": 9360,
+        "b": 10800,
+        "begin": 787.02,
+        "end": 794.16,
+        "high": 794.16,
+        "low": 787.02,
+        "n": 8,
+        "peak": 809.62,
+        "phase": "HardmodeChapter1",
+        "resident": 765.8,
+        "room": 2
+       },
+       {
+        "a": 11160,
+        "b": 17280,
+        "begin": 794.22,
+        "end": 813.85,
+        "high": 813.85,
+        "low": 794.22,
+        "n": 46,
+        "peak": 829.38,
+        "phase": "HardmodeChapter1",
+        "resident": 776.82,
+        "room": 3
+       },
+       {
+        "a": 17640,
+        "b": 23040,
+        "begin": 813.85,
+        "end": 832.91,
+        "high": 832.91,
+        "low": 813.85,
+        "n": 34,
+        "peak": 832.91,
+        "phase": "HardmodeChapter1",
+        "resident": 789.27,
+        "room": 4
+       },
+       {
+        "a": 23400,
+        "b": 28080,
+        "begin": 832.97,
+        "end": 850.42,
+        "high": 850.42,
+        "low": 832.97,
+        "n": 33,
+        "peak": 882.36,
+        "phase": "HardmodeChapter1",
+        "resident": 802.66,
+        "room": 5
+       },
+       {
+        "a": 28440,
+        "b": 30600,
+        "begin": 850.42,
+        "end": 899.95,
+        "high": 915.06,
+        "low": 850.42,
+        "n": 11,
+        "peak": 979.19,
+        "phase": "HardmodeChapter1",
+        "resident": 874.32,
+        "room": 6
+       },
+       {
+        "a": 30960,
+        "b": 38160,
+        "begin": 899.95,
+        "end": 900.34,
+        "high": 900.75,
+        "low": 883.8,
+        "n": 32,
+        "peak": 979.19,
+        "phase": "HardmodeChapter1",
+        "resident": 872.45,
+        "room": 7
+       },
+       {
+        "a": 38400,
+        "b": 38400,
+        "begin": 905.01,
+        "end": 407.09,
+        "high": 905.01,
+        "low": 407.09,
+        "n": 2,
+        "peak": 979.19,
+        "phase": "after_last_ack",
+        "resident": 862.62,
+        "room": 7
+       }
+      ],
+      "slot": 1
+     }
+    ],
+    "minima": {
+     "available": 15978,
+     "free": 17470,
+     "gpu_free": 9607,
+     "system_disk": 19807
+    },
+    "page_range": [
+     8837,
+     8837
+    ]
+   },
+   "summary": {
+    "coincident": 915.06,
+    "highest": 979.19,
+    "pressure": false,
+    "rows": [
+     {
+      "blocks": 8,
+      "closing_low": 407.09,
+      "closing_max": 905.01,
+      "closing_samples": 2,
+      "distinct_rooms": 7,
+      "frames": 38400,
+      "last_active_ack": 38160,
+      "live_max": 915.06,
+      "observations": 238,
+      "observed_change": 181.29,
+      "peak": 979.19,
+      "resident_max": 874.32,
+      "slot": 1,
+      "start_max": 702.77
+     }
+    ],
+    "total": 38400,
+    "width": 1
+   },
+   "watch": "2e311a2c3080a1b9e3262195079b5feb9f87e8f392b1a1b3f5ead922c9b6d31b"
+  },
+  {
+   "end": "86de43f2791d23c09d331c10f29d52b7963d5e6a635344818c6f130fa2ee72d4",
+   "label": "hero",
+   "sample": {
+    "alarms": 0,
+    "all_busy": 125,
+    "coincident": 6287.48,
+    "count": 289,
+    "lanes": [
+     {
+      "frames": 12000,
+      "phases": [
+       {
+        "a": -1,
+        "b": -1,
+        "begin": 79.97,
+        "end": 568.38,
+        "high": 585.49,
+        "low": 79.97,
+        "n": 197,
+        "peak": 594.91,
+        "phase": "boot",
+        "resident": 566.64,
+        "room": -1
+       },
+       {
+        "a": -1,
+        "b": -1,
+        "begin": 601.25,
+        "end": 755.36,
+        "high": 755.36,
+        "low": 601.25,
+        "n": 9,
+        "peak": 755.36,
+        "phase": "reset0",
+        "resident": 713.38,
+        "room": -1
+       },
+       {
+        "a": -1,
+        "b": -1,
+        "begin": 755.51,
+        "end": 756.38,
+        "high": 756.38,
+        "low": 755.51,
+        "n": 2,
+        "peak": 756.38,
+        "phase": "active",
+        "resident": 716.34,
+        "room": -1
+       },
+       {
+        "a": 360,
+        "b": 11880,
+        "begin": 757.44,
+        "end": 778.38,
+        "high": 778.48,
+        "low": 757.44,
+        "n": 72,
+        "peak": 781.64,
+        "phase": "Chapter5",
+        "resident": 732.68,
+        "room": 1
+       },
+       {
+        "a": 12000,
+        "b": 12000,
+        "begin": 796.21,
+        "end": 752.19,
+        "high": 796.21,
+        "low": 752.19,
+        "n": 2,
+        "peak": 797.98,
+        "phase": "after_last_ack",
+        "resident": 728.69,
+        "room": 1
+       }
+      ],
+      "slot": 1
+     },
+     {
+      "frames": 12000,
+      "phases": [
+       {
+        "a": -1,
+        "b": -1,
+        "begin": 79.54,
+        "end": 570.88,
+        "high": 579.7,
+        "low": 79.54,
+        "n": 98,
+        "peak": 596.17,
+        "phase": "boot",
+        "resident": 570.74,
+        "room": -1
+       },
+       {
+        "a": -1,
+        "b": -1,
+        "begin": 615.16,
+        "end": 754.88,
+        "high": 754.88,
+        "low": 615.16,
+        "n": 9,
+        "peak": 754.88,
+        "phase": "reset0",
+        "resident": 718.01,
+        "room": -1
+       },
+       {
+        "a": -1,
+        "b": -1,
+        "begin": 755.43,
+        "end": 755.64,
+        "high": 755.64,
+        "low": 755.43,
+        "n": 2,
+        "peak": 755.64,
+        "phase": "active",
+        "resident": 720.82,
+        "room": -1
+       },
+       {
+        "a": 360,
+        "b": 11520,
+        "begin": 756.02,
+        "end": 778.45,
+        "high": 778.45,
+        "low": 756.02,
+        "n": 75,
+        "peak": 781.62,
+        "phase": "Chapter5",
+        "resident": 736.9,
+        "room": 1
+       },
+       {
+        "a": 12000,
+        "b": 12000,
+        "begin": 778.45,
+        "end": 49.84,
+        "high": 789.04,
+        "low": 49.84,
+        "n": 3,
+        "peak": 795.82,
+        "phase": "after_last_ack",
+        "resident": 736.9,
+        "room": 1
+       }
+      ],
+      "slot": 2
+     },
+     {
+      "frames": 12000,
+      "phases": [
+       {
+        "a": -1,
+        "b": -1,
+        "begin": 79.57,
+        "end": 573.21,
+        "high": 581.49,
+        "low": 79.57,
+        "n": 89,
+        "peak": 599.79,
+        "phase": "boot",
+        "resident": 564.24,
+        "room": -1
+       },
+       {
+        "a": -1,
+        "b": -1,
+        "begin": 616.21,
+        "end": 759.2,
+        "high": 759.2,
+        "low": 616.21,
+        "n": 9,
+        "peak": 759.2,
+        "phase": "reset0",
+        "resident": 717.75,
+        "room": -1
+       },
+       {
+        "a": -1,
+        "b": -1,
+        "begin": 759.66,
+        "end": 759.91,
+        "high": 759.91,
+        "low": 759.66,
+        "n": 2,
+        "peak": 759.91,
+        "phase": "active",
+        "resident": 720.55,
+        "room": -1
+       },
+       {
+        "a": 360,
+        "b": 11880,
+        "begin": 761.45,
+        "end": 782.16,
+        "high": 782.16,
+        "low": 761.45,
+        "n": 72,
+        "peak": 785.75,
+        "phase": "Chapter5",
+        "resident": 736.28,
+        "room": 1
+       },
+       {
+        "a": 12000,
+        "b": 12000,
+        "begin": 800.02,
+        "end": 676.72,
+        "high": 800.02,
+        "low": 676.72,
+        "n": 2,
+        "peak": 801.79,
+        "phase": "after_last_ack",
+        "resident": 732.27,
+        "room": 1
+       }
+      ],
+      "slot": 3
+     },
+     {
+      "frames": 12000,
+      "phases": [
+       {
+        "a": -1,
+        "b": -1,
+        "begin": 81.7,
+        "end": 577.93,
+        "high": 577.93,
+        "low": 81.7,
+        "n": 147,
+        "peak": 593.32,
+        "phase": "boot",
+        "resident": 570.22,
+        "room": -1
+       },
+       {
+        "a": -1,
+        "b": -1,
+        "begin": 596.46,
+        "end": 751.08,
+        "high": 751.08,
+        "low": 596.46,
+        "n": 9,
+        "peak": 751.08,
+        "phase": "reset0",
+        "resident": 719.13,
+        "room": -1
+       },
+       {
+        "a": -1,
+        "b": -1,
+        "begin": 752.91,
+        "end": 753.36,
+        "high": 753.36,
+        "low": 752.91,
+        "n": 2,
+        "peak": 753.36,
+        "phase": "active",
+        "resident": 721.93,
+        "room": -1
+       },
+       {
+        "a": 360,
+        "b": 11880,
+        "begin": 754.83,
+        "end": 775.29,
+        "high": 775.38,
+        "low": 754.83,
+        "n": 75,
+        "peak": 778.75,
+        "phase": "Chapter5",
+        "resident": 732.86,
+        "room": 1
+       },
+       {
+        "a": 12000,
+        "b": 12000,
+        "begin": 775.29,
+        "end": 167.41,
+        "high": 788.32,
+        "low": 167.41,
+        "n": 3,
+        "peak": 795.09,
+        "phase": "after_last_ack",
+        "resident": 732.89,
+        "room": 1
+       }
+      ],
+      "slot": 4
+     },
+     {
+      "frames": 12000,
+      "phases": [
+       {
+        "a": -1,
+        "b": -1,
+        "begin": 4.52,
+        "end": 571.01,
+        "high": 580.25,
+        "low": 4.52,
+        "n": 189,
+        "peak": 595.96,
+        "phase": "boot",
+        "resident": 562.85,
+        "room": -1
+       },
+       {
+        "a": -1,
+        "b": -1,
+        "begin": 571.94,
+        "end": 750.59,
+        "high": 750.59,
+        "low": 571.94,
+        "n": 9,
+        "peak": 750.6,
+        "phase": "reset0",
+        "resident": 710.47,
+        "room": -1
+       },
+       {
+        "a": -1,
+        "b": -1,
+        "begin": 751.87,
+        "end": 752.36,
+        "high": 752.36,
+        "low": 751.87,
+        "n": 2,
+        "peak": 752.36,
+        "phase": "active",
+        "resident": 714.42,
+        "room": -1
+       },
+       {
+        "a": 360,
+        "b": 11880,
+        "begin": 753.95,
+        "end": 774.43,
+        "high": 774.52,
+        "low": 753.95,
+        "n": 72,
+        "peak": 777.47,
+        "phase": "Chapter5",
+        "resident": 730.37,
+        "room": 1
+       },
+       {
+        "a": 12000,
+        "b": 12000,
+        "begin": 790.38,
+        "end": 670.05,
+        "high": 790.38,
+        "low": 670.05,
+        "n": 2,
+        "peak": 792.15,
+        "phase": "after_last_ack",
+        "resident": 725.07,
+        "room": 1
+       }
+      ],
+      "slot": 5
+     },
+     {
+      "frames": 12000,
+      "phases": [
+       {
+        "a": -1,
+        "b": -1,
+        "begin": 85.85,
+        "end": 567.95,
+        "high": 579.71,
+        "low": 85.85,
+        "n": 49,
+        "peak": 595.33,
+        "phase": "boot",
+        "resident": 566.0,
+        "room": -1
+       },
+       {
+        "a": -1,
+        "b": -1,
+        "begin": 626.45,
+        "end": 753.82,
+        "high": 753.82,
+        "low": 626.45,
+        "n": 9,
+        "peak": 753.82,
+        "phase": "reset0",
+        "resident": 713.77,
+        "room": -1
+       },
+       {
+        "a": -1,
+        "b": -1,
+        "begin": 755.65,
+        "end": 756.12,
+        "high": 756.12,
+        "low": 755.65,
+        "n": 2,
+        "peak": 756.12,
+        "phase": "active",
+        "resident": 718.23,
+        "room": -1
+       },
+       {
+        "a": 360,
+        "b": 11520,
+        "begin": 756.54,
+        "end": 779.39,
+        "high": 779.39,
+        "low": 756.54,
+        "n": 75,
+        "peak": 782.38,
+        "phase": "Chapter5",
+        "resident": 735.19,
+        "room": 1
+       },
+       {
+        "a": 12000,
+        "b": 12000,
+        "begin": 779.39,
+        "end": 274.72,
+        "high": 792.13,
+        "low": 274.72,
+        "n": 3,
+        "peak": 796.9,
+        "phase": "after_last_ack",
+        "resident": 735.19,
+        "room": 1
+       }
+      ],
+      "slot": 6
+     },
+     {
+      "frames": 12000,
+      "phases": [
+       {
+        "a": -1,
+        "b": -1,
+        "begin": 79.5,
+        "end": 568.82,
+        "high": 575.97,
+        "low": 79.5,
+        "n": 40,
+        "peak": 594.09,
+        "phase": "boot",
+        "resident": 567.73,
+        "room": -1
+       },
+       {
+        "a": -1,
+        "b": -1,
+        "begin": 627.07,
+        "end": 753.21,
+        "high": 753.21,
+        "low": 627.07,
+        "n": 9,
+        "peak": 753.21,
+        "phase": "reset0",
+        "resident": 715.11,
+        "room": -1
+       },
+       {
+        "a": -1,
+        "b": -1,
+        "begin": 753.9,
+        "end": 753.95,
+        "high": 753.95,
+        "low": 753.9,
+        "n": 2,
+        "peak": 753.95,
+        "phase": "active",
+        "resident": 717.94,
+        "room": -1
+       },
+       {
+        "a": 360,
+        "b": 11880,
+        "begin": 755.52,
+        "end": 775.25,
+        "high": 775.25,
+        "low": 755.52,
+        "n": 72,
+        "peak": 779.54,
+        "phase": "Chapter5",
+        "resident": 734.14,
+        "room": 1
+       },
+       {
+        "a": 12000,
+        "b": 12000,
+        "begin": 793.08,
+        "end": 670.53,
+        "high": 793.08,
+        "low": 670.53,
+        "n": 2,
+        "peak": 794.85,
+        "phase": "after_last_ack",
+        "resident": 730.04,
+        "room": 1
+       }
+      ],
+      "slot": 7
+     },
+     {
+      "frames": 12000,
+      "phases": [
+       {
+        "a": -1,
+        "b": -1,
+        "begin": 84.24,
+        "end": 567.28,
+        "high": 574.77,
+        "low": 84.24,
+        "n": 138,
+        "peak": 595.06,
+        "phase": "boot",
+        "resident": 562.3,
+        "room": -1
+       },
+       {
+        "a": -1,
+        "b": -1,
+        "begin": 570.04,
+        "end": 750.67,
+        "high": 750.67,
+        "low": 570.04,
+        "n": 9,
+        "peak": 750.67,
+        "phase": "reset0",
+        "resident": 713.42,
+        "room": -1
+       },
+       {
+        "a": -1,
+        "b": -1,
+        "begin": 752.57,
+        "end": 752.86,
+        "high": 752.86,
+        "low": 752.57,
+        "n": 2,
+        "peak": 752.86,
+        "phase": "active",
+        "resident": 717.99,
+        "room": -1
+       },
+       {
+        "a": 360,
+        "b": 11520,
+        "begin": 754.48,
+        "end": 774.57,
+        "high": 774.66,
+        "low": 754.48,
+        "n": 75,
+        "peak": 778.49,
+        "phase": "Chapter5",
+        "resident": 734.02,
+        "room": 1
+       },
+       {
+        "a": 12000,
+        "b": 12000,
+        "begin": 774.57,
+        "end": 278.27,
+        "high": 786.82,
+        "low": 278.27,
+        "n": 3,
+        "peak": 794.61,
+        "phase": "after_last_ack",
+        "resident": 734.04,
+        "room": 1
+       }
+      ],
+      "slot": 8
+     }
+    ],
+    "minima": {
+     "available": 10178,
+     "free": 12698,
+     "gpu_free": 9606,
+     "system_disk": 19825
+    },
+    "page_range": [
+     8837,
+     8837
+    ]
+   },
+   "summary": {
+    "coincident": 6287.48,
+    "highest": 801.79,
+    "pressure": false,
+    "rows": [
+     {
+      "blocks": 1,
+      "closing_low": 752.19,
+      "closing_max": 796.21,
+      "closing_samples": 2,
+      "distinct_rooms": 1,
+      "frames": 12000,
+      "last_active_ack": 11880,
+      "live_max": 778.48,
+      "observations": 282,
+      "observed_change": 20.94,
+      "peak": 797.98,
+      "resident_max": 732.68,
+      "slot": 1,
+      "start_max": 756.38
+     },
+     {
+      "blocks": 1,
+      "closing_low": 49.84,
+      "closing_max": 789.04,
+      "closing_samples": 3,
+      "distinct_rooms": 1,
+      "frames": 12000,
+      "last_active_ack": 11520,
+      "live_max": 778.45,
+      "observations": 187,
+      "observed_change": 22.43,
+      "peak": 795.82,
+      "resident_max": 736.9,
+      "slot": 2,
+      "start_max": 755.64
+     },
+     {
+      "blocks": 1,
+      "closing_low": 676.72,
+      "closing_max": 800.02,
+      "closing_samples": 2,
+      "distinct_rooms": 1,
+      "frames": 12000,
+      "last_active_ack": 11880,
+      "live_max": 782.16,
+      "observations": 174,
+      "observed_change": 20.71,
+      "peak": 801.79,
+      "resident_max": 736.28,
+      "slot": 3,
+      "start_max": 759.91
+     },
+     {
+      "blocks": 1,
+      "closing_low": 167.41,
+      "closing_max": 788.32,
+      "closing_samples": 3,
+      "distinct_rooms": 1,
+      "frames": 12000,
+      "last_active_ack": 11880,
+      "live_max": 775.38,
+      "observations": 236,
+      "observed_change": 20.46,
+      "peak": 795.09,
+      "resident_max": 732.89,
+      "slot": 4,
+      "start_max": 753.36
+     },
+     {
+      "blocks": 1,
+      "closing_low": 670.05,
+      "closing_max": 790.38,
+      "closing_samples": 2,
+      "distinct_rooms": 1,
+      "frames": 12000,
+      "last_active_ack": 11880,
+      "live_max": 774.52,
+      "observations": 274,
+      "observed_change": 20.48,
+      "peak": 792.15,
+      "resident_max": 730.37,
+      "slot": 5,
+      "start_max": 752.36
+     },
+     {
+      "blocks": 1,
+      "closing_low": 274.72,
+      "closing_max": 792.13,
+      "closing_samples": 3,
+      "distinct_rooms": 1,
+      "frames": 12000,
+      "last_active_ack": 11520,
+      "live_max": 779.39,
+      "observations": 138,
+      "observed_change": 22.85,
+      "peak": 796.9,
+      "resident_max": 735.19,
+      "slot": 6,
+      "start_max": 756.12
+     },
+     {
+      "blocks": 1,
+      "closing_low": 670.53,
+      "closing_max": 793.08,
+      "closing_samples": 2,
+      "distinct_rooms": 1,
+      "frames": 12000,
+      "last_active_ack": 11880,
+      "live_max": 775.25,
+      "observations": 125,
+      "observed_change": 19.73,
+      "peak": 794.85,
+      "resident_max": 734.14,
+      "slot": 7,
+      "start_max": 753.95
+     },
+     {
+      "blocks": 1,
+      "closing_low": 278.27,
+      "closing_max": 786.82,
+      "closing_samples": 3,
+      "distinct_rooms": 1,
+      "frames": 12000,
+      "last_active_ack": 11520,
+      "live_max": 774.66,
+      "observations": 227,
+      "observed_change": 20.09,
+      "peak": 794.61,
+      "resident_max": 734.04,
+      "slot": 8,
+      "start_max": 752.86
+     }
+    ],
+    "total": 96000,
+    "width": 8
+   },
+   "watch": "9bd14044db2f328da8d5bda919644f2cfd5ac2355b2b0615b7de9603fe886f8a"
+  },
+  {
+   "end": "d1551d8c08575c45228a4277dc0659f1696eb7c16e5500b67500fe55ae3ebeab",
+   "label": "hero-scan",
+   "sample": {
+    "alarms": 0,
+    "all_busy": 95,
+    "coincident": 2324.96,
+    "count": 150,
+    "lanes": [
+     {
+      "frames": 12000,
+      "phases": [
+       {
+        "a": -1,
+        "b": -1,
+        "begin": 78.5,
+        "end": 570.37,
+        "high": 581.58,
+        "low": 78.5,
+        "n": 90,
+        "peak": 593.48,
+        "phase": "boot",
+        "resident": 568.29,
+        "room": -1
+       },
+       {
+        "a": -1,
+        "b": -1,
+        "begin": 570.37,
+        "end": 753.11,
+        "high": 753.11,
+        "low": 570.37,
+        "n": 8,
+        "peak": 753.11,
+        "phase": "reset0",
+        "resident": 717.83,
+        "room": -1
+       },
+       {
+        "a": -1,
+        "b": -1,
+        "begin": 754.46,
+        "end": 754.46,
+        "high": 754.46,
+        "low": 754.46,
+        "n": 1,
+        "peak": 754.46,
+        "phase": "active",
+        "resident": 719.68,
+        "room": -1
+       },
+       {
+        "a": 720,
+        "b": 11520,
+        "begin": 771.32,
+        "end": 775.69,
+        "high": 775.69,
+        "low": 771.32,
+        "n": 45,
+        "peak": 779.08,
+        "phase": "Chapter5",
+        "resident": 734.36,
+        "room": 1
+       },
+       {
+        "a": 12000,
+        "b": 12000,
+        "begin": 775.69,
+        "end": 789.85,
+        "high": 789.85,
+        "low": 775.69,
+        "n": 2,
+        "peak": 795.02,
+        "phase": "after_last_ack",
+        "resident": 734.43,
+        "room": 1
+       }
+      ],
+      "slot": 1
+     },
+     {
+      "frames": 12000,
+      "phases": [
+       {
+        "a": -1,
+        "b": -1,
+        "begin": 83.85,
+        "end": 567.89,
+        "high": 579.64,
+        "low": 83.85,
+        "n": 40,
+        "peak": 595.68,
+        "phase": "boot",
+        "resident": 565.37,
+        "room": -1
+       },
+       {
+        "a": -1,
+        "b": -1,
+        "begin": 567.89,
+        "end": 755.63,
+        "high": 755.63,
+        "low": 567.89,
+        "n": 7,
+        "peak": 755.63,
+        "phase": "reset0",
+        "resident": 713.82,
+        "room": -1
+       },
+       {
+        "a": -1,
+        "b": -1,
+        "begin": 758.22,
+        "end": 758.22,
+        "high": 758.22,
+        "low": 758.22,
+        "n": 1,
+        "peak": 758.22,
+        "phase": "active",
+        "resident": 718.85,
+        "room": -1
+       },
+       {
+        "a": 360,
+        "b": 11520,
+        "begin": 759.61,
+        "end": 779.14,
+        "high": 779.14,
+        "low": 759.61,
+        "n": 45,
+        "peak": 784.2,
+        "phase": "Chapter5",
+        "resident": 734.38,
+        "room": 1
+       },
+       {
+        "a": 12000,
+        "b": 12000,
+        "begin": 779.14,
+        "end": 752.66,
+        "high": 779.14,
+        "low": 752.66,
+        "n": 2,
+        "peak": 797.91,
+        "phase": "after_last_ack",
+        "resident": 734.48,
+        "room": 1
+       }
+      ],
+      "slot": 2
+     },
+     {
+      "frames": 12000,
+      "phases": [
+       {
+        "a": -1,
+        "b": -1,
+        "begin": 82.38,
+        "end": 569.61,
+        "high": 576.62,
+        "low": 82.38,
+        "n": 81,
+        "peak": 592.39,
+        "phase": "boot",
+        "resident": 567.65,
+        "room": -1
+       },
+       {
+        "a": -1,
+        "b": -1,
+        "begin": 569.61,
+        "end": 748.52,
+        "high": 748.52,
+        "low": 569.61,
+        "n": 8,
+        "peak": 748.52,
+        "phase": "reset0",
+        "resident": 714.06,
+        "room": -1
+       },
+       {
+        "a": -1,
+        "b": -1,
+        "begin": 749.91,
+        "end": 749.91,
+        "high": 749.91,
+        "low": 749.91,
+        "n": 1,
+        "peak": 749.91,
+        "phase": "active",
+        "resident": 715.96,
+        "room": -1
+       },
+       {
+        "a": 720,
+        "b": 11520,
+        "begin": 766.85,
+        "end": 770.13,
+        "high": 770.13,
+        "low": 766.85,
+        "n": 45,
+        "peak": 774.45,
+        "phase": "Chapter5",
+        "resident": 730.43,
+        "room": 1
+       },
+       {
+        "a": 12000,
+        "b": 12000,
+        "begin": 770.13,
+        "end": 218.39,
+        "high": 782.89,
+        "low": 218.39,
+        "n": 3,
+        "peak": 788.94,
+        "phase": "after_last_ack",
+        "resident": 730.5,
+        "room": 1
+       }
+      ],
+      "slot": 3
+     }
+    ],
+    "minima": {
+     "available": 14485,
+     "free": 16169,
+     "gpu_free": 9605,
+     "system_disk": 19819
+    },
+    "page_range": [
+     8837,
+     8837
+    ]
+   },
+   "summary": {
+    "coincident": 2324.96,
+    "highest": 797.91,
+    "pressure": false,
+    "rows": [
+     {
+      "blocks": 1,
+      "closing_low": 775.69,
+      "closing_max": 789.85,
+      "closing_samples": 2,
+      "distinct_rooms": 1,
+      "frames": 12000,
+      "last_active_ack": 11520,
+      "live_max": 775.69,
+      "observations": 146,
+      "observed_change": 4.37,
+      "peak": 795.02,
+      "resident_max": 734.43,
+      "slot": 1,
+      "start_max": 754.46
+     },
+     {
+      "blocks": 1,
+      "closing_low": 752.66,
+      "closing_max": 779.14,
+      "closing_samples": 2,
+      "distinct_rooms": 1,
+      "frames": 12000,
+      "last_active_ack": 11520,
+      "live_max": 779.14,
+      "observations": 95,
+      "observed_change": 19.53,
+      "peak": 797.91,
+      "resident_max": 734.48,
+      "slot": 2,
+      "start_max": 758.22
+     },
+     {
+      "blocks": 1,
+      "closing_low": 218.39,
+      "closing_max": 782.89,
+      "closing_samples": 3,
+      "distinct_rooms": 1,
+      "frames": 12000,
+      "last_active_ack": 11520,
+      "live_max": 770.13,
+      "observations": 138,
+      "observed_change": 3.28,
+      "peak": 788.94,
+      "resident_max": 730.5,
+      "slot": 3,
+      "start_max": 749.91
+     }
+    ],
+    "total": 36000,
+    "width": 3
+   },
+   "watch": "7b52e0a372ef9c7b7cafb353adc64f1df230db933e470ecf19263f638482e184"
+  }
+ ],
+ "reason": "Check only. Windows after final acknowledgement can include unloading but still carry the last progress label. Retain these samples and all prior peaks. No new capacity inferred.",
+ "schema": "resource-observations/v1"
+}

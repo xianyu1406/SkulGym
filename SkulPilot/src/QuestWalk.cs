@@ -256,14 +256,18 @@ namespace SkulGym {
                 }
                 return Go(s,across,EY(s,dormant),"approach shrine");
             }
-            internal int Step(State s){
+            internal int Step(State s,ref int choice){
                 if(!enabled||s.difficulty<0)return -1;
                 int zone=Chapter(s);
                 if(zone==6)return Shrine(s);
                 if(zone<1||zone>4)return -1;
                 if(room!=s.room || t<age)Begin(s);
                 if(!active&&scans<3&&t-age>=scans*90)Find(s);
-                if(!active||!origin||since>=0&&t-since>4800 || seal>=0&&t-seal>1450)return -1;
+                if(active)ArbitrationTrace.Observe(s,index,kind);
+                if(!active||!origin||since>=0&&t-since>4800 || seal>=0&&t-seal>1450){
+                    ArbitrationTrace.Note(!origin?"object_absent":"elapsed");
+                    return -1;
+                }
                 if(!ending && (s.clues&(1<<index))!=0){
                     Log(s,"confirmed");ending=true;seal=t;nav.Forget();
                 }
@@ -281,7 +285,15 @@ namespace SkulGym {
                     // Keep the ordinary loot policy until reaching its side of the arena.
                     if(!started && (s.footX<anchor-6.0f || s.footY<level-.7f))return -1;
                 }
-                if(s.combat && s.enemyCount>0 && kind!="Chapter4_Adventurer" && kind!="Chapter1_Boss")return -1;
+                if(s.combat && s.enemyCount>0 && kind!="Chapter4_Adventurer" && kind!="Chapter1_Boss"){
+                    // Ask the normal selector once. A stale detector alone cannot
+                    // tell which of the visible actors can presently be fought.
+                    choice=Enemy(s);
+                    ArbitrationTrace.Choice(choice);
+                    bool hold=ConcurrentObjectives.YieldsToCombat(!ArbitrationTrace.Override,choice);
+                    ArbitrationTrace.Note(choice>=0?"selected":hold?"presence":"resume");
+                    if(hold)return -1;
+                }
                 if(!started){started=true;since=t;nav.Forget();Log(s,"pursue");}
                 if(Math.Abs(s.footX-oldX)<.006f)stuck++;else stuck=0;
                 oldX=s.footX;

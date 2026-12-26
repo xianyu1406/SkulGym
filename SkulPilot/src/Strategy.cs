@@ -91,8 +91,10 @@ namespace SkulGym {
             if(t<heldUse){Why="dismantle";return Use;}
             if(t<eatingUntil){Why="consume flesh";return Down;}
             int shrine=Mythology(s);if(shrine>=0)return shrine;
-            int extra=cluesPath.Step(s);if(extra>=0)return extra;
-            int choice=Enemy(s);
+            int choice=ConcurrentObjectives.Unexamined;
+            int extra=cluesPath.Step(s,ref choice);if(extra>=0)return extra;
+            if(choice==ConcurrentObjectives.Unexamined)choice=Enemy(s);
+            ArbitrationTrace.Choice(choice);
             if(choice<0){
                 int free=ReleasePrompt(s);if(free>=0)return free;
                 int obstruction=ClearBarrier(s);if(obstruction>=0)return obstruction;
@@ -144,6 +146,7 @@ namespace SkulGym {
             Why="change for clearance";return Swap;
         }
         internal static int Plan(State s){
+            ArbitrationTrace.Frame();
             WatchHealth(s);ObservePressure(s);recovery.Observe(s);steering.Observe(s);timeline.Observe(s);skills.Watch(s);recentHits.See(s);
             int previousDodge=lastDodge;int key=PlanCore(s);
             if(!End)key=Clearance(s,key);
@@ -161,6 +164,7 @@ namespace SkulGym {
             key=AuthorizeSpending(s,FinishPassage(s,key));if(!End)key=ProbeContact(s,key);
             Components.Watch(s,key,lastDodge==t&&s.enemyCount>0&&!s.cleared);
             skills.Record(s,key);
+            ArbitrationTrace.End(s,key);
             priorKey=key;
             return key;
         }

@@ -59,6 +59,7 @@ namespace SkulGym {
                 Hook(typeof(LevelManager),"LoadGame","TitleReady");
                 if(AftermathStudy.Enabled)Hook(typeof(LevelManager),"EnterOutTrack","TrackExit");
                 StoryReceipt.Hook(patches);
+                LegacyDeviceStudy.Hook(patches);
                 Hook(typeof(LevelManager),"InvokeOnMapChangedAndFadeIn","Entered",true);
                 Hook(typeof(InputManager),"UpdateInternal","GateFrame");
                 Hook(typeof(PlayerAction),"UpdateBindings","Bind");
@@ -210,6 +211,10 @@ namespace SkulGym {
             return -1;
         }
         internal static int held, pressed, released, sampled, bindFrame;
+        internal static int ActiveUIInput {
+            get{return isolated&&NativeSlot.Enabled&&controlled&&terminalUI&&active!=null&&command!=null&&
+                command.op=="settle"?mask:-1;}
+        }
         static bool Bind(PlayerAction __instance,ulong updateTick,float deltaTime) {
             if(!boot)return true;
             int i=Index(__instance);
@@ -267,7 +272,7 @@ namespace SkulGym {
             if(command==null || command.token!=secret){Reply("unauthorized");return;}
             if(command.op=="status"){Reply();return;}
             if(command.op=="quit"){
-                StoryReceipt.Close();AftermathStudy.Close();QueryAudit.Close();Pilot.Close();Reply();quitting=true;Wake();closeIn=3;
+                LegacyDeviceStudy.Close();StoryReceipt.Close();AftermathStudy.Close();QueryAudit.Close();Pilot.Close();Reply();quitting=true;Wake();closeIn=3;
                 if(loads>0 && Level.currentChapter!=null){LeaveMenus();Level.currentChapter.Clear();}
                 return;
             }
@@ -430,7 +435,7 @@ namespace SkulGym {
             // Some loading screens temporarily stop InControl.
             else if(Time.frameCount>lastFrame+3 && (!controlled || loading || terminalUI)) GateFrame();
         }
-        void OnApplicationQuit(){if(channel!=null)channel.Close();StoryReceipt.Close();AftermathStudy.Close();QueryAudit.Close();Pilot.Close();}
+        void OnApplicationQuit(){if(channel!=null)channel.Close();LegacyDeviceStudy.Close();StoryReceipt.Close();AftermathStudy.Close();QueryAudit.Close();Pilot.Close();}
     }
 }
 

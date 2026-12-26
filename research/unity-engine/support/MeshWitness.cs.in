@@ -1,0 +1,64 @@
+// Read a bounded necessary condition for unchanged rendering data. No graphics are exported.
+// There is no hook that writes a mesh, changes an input or bypasses a callback.
+using System;
+using System.IO;
+using UnityEngine;
+using UnityEngine.UI;
+using Stopwatch=System.Diagnostics.Stopwatch;
+namespace SkulGym {
+    internal static class MeshWitness {
+        const int Capacity=1024,MaxVertices=64;
+        sealed class Prior {
+            internal WeakReference previous;
+            internal int vertices,indices;
+            internal readonly UIVertex[] sample=new UIVertex[MaxVertices];
+        }
+        static readonly Prior[] cache=new Prior[Capacity];
+        static readonly long[] count=new long[7],duration=new long[7];
+        static readonly string[] labels={"first","large","differentLength","position","texture","color","compatible"};
+        static string where;
+        static long errors,overhead;
+        internal static void Open(string root){where=Path.Combine(root,"mesh.tsv");}
+        static void Tally(int bucket,long ticks){count[bucket]++;duration[bucket]+=ticks;}
+        static bool EqualColor(Color32 a,Color32 b){
+            return a.r==b.r&&a.g==b.g&&a.b==b.b&&a.a==b.a;
+        }
+        internal static void Read(Component item,VertexHelper vertices,long called){
+            if(called==0||where==null)return;
+            long start=Stopwatch.GetTimestamp(),cost=start-called;
+            try{
+                int slot=item.GetInstanceID()&(Capacity-1);
+                int n=vertices.currentVertCount,indices=vertices.currentIndexCount;
+                var old=cache[slot];
+                if(n>MaxVertices||n<0){cache[slot]=null;Tally(1,cost);return;}
+                bool known=old!=null&&ObjectSame(old.previous.Target,item);
+                if(old==null){old=new Prior();cache[slot]=old;}
+                if(!known)old.previous=new WeakReference(item);
+                int reason=!known?0:(n!=old.vertices||indices!=old.indices)?2:6;
+                UIVertex current=default(UIVertex);
+                for(int j=0;j<n;j++){
+                    vertices.PopulateUIVertex(ref current,j);
+                    if(reason==6){
+                        var z=old.sample[j];
+                        if(!z.position.Equals(current.position))reason=3;
+                        else if(!z.uv0.Equals(current.uv0))reason=4;
+                        else if(!EqualColor(z.color,current.color))reason=5;
+                    }
+                    old.sample[j]=current;
+                }
+                old.vertices=n;old.indices=indices;
+                Tally(reason,cost);
+            }catch(Exception){errors++;}
+            finally{overhead+=Stopwatch.GetTimestamp()-start;}
+        }
+        static bool ObjectSame(object a,object b){return a!=null&&System.Object.ReferenceEquals(a,b);}
+        internal static void Close(){
+            if(where==null)return;
+            using(var w=new StreamWriter(File.Open(where,FileMode.CreateNew))){
+                w.WriteLine("bucket\tcalls\tticks\tfrequency\terrors\tobserve");
+                for(int i=0;i<labels.Length;i++)w.WriteLine(labels[i]+"\t"+count[i]+"\t"+duration[i]+"\t"+Stopwatch.Frequency+"\t"+errors+"\t"+overhead);
+            }
+            Array.Clear(cache,0,cache.Length);where=null;
+        }
+    }
+}

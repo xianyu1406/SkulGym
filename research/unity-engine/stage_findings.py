@@ -305,3 +305,23 @@ def shifted_presses(b,key,contrast):
     text+=tb(['入口','移动量','看到冲刺','60 个控制','180 个控制'],rows)
     text+=line('负值为提前，正值为推后。两项差值都相对于重新实测的原时机，依次为少受伤害与进度伤害变化。后续所有其他输入保持原样。不能据此给首领设置固定的闪避偏移。','caption')
     b.add('timing','提前或推后一次冲刺',text)
+def availability(b,key):
+    a=b.get('核验/'+key+'.json');c=a['totals'];calls=c.get('comparisons_next_dash',0)
+    text=line(f"未参与发现现象的 {c['origins']} 个首领起点中，{c.get('eligible',0)} 个出现登记条件，{c.get('matched',0)} 个通过未干预参考与两种时机的完整复核。每个条件都单独复验两次，重复不增加独立起点数。")
+    if calls:
+        text+=tb(['判断方法','比较数','下一状态预测不符','之后三个状态预测不符'],[
+           ['只看冷却归零',calls,c['cooldown_errors_next_dash'],c['cooldown_errors_within_three']],
+           ['读取当前冲刺可用标志',calls,c['ready_errors_next_dash'],c['ready_errors_within_three']]])
+    entries=[]
+    for case,profile in sorted(a['profiles'].items()):
+        x=a['results'].get(case);label='无合格事件'if x is None else'未匹配'if x['issues']else'已匹配'
+        def state(name):
+            if not x:return '—'
+            v=x['states'][name]
+            if not v:return '记录不足'
+            return '下次更新'if v['next_dash']else'三次之内'if v['within_three']else'三次未见'
+        entries.append([profile['stage'],'普通'if profile['mirror']==-1 else '魔镜 '+str(profile['mirror']),
+            '零'if profile['traits']=='none'else'满',label,state('before'),state('ready')])
+    text+=detail('按真实触发位置查看',tb(['章节','模式','魔女天赋','资格','前一次按','刚恢复时按'],entries))
+    text+=line('只选冷却连续为零、动作从不可用变成可用的时刻。两个预测只涉及能否发动，无法回答应不应该冲刺或最终是否无伤。未匹配的案例不参与预测计数。','caption')
+    b.add('availability','冷却归零时，冲刺一定能发动吗',text)

@@ -1,0 +1,79 @@
+// Private, opt-in diagnostic. No scene object is retained, disabled or modified.
+using System;
+using System.IO;
+using System.Collections.Generic;
+using System.Reflection;
+using UnityEngine;
+using Stopwatch=System.Diagnostics.Stopwatch;
+
+namespace SkulGym {
+    internal static class ScriptCensus {
+        static readonly string kind=Environment.GetEnvironmentVariable("LAB_SAMPLE_KIND")??"off";
+        static readonly string[] labels={"Update","FixedUpdate","LateUpdate","OnGUI","OnPreRender","OnPostRender","OnRenderObject"};
+        static readonly Dictionary<Type,int[]> seen=new Dictionary<Type,int[]>();
+        sealed class Row {
+            public string assembly,owner,member;
+            public int maximum,current,bytes,count;
+        }
+        static readonly List<Row> data=new List<Row>();
+        static readonly Dictionary<MethodInfo,int> ids=new Dictionary<MethodInfo,int>();
+        static string dir;static int samples,errors,last=-1;
+        static long ticks,worst;
+        static int[] Classes(Type t){
+            int[] result;
+            if(seen.TryGetValue(t,out result))return result;
+            List<int> keys=new List<int>();
+            foreach(string name in labels){
+                MethodInfo source=null;
+                for(Type cur=t;cur!=null&&cur!=typeof(MonoBehaviour);cur=cur.BaseType){
+                    source=cur.GetMethod(name,BindingFlags.DeclaredOnly|BindingFlags.Instance|BindingFlags.Public|BindingFlags.NonPublic,
+                         null,Type.EmptyTypes,null);
+                    if(source!=null)break;
+                }
+                if(source==null)continue;
+                int id;
+                if(!ids.TryGetValue(source,out id)){
+                    id=data.Count;ids.Add(source,id);
+                    string module=source.DeclaringType.Assembly.GetName().Name;
+                    var body=source.GetMethodBody();
+                    data.Add(new Row{assembly=module,owner=source.DeclaringType.FullName,member=source.Name,
+                            bytes=body==null?-1:body.GetILAsByteArray().Length});
+                }
+                keys.Add(id);
+            }
+            result=keys.ToArray();seen.Add(t,result);return result;
+        }
+        internal static void Start(string root,int epoch){
+            if(kind=="off")return;
+            if(!Application.isBatchMode||NativeSlot.Enabled||epoch!=0||dir!=null||
+               Environment.GetEnvironmentVariable("LAB_MODE")!="engine"||kind!="census")
+                throw new InvalidOperationException("private census mode");
+            dir=root;
+        }
+        internal static void Observe(int step,int room){
+            if(dir==null||step%240!=0&&room==last)return;
+            long before=Stopwatch.GetTimestamp();last=room;samples++;
+            var active=UnityEngine.Object.FindObjectsOfType<MonoBehaviour>();
+            foreach(var r in data)r.current=0;
+            foreach(var a in active){
+                if(a==null||!a.isActiveAndEnabled)continue;
+                try{foreach(int key in Classes(a.GetType()))data[key].current++;}
+                catch(Exception){errors++;}
+            }
+            foreach(var r in data){r.count+=r.current;r.maximum=Math.Max(r.maximum,r.current);}
+            long change=Stopwatch.GetTimestamp()-before;ticks+=change;worst=Math.Max(worst,change);
+        }
+        internal static void End(){
+            if(dir==null)return;
+            using(var w=new StreamWriter(File.Open(Path.Combine(dir,"behaviours.tsv"),FileMode.CreateNew))){
+                w.WriteLine("assembly\ttype\tmember\tmax\tobserved\tilBytes\tsamples");
+                foreach(var r in data)w.WriteLine(r.assembly+"\t"+r.owner+"\t"+r.member+"\t"+r.maximum+"\t"+r.count+"\t"+r.bytes+"\t"+samples);
+            }
+            using(var w=new StreamWriter(File.Open(Path.Combine(dir,"behaviour-cost.tsv"),FileMode.CreateNew))){
+                w.WriteLine("frequency\tticks\tmaximum\tsamples\terrors");
+                w.WriteLine(Stopwatch.Frequency+"\t"+ticks+"\t"+worst+"\t"+samples+"\t"+errors);
+            }
+            dir=null;seen.Clear();data.Clear();ids.Clear();
+        }
+    }
+}

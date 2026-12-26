@@ -1,0 +1,87 @@
+// Screen presentation work can only be omitted in a private graphics-null study.
+// Profiles and all actions are external fixed tapes. No behaviour is disabled.
+using System;
+using System.IO;
+using System.Reflection;
+using System.Collections.Generic;
+using HarmonyLib;
+using UnityEngine;
+using UnityEngine.UI;
+namespace SkulGym {
+    internal static class GeometryTrial {
+        static readonly string policy=Environment.GetEnvironmentVariable("LAB_PRESENT_PATH")??"disabled";
+        static readonly List<Component> scratch=new List<Component>(8);
+        static bool installed,inside,fail,live;
+        static int samples,ordinary,eligible,omitted,modified,masked,unmeasured,issues,step;
+        static string folder;
+        static BinaryWriter data;
+        static bool Scope(){
+            return Application.isBatchMode && !NativeSlot.Enabled
+                && SystemInfo.graphicsDeviceType==UnityEngine.Rendering.GraphicsDeviceType.Null
+                && Environment.GetEnvironmentVariable("LAB_MODE")=="engine"
+                && Environment.GetEnvironmentVariable("LAB_CALLBACKS")=="1"
+                && !String.IsNullOrEmpty(Environment.GetEnvironmentVariable("LAB_TAPE"));
+        }
+        internal static void Install(Harmony h){
+            if(policy=="disabled")return;
+            if((policy!="measure"&&policy!="geometry"&&policy!="original")||!Scope())
+                throw new InvalidOperationException("scope of the geometry experiment");
+            if(policy!="original"){
+                var m=AccessTools.DeclaredMethod(typeof(Graphic),"UpdateGeometry",Type.EmptyTypes);
+                if(m==null||m.ReturnType!=typeof(void)||m.IsStatic)
+                    throw new MissingMethodException("Graphic.UpdateGeometry");
+                h.Patch(m,new HarmonyMethod(typeof(GeometryTrial),"Geometry"));
+            }
+            installed=true;
+        }
+        internal static void Open(string root,int epoch){
+            if(policy=="disabled")return;
+            if(!installed||!Scope()||epoch!=0||data!=null||folder!=null)throw new InvalidOperationException("geometry epoch");
+            folder=root;
+            data=new BinaryWriter(new FileStream(Path.Combine(root,"geometry-counts.bin"),FileMode.CreateNew,
+                FileAccess.Write,FileShare.Read,65536));
+        }
+        internal static void Begin(int tick){
+            if(data==null)return;
+            if(tick!=step||live)throw new InvalidOperationException("geometry chronology");
+            live=true;ordinary=eligible=omitted=modified=masked=unmeasured=0;
+        }
+        static bool Geometry(Graphic __instance){
+            if(!live||fail)return true;
+            if(inside){issues++;fail=true;return true;}
+            if(__instance==null||__instance.GetType()!=typeof(Image)){unmeasured++;return true;}
+            ordinary++;
+            inside=true;
+            try{
+                // Preserve masks and every custom mesh callback. No text, subclasses,
+                // layout, material assignment, raycast or input method is intercepted.
+                if(__instance.GetComponent<Mask>()!=null||__instance.GetComponent<RectMask2D>()!=null){
+                    masked++;return true;
+                }
+                scratch.Clear();
+                __instance.GetComponents(typeof(IMeshModifier),scratch);
+                if(scratch.Count>0){modified++;return true;}
+                eligible++;
+                if(policy!="geometry")return true;
+                omitted++;return false;
+            }catch(Exception){issues++;fail=true;return true;}
+            finally{scratch.Clear();inside=false;}
+        }
+        internal static void Finish(int after){
+            if(data==null)return;
+            if(!live||after!=step+1||inside)throw new InvalidOperationException("geometry frame");
+            data.Write(step);data.Write(ordinary);data.Write(eligible);data.Write(omitted);
+            data.Write(modified);data.Write(masked);data.Write(unmeasured);
+            step++;live=false;
+        }
+        internal static void End(){
+            if(data==null)return;
+            data.Dispose();data=null;
+            using(var w=new StreamWriter(File.Open(Path.Combine(folder,"geometry-check.tsv"),FileMode.CreateNew))){
+                w.WriteLine("mode\tsteps\tissues\tcomplete\tdevice");
+                w.WriteLine(policy+"\t"+step+"\t"+issues+"\t"+(!live && !fail && !inside)+"\t"+SystemInfo.graphicsDeviceType);
+            }
+            folder=null;
+        }
+    }
+}

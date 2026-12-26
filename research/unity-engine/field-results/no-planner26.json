@@ -1,0 +1,685 @@
+{
+ "panels": [
+  {
+   "case": "hero",
+   "n": 12000,
+   "observed": {
+    "base": {
+     "cold": 397.00061667031156,
+     "count": 24000,
+     "cpu_per10k": 27.03125,
+     "hz": 773.9576510911851,
+     "p99": 2436.498000000001,
+     "peak": 820.66,
+     "physics": 773.9576510911851,
+     "wall": 31.009448599885218
+    },
+    "comparable": true,
+    "gain": 0.2477125473446915,
+    "variant": {
+     "cold": 445.3235510687741,
+     "count": 24000,
+     "cpu_per10k": 12.975260416666666,
+     "hz": 965.6766723798964,
+     "p99": 2197.5250000000005,
+     "peak": 793.43,
+     "physics": 965.6766723798964,
+     "wall": 24.853038999950513
+    },
+    "wall_reduction": 0.19853334638002862
+   },
+   "pairs": [
+    [
+     0,
+     1,
+     true,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     2,
+     true,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     3,
+     true,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     2,
+     true,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     3,
+     true,
+     0,
+     0,
+     0
+    ],
+    [
+     2,
+     3,
+     true,
+     0,
+     0,
+     0
+    ]
+   ],
+   "runs": [
+    {
+     "actual": 31,
+     "callbacks": 12000,
+     "cold_s": 30.07246860000305,
+     "cpu": 31.75,
+     "decision": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "evidence": "059985dd328ab1cc22feb83b9e40e879f8d5f7dc493a1678d2a0d24f352b6060",
+     "group": 0,
+     "input": "92ee29ae6178212ee5858027f81f265223c7af7dd2c31a7b6aec8b2fabd10f54",
+     "n": 12000,
+     "no_proposal": true,
+     "p99": 2400.5840000000017,
+     "private": 820.66,
+     "role": "engine",
+     "safe": true,
+     "steps": 12000,
+     "wall": 15.425890099955723
+    },
+    {
+     "actual": 1,
+     "callbacks": 12000,
+     "cold_s": 25.159678100026213,
+     "cpu": 13.78125,
+     "decision": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "evidence": "2ea571de94b67c5c701f4551e3f6bf3a7138d7f39f1bb1aa682691013cceaf30",
+     "group": 1,
+     "input": "92ee29ae6178212ee5858027f81f265223c7af7dd2c31a7b6aec8b2fabd10f54",
+     "n": 12000,
+     "no_proposal": true,
+     "p99": 1964.7220000000004,
+     "private": 791.57,
+     "role": "engine",
+     "safe": true,
+     "steps": 12000,
+     "wall": 10.99982279993128
+    },
+    {
+     "actual": 1,
+     "callbacks": 12000,
+     "cold_s": 28.733721300028265,
+     "cpu": 17.359375,
+     "decision": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "evidence": "3cccde9e91b26163158cd79ed58a9b99f749ec6f7f27964cde376ec6c1ca5c20",
+     "group": 1,
+     "input": "92ee29ae6178212ee5858027f81f265223c7af7dd2c31a7b6aec8b2fabd10f54",
+     "n": 12000,
+     "no_proposal": true,
+     "p99": 2430.328000000001,
+     "private": 793.43,
+     "role": "engine",
+     "safe": true,
+     "steps": 12000,
+     "wall": 13.853216200019233
+    },
+    {
+     "actual": 31,
+     "callbacks": 12000,
+     "cold_s": 30.380838000099175,
+     "cpu": 33.125,
+     "decision": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "evidence": "a9075ea1b998e1382f9bb9261b609c1f0219b76fe59f53727440339415950545",
+     "group": 0,
+     "input": "92ee29ae6178212ee5858027f81f265223c7af7dd2c31a7b6aec8b2fabd10f54",
+     "n": 12000,
+     "no_proposal": true,
+     "p99": 2472.4120000000003,
+     "private": 817.62,
+     "role": "engine",
+     "safe": true,
+     "steps": 12000,
+     "wall": 15.583558499929495
+    }
+   ],
+   "source": "4c99ea4976a10b713bb8d6ed94c9b15ad2f7721241a8c0ec066e11401c9b53f4"
+  },
+  {
+   "case": "tree",
+   "n": 6000,
+   "observed": {
+    "base": {
+     "cold": 252.15611126033414,
+     "count": 12000,
+     "cpu_per10k": 31.380208333333332,
+     "hz": 640.6160231984378,
+     "p99": 3068.6589999999987,
+     "peak": 738.66,
+     "physics": 640.6160231984378,
+     "wall": 18.73196980007924
+    },
+    "comparable": true,
+    "gain": 0.43880173092987285,
+    "variant": {
+     "cold": 287.88157058737954,
+     "count": 12000,
+     "cpu_per10k": 11.901041666666666,
+     "hz": 921.7194430393239,
+     "p99": 2506.497999999986,
+     "peak": 737.42,
+     "physics": 921.7194430393239,
+     "wall": 13.019146000035107
+    },
+    "wall_reduction": 0.3049772053348051
+   },
+   "pairs": [
+    [
+     0,
+     1,
+     true,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     2,
+     true,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     3,
+     true,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     2,
+     true,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     3,
+     true,
+     0,
+     0,
+     0
+    ],
+    [
+     2,
+     3,
+     true,
+     0,
+     0,
+     0
+    ]
+   ],
+   "runs": [
+    {
+     "actual": 1,
+     "callbacks": 6000,
+     "cold_s": 20.092200400074944,
+     "cpu": 6.421875,
+     "decision": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "evidence": "cfe767a327d59ec744f0da97074d68d0fdcbc84a6be902b175ebe39cbad3a5b2",
+     "group": 1,
+     "input": "1c8c595d48013241d71fe28b4e898b5264ac7b99fa6c10f84e84b830fce372a6",
+     "n": 6000,
+     "no_proposal": true,
+     "p99": 2286.7459999999987,
+     "private": 737.42,
+     "role": "engine",
+     "safe": true,
+     "steps": 6000,
+     "wall": 6.045878399978392
+    },
+    {
+     "actual": 31,
+     "callbacks": 6000,
+     "cold_s": 22.904908000025898,
+     "cpu": 18.234375,
+     "decision": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "evidence": "524d10c19bae087e294da74ae9714401ebe9f5a02252d0757e883a82b528152b",
+     "group": 0,
+     "input": "1c8c595d48013241d71fe28b4e898b5264ac7b99fa6c10f84e84b830fce372a6",
+     "n": 6000,
+     "no_proposal": true,
+     "p99": 2852.9559999999988,
+     "private": 730.52,
+     "role": "engine",
+     "safe": true,
+     "steps": 6000,
+     "wall": 8.864155000075698
+    },
+    {
+     "actual": 31,
+     "callbacks": 6000,
+     "cold_s": 24.684658400015905,
+     "cpu": 19.421875,
+     "decision": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "evidence": "b8035a529d1be5f08213317213ab30039ddd7c7d379bb873005f433c29051de5",
+     "group": 0,
+     "input": "1c8c595d48013241d71fe28b4e898b5264ac7b99fa6c10f84e84b830fce372a6",
+     "n": 6000,
+     "no_proposal": true,
+     "p99": 3284.3619999999987,
+     "private": 738.66,
+     "role": "engine",
+     "safe": true,
+     "steps": 6000,
+     "wall": 9.867814800003543
+    },
+    {
+     "actual": 1,
+     "callbacks": 6000,
+     "cold_s": 21.591607200098224,
+     "cpu": 7.859375,
+     "decision": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "evidence": "f5600e6e0151546ffa0e948eb80899787910b360af89c0383551ea3a30640307",
+     "group": 1,
+     "input": "1c8c595d48013241d71fe28b4e898b5264ac7b99fa6c10f84e84b830fce372a6",
+     "n": 6000,
+     "no_proposal": true,
+     "p99": 2726.2499999999727,
+     "private": 729.79,
+     "role": "engine",
+     "safe": true,
+     "steps": 6000,
+     "wall": 6.973267600056715
+    }
+   ],
+   "source": "4c99ea4976a10b713bb8d6ed94c9b15ad2f7721241a8c0ec066e11401c9b53f4"
+  },
+  {
+   "case": "tree",
+   "n": 6000,
+   "observed": {
+    "base": {
+     "cold": 286.4756383766487,
+     "count": 12000,
+     "cpu_per10k": 12.057291666666666,
+     "hz": 911.6880043183888,
+     "p99": 2333.4709999999886,
+     "peak": 725.16,
+     "physics": 911.6880043183888,
+     "wall": 13.1623976000119
+    },
+    "comparable": true,
+    "gain": -0.12978552101793106,
+    "variant": {
+     "cold": 273.77312339072205,
+     "count": 12000,
+     "cpu_per10k": 15.091145833333334,
+     "hz": 793.364101672129,
+     "p99": 3018.807999999987,
+     "peak": 736.5,
+     "physics": 793.364101672129,
+     "wall": 15.125463799922727
+    },
+    "wall_reduction": -0.14914199217846535
+   },
+   "pairs": [
+    [
+     0,
+     1,
+     true,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     2,
+     true,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     3,
+     true,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     2,
+     true,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     3,
+     true,
+     0,
+     0,
+     0
+    ],
+    [
+     2,
+     3,
+     true,
+     0,
+     0,
+     0
+    ]
+   ],
+   "runs": [
+    {
+     "actual": 1,
+     "callbacks": 6000,
+     "cold_s": 20.988018100033514,
+     "cpu": 7.234375,
+     "decision": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "evidence": "9d9ee6a391d211a8c423e43d6d5b87b8f5b572faddfea98bfc83fa9a137eec86",
+     "group": 0,
+     "input": "1c8c595d48013241d71fe28b4e898b5264ac7b99fa6c10f84e84b830fce372a6",
+     "n": 6000,
+     "no_proposal": true,
+     "p99": 2265.2479999999987,
+     "private": 721.06,
+     "role": "engine",
+     "safe": true,
+     "steps": 6000,
+     "wall": 6.5232728000264615
+    },
+    {
+     "actual": 2,
+     "callbacks": 6000,
+     "cold_s": 20.814786300063133,
+     "cpu": 8.140625,
+     "decision": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "evidence": "cc36b9f8d8cf62f33bb8b8884507fe29d9d947855d72eb3b1b36c79a6d6f7b23",
+     "group": 1,
+     "input": "1c8c595d48013241d71fe28b4e898b5264ac7b99fa6c10f84e84b830fce372a6",
+     "n": 6000,
+     "no_proposal": true,
+     "p99": 2676.4719999999843,
+     "private": 736.5,
+     "role": "engine",
+     "safe": true,
+     "steps": 6000,
+     "wall": 6.848221699940041
+    },
+    {
+     "actual": 2,
+     "callbacks": 6000,
+     "cold_s": 23.017127700033598,
+     "cpu": 9.96875,
+     "decision": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "evidence": "42d295d6541882f5c4c09b547b1515fad712f721bd97edc326605e69489f5862",
+     "group": 1,
+     "input": "1c8c595d48013241d71fe28b4e898b5264ac7b99fa6c10f84e84b830fce372a6",
+     "n": 6000,
+     "no_proposal": true,
+     "p99": 3361.1439999999893,
+     "private": 714.18,
+     "role": "engine",
+     "safe": true,
+     "steps": 6000,
+     "wall": 8.277242099982686
+    },
+    {
+     "actual": 1,
+     "callbacks": 6000,
+     "cold_s": 20.90036049997434,
+     "cpu": 7.234375,
+     "decision": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "evidence": "fcb780b90425ef2a4379bd214e3f79a77c8c4fa642a9130b7bee48aa0c5a4ff5",
+     "group": 0,
+     "input": "1c8c595d48013241d71fe28b4e898b5264ac7b99fa6c10f84e84b830fce372a6",
+     "n": 6000,
+     "no_proposal": true,
+     "p99": 2401.693999999979,
+     "private": 725.16,
+     "role": "engine",
+     "safe": true,
+     "steps": 6000,
+     "wall": 6.639124799985439
+    }
+   ],
+   "source": "a9b13d36b2b28b45d419a14201418a856ad8d2f79c9919ffb949e1a9ac83fb15"
+  },
+  {
+   "case": "hero",
+   "n": 12000,
+   "observed": {
+    "base": {
+     "cold": 446.05091415893406,
+     "count": 24000,
+     "cpu_per10k": 12.75390625,
+     "hz": 975.1880665443125,
+     "p99": 2063.331000000002,
+     "peak": 795.17,
+     "physics": 975.1880665443125,
+     "wall": 24.610637499950826
+    },
+    "comparable": true,
+    "gain": -0.19564597021581553,
+    "variant": {
+     "cold": 399.24420144926864,
+     "count": 24000,
+     "cpu_per10k": 17.578125,
+     "hz": 784.3964511223652,
+     "p99": 2763.9580000000014,
+     "peak": 794.23,
+     "physics": 784.3964511223652,
+     "wall": 30.59677279985044
+    },
+    "wall_reduction": -0.24323365454924017
+   },
+   "pairs": [
+    [
+     0,
+     1,
+     true,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     2,
+     true,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     3,
+     true,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     2,
+     true,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     3,
+     true,
+     0,
+     0,
+     0
+    ],
+    [
+     2,
+     3,
+     true,
+     0,
+     0,
+     0
+    ]
+   ],
+   "runs": [
+    {
+     "actual": 2,
+     "callbacks": 12000,
+     "cold_s": 27.63852559996303,
+     "cpu": 17.8125,
+     "decision": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "evidence": "62fdbd7b3259af582a3bbfda96ac25d32ae66c674abc824875f0a7f57be5f36d",
+     "group": 1,
+     "input": "92ee29ae6178212ee5858027f81f265223c7af7dd2c31a7b6aec8b2fabd10f54",
+     "n": 12000,
+     "no_proposal": true,
+     "p99": 2304.6280000000006,
+     "private": 791.61,
+     "role": "engine",
+     "safe": true,
+     "steps": 12000,
+     "wall": 13.149787199916318
+    },
+    {
+     "actual": 1,
+     "callbacks": 12000,
+     "cold_s": 27.684551499900408,
+     "cpu": 16.078125,
+     "decision": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "evidence": "a5f764820e6bf842eaa85c330e73d5ad389302e59f9a2c69f2786df1641717dc",
+     "group": 0,
+     "input": "92ee29ae6178212ee5858027f81f265223c7af7dd2c31a7b6aec8b2fabd10f54",
+     "n": 12000,
+     "no_proposal": true,
+     "p99": 2187.330000000001,
+     "private": 793.2,
+     "role": "engine",
+     "safe": true,
+     "steps": 12000,
+     "wall": 13.098868999979459
+    },
+    {
+     "actual": 1,
+     "callbacks": 12000,
+     "cold_s": 26.12096540001221,
+     "cpu": 14.53125,
+     "decision": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "evidence": "0f0088e380e35bf7525635a2bb098ef140b5d4a59f86968b32a44529260bd199",
+     "group": 0,
+     "input": "92ee29ae6178212ee5858027f81f265223c7af7dd2c31a7b6aec8b2fabd10f54",
+     "n": 12000,
+     "no_proposal": true,
+     "p99": 1939.3320000000028,
+     "private": 795.17,
+     "role": "engine",
+     "safe": true,
+     "steps": 12000,
+     "wall": 11.511768499971367
+    },
+    {
+     "actual": 2,
+     "callbacks": 12000,
+     "cold_s": 32.47505879995879,
+     "cpu": 24.375,
+     "decision": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "evidence": "7e0f62e1eb2d1ee6b5e8619ea476db6f71b2e79e8d9e6edc4f106e9b3bdae14e",
+     "group": 1,
+     "input": "92ee29ae6178212ee5858027f81f265223c7af7dd2c31a7b6aec8b2fabd10f54",
+     "n": 12000,
+     "no_proposal": true,
+     "p99": 3223.288000000002,
+     "private": 794.23,
+     "role": "engine",
+     "safe": true,
+     "steps": 12000,
+     "wall": 17.446985599934123
+    }
+   ],
+   "source": "a9b13d36b2b28b45d419a14201418a856ad8d2f79c9919ffb949e1a9ac83fb15"
+  }
+ ],
+ "schema": "original-engine-loop/1"
+}

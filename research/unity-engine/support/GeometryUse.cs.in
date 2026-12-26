@@ -1,0 +1,44 @@
+// Counts direct call sites in the observed player. Target assemblies are not run.
+using System;
+using System.IO;
+using Mono.Cecil;
+
+class GeometryUse {
+    static void Walk(string lib,TypeDefinition t){
+        foreach(var x in t.Interfaces)
+            if(x.InterfaceType.FullName=="UnityEngine.UI.IMeshModifier")
+                Console.WriteLine("modifier\t"+lib+"\t"+t.FullName+"\t-\t-");
+        foreach(var m in t.Methods)if(m.HasBody){
+            bool path=(t.FullName=="UnityEngine.UI.Graphic" &&
+                    (m.Name.Contains("Geometry")||m.Name.Contains("MeshGeneration")))||
+                    (t.FullName=="UnityEngine.UI.Image"&&(m.Name.Contains("Generate")||m.Name=="OnPopulateMesh"));
+            foreach(var op in m.Body.Instructions){
+                var target=op.Operand as MethodReference;
+                if(target!=null){
+                    string type=target.DeclaringType.FullName,name=target.Name;
+                    if((type=="UnityEngine.CanvasRenderer"&&
+                       (name.Contains("Mesh")||name=="GetColor"||name.Contains("cull")))||
+                       (type=="UnityEngine.UI.Graphic"&&name.Contains("workerMesh"))||
+                       name=="get_hasMoved"||type=="UnityEngine.UI.VertexHelper"&&name=="FillMesh")
+                       Print("mesh",lib,t,m,type+"."+name);
+                    if(path)Print("target",lib,t,m,type+"."+name);
+                }
+                if(path&&(op.OpCode.Name=="stfld"||op.OpCode.Name=="stsfld")){
+                    var f=op.Operand as FieldReference;
+                    if(f!=null)Print("store",lib,t,m,f.DeclaringType.FullName+"."+f.Name);
+                }
+            }
+        }
+        foreach(var c in t.NestedTypes)Walk(lib,c);
+    }
+    static void Print(string tag,string lib,TypeDefinition t,MethodDefinition m,string call){
+        Console.WriteLine(tag+"\t"+lib+"\t"+t.FullName+"\t"+m.Name+"\t"+call);
+    }
+    public static void Main(string[] files){
+        Console.OutputEncoding=new System.Text.UTF8Encoding(false);
+        foreach(string file in files){
+            using(var source=AssemblyDefinition.ReadAssembly(file))
+            foreach(var t in source.MainModule.Types)Walk(Path.GetFileName(file),t);
+        }
+    }
+}

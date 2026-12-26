@@ -1,0 +1,68 @@
+// Private engine profiler. Time active update callbacks in place; never replace their results.
+using System;
+using System.IO;
+using System.Reflection;
+using System.Collections.Generic;
+using HarmonyLib;
+using UnityEngine;
+using Stopwatch=System.Diagnostics.Stopwatch;
+
+namespace SkulGym {
+    internal static class ScriptTimings {
+        sealed class Sample {
+            public int id; public long sum,max,n;
+        }
+        static readonly string mode=Environment.GetEnvironmentVariable("LAB_OBSERVE_CPU")??"off";
+        static Dictionary<MethodBase,Sample> tags=new Dictionary<MethodBase,Sample>();
+        static int count;
+        static string target;
+        static bool recording;
+        static void Begin(ref long __state){
+            if(recording)__state=Stopwatch.GetTimestamp();
+        }
+        static void Done(MethodBase __originalMethod,long __state){
+            if(__state==0)return;
+            long elapsed=Stopwatch.GetTimestamp()-__state;
+            var r=tags[__originalMethod];r.n++;r.sum+=elapsed;
+            if(elapsed>r.max)r.max=elapsed;
+        }
+        static void Register(Harmony h,string name,string type,string member){
+            Assembly lib=null;
+            foreach(var a in AppDomain.CurrentDomain.GetAssemblies())
+                if(a.GetName().Name==name){lib=a;break;}
+            if(lib==null)throw new InvalidDataException("module scope");
+            var t=lib.GetType(type,true);
+            if(!typeof(MonoBehaviour).IsAssignableFrom(t))throw new InvalidDataException("update scope");
+            MethodInfo method=t.GetMethod(member,BindingFlags.DeclaredOnly|BindingFlags.Public|BindingFlags.NonPublic|
+                 BindingFlags.Instance,null,Type.EmptyTypes,null);
+            if(method==null||method.ContainsGenericParameters||method.IsAbstract||method.GetMethodBody()==null)
+                 throw new InvalidDataException("callback signature "+type);
+            tags.Add(method,new Sample{id=count++});
+            h.Patch(method,new HarmonyMethod(typeof(ScriptTimings),"Begin"),new HarmonyMethod(typeof(ScriptTimings),"Done"));
+        }
+        internal static void Install(Harmony h){
+            if(mode=="off")return;
+            if(mode!="measure"||!Application.isBatchMode||NativeSlot.Enabled||
+               Environment.GetEnvironmentVariable("LAB_MODE")!="engine"||
+               Environment.GetEnvironmentVariable("LAB_CALLBACKS")!="1")throw new InvalidOperationException("private observer only");
+__REGISTER__
+        }
+        internal static void Arm(string root,int epoch){
+            if(mode=="off")return;
+            if(count==0||epoch!=0||target!=null)throw new InvalidOperationException("missing counters");
+            target=Path.Combine(root,"script-us.tsv");
+        }
+        internal static void BeginTick(){
+            if(target!=null)recording=true;
+        }
+        internal static void Stop(){
+            if(target==null)return;
+            recording=false;
+            using(var sw=new StreamWriter(File.Open(target,FileMode.CreateNew))){
+                sw.WriteLine("id\tn\tsum\tmax\tfrequency");
+                foreach(var row in tags.Values)sw.WriteLine(row.id+"\t"+row.n+"\t"+row.sum+"\t"+row.max+"\t"+Stopwatch.Frequency);
+            }
+            target=null;
+        }
+    }
+}

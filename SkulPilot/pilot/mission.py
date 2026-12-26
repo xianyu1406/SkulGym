@@ -158,7 +158,22 @@ def _ending(world,goal,level):
     king=goal.emperor and (goal.challenge is not None or not world.emperor)
     return 'secret' if dark and king else 'dark' if dark else 'emperor' if king else 'mirror'
 
-def plan(world:World,goal:Goal)->Decision:
+@dataclass(frozen=True,slots=True)
+class Requirements:
+    """Current persistent facts. A completed single-run challenge needs its own receipt."""
+    missing:tuple[str,...]
+    exclusions:tuple[str,...]
+    unresolved_allies:int
+    story:bool
+    dark:bool
+    emperor:bool
+
+    @property
+    def complete(self)->bool:
+        return self.story and self.dark and self.emperor and not self.missing and not self.unresolved_allies
+
+
+def requirements(world:World,goal:Goal)->Requirements:
     denied=world.choices(goal.exclude); targets=world.choices(goal.targets)
     if targets&denied:raise InconsistentGoal('目标装备和禁止解锁清单冲突')
     if targets&world.locked:raise InconsistentGoal('目标装备需要当前未开放的内容')
@@ -177,13 +192,20 @@ def plan(world:World,goal:Goal)->Decision:
                 denied=denied|possible
     left=tuple(sorted((world.missing-denied) if goal.equipment=='collect' else targets-world.owned))
     absent=goal.rescue&~world.allies
-    def answer(action,path=(),why=()):
-        return Decision(action,path[0]if path else None,tuple(path),tuple(why),left,tuple(sorted(denied)),absent,action=='done')
-    def move(level,ending,reason):return Step(level,ending,reason,price(world,goal,level,ending))
     story=goal.clear is None or (world.normal and world.highest>=goal.clear)
     dark=goal.dark is None or world.hidden>=goal.dark
     king=not goal.emperor or world.emperor
-    if story and dark and king and not left and not absent and goal.challenge is None:return answer('done',why=('当前游戏记录已经满足目标',))
+    return Requirements(left,tuple(sorted(denied)),absent,story,dark,king)
+
+
+def plan(world:World,goal:Goal)->Decision:
+    facts=requirements(world,goal)
+    left,denied,absent=facts.missing,facts.exclusions,facts.unresolved_allies
+    story,dark,king=facts.story,facts.dark,facts.emperor
+    def answer(action,path=(),why=()):
+        return Decision(action,path[0]if path else None,tuple(path),tuple(why),left,denied,absent,action=='done')
+    def move(level,ending,reason):return Step(level,ending,reason,price(world,goal,level,ending))
+    if facts.complete and goal.challenge is None:return answer('done',why=('当前游戏记录已经满足目标',))
     if goal.challenge is not None:
         if goal.challenge>world.cap or (goal.clear is not None and goal.clear>goal.challenge and not story):
             return answer('conflict',why=('指定的单局难度尚不可用或不足以完成目标',))

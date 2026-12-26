@@ -10,7 +10,7 @@ from dataclasses import asdict
 from contextlib import contextmanager
 import argparse, datetime, json, os, re, shutil, sys, secrets, time
 from . import client,sandbox
-from .mission import Goal,World,Decision,plan,InconsistentGoal
+from .mission import Goal,World,Decision,plan,requirements,InconsistentGoal
 from .config import CAPS
 from .options import STYLES,TECH
 from .invest import catalogue,legal,total
@@ -72,6 +72,60 @@ def objective_proof(end,choice,status):
         'emperor':king and won and not dark,'secret':dark and king and d<k and won}
     return dict(target=choice.ending,status=status,confirmed=bool(ok[choice.ending]),
                 dark=dark,emperor=king,dark_frame=d,emperor_frame=k)
+
+def assess_goal(world,goal,choice=None,outcome=None):
+    """Keep long-term credit and a newly requested play-through separate.
+
+    This is an end-of-run check on a cold native view. Prior run reports are
+    never accepted as evidence for the selected challenge.
+    """
+    facts=requirements(world,goal)
+    pending=[]
+    if not facts.story:pending.append('story')
+    if not facts.dark:pending.append('dark')
+    if not facts.emperor:pending.append('emperor')
+    if facts.missing:pending.append('equipment')
+    if facts.unresolved_allies:pending.append('rescue')
+    requested=goal.challenge is not None
+    challenge=None
+    if requested:
+        ending=('secret' if goal.emperor else 'dark') if goal.dark is not None else ('emperor' if goal.emperor else 'mirror')
+        confirmed=False
+        seen=None
+        if outcome is not None and choice is not None:
+            end=outcome.get('end') or {}
+            seen=end.get('difficulty')
+            proof=objective_proof(end,choice,outcome.get('status'))
+            stored=(world.hidden>=goal.challenge if ending=='dark' else world.normal and world.highest>=goal.challenge)
+            confirmed=bool(stored and outcome.get('arrived') is True and end.get('frame',0)>0 and
+                           type(seen)is int and seen==choice.difficulty==goal.challenge and choice.ending==ending and
+                           proof==outcome.get('encounter') and proof['confirmed'])
+        challenge=dict(difficulty=goal.challenge,ending=ending,observed_difficulty=seen,confirmed=confirmed)
+        if not confirmed:pending.append('challenge')
+    return dict(goal_met=not pending,persistent_met=facts.complete,remaining=pending,
+                missing=list(facts.missing),exclusions=list(facts.exclusions),unresolved_allies=facts.unresolved_allies,
+                challenge=challenge)
+
+
+def challenge_result(outcome,check):
+    """Return the requested objective separately from the game terminal."""
+    status=outcome['status']
+    if status in ('victory','dark_cleared') and not check['goal_met']:
+        status='objective_missed'
+    why=[]
+    if check['goal_met']:why.append('本局挑战和存档目标均已核实')
+    else:
+        if status=='objective_missed':why.append('本局已有结算，仍有指定目标未完成')
+        if 'challenge' in check['remaining']:why.append('尚未核实本次指定难度和首领目标')
+        if 'story' in check['remaining']:why.append('尚未取得目标难度的通关进度')
+        if 'dark' in check['remaining']:why.append('尚未取得黑暗小骨的目标记录')
+        if 'emperor' in check['remaining']:why.append('尚未取得国王击败记录')
+        if check['unresolved_allies']:why.append('仍需解救 '+str(check['unresolved_allies'].bit_count())+' 名伙伴')
+        if check['missing']:why.append('尚有指定装备未解锁')
+    decision=Decision('done' if check['goal_met'] else status,None,(),tuple(why),tuple(check['missing']),
+                      tuple(check['exclusions']),check['unresolved_allies'],check['goal_met'])
+    return status,decision
+
 
 def device_order(world,goal,step):
     # Activated machines stay on. The game decides what is unlocked when
@@ -293,6 +347,7 @@ def pursue(source,goal,*,limit=0,max_ticks=1400000,folder=None,observe_only=Fals
     while True:
         world=World.observe(snap)
         result=plan(world,goal)
+        assessment=assess_goal(world,goal)
         write(target/'plan.json',result.dump())
         if observe_only or result.action not in ('start','resume'):status=result.action;break
         if limit and count>=limit or (target/'STOP').exists():status='paused';break
@@ -305,6 +360,8 @@ def pursue(source,goal,*,limit=0,max_ticks=1400000,folder=None,observe_only=Fals
         differences=check_commit(snap,outcome['world'],cold,result,goal,outcome['status']in ('victory','death'))
         if outcome['status']=='dark_cleared':
             require(outcome['encounter']['confirmed'] and cold['hiddenLevel']>=result.next.difficulty,'黑暗小骨未完成存档核验')
+        observed=World.observe(cold)
+        assessment=assess_goal(observed,goal,result.next,outcome)
         candidate=target/'next.dat'
         checkpoint=duplicate(file,candidate)
         candidate.replace(target/'latest.dat')
@@ -314,16 +371,21 @@ def pursue(source,goal,*,limit=0,max_ticks=1400000,folder=None,observe_only=Fals
         item=dict(run=count,difficulty=result.next.difficulty,ending=result.next.ending,status=outcome['status'],
             highest=cold['highestMirror'],wins=cold['mirrorWins'],owned=len(cold['unlocked']),rescued=cold['rescued'],
             checkpoint_changes=differences,encounter=outcome['encounter'],devices_observed=outcome['devices_observed'],
-            devices_unconfirmed=outcome['devices_unconfirmed'],verified=True)
-        summary.append(item);write(target/'report.json',dict(runs=summary,latest='latest.dat',status='replanning'))
+            devices_unconfirmed=outcome['devices_unconfirmed'],verified=True,assessment=assessment)
+        summary.append(item)
+        write(target/'report.json',dict(runs=summary,latest='latest.dat',status='replanning',
+            assessment=assessment,goal_met=assessment['goal_met'],game_status=outcome['status']))
         print('结算',item,flush=True)
-        if goal.challenge is not None or outcome['status']not in ('victory','death'):
-            status=outcome['status']
-            if goal.challenge is not None and status=='victory' and not item['encounter']['confirmed']:
-                status='objective_missed'
-            if goal.challenge is None:result=plan(World.observe(cold),goal)
+        if goal.challenge is not None:
+            status,result=challenge_result(outcome,assessment)
             break
-    write(target/'report.json',dict(status=status,runs=summary,latest='latest.dat'if summary else None,decision=result.dump()))
+        if outcome['status']not in ('victory','death'):
+            status=outcome['status']
+            result=plan(observed,goal)
+            break
+    write(target/'report.json',dict(status=status,runs=summary,latest='latest.dat'if summary else None,
+          game_status=summary[-1]['status'] if summary else None,goal_met=assessment['goal_met'],
+          assessment=assessment,decision=result.dump()))
     print('结束',status,'已验证',count,'局',flush=True)
     return target
 

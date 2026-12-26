@@ -19,7 +19,7 @@ INVEST=['自主升级','保持现有天赋','零天赋上限','自定逐项上�
 DEVICE=['自主激活','保留现有','激活全部可用','指定新增']
 ACTIONS={'start':'准备出发','resume':'继续未完对局','done':'目标已达成','conflict':'目标与当前状态冲突','paused':'已暂停',
          'victory':'本局通关','death':'本局阵亡','stalled':'行动停滞','replanning':'核对进度','dark_cleared':'黑暗小骨已击败',
-         'objective_missed':'到达结算，所选首领目标未满足','error':'执行异常'}
+         'objective_missed':'本局结束，尚有指定目标未完成','error':'执行异常'}
 ENDINGS={'mirror':'主线','dark':'黑暗小骨','emperor':'国王','secret':'黑暗小骨与国王'}
 def level(k):return CHOICES[k+1] if isinstance(k,int)and -1<=k<=10 else '未开放'
 def code(table,value):
@@ -53,7 +53,8 @@ def describe(snap,decision,report,live,budget=None):
               '黑暗小骨　'+(level(w.hidden)if w.hidden>=0 else'未记录')+'　 国王　'+('已击败' if w.emperor else'未记录')]
         if w.continued:out+=['存档生命 '+str(w.health)+'　'+str(snap.get('first')or '小骨')+' / '+str(snap.get('second')or '空')]
     if decision:
-        out+=['','本次计划　'+ACTIONS.get(decision['action'],decision['action'])]
+        heading='本次计划' if decision.get('next') else '核验结果'
+        out+=['',heading+'　'+ACTIONS.get(decision['action'],decision['action'])]
         step=decision.get('next')
         if step:out+=['下一局　'+level(step['difficulty'])+'　'+ENDINGS[step['ending']]]
         out+=decision.get('reasons',[])[:4]
@@ -70,6 +71,18 @@ def describe(snap,decision,report,live,budget=None):
             st=ACTIONS.get(x['status'],x['status'])
             out+=[f"第 {x['run']} 局　{level(x['difficulty'])}　{st}"]
         last=history[-1]
+        check=report.get('assessment')
+        if check:
+            if check['goal_met']:
+                out+=['本次指定目标均已核实']
+            else:
+                names={'challenge':'本局难度与首领','story':'通关进度','dark':'黑暗小骨','emperor':'国王',
+                       'equipment':'目标装备','rescue':'伙伴救援'}
+                out+=['待完成　'+'、'.join(names.get(k,k)for k in check['remaining'])]
+                if check.get('missing'):
+                    items=check['missing']
+                    brief='、'.join(x.split('|')[-1]for x in items[:4])
+                    out+=['未解锁　'+brief+(' 等 '+str(len(items))+' 件'if len(items)>4 else '')]
         if last.get('devices_unconfirmed'):
             absent=last['devices_unconfirmed']
             out+=['未确认激活　'+'、'.join(v for k,v,_ in TECH if k in absent)]

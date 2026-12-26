@@ -1,0 +1,150 @@
+{
+ "attempts": [
+  {
+   "after": 35,
+   "before": 35,
+   "closed": true,
+   "controls": 66000,
+   "credited_at": null,
+   "eligible_opponents": 0,
+   "index": 0,
+   "interruptions": 144,
+   "journal_confirmed": false,
+   "limit": 66000,
+   "method": "presence",
+   "observed": true,
+   "receipt": "74897cf74a588067eb8edd2db4a4b8dddaba3e41e4b0b07047db9f8232318b34",
+   "responses": {
+    "gate": 95,
+    "search": 48,
+    "use": 1
+   },
+   "sample_errors": 0,
+   "start": 34687,
+   "status": "paused"
+  },
+  {
+   "after": 39,
+   "before": 35,
+   "closed": true,
+   "controls": 66000,
+   "credited_at": 36864,
+   "eligible_opponents": 0,
+   "index": 1,
+   "interruptions": 170,
+   "journal_confirmed": true,
+   "limit": 66000,
+   "method": "action",
+   "observed": true,
+   "receipt": "8c64973228385a9212bb2b3f675be7c503e3bc8723726b092f4cfdd938837fe7",
+   "responses": {
+    "probe": 170
+   },
+   "sample_errors": 0,
+   "start": 35258,
+   "status": "paused"
+  },
+  {
+   "after": 39,
+   "before": 35,
+   "closed": true,
+   "controls": 66000,
+   "credited_at": 36994,
+   "eligible_opponents": 0,
+   "index": 2,
+   "interruptions": 98,
+   "journal_confirmed": true,
+   "limit": 66000,
+   "method": "action",
+   "observed": true,
+   "receipt": "23202eadcc01e8a45e19ea1979df3f8e7d87d351b19d2986cf4165ad4767ae96",
+   "responses": {
+    "probe": 98
+   },
+   "sample_errors": 0,
+   "start": 35482,
+   "status": "paused"
+  },
+  {
+   "after": 39,
+   "before": 35,
+   "closed": true,
+   "controls": 66000,
+   "credited_at": 36209,
+   "eligible_opponents": 0,
+   "index": 3,
+   "interruptions": 80,
+   "journal_confirmed": true,
+   "limit": 66000,
+   "method": "presence",
+   "observed": true,
+   "receipt": "6005801e9a1972f0ba3dbe125543a5866b183e8d6a1b56418fbbb56ba6aa986d",
+   "responses": {
+    "gate": 32,
+    "search": 48
+   },
+   "sample_errors": 0,
+   "start": 34862,
+   "status": "paused"
+  }
+ ],
+ "flag": 4,
+ "initial": 35,
+ "prefix": [
+  [
+   1,
+   2,
+   44,
+   147
+  ],
+  [
+   1,
+   3,
+   44,
+   147
+  ],
+  [
+   1,
+   4,
+   203,
+   147
+  ],
+  [
+   2,
+   3,
+   56,
+   737
+  ],
+  [
+   2,
+   4,
+   44,
+   737
+  ],
+  [
+   3,
+   4,
+   44,
+   750
+  ]
+ ],
+ "result": {
+  "action": {
+   "attempts": 2,
+   "conflict_ticks": 268,
+   "controls": 132000,
+   "credited": 2,
+   "leave_attempts": 0
+  },
+  "presence": {
+   "attempts": 2,
+   "conflict_ticks": 224,
+   "controls": 132000,
+   "credited": 1,
+   "leave_attempts": 1
+  }
+ },
+ "schema": "objective-contention/v1",
+ "scope": "One shared native save, two attempts per setting. Outside contact and free-action opportunities a competing target might exist. Ambient dynamics diverge before the event. No win-rate or isolated causal estimate.",
+ "source": "07c6d96b881f51c0a930819403579280f91b687791865cb7559d7ac01f2daaac"
+}

@@ -5,6 +5,10 @@ from tempfile import TemporaryDirectory
 from pathlib import Path
 
 class ObjectQuery(unittest.TestCase):
+    def test_existing_host(self):
+        old='static Bridge instance; internal static UnityEngine.SceneManagement.Scene HostScene { get { return instance.gameObject.scene; } } ActorReceipt.Open();ActorReceipt.Begin(instance,episodeFrame,room);ActorReceipt.Close();ActorReceipt.Close();'
+        self.assertEqual(hook(old).count('HostScene'),1)
+        self.assertEqual(hook(old).count('QueryAudit.Close();'),2)
     def test_only_supported_calls(self):
         code='var a=U.FindObjectsOfType<T>();var b=UnityEngine.Object.FindObjectsOfType(kind);var c=U.FindObjectsOfType<T>(true);'
         s,n=replace_queries(code,'Source')

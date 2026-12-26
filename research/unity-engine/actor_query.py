@@ -22,7 +22,7 @@ def replace_queries(s,caller):
     s=re.sub(r'(?:U|UnityEngine\.Object)\.FindObjectsOfType(<[^>()]+>)?\(([^()]*)\)',swap,s)
     return s,n
 def hook(s):
-    s=after(s,'static Bridge instance;',' internal static UnityEngine.SceneManagement.Scene HostScene { get { return instance.gameObject.scene; } }')
+    must(s.count('internal static UnityEngine.SceneManagement.Scene HostScene { get { return instance.gameObject.scene; } }')==1,'existing host scene')
     s=after(s,'ActorReceipt.Open();','QueryAudit.Prepare(Environment.GetEnvironmentVariable("PILOT_LOG"),0);')
     s=after(s,'ActorReceipt.Begin(instance,episodeFrame,room);','QueryAudit.Start(episodeFrame,room);')
     must(s.count('ActorReceipt.Close();')==2,'two exit points')

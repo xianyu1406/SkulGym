@@ -76,12 +76,15 @@ namespace SkulGym {
                 }
                 float rate=GoldValue(s,cash-b.price);int key=Idx(glyph);
                 if(!String.IsNullOrEmpty(glyph)&&key<=0)return;
+                // Kit.Gain only considers a vacant slot whenever one exists.
+                // Refresh opportunities use the same replacement condition as a real buy.
+                bool occupied=Array.IndexOf(kit.pieces,null)<0;
                 float total=0;
                 var net=new List<KeyValuePair<float,float>>();
                 foreach(var p in possible){
                     if(key!=0 && p.a!=key && p.b!=key)continue;
                     if(key==0&&p.price<=0)continue;
-                    float u=key==0?(p.price<=cash-b.price?Math.Max(0,p.gain-4-p.price*rate):0):Math.Max(0,p.gain);
+                    float u=key==0?(p.price<=cash-b.price?PurchaseCost.KnownOffer(occupied,p.gain,p.price*rate):0):Math.Max(0,p.gain);
                     float mass=key==0?p.mass:p.deck;
                     if(mass<=0)continue;
                     net.Add(new KeyValuePair<float,float>(u,mass));total+=mass;

@@ -169,7 +169,7 @@ namespace SkulGym {
                         if(!quartz&&cost>0)shopping[id]=p;
                         if(value>0){
                             float spend=cost>0?(quartz?Math.Min(17,cost*.009f):cost*StockOutlook.GoldValue(s,s.gold-reserve)):0;
-                            float threshold=(b.replace>=0?4:0)+spend;
+                            float threshold=PurchaseCost.Threshold(b.replace>=0,spend);
                             if(cost>0&&balance-cost<reserve&&!quartz&&value<95)threshold+=110;
                             if(quartz&&cost>0 && balance-cost<20&&value<68)threshold+=45;
                             if(value>threshold)b.value=72+value-spend+(quartz&&cost>0?18:0);

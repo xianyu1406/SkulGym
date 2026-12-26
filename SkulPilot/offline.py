@@ -53,6 +53,8 @@ def main():
         print('整数档位与穷举',checked([frontier]),flush=True)
         quote=build('quote','Pilot',C/'BudgetFrontier.cs',C/'EffectMath.cs',C/'FragmentChoices.cs',L/'FragmentBehaviorCheck.cs')
         print('报价、共享骨粉和可达档位',checked([quote]),flush=True)
+        replacement=build('replacement','PurchaseCostCheck',C/'PurchaseCost.cs',L/'PurchaseCostCheck.cs')
+        print('刷新估价与真实成交的空位成本',checked([replacement]),flush=True)
         cast=build('liquidity','LiquidityCheck',C/'LiquidUse.cs',L/'LiquidityCheck.cs')
         money=gzip.decompress((F/'coin.tsv.gz').read_bytes())
         if hashlib.sha256(money).hexdigest()!='8a09db26210341c65a637cfee26185cb6d0ccff8f6b005a3ed9654bf81a5cab5':

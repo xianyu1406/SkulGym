@@ -171,7 +171,9 @@ namespace SkulGym {
             lastReal=now;lastUse=t;return Use;
         }
         static int CastlePlan(State s) {
-            int skull=-1,item=-1,gear=-1;
+            int skull=-1,item=-1;
+            const float pickupRange=.65f;
+            var nearby=new ApproachChoice();
             bool manufactured=Has(s.chapter,"Hardmode");
             if(!manufactured){
                 int ally=Greeting(s);if(ally>=0)return ally;
@@ -180,9 +182,13 @@ namespace SkulGym {
                 var n=s.objectNames[i];if(Usable(s,i)==0)continue;
                 if(Has(n,"SkullManufacturingMachine"))skull=i;
                 else if(Has(n,"ItemManufacturingMachine"))item=i;
-                else if(Has(n,"DroppedGear")&&s.prices[i]==0&&!Has(s.stock[i],"Weapon|Skul|"))gear=i;
+                else if(Has(n,"DroppedGear")&&s.prices[i]==0&&!Has(s.stock[i],"Weapon|Skul|")){
+                    float dx=X(s,i)-s.footX,dy=Y(s,i)-s.footY;
+                    nearby.Offer(i,s.objectIds[i],Popup(s,i)&&Math.Abs(dx)<pickupRange,dx,dy);
+                }
             }
             if(manufactured && Has(s.map,"DemonCastle") && t-birth<6450 && s.footY> -8){
+                int gear=nearby.Index;
                 if(gear>=0){
                     float a=X(s,gear)-s.footX,b=Y(s,gear)-s.footY;
                     Why="collect start "+s.stock[gear];
@@ -190,7 +196,7 @@ namespace SkulGym {
                         if(s.swapReady && (priorKey&Swap)==0)return Swap;
                         return 0;
                     }
-                    if(Popup(s,gear)&&Math.Abs(a)<.65f)return DoUse();
+                    if(Popup(s,gear)&&Math.Abs(a)<pickupRange)return DoUse();
                     if(Math.Abs(a)>.25f)return Dir(a);
                     if(b>.5f && (s.grounded || s.vy<1 && s.airJumpCount==0) && (priorKey&Jump)==0)return Jump;
                     if(b< -1.5f && s.grounded && (priorKey&Jump)==0)return Jump|Down;

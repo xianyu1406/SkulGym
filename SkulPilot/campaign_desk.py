@@ -90,6 +90,9 @@ def describe(snap,decision,report,live,budget=None):
         if last.get('devices_unconfirmed'):
             absent=last['devices_unconfirmed']
             out+=['未确认激活　'+'、'.join(v for k,v,_ in TECH if k in absent)]
+        if last.get('clock'):
+            from pilot.clock_readout import describe as describe_clock
+            out+=[describe_clock(last['clock'])]
         if last.get('phase_verification'):
             phase=last['phase_verification']
             out+=['另启游戏重现魔镜城堡可用科技。标题读档与城堡阶段分开保存。']

@@ -261,10 +261,14 @@ def play(directory,source,initial,goal,decision,max_ticks,step=360):
         if state.continued:
             require(s['difficulty']==state.current,'续局难度不匹配')
             require((s.get('skull')or '')==(initial.get('first')or '')and (s.get('nextSkull')or '')==(initial.get('second')or ''),'续局头骨不匹配')
+        from .clock_readout import Readout
+        clock=Readout()
         last=-1;arrived=False
         with (directory/'progress.jsonl').open('x',encoding='utf8')as out:
             while True:
+                seconds=clock.sample(s,time.monotonic())
                 info=visible(s)
+                info.update(activeSeconds=seconds,playSeconds=s.get("playSeconds"),healing=s.get("healing"))
                 write(directory/'latest.json',info)
                 out.write(json.dumps(info,ensure_ascii=False)+'\n');out.flush()
                 if last!=s['room']or s['frame']%9600<step or s['outcome'] or s['stop']:
@@ -307,6 +311,7 @@ def play(directory,source,initial,goal,decision,max_ticks,step=360):
         devices_unconfirmed=sorted(set(plan_cost['requested_devices'])-set(s.get('tech')or())),
         seconds=round(time.monotonic()-begin,2))
     from .scene_reads import record as record_scene_reads
+    meta['clock']=clock.result()
     record_scene_reads(directory,meta)
     write(directory/'episode.json',meta)
     return meta
@@ -398,6 +403,7 @@ def pursue(source,goal,*,limit=0,max_ticks=1400000,folder=None,observe_only=Fals
             highest=cold['highestMirror'],wins=cold['mirrorWins'],owned=len(cold['unlocked']),rescued=cold['rescued'],
             checkpoint_changes=differences,encounter=outcome['encounter'],devices_observed=outcome['devices_observed'],
             devices_unconfirmed=outcome['devices_unconfirmed'],verified=True,assessment=assessment)
+        if 'clock'in outcome:item['clock']=outcome['clock']
         if phase is not None:
             item['phase_verification']=phase
         if 'scene_reads' in outcome:

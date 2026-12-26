@@ -290,7 +290,7 @@ namespace SkulGym {
                     // tell which of the visible actors can presently be fought.
                     choice=Enemy(s);
                     ArbitrationTrace.Choice(choice);
-                    bool hold=ConcurrentObjectives.YieldsToCombat(!ArbitrationTrace.Override,choice);
+                    bool hold=ConcurrentObjectives.YieldsToCombat(!ArbitrationTrace.RequireOpponent,choice);
                     ArbitrationTrace.Note(choice>=0?"selected":hold?"presence":"resume");
                     if(hold)return -1;
                 }

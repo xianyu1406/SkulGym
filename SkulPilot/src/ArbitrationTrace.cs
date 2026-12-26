@@ -11,7 +11,7 @@ namespace SkulGym {
             static int current,bit,flag,actor;
             static string side,reason;
             static bool enabled,tracked;
-            internal static bool Override {get{return enabled&&trial=="eligible";}}
+            internal static bool RequireOpponent {get{return ConcurrentObjectives.RequireOpponent(NativeSlot.Enabled,enabled,trial=="eligible");}}
             internal static void Reset(){
                 Close();
                 enabled=false;tracked=false;

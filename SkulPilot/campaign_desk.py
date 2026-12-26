@@ -90,6 +90,11 @@ def describe(snap,decision,report,live,budget=None):
         if last.get('devices_unconfirmed'):
             absent=last['devices_unconfirmed']
             out+=['未确认激活　'+'、'.join(v for k,v,_ in TECH if k in absent)]
+        if last.get('phase_verification'):
+            phase=last['phase_verification']
+            out+=['另启游戏重现魔镜城堡可用科技。标题读档与城堡阶段分开保存。']
+            tech_names={k:v for k,v,_ in TECH}
+            out+=['在城堡显示　'+'、'.join(tech_names.get(k,k)for k in phase['visible_only_in_castle'])]
         if last.get('scene_reads'):
             a=last['scene_reads']
             if a.get('verified'):

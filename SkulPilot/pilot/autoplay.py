@@ -334,6 +334,25 @@ def check_commit(before,hot,cold,decision,goal,ended):
     return {k:dict(live=hot[k],save=cold[k])for k in ('gold','darkQuartz','bones','heartQuartz')
             if k in hot and k in cold and hot[k]!=cold[k]}
 
+def verify_handoff(before,home,cold,decision,goal,ended,source,side):
+    # Always keep the strict reader check for ordinary cases. The only alternate
+    # comparison is an exact new observation of the same loaded mirror castle.
+    from .phase_verification import conditional,same_phase,verify_stage
+    if not conditional(before,home,cold,ended):
+        changes=check_commit(before,home,cold,decision,goal,ended)
+        for field in ('tech','activeTech'):
+            require(home.get(field)==cold.get(field),'科技清单与读取结果不一致')
+        return changes,None
+    opened,loaded,frames,reference=verify_stage(side,source,cold,launch=launch,
+        preferences=preferences,write=write)
+    match=same_phase(before,home,cold,opened,loaded,ended)
+    # No value is written into cold or the checkpoint. Check all fields in the
+    # independent phase, including the very flag which differed at the title.
+    changes=check_commit(before,home,loaded,decision,goal,ended)
+    match.update(controls=frames,source=reference)
+    write(side/'phase-check.json',match)
+    return changes,match
+
 def pursue(source,goal,*,limit=0,max_ticks=1400000,folder=None,observe_only=False):
     if source is not None:source=Path(source).resolve(strict=True)
     target=valid_directory(folder or (sandbox.WORK/'campaigns'/(datetime.datetime.now().strftime('run%Y%m%d%H%M%S')+'-'+secrets.token_hex(3))))
@@ -359,13 +378,18 @@ def pursue(source,goal,*,limit=0,max_ticks=1400000,folder=None,observe_only=Fals
         outcome=play(turn,source,snap,goal,result,max_ticks)
         file=turn/'native-slot/checkpoint.dat'
         cold=inspect(target/('reopen-%04d'%count),file)
-        differences=check_commit(snap,outcome['world'],cold,result,goal,outcome['status']in ('victory','death'))
+        differences,phase=verify_handoff(snap,outcome['world'],cold,result,goal,
+                outcome['status']in ('victory','death'),file,target/('phase-%04d'%count))
         if outcome['status']=='dark_cleared':
             require(outcome['encounter']['confirmed'] and cold['hiddenLevel']>=result.next.difficulty,'黑暗小骨未完成存档核验')
         observed=World.observe(cold)
         assessment=assess_goal(observed,goal,result.next,outcome)
+        if phase is not None:
+            require(client.digest(file)==phase['source'],'阶段核验所用副本发生变化')
         candidate=target/'next.dat'
         checkpoint=duplicate(file,candidate)
+        if phase is not None:
+            require(checkpoint==phase['source'],'复核与提交之间文件变化')
         candidate.replace(target/'latest.dat')
         require(client.digest(target/'latest.dat')==checkpoint,'最新存档校验失败')
         source=target/'latest.dat'
@@ -374,6 +398,8 @@ def pursue(source,goal,*,limit=0,max_ticks=1400000,folder=None,observe_only=Fals
             highest=cold['highestMirror'],wins=cold['mirrorWins'],owned=len(cold['unlocked']),rescued=cold['rescued'],
             checkpoint_changes=differences,encounter=outcome['encounter'],devices_observed=outcome['devices_observed'],
             devices_unconfirmed=outcome['devices_unconfirmed'],verified=True,assessment=assessment)
+        if phase is not None:
+            item['phase_verification']=phase
         if 'scene_reads' in outcome:
             item['scene_reads']=outcome['scene_reads']
         summary.append(item)

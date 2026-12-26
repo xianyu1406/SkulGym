@@ -151,7 +151,7 @@ def final_samples(b,key):
     t=tb(['普通模式同起点','控制','样本','批次','采样更新/秒','含启停样本/秒','总排空毫秒'],rows)
     t+=line(f"每组两个新进程，单段上限 38,400 次控制。用冻结的真实玩家产生样本，仅更新独立内存副本并离线重算结果。首列速率按合格样本计。另有 {len(x['not_qualified'])} 段需复查。未测长期学习或策略反馈。",'caption')
     b.add('stream','新配置上的样本提取和临时更新',t)
-def loop_costs(b,clock,canvas):
+def loop_costs(b,clock,canvas,mesh=None):
     x=b.get('核验/'+clock+'.json')
     view=b.get('核验/'+canvas+'.json')
     groups=x['by_mode'];f=groups['auto'];replay=groups['tape']
@@ -168,6 +168,11 @@ def loop_costs(b,clock,canvas):
     details=[[name,v['calls'],number(v['own_s']*1e6/z['inputs']),f"{v['own_s']/z['window_s']:.2%}"]for name,v in weights if v['calls']]
     text+=detail('进一步测量画布管理方法',tb(['进入调用','次数','扣除已测子调用后微秒/输入','占画布区间'],details)+
         line(f"另测两个带画布观察的自主进程。画布区间 {z['window_s']:.2f} 秒，已测方法内部合计 {z['measured_s']:.2f} 秒。未归入这些方法的 {z['other_s']:.2f} 秒可能包含原生工作、未观察到的逻辑和等待。额外观察器标记的异常组有 {len(view['issues'])} 个。"))
+    if mesh:
+        v=b.get('核验/'+mesh+'.json')['autonomous_long']
+        eff=v['optimistic_speed_clamped']-1
+        text+=line(f"另有 {v['calls']:,} 次图像填充，其中 {v['counts']['position']:,} 次在数量相同后仍看到位置不同。即使把未判定和有限匹配的部分都按零耗时处理，复用上一次输出的理论直接增幅也只有 {eff:.2%}。")
+        text+=line(f"检查本身累计用去 {v['probe']:.3f} 秒。没有启用几何结果替代，没有跳过任何画布回调。这个估计只针对当前方法在两个长片段内的时间。",'caption')
     b.add('loopdetail','原引擎和画布时间分解',text)
 def independent_time(b,key):
     z=b.get('核验/'+key+'.json')['summary']
@@ -187,7 +192,23 @@ def exposure(b,key):
             name='旧程序'if q['original']else'工程参考'if q['role']=='reference'else'选定配置'
             rows.append([name,'默认'if not q['threads']else q['threads'],f"{q['maximum']:,}",f"{q['size']:,}",q['chamber'],
                '见到'if s else '未见'if w else '缺数据',len(q['hooks'])])
-    t=line('用于比较食尸鬼组件的原生异常。相同起点不代表每次都遇到了同一个头骨。状态取样是稀疏的。')
+    earlier=x['screen'];long=x['cohorts']['extended']
+    t=line(f"早期旧程序有 {earlier['logs']} 份日志，其中 {earlier['available']} 份有稀疏状态文件，只有 {earlier['present']} 份观察到已装备食尸鬼。追加 {len(long)} 次更长的旧程序运行后，{sum(bool(r['hooks'])for r in long)} 份也出现同类组件异常。")
     t+=tb(['实际程序','作业线程','控制预算','实际输入','末房间','观察到食尸鬼','相关异常'],rows)
     t+=line('延长旧程序观察时间会改变接触机会，只用于判断是否出现同类记录。不能从日志缺失推断未出错，也不比较错误发生率。','caption')
     b.add('exposure','组件异常先核对接触机会',t)
+def late_game(b,key):
+    q=b.get('核验/'+key+'.json')['groups'];rows=[];stages=[]
+    def limits(x):
+        if not x:return '部分未到达'
+        return '–'.join(f'{v:.1f}'for v in x['active'])
+    for k,tag in [('old_default','旧版默认队列'),('old_one','旧版单工作线程'),('candidate','选定配置')]:
+        z=q[k];t=z['stages']
+        rows.append([tag,z['n'],f"{z['controls']:,}",number(z['rate']),number(z['combat']),number(z['cpu10k']),number(z['peak']),z['chest']])
+        stages.append([tag,*[f"{t[g]['reached']}/{z['n']}"for g in ('3','4','5')],limits(t['3']['median_if_all']),limits(t['4']['median_if_all'])])
+    body=line('普通满天赋，起点及控制上限相同。候选是看到首条旧程序的长段后追加的，每个进程最多 288,000 次真实控制。')+tb(
+       ['程序','到第 3 章','到第 4 章','到第 5 章','第 3 章活跃秒','第 4 章活跃秒'],stages)
+    body+=line('时间只在该条件的全部重复均到达时给出。上下界取各进程相应批次时间的中位数。各组没有同期随机交错，不能从这里估计所有玩家的通关时间。','caption')
+    body+=detail('实测成本及宝箱相关异常',tb(['程序','进程','实际控制','输入/秒','战斗观察/秒','每万输入 CPU 秒','私有峰值 MiB','宝箱异常'],rows)+
+            line('早期结束按实际执行量保留。可用战斗观察不包含对话和不可行动的时刻，未计为奖励。','caption'))
+    b.add('later','更长观察中推进到哪一章',body)

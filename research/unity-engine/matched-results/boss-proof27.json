@@ -1,0 +1,165 @@
+{
+ "proof": {
+  "255627018be768c3d48d8d872d57c6e3e562a14084edef962977f6a00e832bb2": {
+   "dark": false,
+   "dark_tick": -1,
+   "difficulty": 1,
+   "encounter": true,
+   "goal": true,
+   "king": false,
+   "king_tick": -1,
+   "missing": 0,
+   "n": 335687,
+   "recorded_dark": -1,
+   "recorded_king": false,
+   "remaining": [],
+   "requested": "mirror",
+   "status": "victory",
+   "waiting": 0
+  },
+  "487e44094d36f84182bfacfdf2a5279e6836cbcd8b2966e7f315e6374a04bf16": {
+   "dark": false,
+   "dark_tick": -1,
+   "difficulty": 0,
+   "encounter": true,
+   "goal": false,
+   "king": false,
+   "king_tick": -1,
+   "missing": 0,
+   "n": 289537,
+   "recorded_dark": -1,
+   "recorded_king": false,
+   "remaining": [
+    "story"
+   ],
+   "requested": "mirror",
+   "status": "victory",
+   "waiting": 0
+  },
+  "60f0a91e6105713886637165b045a17f82b639a6faf8146328f482920717a2e6": {
+   "dark": false,
+   "dark_tick": -1,
+   "difficulty": 4,
+   "encounter": true,
+   "goal": true,
+   "king": false,
+   "king_tick": -1,
+   "missing": 0,
+   "n": 14636,
+   "recorded_dark": -1,
+   "recorded_king": false,
+   "remaining": [],
+   "requested": "mirror",
+   "status": "victory",
+   "waiting": 0
+  },
+  "7027799c72f494cb6637be59bf86a549f3aaa1a87f7ff6f993dfa8e0326f54dc": {
+   "dark": false,
+   "dark_tick": -1,
+   "difficulty": -1,
+   "encounter": false,
+   "goal": false,
+   "king": false,
+   "king_tick": -1,
+   "missing": 0,
+   "n": 88209,
+   "recorded_dark": -1,
+   "recorded_king": false,
+   "remaining": [
+    "story",
+    "rescue"
+   ],
+   "requested": "mirror",
+   "status": "death",
+   "waiting": 3
+  },
+  "b582afff158425fd392697b850a7cf1e73927d11b6b9fa9f074462549ed88737": {
+   "dark": false,
+   "dark_tick": -1,
+   "difficulty": -1,
+   "encounter": false,
+   "goal": false,
+   "king": false,
+   "king_tick": -1,
+   "missing": 0,
+   "n": 202867,
+   "recorded_dark": -1,
+   "recorded_king": false,
+   "remaining": [
+    "story",
+    "rescue"
+   ],
+   "requested": "mirror",
+   "status": "death",
+   "waiting": 1
+  }
+ },
+ "schema": "campaign-proof/v1",
+ "scope": "Game credit requires an event on the measured timeline. Long-term goal satisfaction is independently checked after reopening. For an existing save this need not be the first historical victory.",
+ "summary": {
+  "blank": [
+   {
+    "confirmed": false,
+    "dark_this_run": false,
+    "king_this_run": false,
+    "met": false,
+    "missing_items": 0,
+    "status": "death",
+    "unresolved": [
+     "story",
+     "rescue"
+    ],
+    "waiting_allies": 3
+   },
+   {
+    "confirmed": false,
+    "dark_this_run": false,
+    "king_this_run": false,
+    "met": false,
+    "missing_items": 0,
+    "status": "death",
+    "unresolved": [
+     "story",
+     "rescue"
+    ],
+    "waiting_allies": 1
+   }
+  ],
+  "proof": [
+   {
+    "confirmed": true,
+    "dark_this_run": false,
+    "king_this_run": false,
+    "met": true,
+    "missing_items": 0,
+    "status": "victory",
+    "unresolved": [],
+    "waiting_allies": 0
+   }
+  ],
+  "resume": [
+   {
+    "confirmed": true,
+    "dark_this_run": false,
+    "king_this_run": false,
+    "met": false,
+    "missing_items": 0,
+    "status": "victory",
+    "unresolved": [
+     "story"
+    ],
+    "waiting_allies": 0
+   },
+   {
+    "confirmed": true,
+    "dark_this_run": false,
+    "king_this_run": false,
+    "met": true,
+    "missing_items": 0,
+    "status": "victory",
+    "unresolved": [],
+    "waiting_allies": 0
+   }
+  ]
+ }
+}

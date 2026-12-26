@@ -1,0 +1,358 @@
+{
+ "campaigns": [
+  {
+   "attempts": [
+    {
+     "bosses": 0,
+     "cold_verified": true,
+     "continued": false,
+     "controller_frames": 88209,
+     "ending": "mirror",
+     "game_result": false,
+     "gear_after": 0,
+     "gear_before": 0,
+     "health": 0.0,
+     "level": -1,
+     "ordinal": 1,
+     "planned": -1,
+     "rescue_after": 1,
+     "rescue_before": 0,
+     "source": "7027799c72f494cb6637be59bf86a549f3aaa1a87f7ff6f993dfa8e0326f54dc",
+     "success": false,
+     "terminal": "death",
+     "tutorial_after": true,
+     "tutorial_before": false,
+     "wins_after": 0,
+     "wins_before": 0,
+     "witch_after": 0,
+     "witch_before": 0
+    },
+    {
+     "bosses": 3,
+     "cold_verified": true,
+     "continued": false,
+     "controller_frames": 202867,
+     "ending": "mirror",
+     "game_result": false,
+     "gear_after": 1,
+     "gear_before": 0,
+     "health": 0.0,
+     "level": -1,
+     "ordinal": 2,
+     "planned": -1,
+     "rescue_after": 7,
+     "rescue_before": 1,
+     "source": "b582afff158425fd392697b850a7cf1e73927d11b6b9fa9f074462549ed88737",
+     "success": false,
+     "terminal": "death",
+     "tutorial_after": true,
+     "tutorial_before": true,
+     "wins_after": 0,
+     "wins_before": 0,
+     "witch_after": 4,
+     "witch_before": 0
+    }
+   ],
+   "guards": [
+    {
+     "cpu": 11.8125,
+     "elapsed": 16.371675491333008,
+     "minima": {
+      "available": 16301,
+      "free": 17816,
+      "gpu_free": 9561,
+      "system_disk": 19815
+     },
+     "peak": 606.37,
+     "samples": 43
+    },
+    {
+     "cpu": 103.4375,
+     "elapsed": 97.83346176147461,
+     "minima": {
+      "available": 15905,
+      "free": 17357,
+      "gpu_free": 9603,
+      "system_disk": 19815
+     },
+     "peak": 970.78,
+     "samples": 371
+    },
+    {
+     "cpu": 11.984375,
+     "elapsed": 16.28176498413086,
+     "minima": {
+      "available": 16310,
+      "free": 17810,
+      "gpu_free": 9606,
+      "system_disk": 19815
+     },
+     "peak": 600.83,
+     "samples": 43
+    },
+    {
+     "cpu": 330.6875,
+     "elapsed": 297.0537700653076,
+     "minima": {
+      "available": 15766,
+      "free": 17221,
+      "gpu_free": 9565,
+      "system_disk": 19807
+     },
+     "peak": 1109.82,
+     "samples": 1171
+    },
+    {
+     "cpu": 12.140625,
+     "elapsed": 16.630166053771973,
+     "minima": {
+      "available": 16048,
+      "free": 17684,
+      "gpu_free": 9601,
+      "system_disk": 19806
+     },
+     "peak": 607.89,
+     "samples": 44
+    }
+   ],
+   "limit": 2,
+   "met": false,
+   "receipt": "193914a4dd39e4c6f9d5433550ae4af11d3abf0cde9eb715c8124f584fc2657a",
+   "start": "blank"
+  },
+  {
+   "attempts": [
+    {
+     "bosses": 6,
+     "cold_verified": true,
+     "continued": true,
+     "controller_frames": 289537,
+     "ending": "mirror",
+     "game_result": true,
+     "gear_after": 1,
+     "gear_before": 1,
+     "health": 252.0,
+     "level": 0,
+     "ordinal": 1,
+     "planned": 0,
+     "rescue_after": 15,
+     "rescue_before": 15,
+     "source": "487e44094d36f84182bfacfdf2a5279e6836cbcd8b2966e7f315e6374a04bf16",
+     "success": false,
+     "terminal": "victory",
+     "tutorial_after": true,
+     "tutorial_before": true,
+     "wins_after": 1,
+     "wins_before": 0,
+     "witch_after": 48,
+     "witch_before": 48
+    },
+    {
+     "bosses": 6,
+     "cold_verified": true,
+     "continued": false,
+     "controller_frames": 335687,
+     "ending": "mirror",
+     "game_result": true,
+     "gear_after": 1,
+     "gear_before": 1,
+     "health": 69.0,
+     "level": 1,
+     "ordinal": 2,
+     "planned": 1,
+     "rescue_after": 15,
+     "rescue_before": 15,
+     "source": "255627018be768c3d48d8d872d57c6e3e562a14084edef962977f6a00e832bb2",
+     "success": true,
+     "terminal": "victory",
+     "tutorial_after": true,
+     "tutorial_before": true,
+     "wins_after": 2,
+     "wins_before": 1,
+     "witch_after": 50,
+     "witch_before": 48
+    }
+   ],
+   "guards": [
+    {
+     "cpu": 12.046875,
+     "elapsed": 16.46304965019226,
+     "minima": {
+      "available": 15876,
+      "free": 17597,
+      "gpu_free": 9570,
+      "system_disk": 19838
+     },
+     "peak": 630.05,
+     "samples": 44
+    },
+    {
+     "cpu": 602.25,
+     "elapsed": 519.3392660617828,
+     "minima": {
+      "available": 15209,
+      "free": 16828,
+      "gpu_free": 9550,
+      "system_disk": 19832
+     },
+     "peak": 1251.29,
+     "samples": 2061
+    },
+    {
+     "cpu": 11.921875,
+     "elapsed": 16.252976894378662,
+     "minima": {
+      "available": 15868,
+      "free": 17511,
+      "gpu_free": 9607,
+      "system_disk": 19835
+     },
+     "peak": 604.0,
+     "samples": 43
+    },
+    {
+     "cpu": 636.734375,
+     "elapsed": 551.549916267395,
+     "minima": {
+      "available": 15180,
+      "free": 16750,
+      "gpu_free": 9561,
+      "system_disk": 19824
+     },
+     "peak": 1261.01,
+     "samples": 2190
+    },
+    {
+     "cpu": 12.09375,
+     "elapsed": 16.4208083152771,
+     "minima": {
+      "available": 15590,
+      "free": 17168,
+      "gpu_free": 9609,
+      "system_disk": 19824
+     },
+     "peak": 603.67,
+     "samples": 43
+    }
+   ],
+   "limit": 2,
+   "met": true,
+   "receipt": "0a2f344f1c7e44e0e69096ba13e8242d13a55e8c2b2bf151ebf3323a353a7d45",
+   "start": "resume"
+  },
+  {
+   "attempts": [
+    {
+     "bosses": 8,
+     "cold_verified": true,
+     "continued": true,
+     "controller_frames": 14636,
+     "ending": "mirror",
+     "game_result": true,
+     "gear_after": 28,
+     "gear_before": 28,
+     "health": 382.0,
+     "level": 4,
+     "ordinal": 1,
+     "planned": 4,
+     "rescue_after": 15,
+     "rescue_before": 15,
+     "source": "60f0a91e6105713886637165b045a17f82b639a6faf8146328f482920717a2e6",
+     "success": true,
+     "terminal": "victory",
+     "tutorial_after": true,
+     "tutorial_before": true,
+     "wins_after": 6,
+     "wins_before": 5,
+     "witch_after": 72,
+     "witch_before": 72
+    }
+   ],
+   "guards": [
+    {
+     "cpu": 12.1875,
+     "elapsed": 16.41144347190857,
+     "minima": {
+      "available": 15886,
+      "free": 17577,
+      "gpu_free": 9568,
+      "system_disk": 19845
+     },
+     "peak": 670.78,
+     "samples": 43
+    },
+    {
+     "cpu": 58.5625,
+     "elapsed": 55.50874400138855,
+     "minima": {
+      "available": 15560,
+      "free": 17213,
+      "gpu_free": 9605,
+      "system_disk": 19841
+     },
+     "peak": 1008.39,
+     "samples": 201
+    },
+    {
+     "cpu": 12.1875,
+     "elapsed": 16.265441417694092,
+     "minima": {
+      "available": 15970,
+      "free": 17620,
+      "gpu_free": 9617,
+      "system_disk": 19841
+     },
+     "peak": 609.27,
+     "samples": 43
+    }
+   ],
+   "limit": 1,
+   "met": true,
+   "receipt": "992666aabf5004aead7381ef428bbdaf68db9dcf908b5f9aaa69b2c6263094df",
+   "start": "proof"
+  }
+ ],
+ "profile": "1bc5a6b446a100ff0f0b16963c2e80ede27ed31fbb569ed14b5d29e6edb3a468",
+ "schema": "native-campaigns/v1",
+ "scope": "Development saves and handoffs. Each source is one campaign, not independent episodes. A multi-objective status is separate from victory. This public summary can reproduce counts and field continuity only. Full checkpoint verification stays on the original machine. No measured win rate or training throughput.",
+ "summary": {
+  "attempts": 5,
+  "chains": [
+   {
+    "attempts": 2,
+    "controls": 291076,
+    "game_victories": 0,
+    "goal": false,
+    "start": "blank"
+   },
+   {
+    "attempts": 2,
+    "controls": 625224,
+    "game_victories": 2,
+    "goal": true,
+    "start": "resume"
+   },
+   {
+    "attempts": 1,
+    "controls": 14636,
+    "game_victories": 1,
+    "goal": true,
+    "start": "proof"
+   }
+  ],
+  "clients": 13,
+  "controls": 930936,
+  "met": 2,
+  "minima": {
+   "available": 15180,
+   "free": 16750,
+   "gpu_free": 9550,
+   "system_disk": 19806
+  },
+  "monitored_seconds": 1652.3824844360352,
+  "peak_private": 1261.01,
+  "process_cpu": 1828.046875,
+  "victories": 3
+ },
+ "validator": "f6cfd5bfc25dbda0b0be0023538f80a819e6aaf3bdaafc501bcd76a4abd93075"
+}

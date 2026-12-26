@@ -1,0 +1,236 @@
+{
+ "before": {
+  "activeFlags": 3,
+  "availableFlags": 3,
+  "clues": 0,
+  "defeats": 1,
+  "emperor": false,
+  "gear": 1,
+  "hiddenLevel": -1,
+  "highestMirror": 1,
+  "mirrorWins": 2,
+  "normalEnding": true,
+  "rescued": 15,
+  "witch": 51
+ },
+ "event": {
+  "confirmed": false,
+  "dark": false,
+  "dark_frame": -1,
+  "emperor": false,
+  "emperor_frame": -1,
+  "status": "death",
+  "target": "secret"
+ },
+ "evidence": "6be8b618ad195984c315a07f90faf5c6710f77afea08c41419542bdeee5b18fb",
+ "fields": [
+  "availableFlags",
+  "tech"
+ ],
+ "frames": 405466,
+ "fresh": {
+  "activeFlags": 7,
+  "availableFlags": 7,
+  "clues": 0,
+  "defeats": 2,
+  "emperor": false,
+  "gear": 8,
+  "hiddenLevel": -1,
+  "highestMirror": 2,
+  "mirrorWins": 3,
+  "normalEnding": true,
+  "rescued": 15,
+  "witch": 63
+ },
+ "guards": [
+  {
+   "cpu": 12.34375,
+   "elapsed": 16.50271511077881,
+   "minima": {
+    "available": 16156,
+    "free": 17633,
+    "gpu_free": 9567,
+    "system_disk": 19802
+   },
+   "peak": 606.21,
+   "samples": 44
+  },
+  {
+   "cpu": 913.625,
+   "elapsed": 792.7115774154663,
+   "minima": {
+    "available": 15241,
+    "free": 16834,
+    "gpu_free": 9561,
+    "system_disk": 19778
+   },
+   "peak": 1472.99,
+   "samples": 3158
+  },
+  {
+   "cpu": 12.125,
+   "elapsed": 16.343121767044067,
+   "minima": {
+    "available": 16231,
+    "free": 17692,
+    "gpu_free": 9601,
+    "system_disk": 19832
+   },
+   "peak": 613.28,
+   "samples": 43
+  }
+ ],
+ "health": 0.0,
+ "held_disagreements": 0,
+ "home": {
+  "activeFlags": 7,
+  "availableFlags": 15,
+  "clues": 0,
+  "defeats": 2,
+  "emperor": false,
+  "gear": 8,
+  "hiddenLevel": -1,
+  "highestMirror": 2,
+  "mirrorWins": 3,
+  "normalEnding": true,
+  "rescued": 15,
+  "witch": 63
+ },
+ "level": 2,
+ "not_promoted": true,
+ "observed_gaps": [
+  "dark",
+  "emperor",
+  "equipment"
+ ],
+ "observed_missing": 64,
+ "result": "death",
+ "sampled": 31306,
+ "schema": "rejected-handoff/v1",
+ "scope": "Real terminal death in a requested extended encounter. The game main-story counter increased. Native home and fresh-read technology availability differed. No automatic promotion or credit for the hidden bosses. This measurement remains outside the accepted campaign ledger.",
+ "summary": {
+  "active": 7,
+  "attempts": 1,
+  "available_cold": 7,
+  "available_home": 15,
+  "clients": 3,
+  "clues": 5,
+  "controls": 405466,
+  "cpu": 938.09375,
+  "defeats_added": 1,
+  "from_count": 1,
+  "missing": 64,
+  "monitored": 825.5574142932892,
+  "opened": 7,
+  "peak": 1472.99,
+  "status": "rejected",
+  "story_added": 1,
+  "to_count": 8,
+  "unmet": [
+   "dark",
+   "emperor",
+   "equipment"
+  ]
+ },
+ "terminal": {
+  "activeFlags": 7,
+  "availableFlags": 7,
+  "clues": 59,
+  "defeats": 2,
+  "emperor": false,
+  "gear": 8,
+  "hiddenLevel": -1,
+  "highestMirror": 2,
+  "mirrorWins": 3,
+  "normalEnding": true,
+  "rescued": 15,
+  "witch": 63
+ },
+ "timeline": [
+  {
+   "room": 1,
+   "state": [
+    0,
+    false,
+    false,
+    -1,
+    false,
+    2
+   ],
+   "tick": 0
+  },
+  {
+   "room": 9,
+   "state": [
+    32,
+    false,
+    false,
+    -1,
+    false,
+    2
+   ],
+   "tick": 41629
+  },
+  {
+   "room": 11,
+   "state": [
+    33,
+    false,
+    false,
+    -1,
+    false,
+    2
+   ],
+   "tick": 50946
+  },
+  {
+   "room": 19,
+   "state": [
+    35,
+    false,
+    false,
+    -1,
+    false,
+    2
+   ],
+   "tick": 81230
+  },
+  {
+   "room": 57,
+   "state": [
+    43,
+    false,
+    false,
+    -1,
+    false,
+    2
+   ],
+   "tick": 206543
+  },
+  {
+   "room": 65,
+   "state": [
+    59,
+    false,
+    false,
+    -1,
+    false,
+    2
+   ],
+   "tick": 235929
+  },
+  {
+   "room": 83,
+   "state": [
+    59,
+    false,
+    false,
+    -1,
+    false,
+    3
+   ],
+   "tick": 347668
+  }
+ ],
+ "unobserved": 119
+}

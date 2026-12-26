@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>小骨原版引擎与自主玩家 · 实机研究 11</title>
+<style>
+:root{--paper:#f5f5ef;--ink:#122d30;--muted:#4f6666;--line:#d8e0d7;--teal:#006c5e;--mint:#d9f0e2;--light:#fffefa;--clay:#963e1e;--sand:#f5e9d6}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.7 "Microsoft YaHei UI","Microsoft YaHei","PingFang SC",system-ui,sans-serif;font-variant-numeric:tabular-nums}button,input{font:inherit;color:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #d17a2e;outline-offset:3px}main,nav,footer{width:min(1152px,92%);margin:auto}nav{display:flex;align-items:center;justify-content:space-between;height:72px;border-bottom:1px solid #c8d4cb}nav .tag{font-size:13px;color:#536863;letter-spacing:.08em}nav strong{display:flex;gap:10px;align-items:center;font-size:16px}.brand{display:grid;grid-template-columns:repeat(3,6px);gap:3px;align-items:end}.brand i{display:block;background:var(--teal);height:12px}.brand i:nth-child(2){height:18px}.brand i:nth-child(3){height:24px}
+a{color:var(--teal);text-underline-offset:4px}h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,3.4vw,44px);letter-spacing:-.035em;line-height:1.3;margin:6px 0 10px}h2{font-size:clamp(20px,2vw,27px);line-height:1.42}h3{font-size:17px}p{color:var(--muted);text-wrap:pretty}small,.small{font-size:13px;color:var(--muted)}.lead{padding:34px 0 25px;display:flex;justify-content:space-between;gap:20px;align-items:end}.eyebrow,.code{font:600 12px/1.55 Consolas,monospace;color:var(--teal);letter-spacing:.09em}.jump{flex-shrink:0;display:flex;gap:18px;padding-bottom:4px;font-size:14px}.jump a{text-decoration:none;border-bottom:1px solid #a0b8ae}.block{background:var(--light);border:1px solid var(--line);border-radius:18px;padding:24px 26px;min-width:0}
+.selectors{display:grid;grid-template-columns:1.36fr .94fr 1fr 1.14fr;gap:24px;padding-bottom:22px;border-bottom:1px solid var(--line)}
+.group{min-width:0}.group>span,.cap{font-size:13px;font-weight:600;color:var(--muted);display:flex;justify-content:space-between;margin-bottom:8px}.toggle{border:1px solid var(--line);padding:3px;background:#f0f3ec;border-radius:10px;display:flex}button{border:0;background:transparent;padding:7px 9px;border-radius:7px;line-height:1.55}button[aria-pressed=true]{background:var(--teal);color:white;font-weight:600}.toggle button{flex:1;white-space:nowrap;font-size:14px}.toggle button:hover:not([aria-pressed=true]){background:#dae7da}.cap output{color:var(--teal);font-weight:bold}input[type=range]{width:100%;margin:0;cursor:pointer;accent-color:var(--teal);height:34px}
+.results{display:grid;grid-template-columns:minmax(240px, .85fr) 1.55fr;gap:28px;margin:24px 0 16px}.summary{background:#0c3c3a;border-radius:14px;color:white;padding:23px 24px;display:flex;flex-direction:column;justify-content:space-between;gap:13px}.summary p,.summary small{color:#cbdfd8}.mode{font-size:13px;color:#bce5d5;letter-spacing:.03em}.summary .number{font-size:clamp(39px,4vw,54px);line-height:1.13;letter-spacing:-.045em;font-weight:650}.summary .u{font-size:14px;margin-left:10px;color:#cce9e0;white-space:nowrap}.summary strong{font-size:17px}.mini{display:grid;grid-template-columns:1fr 1fr;gap:14px 9px;padding-top:14px;border-top:1px solid #426762}.mini span{display:block;color:#b7d6cd;font-size:12px}.mini b{font-size:19px;font-weight:550}.chart{padding:5px 0}.chart h3{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:6px}.chart h3 span{font-size:12px;color:var(--muted);font-weight:500}.bars{display:flex;flex-direction:column;gap:3px}.bar{display:grid;grid-template-columns:42px 1fr 64px;gap:12px;width:100%;align-items:center;margin:0;padding:4px 8px;font-size:14px;border:1px solid transparent}.bar:hover{background:#f2f6ed}.track{height:14px;display:block;background:#edf1ea;border-radius:3px}.track i{display:block;height:100%;border-radius:3px;background:#92bfb0}.bar b{justify-self:end}.bar .w{text-align:left}.bar.on{border-color:#87b9aa;background:#e7f4ea;color:#005744}.bar.on i{background:var(--teal)}.bar.on .track{background:#d5e7da}.bar .pin{font-size:10px;color:var(--teal)}.readout{margin-top:13px;padding:10px 12px;background:#f1f4ef;border-radius:8px;color:#36594f;font-size:13px}.readout b{color:#153e36}.rule{padding:14px 0 0;border-top:1px solid var(--line);font-size:13px}.notice{display:flex;align-items:baseline;gap:10px;color:var(--clay);font-size:13px;margin:12px 0 0}.notice strong{flex-shrink:0}
+.section{padding-top:34px}.section-title{display:flex;gap:12px;align-items:center;margin-bottom:15px}.section-title .code{border-radius:7px;background:#daebe1;padding:5px 9px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}.stat{display:flex;gap:28px;margin:15px 0}.stat b{font-size:29px;line-height:1.2;color:var(--teal);display:block;font-weight:600}.stat small{display:block;margin-top:4px}.quiet{font-size:14px;color:var(--muted);margin-top:9px}.section p{font-size:14px}.inline{display:inline-block;font-size:12px;color:#12624e;background:var(--mint);line-height:1.6;padding:2px 7px;border-radius:5px;white-space:nowrap}.hold{color:var(--clay);background:var(--sand)}.scroller{overflow-x:auto;max-width:100%}table{border-collapse:collapse;width:100%;font-size:14px;white-space:nowrap;text-align:right}td,th{border-bottom:1px solid var(--line);padding:10px 12px}tr:last-child td{border:0}th{color:var(--muted);font-size:13px;font-weight:600}td:first-child,th:first-child{text-align:left;padding-left:2px}td:last-child,th:last-child{padding-right:2px}.current{color:var(--teal);background:#ebf6ef;font-weight:600}
+details{margin-top:14px}summary{font-weight:600;cursor:pointer;color:var(--teal);font-size:14px}details p{margin-top:10px;font-size:13px!important}.edge{margin-top:16px;border-left:4px solid #b96944;border-radius:2px 14px 14px 2px;background:#fffaf2;padding:15px 20px}.edge h3{font-size:15px;margin-bottom:5px;color:#783b26}.case-text{margin-bottom:9px}.below{margin-top:14px}.grid-2{display:grid;gap:16px;grid-template-columns:1.06fr .94fr}.linkrow{display:flex;gap:18px;flex-wrap:wrap;align-items:center}.linkrow b{color:var(--teal)}code{font:13px Consolas,monospace;overflow-wrap:anywhere;color:var(--teal)}footer{padding:28px 0 36px;margin-top:32px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}.mobile-only{display:none}
+@media(max-width:970px){.selectors{grid-template-columns:1.25fr 1fr;gap:16px 24px}.results{grid-template-columns:minmax(240px,.9fr) 1.3fr;gap:19px}.lead{display:block}.jump{margin-top:13px}.summary{padding:20px}.stat{gap:18px}.stat b{font-size:25px}}
+@media(max-width:735px){body{font-size:14px}nav{height:58px}.lead{padding:22px 0 14px}.block{padding:16px;border-radius:13px}.results,.pair,.grid-2{grid-template-columns:1fr}.selectors{gap:10px 12px;grid-template-columns:1.25fr 1fr}.toggle button{font-size:13px;padding:7px 5px}.group>span,.cap{margin-bottom:4px}.jump{font-size:13px}.group>span,.cap{font-size:12px}.results{margin-top:15px;gap:13px}.summary{padding:19px;gap:13px}.mini{grid-template-columns:1fr 1fr}.section{padding-top:22px}.section-title{gap:9px}.bar{font-size:13px;grid-template-columns:39px 1fr 48px;gap:7px}.summary .u{margin-left:6px}.chart h3{font-size:15px}.chart h3 span{font-size:11px}.mobile-only{display:block}.stat b{font-size:25px}.tag{font-size:11px!important}.notice{display:block}.notice strong{margin-right:7px}th,td{padding:8px}footer{margin-top:20px}table{font-size:13px}}
+@media(max-width:390px){.selectors{grid-template-columns:1fr 1fr}.toggle button{font-size:12px;padding:7px 3px}.group:nth-child(1),.group:last-child{grid-column:1 / -1}.stat b{font-size:22px}nav strong{font-size:14px}.chart h3{display:block}.chart h3 span{display:block}.jump{gap:12px}}
+@media print{.selectors,.jump,nav a{display:none}.section,.block{break-inside:avoid}body{background:#fff}.scroller{overflow:visible}table{font-size:11px}.summary,.bar.on,.inline{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head><body id="top">
+<nav><strong><span class="brand" aria-hidden="true"><i></i><i></i><i></i></span>SkulGym 研究记录</strong><span class="tag">原版实机　/　第 11 版</span></nav>
+<main>
+<header class="lead"><div><div class="eyebrow">UNITY 2020.3　 /　 WINDOWS　 /　 HEADLESS</div><h1>小骨能同时跑几路？</h1><p>按场景和任务选择实测速率，查看多开一路的收益、内存和延迟。</p></div><div class="jump"><a href="#speed">提速来源</a><a href="#player">跨局实测</a><a href="#limits">验证边界</a></div></header>
+<noscript>请启用本地脚本查看全部实测数据。复算也可以使用资料包中的标准库程序。</noscript>
+<section class="block" aria-label="比较实测配置">
+<div class="selectors">
+<div class="group"><span>运行方式</span><div class="toggle" id="type"><button data-k="engine" aria-pressed="true">固定按键</button><button data-k="actor" aria-pressed="false">自主决策</button></div></div>
+<div class="group"><span>战斗场景</span><div class="toggle" id="scene"><button data-k="tree" aria-pressed="true">树人</button><button data-k="hero" aria-pressed="false">勇者</button></div></div>
+<div class="group"><span>计时范围</span><div class="toggle" id="metric"><button data-k="throughput" aria-pressed="true">持续</button><button data-k="cold" aria-pressed="false">含启停</button></div></div>
+<div class="group"><label for="cap" class="cap">并发上限<output id="capText"></output></label><input aria-label="并发上限" id="cap" type="range" min="1" max="8" step="1" value="8"></div>
+</div>
+<div class="results">
+<div class="summary" aria-live="polite" aria-atomic="true">
+<div><div class="mode" id="mode"></div><div><span id="hz" class="number"></span><span class="u">逻辑帧 / 秒</span></div></div>
+<div><strong id="best"></strong><p id="gain"></p></div>
+<div class="mini"><div><span>相对单路总吞吐</span><b id="speedup"></b></div><div><span>并行扩展效率</span><b id="eff"></b></div><div><span>同时私有内存峰值</span><b id="memory"></b></div><div><span>每万帧 CPU 时间</span><b id="cpu"></b></div></div>
+</div>
+<div class="chart"><h3>各路数合计帧速 <span>点选任意行可查看成本</span></h3><div class="bars" id="bars"></div><div class="readout" id="detail" aria-live="polite"></div></div>
+</div>
+<p class="rule" id="work"></p><div class="notice"><strong>适用范围</strong><span>固定起点的短战基准。并发上限只筛选历史数据。启动时仍需重新核对物理内存、提交额度、磁盘与显存。</span></div>
+<details><summary>查看每组帧数、延迟与可用内存</summary><p>固定按键列出组内帧间隔分位数的中位数，自主决策列出其平均值。两者的吞吐时间均从首个客户端开始控制算到最后一个客户端的最后一次响应。含启停从启动这批进程到全部退出。另行检查的资源准入窗口不包含在内。</p><div id="all" class="scroller"></div><p id="split"></p></details>
+</section>
+<section id="speed" class="section"><div class="section-title"><span class="code">01</span><h2>引擎提速从哪里来</h2></div>
+<div class="pair" id="cards"></div><div id="edge" class="edge"></div>
+<div class="block below"><h3>打开 AI 后，改变物件查找方式还能提速多少？</h3><p class="quiet">另一个单路实验只替换状态观察器查找物件的方式。上方并发数据仍采用原先的读取路径，不能乘以下表的比例推算新的八路速度。</p><div class="scroller" id="query"></div><p class="quiet" id="verified"></p></div>
+</section>
+<section id="player" class="section"><div class="section-title"><span class="code">02</span><h2>从存档接手到重新出发</h2></div>
+<div class="block"><p class="case-text" id="summary"></p><p class="small mobile-only">表格可左右滑动</p><div class="scroller" id="journeys"></div><p class="quiet">“途中”指从该局已有进度接手。“重新出发”从城堡或教学起步。每次结算均需另启进程读取保存点，游戏胜利和用户设定的目标分别核对。相连两局共用进度，无法据此估计稳定胜率。</p>
+<div id="hidden" class="edge"></div><details><summary>查看存档读回与资源监测</summary><p id="receipts"></p></details></div></section>
+<section id="limits" class="section"><div class="section-title"><span class="code">03</span><h2>哪些决策值得继续验证</h2></div>
+<div class="block"><h3>同一存档，角色为何在两个掉落物之间来回走？</h3><p class="quiet">旧程序在遍历结束时保留最远的目标。角色刚越过中线，目标就变了。修订只改变已批准的免费目标之间的选择顺序，优先选可以直接交互或更近的目标。</p><div class="scroller" id="choice"></div><p id="walk" class="quiet"></p></div>
+<div class="grid-2 below"><div class="block"><h3>换货先看实际支出</h3><div id="shop"></div></div><div class="block"><h3>闪避要看按键能否生效</h3><div id="dash"></div></div></div>
+<div class="block below"><h3>哪些问题还没有答案</h3><p class="quiet">相同动作和可见状态不能保证全部隐藏状态一致。城堡入场前的随机状态、长按重复位和半秒双击边界仍可能不同。固定场景数据不能直接外推到跨房战斗、后台训练更新、隐藏首领或另一台机器。并行实验没有改动伤害、敌人、装备、掉落或游戏难度。</p>
+<details><summary>如何在没有游戏的机器上复算</summary><p>解压第 11 版资料包，在目录里运行 <code>python -B -S evidence_report.py check.html</code>。程序重算原生记录的时间分母、配对效应、并发效率、购买阶段和跨局结果。可对比同名的 sources.json 文件里的数据与报告摘要。原始存档、游戏文件和模型留在本机。</p></details>
+</div></section>
+</main><footer><a href="#top">回到顶部 ↑</a>　·　SkulGym　/　私有隔离副本　/　离线数据复算</footer>
+<script id="ledger" type="application/json">@@DATA@@</script>
+<script>
+'use strict'
+const D=JSON.parse(document.getElementById('ledger').textContent)
+const $=id=>document.getElementById(id)
+const fmt=(v,n=0)=>v.toLocaleString('zh-CN',{minimumFractionDigits:n,maximumFractionDigits:n})
+const pct=(x,n=1)=>(x>0?'+':'')+fmt(x*100,n)+'%'
+const sceneName={tree:'树人',hero:'勇者'}
+const box=(a,b)=>'<div><b>'+a+'</b><small>'+b+'</small></div>'
+const table=(headers,rows)=>'<table><thead><tr>'+headers.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
+let state={type:'engine',scene:'tree',metric:'throughput',cap:8,inspect:0}
+function present(){
+ const {type,scene,metric}=state
+ const fixed=type==='engine',cold=metric==='cold'
+ const source=D[type][scene],limit=Math.min(state.cap,source.rows.length)
+ $('cap').max=source.rows.length;$('cap').value=limit;$('capText').textContent=limit+' 路'
+ const rows=source.rows.slice(0,limit)
+ const preferred=source.decisions[metric][limit-1]
+ const choice=rows[preferred-1]
+ const x=state.inspect<=limit&&state.inspect?rows[state.inspect-1]:choice
+ const rate=v=>cold?v.cold_hz:v.active_hz
+ const peak=Math.max(...rows.map(rate))
+ const multiple=rate(x)/rate(rows[0])
+ $('mode').textContent=sceneName[scene]+'战　/　'+(fixed?'固定按键':'自主决策')+'　/　'+(cold?'含启停':'持续')
+ $('hz').textContent=fmt(rate(x))
+ $('best').textContent=(x.width===preferred?'测量建议　':'正在查看　')+x.width+' 路'+(x.width===preferred?'':'　·　建议 '+preferred+' 路')
+ $('gain').textContent=x.width===1?'单进程参照，使用一个 Unity 作业线程。':'相对 '+(x.width-1)+' 路，合计帧速 '+pct(rate(x)/rate(rows[x.width-2])-1)+'。'
+ $('speedup').textContent=fmt(multiple,2)+' ×'
+ $('eff').textContent=fmt(multiple*100/x.width,1)+'%'
+ $('memory').textContent=fmt(x.group_private/1024,2)+' GiB'
+ $('cpu').textContent=fmt(x.cpu10k,2)+' 秒'
+ $('bars').innerHTML=rows.map(r=>'<button type="button" aria-label="'+r.width+' 路每秒 '+fmt(rate(r))+' 帧" class="bar'+(r.width===x.width?' on':'')+'" aria-pressed="'+(r.width===x.width)+'" data-width="'+r.width+'"><span class="w">'+r.width+' 路'+(r.width===preferred?' <span class="pin">◆</span>':'')+'</span><span class="track"><i style="width:'+100*rate(r)/peak+'%"></i></span><b>'+fmt(rate(r))+'</b></button>').join('')
+ $('detail').innerHTML='<b>'+x.width+' 路</b>　P99 '+fmt(x.p99/1000,2)+' 毫秒　·　单进程峰值 '+fmt(x.private_high)+' MiB　·　可提交最低余量 '+fmt(x.commit_min/1024,2)+' GiB'
+ const t=fixed?'每路运行同一段固定按键，关闭玩家规划与推理，依次完成初始化。':'每路独立观察游戏和选择按键，最多两个客户端同时初始化。'
+ $('work').textContent=t+'本行共 '+x.clients+' 个游戏进程、'+fmt(x.frames)+' 个逻辑帧。◆ 表示在距本组最高吞吐 3% 内，优先选每万帧 CPU 成本低的配置。'
+ $('all').innerHTML=table(['并发','进程数','总帧数','持续帧/秒','含启停帧/秒','P95 毫秒','P99 毫秒','物理余量 GiB','提交余量 GiB'],rows.map(r=>[r.width+' 路',r.clients,fmt(r.frames),fmt(r.active_hz),fmt(r.cold_hz),fmt(r.p95/1000,2),fmt(r.p99/1000,2),fmt(r.free_min/1024,2),fmt(r.commit_min/1024,2)]))
+ $('all').querySelectorAll('tbody tr')[x.width-1].classList.add('current')
+ const parts=D.timing[scene][x.width]
+ $('split').textContent=fixed?'固定按键保留原版游戏逻辑和帧末回调。每个数值都来自实测，在不同场景下单独比较。':'当前 '+x.width+' 路，每帧状态采集平均 '+fmt(parts.mean_us.read,1)+' 微秒，约占 '+fmt(parts.observation*100,1)+'%。规划平均 '+fmt(parts.mean_us.plan,1)+' 微秒。其余包含 Unity 运行、输入桥、记录和测量成本。'
+}
+for(const name of ['type','scene','metric']){
+ const group=$(name)
+ for(const btn of group.querySelectorAll('button'))btn.addEventListener('click',()=>{
+  for(const peer of group.querySelectorAll('button'))peer.setAttribute('aria-pressed',String(peer===btn))
+  state[name]=btn.dataset.k;state.inspect=0;present()
+ })
+}
+$('cap').addEventListener('input',e=>{state.cap=Number(e.target.value);state.inspect=0;present()})
+$('bars').addEventListener('click',e=>{
+ const b=e.target.closest('button[data-width]');if(!b)return
+ state.inspect=Number(b.dataset.width);present()
+ if(e.detail===0)$('bars').querySelector('button.on').focus({preventScroll:true})
+})
+function evidence(){
+ const rates=c=>D.era.scenes[c]
+ const pct2=x=>pct(x-1,2)
+ const a=Object.keys(sceneName).map(c=>rates(c).contrasts.combined.hz.ratio)
+ const b=Object.keys(sceneName).map(c=>D.paired[c].rows['8'].effects.rate.ratio)
+ const gains=(s,n)=>'<div class="stat">'+box(pct2(s[0]),'树人战')+box(pct2(s[1]),'勇者战')+'</div><p>'+n+'</p>'
+ $('cards').innerHTML='<div class="block"><h3>单路　·　早期默认到当前配置</h3>'+gains(a,'相同按键，包含将每个进程的 '+D.era.default_workers+' 个 Unity 作业线程改为一个的累积收益。两边都固定一个线程时，增幅分别为 '+pct2(rates('tree').contrasts.fixed_one.hz.ratio)+' 和 '+pct2(rates('hero').contrasts.fixed_one.hz.ratio)+'。')+'<details><summary>查看四组帧速</summary><div class="scroller">'+table(['场景','早期默认','早期单线程','当前默认','当前单线程'],Object.keys(sceneName).map(c=>[sceneName[c],...[0,1,2,3].map(n=>fmt(rates(c).geometric_means[n].hz))]))+'</div><p>这里的单线程指 Unity 作业队列，游戏主线程仍在运行。四种条件交错，表内取几何均值。</p></details></div>'+
+ '<div class="block"><h3>八路　·　按三级缓存分组</h3>'+gains(b,'每路各在同一组三级缓存内运行。与同一时段交错的系统调度比较。每万帧 CPU 耗时分别变化 '+pct2(D.paired.tree.rows['8'].effects.cpu_per10k.ratio)+' 和 '+pct2(D.paired.hero.rows['8'].effects.cpu_per10k.ratio)+'。')+'<details><summary>查看配对结果</summary><div class="scroller">'+table(['场景','系统调度','按缓存分组','P99 变化'],Object.keys(sceneName).map(c=>{const z=D.paired[c].rows['8'];return [sceneName[c],fmt(z.baseline.active_hz),fmt(z.candidate.active_hz),pct2(z.effects.p99.ratio)]}))+'</div><p>表中帧速用总帧数除以总时长。上方百分比按配对比值取几何均值。两个提速实验的增幅不能直接相加。</p></details></div>'
+ const queryData=D.queries
+ $('query').innerHTML=table(['场景','原查找 帧/秒','按场景查找 帧/秒','持续变化','读取耗时变化','P99 变化'],Object.keys(sceneName).map(c=>{
+  const x=queryData.effects[c]
+  return [sceneName[c],fmt(x.levels.off.rate,1),fmt(x.levels.guarded.rate,1),pct2(x.ratio.rate),pct2(x.ratio.reading),pct2(x.ratio.p99)]
+ }))
+ const pre=queryData.stages.dual,after=queryData.stages.stages,mid=queryData.stages.speed
+ $('verified').textContent='两个全量检查阶段核对 '+fmt(pre.checked+after.checked)+' 次查找，涵盖普通与魔镜 10 的跨房片段。速度对照抽检 '+fmt(mid.checked)+' 次，另有 '+fmt(mid.used)+' 次直接采用候选结果。已比对部分没有发现成员或顺序不一致，抽检仍可能漏掉瞬时变化。'
+ const p=D.boundary[8],q=D.boundary[9]
+ $('edge').innerHTML='<h3>九路只在树人固定按键场景通过了额外测试</h3><p>另一次交错复验中，八路到九路从 '+fmt(p.active_hz)+' 提高到 '+fmt(q.active_hz)+' 帧/秒，持续 '+pct2(q.active_hz/p.active_hz)+'，含启停 '+pct2(q.cold_hz/p.cold_hz)+'。同时私有内存峰值 '+pct2(q.group_private/p.group_private)+'。这次边界测试单独列出，不参与上方常用配置选择。</p>'
+ const names={proof:'后期接手',resume:'连续成长',blank:'空档起步',castle:'城堡目标'}
+ const stage={victory:'胜利',death:'阵亡',budget:'达到预算',stalled:'未推进',interrupted:'中断',timeout:'超时',stuck:'停滞'}
+ const mark=(s,ok)=>'<span class="inline'+(ok?'':' hold')+'">'+s+'</span>'
+ const mode=k=>k<0?'普通':'魔镜 '+k
+ const j=D.costs
+ $('summary').textContent='首轮共 '+(j.chains.length+D.rejected.attempts)+' 个起点、'+(j.attempts+D.rejected.attempts)+' 次出发，共 '+fmt(j.controls+D.rejected.controls)+' 次控制。下表列出存档核对通过的 '+j.attempts+' 次，读档不一致的尝试单列在表后。'
+ $('journeys').innerHTML=table(['初始条件','进场方式','实际难度','控制数','天赋总级数','已救人数','本局结局','组合目标'],D.campaigns.flatMap(g=>g.attempts.map(t=>{
+  const n=v=>v.toString(2).split('1').length-1
+  const change=(x,y)=>x===y?x:x+' → '+y
+  return [names[g.start]+' · '+t.ordinal,t.continued?'途中':'重新出发',mode(t.level),fmt(t.controller_frames),change(t.witch_before,t.witch_after),change(n(t.rescue_before),n(t.rescue_after)),mark(stage[t.terminal]||'其他结束',t.terminal==='victory'),mark(t.success?'完成':'仍有缺口',t.success)]
+ })))
+ const held=D.rejected
+ const countFlags=v=>v.toString(2).split('1').length-1
+ $('hidden').textContent='另有 1 次未通过读档核验的魔镜 2 城堡挑战，共 '+fmt(held.controls)+' 次控制。主线胜利数增加 '+held.story_added+'，只取得 '+held.clues+' / 6 条线索，未进入黑暗小骨战，随后在国王战阵亡。回城显示 '+countFlags(held.available_home)+' 项可用科技，重读时只有 '+countFlags(held.available_cold)+' 项，已激活科技均为 '+countFlags(held.active)+' 项。这个存档没有自动接续。'
+ $('receipts').textContent='表内样例使用 '+j.clients+' 个独立进程，失败读档另有 '+held.clients+' 个，含初始读档和每局的重新读取。合计监测 '+fmt(j.monitored_seconds+held.monitored)+' 秒。单进程最高私有内存 '+fmt(Math.max(j.peak_private,held.peak))+' MiB。这里只验证工程样例，在正式评测之外单独计数。'
+ const pickup=D.pickup
+ $('choice').innerHTML=table(['同一魔镜 1 开局','收集区间控制数','左右反向','交互按下','带入第一章'],['a','b'].map(k=>{
+  const a=pickup.arms[k]
+  const both=v=>v[0]===v[1]?fmt(v[0]):v.map(x=>fmt(x)).join(' / ')
+  return [k==='a'?'原程序 · 两次':'修订后 · 两次',both(a.collecting),both(a.turns),both(a.attempts),both(a.acquisition)+' / 2']
+ }))
+ $('walk').textContent='按原版、修订、修订、原版交错启动，表中两个重复的读数相同。修订后进入第一章平均提前 '+fmt(-pickup.change.chapter)+' 次控制。四次都在 '+fmt(pickup.n/4)+' 帧暂停，体现的是行动效率，不能用来估计整局胜率。'
+ const count=k=>D.shop.reduce((a,h)=>a+h[k],0)
+ const expense=k=>D.shop.reduce((a,h)=>a+(h.payments[k]||0),0)
+ $('shop').innerHTML='<div class="stat">'+box(count('visits')+' 家','魔镜 0 和 1 的连续记录')+box(fmt(expense('refresh')),'实际换货支出 · 金币')+'</div><p>'+count('paid_refreshes')+' 次支付后都观察到新货架，随后在同店买入装备 '+count('purchases_before_next_refresh')+' 次。两局一共购入 '+count('items_changed')+' 件装备。没有采样到骨粉礼盒，无法核验对应购买能力。</p>'
+ const f=D.probe.findings
+ $('dash').innerHTML='<div class="stat">'+box(f.tree.unique_events+f.hero.unique_events+' 次','两条不同轨迹的承伤事件')+box(f.tree.not_available_last_nine+f.hero.not_available_last_nine+' 次','前九帧均无法冲刺')+'</div><p>把较早的冲刺移到受击附近，两个首例的累计承伤都增加。勇者实验分支中去掉一刀可避免随后一次伤害，但 180 帧内输出也从 '+f.hero.followup.shifted.damage180+' 降至 '+f.hero.followup.shifted_no_attack.damage180+'。只作为机制诊断。</p>'
+}
+present();evidence()
+</script></body></html>

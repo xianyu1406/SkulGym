@@ -73,6 +73,45 @@ def objective_proof(end,choice,status):
     return dict(target=choice.ending,status=status,confirmed=bool(ok[choice.ending]),
                 dark=dark,emperor=king,dark_frame=d,emperor_frame=k)
 
+def mirror_receipt(initial,entry,terminal,live,choice):
+    """An imported epilogue may already include the mirror clear for this run.
+
+    Keep the ordinary award test. Only a fresh native king ending from a
+    matching epilogue may finish with a flat counter. Never create an award.
+    """
+    old=World.observe(initial)
+    level=choice.difficulty
+    require(level>=0 and terminal['difficulty']==level and terminal['outcome']=='victory' and
+            terminal['resultSource'] in ('UI.GameResult.ShowEndingResult','UI.EndingGameResult.Show')
+            and terminal['hp']>0 and terminal['frame']>0,'没有游戏通关结算')
+    require(live['highestMirror']>=level and (not old.continued or entry['wins']==old.wins),'未获得最终魔镜记录')
+    basis='new_mirror_credit'
+    if live['mirrorWins']<=old.wins:
+        proof=objective_proof(terminal,choice,'victory')
+        require(old.continued and old.normal and old.current==level and old.highest>=level
+            and choice.intent=='current' and choice.ending in ('emperor','secret')
+            and live['mirrorMode'] is True and live['selectedMirror']==level
+            and live['highestMirror']==old.highest and live['emperor'] is True
+            and entry.get('frame')==0 and entry.get('difficulty')==level
+            and entry.get('chapter')==terminal.get('chapter')=='HardmodeChapter6'
+            and not entry.get('resultSource') and entry.get('emperorDefeatFrame')==-1
+            and entry.get('emperorCleared') is old.emperor
+            and entry.get('wins')==terminal.get('wins')==live['mirrorWins']==old.wins>0
+            and entry.get('clearedLevel')==terminal.get('clearedLevel')==old.highest
+            and proof['confirmed'] and proof['emperor'],'未获得最终魔镜记录')
+        basis='resumed_epilogue'
+    return dict(basis=basis,difficulty=level,before=old.wins,at_result=live['mirrorWins'],
+                highest=live['highestMirror'],emperor_frame=terminal.get('emperorDefeatFrame',-1))
+
+def verify_epilogue(receipt,hot,cold):
+    if receipt is None or receipt['basis']!='resumed_epilogue':return
+    for snapshot in (hot,cold):
+        view=World.observe(snapshot)
+        require(not view.continued and view.normal and view.emperor and
+                view.highest==receipt['highest']>=receipt['difficulty'] and
+                view.wins==receipt['at_result']==receipt['before']>0 and
+                receipt['emperor_frame']>0,'后章结算没有在独立存档中保留')
+
 def assess_goal(world,goal,choice=None,outcome=None):
     """Keep long-term credit and a newly requested play-through separate.
 
@@ -256,6 +295,7 @@ def play(directory,source,initial,goal,decision,max_ticks,step=360):
         write(directory/'departure.json',dict(current=initial,decision=decision.dump(),costs=plan_cost))
         begin=time.monotonic()
         s=game.call('resume')['state']
+        entry=visible(s);receipt=None
         write(directory/'entry.json',s)
         require(s.get('frame')==0 and tuple(s['traits'])==state.witch,'原生入口天赋被改变')
         if state.continued:
@@ -295,7 +335,7 @@ def play(directory,source,initial,goal,decision,max_ticks,step=360):
             if outcome=='victory':
                 require(s['resultSource'] in ('UI.GameResult.ShowEndingResult','UI.EndingGameResult.Show') and s['hp']>0,'没有游戏通关结算')
                 if s['difficulty']>=0:
-                    require(end['highestMirror']>=s['difficulty'] and end['mirrorWins']>state.wins,'未获得最终魔镜记录')
+                    receipt=mirror_receipt(initial,entry,s,end,decision.next)
             for turn in range(50):
                 mark=game.call('settle',frames=600)
                 print('settling',turn,mark['scene'],mark['home'],flush=True)
@@ -311,6 +351,7 @@ def play(directory,source,initial,goal,decision,max_ticks,step=360):
         devices_unconfirmed=sorted(set(plan_cost['requested_devices'])-set(s.get('tech')or())),
         seconds=round(time.monotonic()-begin,2))
     from .scene_reads import record as record_scene_reads
+    if receipt is not None:meta['mirror_receipt']=receipt
     meta['clock']=clock.result()
     record_scene_reads(directory,meta)
     write(directory/'episode.json',meta)
@@ -385,6 +426,7 @@ def pursue(source,goal,*,limit=0,max_ticks=1400000,folder=None,observe_only=Fals
         cold=inspect(target/('reopen-%04d'%count),file)
         differences,phase=verify_handoff(snap,outcome['world'],cold,result,goal,
                 outcome['status']in ('victory','death'),file,target/('phase-%04d'%count))
+        verify_epilogue(outcome.get('mirror_receipt'),outcome['world'],cold)
         if outcome['status']=='dark_cleared':
             require(outcome['encounter']['confirmed'] and cold['hiddenLevel']>=result.next.difficulty,'黑暗小骨未完成存档核验')
         observed=World.observe(cold)
@@ -403,6 +445,7 @@ def pursue(source,goal,*,limit=0,max_ticks=1400000,folder=None,observe_only=Fals
             highest=cold['highestMirror'],wins=cold['mirrorWins'],owned=len(cold['unlocked']),rescued=cold['rescued'],
             checkpoint_changes=differences,encounter=outcome['encounter'],devices_observed=outcome['devices_observed'],
             devices_unconfirmed=outcome['devices_unconfirmed'],verified=True,assessment=assessment)
+        if 'mirror_receipt'in outcome:item['mirror_receipt']=outcome['mirror_receipt']
         if 'clock'in outcome:item['clock']=outcome['clock']
         if phase is not None:
             item['phase_verification']=phase

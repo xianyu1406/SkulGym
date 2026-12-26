@@ -508,3 +508,31 @@ def directional(b,static,history,result,gate=None):
              r['frames'],r['counts'].get('calls',0),r['counts'].get('positive',0),r['reads'].get('flagged',0),r['reads'].get('calls',0)]for r in q['observations']])+
             line('以上是额外四次实测。没有调整设置或输入，不能据此判断用户存档中的选择或启用该选项后的行为。','caption'))
     b.add('direct-read','角色动作实际读取了哪些双击标记',content)
+
+def fixed_queue(b,source,clock,keys):
+    x=b.get('核验/'+source+'.json');q=b.get('核验/'+clock+'.json');test=b.get('核验/'+keys+'.json')['evidence']
+    if x['phase']!='fixed'or not x['qualified']or max(q['peaks'].values())!=2:raise ValueError('queue integrity')
+    names={'group':'两次都等齐','immediate':'只等上轮完成','independent':'各路独立接续'}
+    rows=[]
+    for name,title in names.items():
+        values=x['by_variant'][name];cost=q['totals'][name]
+        rows.append([title,values['admitted'],number(values['controlled_hz']),number(cost['zero_active']),number(cost['one_active']),
+                     number(cost['both_active']),cost['windows'],number(values['max_private'])])
+    data=tb(['固定短段','启动数','控制/秒','无控制秒','一路秒','两路秒','接续窗口','合计峰值 MiB'],rows)
+    data+=line('每种方式做两组，每组 6 个私有进程先后退出，同一时刻最多两路。共同实测时间包括资源准入、进程创建、等待和关停，离线复核另计。无控制和活动秒数合计为两次测量之和。','caption')
+    pairs=[r for r in test['pairs']if r['a']>=6]
+    if len(pairs)!=630:raise ValueError('supplementary pairs')
+    drift=sum(r['additional']['inputRepeat']>0 for r in pairs)
+    change=x['by_variant']['independent']['vs_immediate']
+    data+=line(f"先结束先接下一项，在树人同输入上的速率相对只等待上轮结束变化 {pct(change['ratio']-1)}。36 个进程的 {len(pairs)} 个配对中，{drift} 个在额外观察的长按标记上不一致。配对共享进程。")
+    data+=line('这组只测了相同控制长度，不能由此推断魔镜 10 提前结束片段的调度结果。')
+    b.add('cold-queue','短工作之间的等待成本',data)
+def host_followup(b,label):
+    v=b.get('核验/'+label+'.json');rows=[]
+    for r in v['windows']:
+        state=r['service']
+        rows.append([round(r['elapsed_seconds']/60),f"{r['commitFreeMiB']/1024:.2f}",f"{r['availableMiB']/1024:.2f}",
+              f"{r['CfreeMiB']/1024:.2f}",r['processObjects'],r['running'],f"{state['StorSvc']['privateMiB']:.2f}"])
+    data=tb(['约过了几分钟','可提交 GiB','物理可用 GiB','系统盘可用 GiB','进程对象','进程清单','存储服务 MiB'],rows)
+    data+=line('主机读数还包含当时用户应用、实验及其他服务。存储服务一栏是服务所在进程的私有量。几次读数不能证明长期无增长。','caption')
+    b.add('host-followup','服务恢复后的两次复查',data)

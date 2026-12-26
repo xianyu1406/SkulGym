@@ -55,6 +55,9 @@ def verify(index,deep=False,check=None):
     require(a['source']==l['summary']==u['cost']==items[path+'summary.json']['sha256'],'cross-study snapshot')
     require(s==a['cut']==l['cut']==scan['ledger']and not l['unresolved'],'incomplete code history')
     require(u['delivery']==digest(inputs_table,check),'raw delivery references')
+    episodes=text(inputs_table)
+    require(len(episodes)==scan['attempts_with_meter']and sum(len(q)for q in episodes.values())==scan['traces'],'stream and case denominators')
+    require(sum(a['sampled_peak'].values())==summary['closed']and sum(a['observed_processes'].values())==a['totals']['samples'],'measured concurrency')
     with get(path+'attempts.csv').open(encoding='utf-8-sig',newline='')as f:rows=list(csv.DictReader(f))
     labels={name(q['tag']):q for q in rows};receipts=scan['receipts']
     records={name(r['label']):r for r in l['rows']}

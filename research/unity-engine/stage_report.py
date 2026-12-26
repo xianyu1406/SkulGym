@@ -220,6 +220,11 @@ def supervision(b,cut,token):
     t=sentence(f"截至这次累计清点，共 {c['closed']:,} 条尝试记录，{y['admissions']:,} 个已准入客户端，{y['clean_exits']:,} 个确认正常退出。实际启动工作的累计运行时间 {c['submitted_hours']:.2f} 小时，客户端 CPU 时间下界 {c['cpu_hours_lower']:.2f} 小时。")
     t+=tb(['系统采样项','全期最低可用量'],[[n,f"{low[k]/1024:.2f} GiB"]for k,n in [('virtual_available','可提交额度'),('physical_free','物理内存'),('system_disk','系统盘'),('gpu_free','整卡显存')]])
     t+=sentence(f"单进程私有内存峰值 {high['peak_private']:,.1f} MiB。所有确认结束的运行中，原件或存档保护警报 {y['save_or_binary_alerts']} 次，强制退出 {y['forcibly_ended']} 次，含超过两秒监测空档的尝试 {y['gaps_over_two_seconds']} 条。")
+    if 'sampled_peak' in v:
+        if sum(v['sampled_peak'].values())!=c['closed']or sum(v['observed_processes'].values())!=y['samples']:raise ValueError('sampled counts')
+        t+=sentence(f"所有资源采样里同时观察到的游戏进程最高为 {y['largest_observed_cohort']} 个。一个工作组可顺序启动多份新进程。统计全程启动次数与观测并行峰值时分开记账。")
+        t+=detail('各组的实际并行峰值',tb(['同时在场的进程数','工作组数'],[
+            ['无监测记录'if k=='missing'else k,n]for k,n in v['sampled_peak'].items()]))
     t+=detail('原始按键分母和中断',
        sentence(f"有结果的工作共 {ctrl['framed']:,} 次输入，另外有 {ctrl['partial']:,} 个部分完成输入。专用逐步计量文件覆盖 {ctrl['metered']:,} 行。{ctrl['unobserved']:,} 个完成输入没有标准计量文件，部分可另用决策或原生记录核查。")+
        sentence(f"按相邻位推算有 {edge.get('adjacent',0):,} 个异常时刻，其中 {edge.get('with_native_clear',0):,} 个有原生清理和历史状态支持，{edge.get('unresolved_edge',0):,} 个仍未获直接解释。")+
@@ -294,6 +299,7 @@ def write(args):
     import stage_findings as facts
     if args.finalists:facts.confirmation(b,args.finalists)
     if args.cold_width:facts.cold_width(b,args.cold_width,args.more_keys)
+    if args.fixed_queue:facts.fixed_queue(b,*args.fixed_queue)
     if args.wave:facts.rotation_test(b,*args.wave)
     if args.room_check:facts.additional_width(b,args.room_check,args.larger or [])
     if args.late:facts.late_game(b,args.late)
@@ -330,6 +336,7 @@ def write(args):
     if args.increment:facts.delta_cost(b,args.increment)
     if args.burst:facts.incident(b,args.burst)
     if args.recovery:facts.recovery(b,args.recovery)
+    if args.host_followup:facts.host_followup(b,args.host_followup)
     if args.provisional:facts.interrupted_inventory(b,args.cost,args.provisional)
     else:supervision(b,args.cost,args.token)
     doc=b.render_stage(args.stamp)
@@ -355,6 +362,7 @@ if __name__=='__main__':
     p.add_argument('--provisional')
     p.add_argument('--burst')
     p.add_argument('--cold-width',nargs='+');p.add_argument('--recovery');p.add_argument('--held-clocks',nargs=2)
+    p.add_argument('--fixed-queue',nargs=3);p.add_argument('--host-followup')
     p.add_argument('--wave',nargs=2);p.add_argument('--room-check');p.add_argument('--larger',nargs='+')
     p.add_argument('--closing',nargs=2);p.add_argument('--direction',nargs=3);p.add_argument('--gate');p.add_argument('--more-keys')
     p.add_argument('--loops',nargs=2,metavar=('MAIN','CANVAS'))

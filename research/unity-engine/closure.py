@@ -7,7 +7,7 @@ def audit(cut,label):
     e=envroot('SKUL_EVIDENCE');folder=e/'成本'/slug(cut)
     doc=read(folder/'summary.json')
     must(doc['table']==sha(folder/'attempts.csv'),'cost digest')
-    totals=Counter();incidents=[];all_cases=Counter()
+    totals=Counter();incidents=[];all_cases=Counter();simultaneous=Counter();periods=Counter();mapping=Counter()
     with (folder/'attempts.csv').open(encoding='utf-8-sig')as f:
         for row in csv.DictReader(f):
             key=row['tag'];p=e/'实验'/slug(key)
@@ -41,21 +41,29 @@ def audit(cut,label):
             totals['unconfirmed_exit']+=int(not complete)
             totals['save_or_binary_alerts']+=int(not protected)
             totals['pressure_or_supervisor_alarms']+=int(bool(safe['faults']))
-            peaks=0;last=None;early=Counter();monitor=0
+            must(safe['resources']==sha(p/'resources.jsonl'),'resource ledger drift')
+            peaks=0;last=None;early=Counter();monitor=0;live_max=0
             with (p/'resources.jsonl').open('rb')as records:
                 for r in records:
                     v=json.loads(r);monitor+=1
+                    live=len(v['processes']);live_max=max(live_max,live);periods[live]+=1
                     if last is not None:peaks=max(peaks,v.get('sample_interval',v['at']-last))
                     last=v['at'];early.update(v.get('early',[]))
-            must(monitor==safe['samples'],'lost telemetry')
-            totals['samples']+=monitor;totals['gaps_over_two_seconds']+=int(peaks>2.)
+            must(monitor==safe['samples']and live_max<=launched,'lost telemetry or unregistered client')
+            totals['samples']+=monitor
+            totals['largest_observed_cohort']=max(live_max,totals['largest_observed_cohort'])
+            simultaneous[live_max if monitor else 'missing']+=1
+            mapping[str(launched)+'/'+(str(live_max)if monitor else 'unmeasured')]+=1
+            totals['gaps_over_two_seconds']+=int(peaks>2.)
             if row['status']in ('incomplete','quarantine','denied') or safe['faults']or peaks>2. or not complete:
                 incidents.append(dict(label=key,status=row['status'],admitted=launched,ready=ready,exited=closed,protected=protected,clean=complete,
                         maximum_sample_interval=peaks,guard=safe['faults'],early=early,details=manual,refused_without_process=no_process,safety=sha(p/'safety.json')))
             all_cases[row['status']]+=1
     must(totals['admissions']==doc['admitted']and totals['clean_exits']==doc['clean_exits']and all_cases==doc['counter'],'cut reconciliation')
     save(e/'核验'/(slug(label)+'.json'),dict(utc=stamp(),cut=cut,source=sha(folder/'summary.json'),program=sha(Path(__file__)),
-          precursor_flags=doc['unsafe'],totals=totals,classification=all_cases,exceptions=incidents))
+          precursor_flags=doc['unsafe'],totals=totals,classification=all_cases,exceptions=incidents,
+          sampled_peak={str(k):v for k,v in simultaneous.items()},observed_processes={str(k):v for k,v in periods.items()},
+          admissions_vs_peak=mapping,scope='Lifecycle admissions are counted across cold restarts. Peak concurrent clients are a lower bound from process sampling.'))
     print('PASS counters',dict(totals))
     print('Review required',[(r['label'],r['status'],r['clean'])for r in incidents])
 if __name__=='__main__':audit(*sys.argv[1:3])

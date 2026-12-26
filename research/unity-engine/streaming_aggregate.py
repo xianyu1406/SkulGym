@@ -74,7 +74,9 @@ def finish(cut,cache,out,rollup,earlier,prior,prior_rollup):
     source=e/'成本'/slug(cut);outputs=e/'核验'/slug(out)
     g.ensure();outputs.mkdir()
     save(outputs/'verification.json',dict(receipts=fingerprints,ledger=cut,independent_comparison=earlier,
-        previous_traces=len(previous['episodes']),prior_reference=sha(y/'per-episode.json'),code=program,reader=sha(Path(__file__)),resource=g.status()))
+        previous_attempts_with_meter=len(previous['episodes']),previous_traces=previous['counts']['traces'],
+        attempts_with_meter=len(x['episodes']),traces=x['counts']['traces'],
+        prior_reference=sha(y/'per-episode.json'),code=program,reader=sha(Path(__file__)),resource=g.status()))
     save(outputs/'per-episode.json',x['episodes'])
     save(outputs/'coverage.json',dict(ledger=cut,counts=x['counts'],errors=x['errors'],no_meter=x['no_meter'],
         unmetered=x['totals']['unobserved'],cost_ledger=sha(source/'attempts.csv'),code=sha(Path(__file__))))

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>小骨玩家 · 空档成长实录</title>
+<style>
+:root{--sea:#08614e;--deep:#102f31;--paper:#f4f5ef;--line:#d0ddd3;--soft:#526763;--brown:#9c472c;--mild:#deefe5}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);font:15px/1.7 "Microsoft YaHei UI","Microsoft YaHei",system-ui,sans-serif;color:var(--deep);font-variant-numeric:tabular-nums}h1,h2,h3,p{margin:0}p{color:var(--soft)}main{width:min(1136px,92%);margin:auto;padding:21px 0 40px}.rail{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #c5d2c9;padding-bottom:17px}.rail b{display:flex;align-items:center;gap:10px}.brand{display:flex;align-items:end;gap:3px}.brand i{display:block;background:var(--sea);height:11px;width:6px}.brand i:nth-child(2){height:16px}.brand i:nth-child(3){height:22px}.small,small{color:var(--soft);font-size:13px}
+header{display:flex;justify-content:space-between;gap:20px;margin:26px 0 24px;align-items:center}h1{font-size:clamp(26px,3.2vw,41px);line-height:1.28;letter-spacing:-.03em;margin-bottom:9px}h2{font-size:21px}h3{font-size:17px}.badge{background:#f4e6d2;color:#844122;border-radius:6px;font-size:13px;display:inline-block;line-height:1.4;padding:6px 11px;white-space:nowrap;font-weight:600}.badge.done{background:var(--mild);color:var(--sea)}.cards{display:grid;grid-template-columns:1.18fr 1fr 1fr 1fr;gap:12px}.cards>div,.panel{background:#fffefa;border:1px solid var(--line);border-radius:15px;padding:18px 21px}.cards>div:first-child{background:#123e3b;color:white;border-color:transparent}.cards>div:first-child small{color:#c4dfd7}.cards b{display:block;font-size:28px;line-height:1.3;margin:6px 0}
+.status{margin:23px 0 10px;display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px}.tabset{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:9px;margin-bottom:13px}button,input{font:inherit;color:inherit;cursor:pointer}button{border-radius:10px;background:#fbfcf5;border:1px solid #cad9cc;padding:10px 12px;text-align:left}button b{color:var(--deep);display:block;font-size:15px}button span{font-size:13px;white-space:nowrap}button:hover{border-color:var(--sea)}button[aria-pressed=true]{color:var(--sea);border-color:var(--sea);box-shadow:0 0 0 1px var(--sea);background:#e0f2e7}button[aria-pressed=true] b{color:var(--sea)}button:focus-visible,input:focus-visible{outline:3px solid #c58333;outline-offset:3px}.panel{padding:22px 24px}.main{display:grid;grid-template-columns:1fr 265px;gap:24px;align-items:stretch}.plot{min-width:0}.aside{min-width:0;border-left:1px solid var(--line);padding-left:22px}.axes{display:flex;gap:12px;justify-content:space-between;align-items:baseline;flex-wrap:wrap}.axes strong{font-size:16px}.surface{display:grid;grid-template-columns:39px 1fr;gap:9px;margin:17px 5px 5px 0}.labels{height:176px;display:flex;flex-direction:column;justify-content:space-between;color:#5a706a;text-align:right;font-size:12px}.graph{position:relative;background:repeating-linear-gradient(to top,#d9e5da 0px,#d9e5da 1px,transparent 1px,transparent 25%);border-top:1px solid #dee8de;box-sizing:content-box;height:176px;min-width:0}.graph svg{display:block;overflow:visible;height:100%;width:100%}.section{stroke:#becfc5;stroke-dasharray:4 3;vector-effect:non-scaling-stroke}.line{fill:none;stroke:#08745f;stroke-width:1.65;vector-effect:non-scaling-stroke}.fill{fill:#c4e7d7;fill-opacity:.66}.rescue{position:absolute;bottom:0;top:0;border-left:2px dashed #af602d}.rescue:after{position:absolute;top:-4px;left:-5px;width:8px;height:8px;background:#af602d;border-radius:50%;content:""}.cursor{position:absolute;top:0;bottom:0;border-left:1px solid #193c3c;pointer-events:none}.cursor i{position:absolute;background:#083933;border:2px solid #fff;top:50%;left:-5px;width:11px;height:11px;box-shadow:0 0 0 1px var(--sea);border-radius:50%;transform:translateY(-50%)}
+.axis{display:flex;justify-content:space-between;grid-column:2;font-size:12px;color:var(--soft);height:18px}.range{display:block;accent-color:var(--sea);margin:8px 0 11px 43px;width:calc(100% - 42px)}#position{display:grid;grid-template-columns:1.35fr 1.25fr 1fr 1fr;gap:10px;padding:11px 15px;background:#eef4ec;border-radius:10px;font-size:14px}#position span{display:block;font-size:12px;color:#536762}#position b{font-size:15px;font-weight:600}.entry{display:flex;justify-content:space-between;gap:6px;border-bottom:1px solid #d9e2d9;padding:10px 0}.entry:last-child{border-bottom:none}.entry span{color:var(--soft);font-size:14px}.entry b{font-weight:600}.legend{display:inline-flex;gap:13px}.legend span{white-space:nowrap;font-size:12px;color:var(--soft)}.legend span:before{display:inline-block;content:"";vertical-align:middle;margin-right:6px;width:13px;border-top:2px solid #08745f}.legend span:last-child:before{border-top:2px dashed #af602d}.details{margin-top:12px;line-height:1.65}.note{border-top:1px solid var(--line);padding:13px 0 0;margin-top:16px;font-size:13px}.strip{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}.strip div{flex:1;min-width:150px;background:#f1f5ed;padding:11px 14px;border-radius:10px}.strip strong{display:block;color:var(--sea);font-size:16px}.scroller{overflow:auto}table{width:100%;white-space:nowrap;border-collapse:collapse;text-align:right;font-size:14px}td,th{padding:10px 12px;border-bottom:1px solid #dde5db}tr:last-child td{border:0}td:first-child,th:first-child{text-align:left}th{font-weight:600;color:var(--soft);font-size:13px}.loss{color:var(--brown)}.pass{color:var(--sea)}.marked{background:var(--mild)}summary{cursor:pointer;color:var(--sea);font-weight:600}details{margin-top:15px;font-size:13px}details p{margin-top:9px}footer{border-top:1px solid var(--line);margin-top:23px;padding-top:17px;font-size:13px;color:var(--soft)}
+@media(max-width:875px){.cards{grid-template-columns:1fr 1fr}.main{grid-template-columns:1fr}.aside{border-left:0;border-top:1px solid var(--line);padding:13px 0 0}.balances{display:grid;grid-template-columns:1fr 1fr;column-gap:20px}.tabset{grid-template-columns:repeat(3,1fr)}.cards>div{padding:13px 16px}.cards b{font-size:24px}.panel{padding:17px 18px}.strip{gap:9px}#position{grid-template-columns:1fr 1fr}}
+@media(max-width:565px){body{font-size:14px}.small,small{font-size:12px}header{display:block;margin:19px 0 15px}header .badge{margin-top:10px}.rail{gap:8px}.cards{gap:8px}.cards>div{padding:12px}.cards b{font-size:22px}.panel{padding:16px 13px}.tabset{gap:6px}button{padding:8px}.main{gap:12px}.balances{grid-template-columns:1fr}.entry{padding:7px 0}#position{padding:9px 11px;gap:8px}#position b{font-size:14px}.strip div{min-width:121px}.graph,.labels{height:145px}h2{font-size:18px}.status{margin-top:19px}.axis{font-size:10px}.range{width:calc(100% - 41px)}}
+</style>
+<body><main><div class="rail"><b><span class="brand"><i></i><i></i><i></i></span>SkulGym　自主玩家</b><span class="small">原生存档　/　普通模式</span></div>
+<header><div><h1>从空白存档开始，小骨走了多远？</h1><p>目标是通关普通模式并救出四人。程序只从游戏读档取得进度，每局结束后重新规划。</p></div><span id="status" class="badge"></span></header>
+<section id="stats" class="cards" aria-label="当前已验证进度"></section>
+<div class="status"><h2>逐局回看</h2><small>选一局，再拖动时间轴查看当时的生命和承伤</small></div>
+<div id="tabs" class="tabset" role="group" aria-label="切换对局"></div>
+<section class="panel">
+<div class="main"><div class="plot">
+<div class="axes"><strong id="title"></strong><div class="legend"><span>生命比例</span><span>新救援记录</span></div></div>
+<div class="surface"><div class="labels"><span>100%</span><span>75%</span><span>50%</span><span>25%</span><span>0%</span></div><div class="graph" id="graph">
+<svg viewBox="0 0 1000 176" preserveAspectRatio="none" role="img" aria-label="当前选择的单局生命比例曲线" id="shape"></svg>
+<div id="events"></div><div class="cursor" id="cursor"><i id="dot"></i></div></div><div id="axis" class="axis"></div></div>
+<input class="range" id="range" aria-label="查看游戏进度" type="range" min="0" step="1">
+<div id="position" aria-live="polite"></div></div>
+<div class="aside"><h3>本局前后 · 独立读档</h3><div id="balance" class="balances"></div><p id="details" class="small details"></p></div></div>
+<p class="note" id="note"></p>
+</section>
+<div class="status"><h2>角色解救</h2><small>按存档核准，时间为该局首次采样到新标记的位置</small></div><section class="panel"><div id="rescue" class="strip" style="margin-top:0"></div></section>
+<div class="status"><h2>成长记录</h2><small>天赋、装备和石英取结算后重新读取的值</small></div>
+<section class="panel"><div id="grid" class="scroller"></div><details><summary>如何区分每局结果和长期目标</summary><p id="proof"></p><p>每个记录点之间最多相隔 360 次控制，线段只连接观测点。加载期间无法读出最大生命值的区间留空。每局时间轴单独缩放，长度不代表现实用时。累计承伤可能包含回复、护盾和其他游戏机制的作用，不能直接用它计算损失的生命值。教学和场景过渡还可能重置计数。</p></details></section>
+<footer>本页记录一条连续成长路径。多次出发共享之前的游戏进度，无法作为相互独立的胜率样本。未在本组训练或更新模型。</footer>
+</main><script id="data" type="application/json">@@DATA@@</script><script>
+'use strict'
+const el=id=>document.getElementById(id)
+const doc=JSON.parse(el('data').textContent),d=doc.summary,all=doc.runs
+const fmt=n=>n.toLocaleString('zh-CN',{maximumFractionDigits:1})
+const num=n=>n.toString(2).split('1').length-1
+const stage=k=>({Tutorial:'教学',Castle:'城堡',Chapter1:'第一章',Chapter2:'第二章',Chapter3:'第三章',Chapter4:'第四章',Chapter5:'第五章',Chapter6:'第六章'})[k]||'过渡'
+const state={victory:'胜利',death:'阵亡',stalled:'停止推进',paused:'暂停'}
+const people=['狐狸','食人魔','德鲁伊','死亡骑士']
+const card=(a,b,c)=>'<div><small>'+a+'</small><b>'+b+'</b><small>'+c+'</small></div>'
+const typed=(a,b)=>'<div class="entry"><span>'+a+'</span><b>'+b+'</b></div>'
+const field=(a,b)=>'<div><span>'+a+'</span><b>'+b+'</b></div>'
+const difference=(a,b)=>a===b?fmt(a):fmt(a)+' → '+fmt(b)
+const outcome=z=>state[z.terminal]||'未确认'
+let index=all.length-1
+function cursor(i){
+ const episode=all[index],r=episode.samples[i]
+ el('range').value=String(i)
+ el('cursor').style.left=(100*r[0]/episode.n)+'%'
+ el('dot').style.top=(r[4]>0?(100-100*Math.min(1,r[3]/r[4])):0)+'%'
+ el('dot').style.visibility=r[4]>0?'visible':'hidden'
+ el('position').innerHTML=field('控制索引',fmt(r[0]))+field('当时位置',stage(r[1])+' · '+r[2]+' 房')+
+   field('生命',r[4]?fmt(r[3])+' / '+fmt(r[4]):'暂不可见')+field('累计承伤读数',fmt(r[5]))
+ el('range').setAttribute('aria-valuetext',fmt(r[0])+' 次控制，'+stage(r[1])+'，当前生命 '+fmt(r[3]))
+}
+function select(i){
+ index=i
+ const v=all[i],s=v.samples,n=v.n,info=d.progress[i]
+ const buttons=el('tabs').querySelectorAll('button'),rows=el('grid').querySelectorAll('tbody tr')
+ Array.from(buttons).forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))
+ Array.from(rows).forEach((r,j)=>r.classList.toggle('marked',i===j))
+ el('title').textContent='第 '+(i+1)+' 局　'+stage(s.at(-1)[1])+' · '+outcome(v)
+ let segments=[],path=[],dividers=[],last=''
+ function stop(){if(path.length)segments.push(path);path=[]}
+ let xpos=t=>Math.round(10000*t/n)/10
+ for(const a of s){
+    let x=xpos(a[0])
+    if(last!==a[1]&&a[1]){if(last)dividers.push(x);last=a[1]}
+    if(a[4]===0){stop();continue}
+    const y=Math.round(Math.max(0,176-176*a[3]/a[4])*10)/10
+    path.push([x,y])
+ }
+ stop()
+ const areas=segments.map(p=>'<path class="fill" d="M'+p[0][0]+',176 L'+p.map(u=>u.join(',')).join(' L')+' L'+p.at(-1)[0]+',176 Z"/>').join('')
+ const lines=segments.map(p=>'<polyline class="line" points="'+p.map(u=>u.join(',')).join(' ')+'"/>').join('')
+ el('shape').innerHTML=areas+dividers.map(x=>'<line class="section" x1="'+x+'" x2="'+x+'" y1="0" y2="176"/>').join('')+lines
+ el('axis').innerHTML=[0,.25,.5,.75,1].map(u=>'<span>'+fmt(Math.round(u*n))+'</span>').join('')
+ el('events').innerHTML=d.rescues.filter(x=>x.run===i+1&&x.first!==null).map(m=>'<div class="rescue" title="'+people[m.person]+'" style="left:'+100*m.first/n+'%"></div>').join('')
+ el('range').max=s.length-1
+ cursor(s.length-1)
+ const a=v.initial,b=v.fresh
+ el('balance').innerHTML=typed('天赋总级数',difference(a.witch,b.witch))+typed('永久装备',difference(a.gear,b.gear))+
+     typed('已救人数',difference(num(a.rescues),num(b.rescues)))+typed('黑暗石英',difference(a.quartz,b.quartz))+
+     typed('主线通关',b.normal?'已完成':'未完成')
+ el('details').textContent=(i===0?'本局从教学开始。':v.step===1?'这里用独立进程重新接手上一段的原生存档。':'沿用上一局重新载入后读到的进度。')+(v.met?'用户指定的两个目标都已完成。':b.rescues===15?'救援已完成，还需通关普通模式。':'仍有未解救的角色。')
+ el('note').textContent='本局 '+fmt(n)+' 次控制，'+fmt(s.length)+' 次进度读取。灰色虚线表示观察到章节变化。'+(info.counter_falls?'累计承伤读数曾回落 '+fmt(info.counter_falls)+' 点，不能把末端值视为整局增量。':'光标位置显示实际采样值。')
+}
+el('range').addEventListener('input',e=>cursor(Number(e.target.value)))
+el('graph').addEventListener('click',e=>{
+ const b=el('graph').getBoundingClientRect()
+ const k=Math.min(1,Math.max(0,(e.clientX-b.left)/b.width)),t=all[index]
+ let i=Math.min(t.samples.length-1,Math.floor(t.n*k/360))
+ if(i<t.samples.length-1&&Math.abs(t.samples[i+1][0]-t.n*k)<Math.abs(t.samples[i][0]-t.n*k))i++
+ cursor(i)
+})
+el('status').textContent=d.met?'通关与救援均已确认':'长期目标尚未完成'
+el('status').classList.toggle('done',d.met)
+el('stats').innerHTML=card('自主出发',d.plays+' 次',fmt(d.controls)+' 次控制')+
+    card('永久救援',num(d.last.rescues)+' / 4',d.last.tutorial?'教学已完成':'教学尚未完成')+
+    card('魔女天赋',d.levels+' 级','初始 0 级')+card('已解锁装备',d.last.gear+' 件','策略精选')
+el('tabs').innerHTML=all.map((z,i)=>'<button type="button"><b>第 '+(i+1)+' 局</b><span>'+stage(z.samples.at(-1)[1])+' · '+outcome(z)+'</span></button>').join('')
+Array.from(el('tabs').querySelectorAll('button')).forEach((b,i)=>b.addEventListener('click',()=>select(i)))
+el('rescue').innerHTML=people.map((p,j)=>{let v=d.rescues.find(u=>u.person===j)
+ return '<div><strong>'+p+'</strong><small>'+(v?'第 '+v.run+' 局'+(v.first!==null?' · '+fmt(v.first):' · 已核实'):'尚未获救')+'</small></div>'}).join('')
+el('grid').innerHTML='<table><thead><tr>'+['出发','终点','结果','总控制数','天赋等级','已救人数','解锁装备','黑暗石英'].map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+
+    all.map((z,i)=>'<tr><td>第 '+(i+1)+' 局</td><td>'+stage(z.samples.at(-1)[1])+'</td><td class="'+(z.terminal==='victory'?'pass':'loss')+'">'+outcome(z)+'</td>'+
+    [z.n,z.fresh.witch,num(z.fresh.rescues),z.fresh.gear,z.fresh.quartz].map(q=>'<td>'+fmt(q)+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
+el('proof').textContent='合计 '+d.controllers+' 段程序运行、'+d.launches+' 个受保护的独立进程，包含启动时及每次结束后重新读取存档。监测共 '+fmt(d.cost.elapsed)+' 秒，最大进程私有内存峰值 '+fmt(d.cost.peak)+' MiB。天赋、救援、解锁和主线目标均以重新载入的记录为准。'
+select(index)
+</script></body></html>

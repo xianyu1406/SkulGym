@@ -18,6 +18,10 @@ class Sequence:
         def apply(i,c,t,x):
             self.fields['deadline0'][i]=c.deadlines[1]
             self.fields['inputRepeat'][i]=x.predicted
+        self.fields['inputTime']=np.arange(n)+197
+        self.fields['repeatReadFrame']=self.fields['inputTime'].copy()
+        self.fields['unityNext']=self.fields['inputTime']+1
+        self.fields['repeatWriteFrame']=self.fields['unityNext'].copy()
         self.at=set(self.fields)
         predict(self,2.,details=apply)
     def __call__(self,k):return self.fields[k]
@@ -47,7 +51,7 @@ class Study(unittest.TestCase):
         self.assertTrue(facts['counts']['repeated'])
         self.assertEqual(facts['readings']['deadlines'],80)
         for field,reason in [('repeatTime','timing'),('inputRepeat','flags'),('deadline0','deadline'),('repeatRead','scope'),
-                             ('initialDelay8','initial'),('nextDelay0','delay'),('repeatMixed','multiple_values')]:
+                             ('repeatReadFrame','commit'),('repeatWriteFrame','write'),('initialDelay8','initial'),('nextDelay0','delay'),('repeatMixed','multiple_values')]:
             q=a(field)[7];a(field)[7]=q+1;self.assertEqual(measured(a,2.)['failures'][reason],1);a(field)[7]=q
 
 if __name__=='__main__':unittest.main()

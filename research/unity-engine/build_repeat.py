@@ -29,7 +29,7 @@ def instrument(src,record):
     rewrite(f/'SimulationClock.cs',amend)
     def observe(s):
         s=after(s,'static void Install(Harmony h){','\n            RepeatObserver.Install();')
-        return after(s,'static void Observed(double[] row){','\n            RepeatObserver.Observe(row,observed);')
+        return after(s,'static void Observed(double[] row){','\n            RepeatObserver.Observe(row,observed,current);')
     rewrite(f/'InputCheck.cs',observe)
     def scoped(s):
         marker='            __instance.CommitWithValue('
@@ -37,7 +37,7 @@ def instrument(src,record):
         original=s[start:end]
         return replace(s,original,'            RepeatObserver.Enter(i);\n            try {\n    '+original+'\n            } finally {RepeatObserver.Exit();}')
     rewrite(f/'AgentLink.cs',scoped)
-    names='repeatRead repeatDuplicate repeatMixed repeatTime '+' '.join(prefix+str(i)for prefix in ('deadline','initialDelay','nextDelay')for i in range(18))
+    names='repeatRead repeatDuplicate repeatMixed repeatTime '+' '.join(prefix+str(i)for prefix in ('deadline','initialDelay','nextDelay')for i in range(18))+' repeatReadFrame repeatWriteFrame'
     rewrite(f/'BenchCore.cs',lambda s:replace(s,'skullKey secondKey";','skullKey secondKey '+names+'";'))
 def build(tag,base,inventory):
     d=envroot('SKUL_LAB');e=envroot('SKUL_EVIDENCE')

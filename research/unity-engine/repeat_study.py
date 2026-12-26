@@ -131,7 +131,7 @@ def launch(key):
         print('PASS',i,label,read(h/'timing.json')['frames'],round(time.perf_counter()-t,2),flush=True)
     print('PASS COMPLETE',key,len(s['jobs']),stamp(),flush=True)
 def measured(t,start):
-    keys=('repeatRead','repeatDuplicate','repeatMixed','repeatTime')
+    keys=('repeatRead','repeatDuplicate','repeatMixed','repeatTime','repeatReadFrame','repeatWriteFrame')
     must(set(keys)<=set(t.at),'missing input time channels')
     initial,interval=single(.8),single(.1)
     reported=[t('deadline'+str(i))for i in range(18)]
@@ -141,6 +141,9 @@ def measured(t,start):
         bad['delay']+=int(np.count_nonzero(t('nextDelay'+str(i))!=interval))
     reads=strict_int(t('repeatRead'));when=t('repeatTime')
     bad['scope']=int(np.count_nonzero(reads!=t('held')))
+    bad['commit']=int(np.count_nonzero(t('repeatReadFrame')!=np.where(reads>0,t('inputTime'),-1)))
+    bad['write']=int(np.count_nonzero(t('repeatWriteFrame')!=t('unityNext')))
+    sample['written_one_tick_after_commit']=int(np.count_nonzero(t('repeatWriteFrame')==t('inputTime')+1))
     bad['duplicates']=int(np.count_nonzero(t('repeatDuplicate')))
     bad['multiple_values']=int(np.count_nonzero(t('repeatMixed')))
     bad['out_of_scope']=int(np.count_nonzero((reads==0)&(when!=-1)))

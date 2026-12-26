@@ -52,8 +52,12 @@ namespace SkulGym {
             duplicate|=seen&selected;seen|=selected;
             return value;
         }
-        internal static void Observe(double[] row,PlayerAction[] actions){
-            bool sampled=current==Time.frameCount;
+        internal static void Observe(double[] row,PlayerAction[] actions,int inputFrame){
+            // The meter flushes during the following Unity frame. The input
+            // callback already identified the commit frame independently.
+            bool sampled=current==inputFrame;
+            row[157]=sampled?current:-1;
+            row[158]=Time.frameCount;
             row[99]=sampled?seen:0;
             row[100]=sampled?duplicate:0;
             row[101]=sampled?disagree:0;

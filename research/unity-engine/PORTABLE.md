@@ -215,3 +215,44 @@ python -B -S -m unittest discover -q
 第一项比较实际观察长度与同一控制预算。第二项按六个起点重算工程参考、封存旧程序和候选的吞吐。第三项用单次防御干预产生的累计差，展示改变结果窗口如何改变对后续效果的判断。原始输入、状态、归因证据与商用游戏均未打包，只能复核已经导出的汇总运算。
 
 action-windows.json 每条序列使用四列。第一列是发生差值改变时距离动作的控制次数，从 1 开始。另三列依次是保留动作少受的伤害、剩余生命变化差和累计进度输出变化差。第二列以后正值表示对保留动作有利。两个改变时刻之间沿用已经实测且保持不变的差值。筛选 12 个入口后共 5 个有合格动作，仅 3 个通过全部重复和前缀检查。多个窗口来自同一次干预，不能当成不同样本。
+
+## 第六版新增长按触发、并行墙钟和有效吞吐
+
+```powershell
+python -B -S repeat_example.py
+python -B -S cohort_example.py
+python -B -S -m unittest discover -q
+```
+
+### 从截止时刻判断长按
+
+repeat_contract.HeldClock 用于首次按下后按固定时间等待，触发后从本次读数重新计时的输入系统。必须先确认游戏采用这个机制。若游戏按累计次数补发、反复累加到上一个截止时刻、由操作系统决定或存在不同速率的多组按键，需要在适配器中分别处理。不能把该包内的时长当作普适按键参数。
+
+```python
+from repeat_contract import HeldClock
+
+clock = HeldClock(keys=2, first=0.5, interval=0.25,
+                  precision="binary32", inclusive=True)
+clock.step(2.0, previous=0, held=1, observed=0)
+result = clock.step(2.5, previous=1, held=1, observed=1)
+assert result.equal == 1 and result.discrepancy == 0
+```
+
+每次提交应有同一时钟域中的实际读数。previous 是经过底层清除后参与本次判断的前一状态，held 与 observed 分别为这次按住和原生重复触发标志。输入是各键的位掩码。若片段从按住中途开始，未知历史位记录在 unknown。不要把未知当成验证成功。uniform_clock 只用于已经确认频率、起点和时间语义的进程片段，不能覆盖原生读数。每段开始时分别创建检查器。
+
+hold-intervals.json 含 129 个至少 40 次控制的匿名连续按住区间，仅给出两种计时域的相对起点秒数、片段内起始控制序号、持续长度、实际标记相对于按下的偏移。没有键名、按键组合或游戏状态。验算结果按键次统计。多个来自同一进程的区间不能作为独立进程。计时边界随读数精度、起点和比较符号变化。原生标志出现不等于角色一定有动作。
+
+### 计算多个进程共同交付的工作
+
+cohort_contract.combine 接收每段的进程号、第一条真实控制与最后回复的单调时钟读数、已完成的工作量、其中符合预定可用定义的数量、实际终止原因。时间必须在同一个可比较的时钟域中。inclusive 计入整个客户端生命周期，dispatch 再包含本次准入等待与启动器开销。提前结束时只算实际覆盖。若缺失整个实例、同一路区间重叠或三段时间不相容，拒绝计算。
+
+```python
+from cohort_contract import Segment, combine
+
+rows = [Segment(1, 0., 10., 900, 180, "budget"),
+        Segment(2, 1., 5., 200, 100, "early")]
+r = combine(rows, inclusive=15., dispatch=20., expected_width=2)
+assert r["control_hz"] == 110. and r["overlap"] == 0.4
+```
+
+parallel-work.json 的工作组依次记录类别、逐路相对首条输入的起止时刻与控制和有效样本数量及终止原因、含启停时长、含本轮准入和启动器的时长、并行数。时间单位是秒。只读已完成的实机工作组，准入被拒而没有进程的请求另计。自主轨迹要有地图、处于战斗、可行动且有敌人，固定输入的有效样本指标留空，文件中的数量占位为零。跨组对照对各次测量的速率取几何平均。分母为零时不报告倍率。每一类的单路都是本类对照，不把不同测试条件的倍率连乘。

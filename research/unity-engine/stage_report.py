@@ -26,7 +26,7 @@ class Book(Page):
     def render_stage(self,stamp):
         links=''.join(f'<a href="#{i}">{j+1:02d}　{esc(title)}</a>'for j,(i,title)in enumerate(self.links))
         order=dict(self.links)
-        quick=''.join(f'<a href="#{key}">{title}</a>' for key,title in [('independent','比较速度'),('events','普通结算'),('mirror','魔镜 10'),('intervention','防御冲刺'),('stream','样本更新'),('delta','资源边界')]if key in order)
+        quick=''.join(f'<a href="#{key}">{title}</a>' for key,title in [('independent','比较速度'),('parallel','并行吞吐'),('events','普通结算'),('mirror','魔镜 10'),('intervention','防御冲刺'),('stream','样本更新'),('repeat','长按重放'),('recovery','内存变化'),('delta','资源边界')]if key in order)
         toc='<details class="contents" id="contents"><summary>全部章节　'+str(self.count)+'</summary><nav aria-label="章节">'+links+'</nav></details>'
         self.parts.insert(0,('<div class="quick">'+quick+'</div>'if quick else'')+toc)
         scope='在 Windows 本机的无图形私有客户端中核对输入、物理更新、交互机会、实际采样和进程生命周期。独立测试槽，行为参数冻结。'
@@ -106,7 +106,7 @@ def scaling_page(b):
     for item in sorted(g,key=lambda z:(z['block'],z['n'])):
         y=series[item['tag']]['counts']
         live_rows.append(['普通'if item['case']=='castle'else'魔镜 10',item['n'],value(item['rate']),value(y['aggregate_combat_hz']),f"{item['efficiency']:.1%}",value(item['peak_private_observed'])])
-    b.add('concurrency','并行的有效吞吐和资源峰值',tb(['自主入口','进程','总输入/秒','战斗观察/秒','扩展效率','私有峰值 MiB'],live_rows)+
+    b.add('concurrency','早期配置的并行和只读共享对照',tb(['自主入口','进程','总输入/秒','战斗观察/秒','扩展效率','私有峰值 MiB'],live_rows)+
         caption('合计输入按第一路开始到最后一路结束的公共墙钟跨度计算，包括热重置。魔镜 10 单路有一段提前死亡。效率以对应单路为参照。私有峰值为同时采样到的私有量之和。')+
         detail('同一树人输入带的 40 个短片段',tb(['设置','总输入/秒','含启停输入/秒','相对单路','效率','私有峰值 MiB'],short)+
                caption('780 对相关比较均得到相同按键、可见核心、固定步数和随机状态。该资格只适用于 6,000 输入的短回放。只读文件共享有磁盘收益，未证明能明显降低物理内存。')))
@@ -293,6 +293,9 @@ def write(args):
     root=args.evidence.resolve();b=Book(root)
     import stage_findings as facts
     if args.finalists:facts.confirmation(b,args.finalists)
+    if args.cold_width:facts.cold_width(b,args.cold_width)
+    if args.wave:facts.rotation_test(b,*args.wave)
+    if args.room_check:facts.additional_width(b,args.room_check,args.larger or [])
     if args.late:facts.late_game(b,args.late)
     if args.ending:facts.ending_events(b,args.ending)
     if args.mirror:facts.mirror_events(b,args.mirror,args.more_mirror)
@@ -304,6 +307,7 @@ def write(args):
     if args.rotations:rotation_page(b,args.rotations)
     if args.incidents:incident_context(b,args.incidents)
     if args.exposure:facts.exposure(b,args.exposure)
+    if args.closing:facts.log_boundaries(b,*args.closing)
     demand_mechanism(b);clocks(b)
     if args.donor:facts.independent_time(b,args.donor)
     if args.loops:facts.loop_costs(b,*args.loops,mesh=args.mesh)
@@ -321,8 +325,10 @@ def write(args):
         if args.curve:facts.response(b,args.curve,args.action)
         if args.shifts:facts.shifted_presses(b,args.shifts,args.action)
     if args.ready:facts.availability(b,args.ready)
+    if args.held_clocks:facts.held_clocks(b,*args.held_clocks)
     if args.increment:facts.delta_cost(b,args.increment)
     if args.burst:facts.incident(b,args.burst)
+    if args.recovery:facts.recovery(b,args.recovery)
     if args.provisional:facts.interrupted_inventory(b,args.cost,args.provisional)
     else:supervision(b,args.cost,args.token)
     doc=b.render_stage(args.stamp)
@@ -347,6 +353,9 @@ if __name__=='__main__':
     p.add_argument('--more-mirror')
     p.add_argument('--provisional')
     p.add_argument('--burst')
+    p.add_argument('--cold-width',nargs='+');p.add_argument('--recovery');p.add_argument('--held-clocks',nargs=2)
+    p.add_argument('--wave',nargs=2);p.add_argument('--room-check');p.add_argument('--larger',nargs='+')
+    p.add_argument('--closing',nargs=2)
     p.add_argument('--loops',nargs=2,metavar=('MAIN','CANVAS'))
     for field in ('finalists','common','routes','transactions','action','stream','networks','increment','donor','exposure','mesh','late','ending','mirror','curve','shifts','ready'):p.add_argument('--'+field)
     p.add_argument('--stamp',default='Windows 11 · 独立环境实测')

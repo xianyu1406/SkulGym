@@ -1,0 +1,70 @@
+// Research session only. Read the state for held controls and optionally
+// replay the original time origin for this one scoped clock read. Neither
+// the held events nor the native deadlines/flags are assigned here.
+using System;
+using System.IO;
+using System.Globalization;
+using System.Linq.Expressions;
+using UnityEngine;
+using InControl;
+using HarmonyLib;
+
+namespace SkulGym {
+    internal static class RepeatObserver {
+        [ThreadStatic] static int selected;
+        static Func<OneAxisInputControl,float> deadline;
+        static float source;
+        static bool replay,started;
+        static int current=-1,seen,duplicate,disagree;
+        static float reading;
+        internal static bool Inside { get {return selected!=0;} }
+        internal static void Install(){
+            string mode=Environment.GetEnvironmentVariable("LAB_REPEAT_CLOCK");
+            if(!Application.isBatchMode || Environment.GetEnvironmentVariable("LAB_MODE")!="full" ||
+               Environment.GetEnvironmentVariable("LAB_CLOCK")!="simulation" ||
+               Environment.GetEnvironmentVariable("LAB_WARM")!="1" || (mode!="recorded" && mode!="local"))
+                throw new InvalidOperationException("isolated replay only");
+            replay=mode=="recorded";
+            source=(float)Double.Parse(Environment.GetEnvironmentVariable("LAB_REPEAT_ORIGIN"),CultureInfo.InvariantCulture);
+            if(!(source>0f && source<3600f))throw new InvalidDataException("outside recorded origin range");
+            var f=AccessTools.Field(typeof(OneAxisInputControl),"nextRepeatTime");
+            var t=Expression.Parameter(typeof(OneAxisInputControl),"control");
+            if(f==null || f.FieldType!=typeof(float))throw new InvalidDataException("repeat clock schema");
+            deadline=Expression.Lambda<Func<OneAxisInputControl,float>>(Expression.Field(t,f),t).Compile();
+        }
+        internal static void Begin(){
+            if(started)throw new InvalidOperationException("one cold segment only");
+            started=true;
+        }
+        internal static void Enter(int i){
+            if(i<0)return;
+            if(selected!=0 || i>=18)throw new InvalidOperationException("unexpected nested input");
+            selected=1<<i;
+        }
+        internal static void Exit(){selected=0;}
+        internal static float Origin(float local){return replay?source:local;}
+        internal static float Read(float value){
+            int tick=Time.frameCount;
+            if(current!=tick){
+                current=tick;seen=duplicate=disagree=0;reading=value;
+            }
+            if(value!=reading)disagree|=selected;
+            duplicate|=seen&selected;seen|=selected;
+            return value;
+        }
+        internal static void Observe(double[] row,PlayerAction[] actions){
+            bool sampled=current==Time.frameCount;
+            row[99]=sampled?seen:0;
+            row[100]=sampled?duplicate:0;
+            row[101]=sampled?disagree:0;
+            row[102]=sampled?(double)reading:-1d;
+            for(int i=0;i<18;i++){
+                PlayerAction action=actions[i];
+                if(action==null)throw new InvalidDataException("incomplete key set");
+                row[103+i]=(double)deadline(action);
+                row[121+i]=(double)action.FirstRepeatDelay;
+                row[139+i]=(double)action.RepeatDelay;
+            }
+        }
+    }
+}

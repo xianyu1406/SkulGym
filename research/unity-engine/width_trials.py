@@ -58,6 +58,7 @@ def planning(tag,build,kind,until,previous=None,limit=4,selected=3):
     save(f,dict(issued=stamp(),until=until,driver=sha(here/'engine_run.py'),guard=sha(here/'resources.py'),capacity=sha(here/'capacity.py'),
         design=sha(base),versions={build:x['dll']},lanes=lane_info,phase=kind,previous=qualification,allocation=policy,
         roles=roles,jobs=ids,input_sha=tapes,settings=params(kind),supplement=512 if kind=='fixed'else 1408,
+        window_count=12,stable_count=2,
         audit={k:sha(here/k)for k in ('width_trials.py','journal_trial.py','service_review.py','decision_pass.py',
            'confirmation_review.py','split_review.py','session_health.py','scaling_witness.py','suite.py','early_warning.py','envelope.py',
            'fidelity.py','time_review.py','key_review.py','contact_review.py')},
@@ -78,6 +79,22 @@ def decision(d,e,n,extra,frames):
     amounts=[t['facts']['available']for t in check['readings']]
     spread=max(amounts)-min(amounts)
     return dict(survey=check,bound=records,spread=spread,ok=check['ceiling']>=n and spread<=384 and all(not r['causes']for r in records))
+def steady(check,observations,windows,consecutive):
+    must(2<=consecutive<=windows<=12,'bounded survey count')
+    history=[];streak=0;last=None
+    for i in range(windows):
+        check()
+        r=observations()
+        facts=[a['facts']for a in r['survey']['readings']]
+        pages={f['page_total']for f in facts}
+        if last is None:last=facts[0]['page_total']
+        page_change=pages!={last}
+        # No process exists at this stage. A page-file size change cancels this
+        # allocation even if the host later becomes idle.
+        streak=streak+1 if r['ok']and not page_change else 0
+        history.append(r)
+        if page_change or streak>=consecutive:break
+    return dict(history=history[:-1],**history[-1],qualified=streak>=consecutive,stable=streak,page_change=page_change)
 def precheck(e,d,p,cmd):
     must(time.time()<p['until'],'expired')
     if p['previous']:
@@ -112,17 +129,24 @@ def launch(label):
         key=cmd[0];case,frames,n=s['allocation'][i]
         must(cmd==job(key,case,frames,n,next(iter(s['versions'])),s['phase']),'assignment')
         precheck(e,d,s,cmd)
-        capacity=decision(d,e,n,s['supplement'],frames)
+        start=time.perf_counter()
+        inspect=lambda:decision(d,e,n,s['supplement'],frames)
         trigger='ok'
-        if not capacity['ok']:trigger='insufficient stable headroom'
         if s['phase']=='fixed'and n>1 and n-1 not in released:trigger='previous width incomplete'
         if n in held:trigger='matching allocation held'
         if pressure and n>1:trigger='prior pressure'
-        approval=dict(source=sha(spec),name=key,when=stamp(),readings=capacity,eligibility=trigger)
+        if trigger=='ok':
+            capacity=steady(lambda:precheck(e,d,s,cmd),inspect,s['window_count'],s['stable_count'])
+            if capacity['page_change']:trigger='page file changed';pressure=True
+            elif not capacity['qualified']:trigger='insufficient stable headroom'
+        else:capacity=dict(inspect(),history=[],qualified=False,stable=0,page_change=False)
+        approval=dict(source=sha(spec),name=key,when=stamp(),readings=capacity,eligibility=trigger,
+            seconds_waiting=time.perf_counter()-start)
         if trigger!='ok':
             held.add(n);save(directory/(key+'.json'),approval);print('HOLD',key,trigger,flush=True)
             if n==1:held.update(range(1,5))
             continue
+        precheck(e,d,s,cmd)
         sub=slug(key+'_batch');file=work/(sub+'.json')
         unit=dict(s,jobs=[cmd],owner=sha(spec),selected=i)
         save(file,unit)
@@ -239,7 +263,14 @@ def review(tag,out):
         must(when['admission']==sha(folder/(label+'.json'))and when['receipt']==sha(w/(r['batch']+'-receipts')/(label+'.json'))and
              when['state']==sha(h/'safety.json')and when['reasons']==item['issues'],'early review evidence')
         if when['verdict']!='admit':item['flagged']=True
-        item.update(launcher_s=rec['wall'],admission=when['admission'],verdict=when['verdict']);values.append(item)
+        cap=r['readings']
+        must(cap['qualified']and cap['stable']==s['stable_count']and not cap['page_change']and
+             all(x['ok']for x in (cap['history']+[cap])[-s['stable_count']:]),'stable windows')
+        item.update(launcher_s=rec['wall'],admission=when['admission'],verdict=when['verdict'],
+                 waited=r['seconds_waiting'],intake_windows=len(cap['history'])+1,
+                 dispatch_hz=item['inputs']/(r['seconds_waiting']+rec['wall']),
+                 dispatch_combat=item['usable']/(r['seconds_waiting']+rec['wall']))
+        values.append(item)
         pool.extend(((label,k+1,x)for k,x in enumerate(raw)))
     if s['phase']=='fixed':
         for a,b in combinations(pool,2):

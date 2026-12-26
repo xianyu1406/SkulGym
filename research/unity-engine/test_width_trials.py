@@ -1,6 +1,6 @@
 import unittest
 import numpy as np
-from width_trials import schedule,releasing,equal,admission,aggregate,Guard
+from width_trials import schedule,releasing,equal,admission,aggregate,Guard,steady
 
 class ScalingTests(unittest.TestCase):
     def test_order(self):
@@ -38,6 +38,20 @@ class ScalingTests(unittest.TestCase):
         self.assertIn('system_disk',check(system_disk=12287))
         self.assertIn('host activity',check(cpu=56))
         self.assertIn('vram',check(gpu_free=2500))
+    def test_steady(self):
+        def inspect(data):
+            x=iter(data)
+            def probe():
+                v=next(x)
+                return dict(ok=v>0,survey=dict(readings=[dict(facts=dict(page_total=abs(v)))]))
+            return steady(lambda:None,probe,len(data),2)
+        r=inspect([5,-5,5,5])
+        self.assertEqual((r['qualified'],len(r['history'])),(True,3))
+        self.assertFalse(inspect([5,-5,5])['qualified'])
+        q=inspect([5,6,6])
+        self.assertTrue(q['page_change'])
+        self.assertFalse(q['qualified'])
+        with self.assertRaises(RuntimeError):inspect([5]*13)
     def test_aggregate(self):
         baseline=dict(case='castle',inputs=1000,flagged=False,peak=840,live_peak=811,stats={'minimum':{'free':8100,'available':5000}},
             real_progress=9,cpu=32,mean=1600,p95=3000,p99=4000,overlap=1.,inclusive_hz=20,combat_hz=0,combat_inclusive=0)

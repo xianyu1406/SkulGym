@@ -137,8 +137,8 @@ def delta_cost(b,key):
         for k,info in sorted(limit.items(),key=lambda kv:int(kv[0]))])
     t+=line('资源不足原因可以重叠。这里只统计标准每实例预算的预检，选好固定案例的短回放另有专用预算。实际准入还受后续预约、负载和安全检查影响。','caption')
     t+=line(f"本次累计有 {len(v['quarantines'])} 条任务记录出现预留或压力警告。最低系统盘余量 {m['system_disk']['min']/1024:.2f} GiB，最低可提交 {m['virtual_available']['min']/1024:.2f} GiB，最低物理可用 {m['physical_free']['min']/1024:.2f} GiB。")
-    t+=detail('任务与进程的计数口径',tb(['同一次准入','任务数'],[[k,n]for k,n in sorted(v['admitted_width'].items())])+
-       line(f"本批启动器累计 {a['elapsed']/3600:.2f} 小时，已记录客户端 CPU 下界 {a['cpu_low']/3600:.2f} 小时。只对比两次已封存的任务清单，包含拒绝和各类工程工作。"))
+    t+=detail('任务与进程的计数口径',tb(['每份记录接入进程总数','任务数'],[[k,n]for k,n in sorted(v['admitted_width'].items())])+
+       line(f"本批启动器累计 {a['elapsed']/3600:.2f} 小时，已记录客户端 CPU 下界 {a['cpu_low']/3600:.2f} 小时。只对比两次已封存的任务清单，包含拒绝和各类工程工作。接入进程总数包括无重叠的冷启动，例如两路各启动三次合计六个进程。"))
     b.add('delta','本次资源边界与准入次数',t)
 
 def final_samples(b,key):
@@ -344,3 +344,124 @@ def interrupted_inventory(b,cost,summary):
     t+=line(f"原件或存档保护警报共 {z['save_or_binary_alerts']} 次。历史上有 {z['gaps_over_two_seconds']} 次工作出现超过两秒的监测间隔。该累计数已包含此前的工程试验。")
     t+=line('本版尚未包含最后一组未执行的控制窗口，亦不把尚未完成的全量原始文件复核计入。完整文件指纹与各项专门核查请见下方数据来源。','caption')
     b.add('accounting','中断时点的累计记录',t)
+
+def recovery(b,name):
+    data=b.get('核验/'+name+'.json')
+    first,immediate,last=data['history'];d=data['difference'];rest=data['completed']
+    t=line(f"两项获授权的服务操作后，系统已提交量从 {first['committedMiB']/1024:.2f} 降到 {last['committedMiB']/1024:.2f} GiB。可提交余量增加 {d['commitFreeMiB']/1024:.2f} GiB，物理可用量增加 {d['availableMiB']/1024:.2f} GiB。",'key')
+    rows=[]
+    for k,label in [('availableMiB','可用物理 MiB'),('committedMiB','已提交 MiB'),('commitLimitMiB','提交上限 MiB'),
+                    ('commitFreeMiB','可提交 MiB'),('processObjects','进程对象数'),('threadObjects','线程对象数'),('running','进程清单条目'),('CfreeMiB','系统盘可用 MiB')]:
+        rows.append([label,*[f"{r[k]:,.0f}"for r in data['history']]])
+    t+=tb(['系统读数','操作前','约 4 秒后','约 26 秒后'],rows)
+    t+=line(f"远控后台服务停止，Windows 存储服务重启，启动设置未改。后台其他负载也在变动，不能把总变化归给单个服务。另一次安装包和缓存清理即时增加 {data['cleanup']['reclaimedBytes']/2**30:.2f} GiB，单独核算。",'caption')
+    t+=line(f"原分配中未执行的 {rest['additional']} 条补入独立队列，新增 {rest['added']:,} 个控制。与原队列合并后完成 {rest['replayed']} 条重放、{rest['frames']:,} 个控制，仍保留一次未就绪中断。补充执行的系统最低可提交量为 {rest['minimumCommit']:,} MiB。")
+    b.add('recovery','系统余量恢复和原任务补足',t)
+
+def cold_width(b,names):
+    files=[b.get('核验/'+k+'.json')for k in names]
+    audit=files[-1];tested=files[:-1]
+    if any(q['phase']not in ('fixed','auto','long')for q in tested):raise ValueError('unknown scaling study')
+    if len({q['program']for q in tested})!=1:raise ValueError('different clients')
+    rates=audit['means']['rates'];total=audit['means']['overall'];view=[];load=[];cost=[];matches=0;holds=0
+    for evidence in tested:
+        phase=evidence['phase'];holds+=len(evidence['blocked'])
+        if phase=='fixed':
+            if not all(q['aligned']for q in evidence['pairs']):raise ValueError('unconfirmed fixed baseline')
+            matches+=len(evidence['pairs'])
+        for case,group in evidence['statistics'].items():
+            title={'tree':'树人重放','castle':'普通长段'if phase=='long'else'普通短段','mirror':'魔镜 10 短段'}[case]
+            for n,z in sorted(group.items()):
+                q=rates[phase+'_'+case][n]
+                rows=[x for x in evidence['reports']if x['case']==case and str(x['n'])==n]
+                if not rows or z['problems']or q['runs']!=len(rows):raise ValueError('cohort coverage')
+                view.append([title,n,f"{z['inputs']:,}",number(z['control_hz']),number(z['combat_hz'])if phase!='fixed'else'不适用',
+                         number(z['combat_inclusive'])if phase!='fixed'else'不适用',f"{z['efficiency']:.1%}"])
+                load.append([title,n,number(z['live_peak']),f"{z['min_commit']:,}",f"{z['min_ram']:,}",f"{z['overlap']:.1%}",f"{z['cpu']:.2f}",
+                    f"{z['mean']/1000:.2f}",f"{z['p95']/1000:.2f}",f"{z['p99']/1000:.2f}"])
+                cost.append([title,n,z['clients'],sum(x['terminals'].get('death',0)for x in rows),
+                     sum(sum(x['events'].values())for x in rows),number(z['inclusive_hz']),f"{z['real_progress']:.2f}×",
+                     f"{q['dispatch']:.3f}×"if q['dispatch']is not None else'不适用'])
+    t=line(f"按可用战斗样本计，普通短段双路为单路的 {rates['auto_castle']['2']['combat']:.2f} 倍，魔镜 10 短段为 {rates['auto_mirror']['2']['combat']:.2f} 倍。每档分别测两次。",'lead')
+    t+=tb(['条件','路数','控制总数','控制/秒','战斗/秒','含启停战斗/秒','控制扩展效率'],view)
+    t+=line(f"共 {total['groups']} 个已启动的对照组、{total['clients']} 个客户端、{total['controls']:,} 个实际输入。{matches} 个固定输入配对共享同一场景，已核查的按键、随机数、物理步、策略建议与核心状态相同。另有 {holds} 组计划因资源或前置资格未获启动。",'caption')
+    t+=detail('检查延迟、各进程同时处于采样的比例和系统余量',tb(
+         ['条件','路数','合计私有峰值','最低可提交','最低物理可用','并行时间','CPU 秒/万输入','均值','P95','P99'],load)+
+         line('内存以 MiB 为单位，同时采样的私有峰值按最大值报告。延迟是控制间隔的毫秒数。速率、CPU 和间隔统计按两轮取几何均值。','caption'))
+    t+=detail('启动与主动采样时间的区别',tb(['条件','路数','客户端','自然死亡','原生日志异常','含启停控制/秒','合计游戏倍速','再计准入的战斗样本比'],cost)+
+         line('同一批按共同现实时间计量。含启停覆盖客户端的整个生命周期。最后一列再计入该次等待资源准入和启动器，未计独立复核、被拒绝的分配与人工工作。合计游戏倍速是所有游戏时间增量之和除以活动跨度。','caption'))
+    t+=line('重复起点和不同的提前终局会影响估计。只有所列场景通过了相应核查，未测试的更高宽度不参与最优配置选择。')
+    b.add('parallel','当前配置的独立进程复验',t)
+
+def held_clocks(b,old,new):
+    x=b.get('核验/'+old+'.json');y=b.get('核验/'+new+'.json')
+    methods=x['methods'];base=methods['primary']
+    text=line(f"此前 60 条启动成功的重放中，有 {x['prefix']['mismatch']} 条在干预前或未干预窗口里出现了重复标记差异，共 {x['prefix']['different']} 个时刻。十个入口中只有 {x['case_counts']['only_repeat']} 个的失败局限在这一项。")
+    text+=detail('同一批真实输入，不同时间运算的预测误差',tb(['计时假设','实际重复键次','预测重复键次','判断不符'],[
+       [name,base['repeated'],methods[k]['predicted'],methods[k]['conflicts']]for k,name in [('primary','末端舍入，含等号'),('intermediate','经过时间先舍入'),('alternate_clock','非缩放时钟起点'),('strict','恰好等于时不触发')]])+
+       line('原始输入加上六十次重放，错误按键次计。离线预测不改变旧结论。','caption'))
+    rows=[]
+    for k,label in [('local','本次起点'),('recorded','来源起点')]:
+        z=y['totals'][k]
+        rows.append([label,z['runs'],f"{z['frames']:,}",z['check_fails'],z['different'],z['repeat_drift'],z['reference_pair_accepted'],z['focus_accepted']])
+    text+=tb(['实机长按时钟','新进程','控制','核验异常','标记分歧轨迹','分歧时刻','原带配对通过','两例干预通过'],rows)
+    text+=line('只在隔离重放中调整长按计时的起点。输入库继续计算所有截止时刻与触发标志。原带配对以十个入口为分母，干预以事前已知的两个困难入口为分母。这些入口和前期诊断重叠。','caption')
+    text+=line('这项检查不能代替随机数、场景、敌人与执行顺序等其他一致性检查，也没有改变当前自主玩家的动作或正式训练环境。')
+    b.add('repeat','长按为何可能差一个控制时刻',text)
+
+def log_boundaries(b,prior,new):
+    reference=b.get('核验/'+prior+'.json');current=b.get('核验/'+new+'.json')
+    old=reference['counts']['totals']
+    labels={'earlier':'发现组','marked':'带退出标记'}
+    rows=[]
+    for name,v in current['data'].items():
+        for which,title in [('single','单路'),('dual','双路')]:
+            data=v[which];q=data['totals']
+            def amount(k):
+                return data['boundaries'].get(k,0)if q.get('marked')and q['marked']==q['clients']else'未标记'
+            rows.append([labels[name]+title,q['clients'],q['ability'],q['platform'],amount('before_close'),amount('between'),amount('after_quit_marker')])
+    text=line(f"历史扫描包括 {old['clients']} 个自主进程。{old['clients_affected']} 个进程的日志中出现过精华组件停用时的异常。历史范围包含最初的发现组，不能和下表累加。")
+    text+=tb(['同一普通入口','进程','精华停用','平台初始化','退出指令前','两标记之间','调用前标记之后'],rows)
+    text+=line('后面三列只统计前两类异常。控制器收到退出命令后写第一条标记，调用游戏退出接口前写第二条。记录顺序只对加了标记的进程成立，不足以确定报错根因、旧记录发生时刻或是否影响玩家。','caption')
+    b.add('shutdown','日志末尾的两类异常',text)
+def rotation_test(b,fixed,live):
+    x=b.get('核验/'+fixed+'.json');y=b.get('核验/'+live+'.json')
+    if not x['qualified']or x['phase']!='fixed'or y['phase']!='auto':raise ValueError('queue prerequisite')
+    names={'group':'两次都等齐','immediate':'只等上一组结束','independent':'各路独立接续'}
+    data=y['by_variant'];rows=[];r=[]
+    for name,label in names.items():
+        v=data[name];a=x['by_variant'][name]
+        rows.append([label,number(a['controlled_hz']),number(v['controlled_hz']),number(v['usable_hz']),
+             number(v['cpu_total_10k']),number(v['max_private']),v['deaths']])
+        for i,h in enumerate(t for t in y['records']if t['variant']==name):
+            r.append([label,i+1,h['inputs'],h['usable'],number(h['wall']),number(h['summary']['occupancy'][0]),
+                number(h['summary']['occupancy'][1]),number(h['summary']['occupancy'][2]),number(h['usable_hz'])])
+    t=line('固定两路，每路连续交付三份独立的冷启动游戏。先测相同的树人脚本，再测魔镜 10 真实自主控制。按本组资源准入开始到全部客户端退出计时，含启动、等待和记录整理。')
+    t+=tb(['调度条件','重放控制/秒','自主控制/秒','自主战斗/秒','CPU 秒/万输入','合计峰值 MiB','自然死亡'],rows)
+    t+=detail('每次自主测量与不同并行状态的秒数',tb(['条件','轮','输入','战斗','全部秒','零路','一路','两路','战斗/秒'],r)+
+        line('零路、一路、两路以首次活动到最后回复的区间为分母。全部秒还包括首次启动前和最后回复后的工作。','caption'))
+    v=data['independent']['vs_immediate']
+    t+=line(f"去掉等待上一组结束的限制，按战斗观察率两轮相对变化依次为 {pct(v['measured'][0]-1)} 和 {pct(v['measured'][1]-1)}。几何平均变化为 {pct(v['ratio']-1)}。")
+    t+=line('工作组只在同一入口下各重复两次，终点和难度经历不同。没有重复使用仍在运行的游戏状态，没有改变角色决策或补回自然死亡后的缺失时长。','caption')
+    b.add('handoffs','能否利用一路先结束后的空档',t)
+def additional_width(b,checks,names):
+    q=b.get('核验/'+checks+'.json');f=q['findings']
+    reports=[b.get('核验/'+v+'.json')for v in names]
+    t=line('决策依据为独立时钟试验已记录的 56 次单路启动。其中最后 12 次的每个读数须持续符合后续自主任务的所有额外余量要求。通过才进行一次额外的独立准入检查。')
+    rows=[]
+    for k,z in sorted(f['overall'].items()):
+        a=f['tail'][k]
+        rows.append([k,z['qualified'],a['qualified'],number(a['median_margin']),'通过'if a['possible']else'不足'])
+    t+=tb(['候选宽度','全组中可行次数','最后 12 次中可行','近期额外提交余量中位 MiB','后缀判断'],rows)
+    t+=line(f"最近窗口共约 {f['recent']['duration']:.1f} 秒，最低可提交 {f['recent']['available']['low']:,} MiB。这里按已观察的启动窗口重新计算资格，未将其解释为实际吞吐。",'caption')
+    if reports:
+        entries=[]
+        for doc in reports:
+            for k,states in doc['statistics'].items():
+                for n,z in sorted(states.items()):
+                    label='树人重放'if k=='tree'else'魔镜 10'if k=='mirror'else'普通长段'if doc['phase']=='long'else'普通短段'
+                    entries.append([label,n,z['runs'],number(z['control_hz']),number(z['combat_hz'])if k!='tree'else'不适用',
+                        f"{z['efficiency']:.1%}"if z['efficiency']else'无对照',number(z['live_peak']),z['min_commit']])
+        if entries:t+=tb(['独立追加','路数','组数','控制/秒','战斗/秒','控制扩展效率','合计峰值 MiB','最低可提交 MiB'],entries)
+        t+=line('附加对照只使用同时期的单路读数，缺少完整重复的档位不参与推荐。','caption')
+    b.add('larger','增加进程需要多大的稳定余量',t)

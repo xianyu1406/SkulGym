@@ -18,7 +18,7 @@ namespace SkulGym {
             if(!boss)return;
             if(hit==null || s.frame<seen || s.frame-seen>=18 || room!=s.room){
                 room=s.room;seen=s.frame;
-                hit=U.FindObjectsOfType<Target>();
+                hit=QueryAudit.Of<Target>("Targets");
             }
             int n=actors.Length;s.hitboxes=new float[n*4];s.hitboxLabels=new string[n];
             for(int j=0;j<n;j++){

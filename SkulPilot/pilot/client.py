@@ -138,6 +138,8 @@ class Session:
         try:
             from .guard_runtime import configuration, Watch, worker_args
             settings = configuration()
+            from .scene_reads import setup as configure_scene_reader
+            configure_scene_reader(env, settings[0] if settings else None)
             flags = getattr(subprocess, "CREATE_NO_WINDOW", 0)
             if settings:
                 args.extend(worker_args(settings[0], self.window))

@@ -60,7 +60,7 @@ namespace SkulGym {
                 if(from==null){lastWitch=t;return Down;}
                 var applied=Setup.Applied();
                 var map=new Dictionary<int,Selectable>();
-                foreach(var widget in UnityEngine.Object.FindObjectsOfType<UI.Witch.TreeElement>()){
+                foreach(var widget in QueryAudit.Of<UI.Witch.TreeElement>("WitchStudy")){
                     if(!widget.isActiveAndEnabled)continue;
                     var bonus=witchWidget.GetValue(widget) as WitchBonus.Bonus;
                     var button=witchButton.GetValue(widget) as Selectable;

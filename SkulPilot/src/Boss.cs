@@ -27,7 +27,7 @@ namespace SkulGym {
         static int last=-500,room;
         static void Scan(Type kind){
             if(kind==null)return;
-            foreach(var raw in U.FindObjectsOfType(kind)){
+            foreach(var raw in QueryAudit.Of(kind,"Boss")){
                 var view=raw as MonoBehaviour;
                 if(view==null||list.ContainsKey(raw.GetInstanceID()))continue;
                 var col=AccessTools.Field(kind,"_collider").GetValue(raw) as Collider2D;

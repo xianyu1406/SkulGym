@@ -34,13 +34,13 @@ namespace SkulGym {
         internal static void Refresh(int frame,int room){
             bool all=frame==0||room!=generation;generation=room;
             if(all||frame%32==0){
-                actors.Clear();actors.UnionWith(U.FindObjectsOfType<Character>());
+                actors.Clear();actors.UnionWith(QueryAudit.Of<Character>("LiveObjects"));
             }
             if(all||frame%23==0){
-                props.Clear();props.UnionWith(U.FindObjectsOfType<InteractiveObject>());
+                props.Clear();props.UnionWith(QueryAudit.Of<InteractiveObject>("LiveObjects"));
             }
             if(all||frame%40==0){
-                flying.Clear();flying.UnionWith(U.FindObjectsOfType<Projectile>());
+                flying.Clear();flying.UnionWith(QueryAudit.Of<Projectile>("LiveObjects"));
             }
         }
     }

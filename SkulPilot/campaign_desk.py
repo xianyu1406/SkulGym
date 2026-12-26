@@ -17,7 +17,7 @@ ONE='指定单局';MANY='多局推进';NO_LEVEL='不设通关层数'
 AIMS={'balanced':'均衡','time':'效率优先','survival':'优先存活','collection':'收集优先'}
 INVEST=['自主升级','保持现有天赋','零天赋上限','自定逐项上限']
 DEVICE=['自主激活','保留现有','激活全部可用','指定新增']
-ACTIONS={'start':'准备出发','resume':'继续未完对局','done':'目标已达成','conflict':'目标与当前状态冲突','paused':'已暂停',
+ACTIONS={'start':'准备出发','resume':'继续未完对局','done':'目标已达成','conflict':'目标与当前状态冲突','paused':'已暂停','observation_failed':'场景核查失败，进度已保存',
          'victory':'本局通关','death':'本局阵亡','stalled':'行动停滞','replanning':'核对进度','dark_cleared':'黑暗小骨已击败',
          'objective_missed':'本局结束，尚有指定目标未完成','error':'执行异常'}
 ENDINGS={'mirror':'主线','dark':'黑暗小骨','emperor':'国王','secret':'黑暗小骨与国王'}
@@ -32,7 +32,7 @@ def newest(work=WORK):
         if report.get('runs') and report['runs'][-1].get('verified'):
             good.append(p)
     return max(good,key=lambda p:p.stat().st_mtime_ns,default=None)
-RUNTIMES={'standard':'原设置','guarded':'启用资源保护','single':'资源保护与单作业线程'}
+RUNTIMES={'standard':'原设置','guarded':'启用资源保护','single':'资源保护与单作业线程','scene-check':'场景读取核对 · 全量','scene':'场景读取试验 · 抽检'}
 
 def command(name,goal_file,source,limit,only=False,runtime='standard'):
     if runtime not in RUNTIMES:raise ValueError('未知运行环境')
@@ -90,6 +90,12 @@ def describe(snap,decision,report,live,budget=None):
         if last.get('devices_unconfirmed'):
             absent=last['devices_unconfirmed']
             out+=['未确认激活　'+'、'.join(v for k,v,_ in TECH if k in absent)]
+        if last.get('scene_reads'):
+            a=last['scene_reads']
+            if a.get('verified'):
+                out+=['场景查找共 '+str(a['calls'])+' 次，核对 '+str(a['compared'])+' 次，直接使用 '+str(a['candidate'])+' 次']
+            else:
+                out+=['场景读取核验未通过，保留本次已验证存档，暂停后续运行。']
         if last.get('checkpoint_changes'):
             out+=['暂停时采用游戏保存点的余额。']
             for k,v in last['checkpoint_changes'].items():

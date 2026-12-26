@@ -32,7 +32,7 @@ namespace SkulGym {
             bool Find(State s){
                 scans++;
                 if(markerType==null||mark==null)return false;
-                foreach(var instance in U.FindObjectsOfType(markerType)){
+                foreach(var instance in QueryAudit.Of(markerType,"QuestWalk")){
                     var item=instance as Component;if(!item||!item.gameObject.activeInHierarchy)continue;
                     object key=mark.GetValue(item);int which=Convert.ToInt32(key);
                     if(which<0 || which>=6 || (s.clues&(1<<which))!=0)continue;

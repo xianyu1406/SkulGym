@@ -49,7 +49,7 @@ namespace SkulGym {
             if(s.chapter=="Castle"||s.chapter=="HardmodeCastle"){
                 if(s.frame==0||s.frame-lookup>=36){
                     visible=0;lookup=s.frame;
-                    foreach(var actor in U.FindObjectsOfType<InteractiveObject>()){
+                    foreach(var actor in QueryAudit.Of<InteractiveObject>("Rescues")){
                         if(!actor.isActiveAndEnabled)continue;
                         if(actor is Fox)visible|=1;
                         if(actor is Ogre)visible|=2;
@@ -61,7 +61,7 @@ namespace SkulGym {
             }
             if(s.difficulty>=0||s.rescued==15 || String.IsNullOrEmpty(s.map))return;
             if(room!=s.room||s.frame-scan>=96){
-                room=s.room;scan=s.frame;list=U.FindObjectsOfType<RescuableNpc>();
+                room=s.room;scan=s.frame;list=QueryAudit.Of<RescuableNpc>("Rescues");
             }
             if(list==null)return;
             foreach(var actor in list){

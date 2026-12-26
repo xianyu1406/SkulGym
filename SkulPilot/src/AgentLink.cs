@@ -260,7 +260,7 @@ namespace SkulGym {
             if(command==null || command.token!=secret){Reply("unauthorized");return;}
             if(command.op=="status"){Reply();return;}
             if(command.op=="quit"){
-                Pilot.Close();Reply();quitting=true;Wake();closeIn=3;
+                QueryAudit.Close();Pilot.Close();Reply();quitting=true;Wake();closeIn=3;
                 if(loads>0 && Level.currentChapter!=null){LeaveMenus();Level.currentChapter.Clear();}
                 return;
             }
@@ -318,6 +318,7 @@ namespace SkulGym {
             if(command.op=="auto") Decide();
         }
         static void Decide(){
+            QueryAudit.Begin(episodeFrame,room);
             var s=Sensors.Read(Level,episodeFrame,room,outcome);
             mask=Pilot.Plan(s);
             if(mask<0 || mask>=1<<18 || (mask&3)==3 || (mask&12)==12)
@@ -421,7 +422,7 @@ namespace SkulGym {
             // Some loading screens temporarily stop InControl.
             else if(Time.frameCount>lastFrame+3 && (!controlled || loading || terminalUI)) GateFrame();
         }
-        void OnApplicationQuit(){if(channel!=null)channel.Close();Pilot.Close();}
+        void OnApplicationQuit(){if(channel!=null)channel.Close();QueryAudit.Close();Pilot.Close();}
     }
 }
 

@@ -25,7 +25,7 @@ namespace SkulGym {
         static DestructibleObject[] seen;
         public static void Observe(State s){
             if(s.frame<check||s.frame-check>48 || s.room!=room||seen==null){
-                seen=U.FindObjectsOfType<DestructibleObject>();
+                seen=QueryAudit.Of<DestructibleObject>("Explore");
                 check=s.frame;room=s.room;
             }
             List<float> boxes=new List<float>();List<int> ids=new List<int>();

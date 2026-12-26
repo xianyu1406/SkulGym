@@ -80,10 +80,10 @@ namespace SkulGym {
             if(from==null)return ++missingFocus>25?Cancel:Down;
             var menu=new List<Investment>();
             var labels=new List<string>();
-            foreach(var e in UnityEngine.Object.FindObjectsOfType<UpgradedElement>()){
+            foreach(var e in QueryAudit.Of<UpgradedElement>("Menus")){
                 if(e.isActiveAndEnabled)InspectPower(s,e.reference,e.selectable,menu,labels);
             }
-            foreach(var e in UnityEngine.Object.FindObjectsOfType<UpgradeElement>()){
+            foreach(var e in QueryAudit.Of<UpgradeElement>("Menus")){
                 if(e.isActiveAndEnabled)InspectPower(s,e.reference,e.selectable,menu,labels);
             }
             if(dt<26 && !String.IsNullOrEmpty(folder))File.AppendAllText(System.IO.Path.Combine(folder,"abilities.txt"),s.room+" "+String.Join(", ",labels.ToArray())+Environment.NewLine);

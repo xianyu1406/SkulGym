@@ -10,7 +10,7 @@ from pathlib import Path
 import os,sys,time,json,threading,math,uuid
 
 _CURRENT = ContextVar('native_player_host', default=None)
-MODES=('standard','guarded','single')
+MODES=('standard','guarded','single','scene-check','scene')
 BURST=2752
 
 @contextmanager
@@ -47,7 +47,7 @@ def admission(rows,guard):
 def worker_args(mode,window):
     if mode not in MODES:raise ValueError('未知运行方式')
     if window and mode!='standard':raise ValueError('此性能配置只在无图形隔离副本使用')
-    return ['-job-worker-count','1']if mode=='single'else []
+    return ['-job-worker-count','1']if mode in ('single','scene-check','scene')else []
 
 def pre_copy():
     """Keep a full reserve on the system drive before preparing a private game copy."""

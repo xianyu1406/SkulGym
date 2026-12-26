@@ -20,7 +20,7 @@ namespace SkulGym {
             for(int i=0;i<s.enemyCount;i++)if(s.enemies[i*13+7]==3||s.enemies[i*13+7]==2)key=true;
             if(!key)return;
             if(file==null)file=new StreamWriter(Path.Combine(dir,"telegraphs.txt"),false);
-            foreach(var x in U.FindObjectsOfType<SpriteRenderer>()){
+            foreach(var x in QueryAudit.Of<SpriteRenderer>("TelegraphLog")){
                 if(!x||!x.enabled||!x.sprite||x.color.a<=.045f)continue;
                 var b=x.bounds;
                 if(b.size.x<.05f||b.size.y<.05f || Math.Abs(b.center.x-s.x)>11+b.extents.x || Math.Abs(b.center.y-s.y)>9+b.extents.y || b.size.x>50||b.size.y>40)continue;

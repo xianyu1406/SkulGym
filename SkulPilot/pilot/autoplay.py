@@ -306,6 +306,8 @@ def play(directory,source,initial,goal,decision,max_ticks,step=360):
         devices_observed=sorted(set(s.get('tech')or())-set(initial.get('activeTech',()))),
         devices_unconfirmed=sorted(set(plan_cost['requested_devices'])-set(s.get('tech')or())),
         seconds=round(time.monotonic()-begin,2))
+    from .scene_reads import record as record_scene_reads
+    record_scene_reads(directory,meta)
     write(directory/'episode.json',meta)
     return meta
 
@@ -372,10 +374,19 @@ def pursue(source,goal,*,limit=0,max_ticks=1400000,folder=None,observe_only=Fals
             highest=cold['highestMirror'],wins=cold['mirrorWins'],owned=len(cold['unlocked']),rescued=cold['rescued'],
             checkpoint_changes=differences,encounter=outcome['encounter'],devices_observed=outcome['devices_observed'],
             devices_unconfirmed=outcome['devices_unconfirmed'],verified=True,assessment=assessment)
+        if 'scene_reads' in outcome:
+            item['scene_reads']=outcome['scene_reads']
         summary.append(item)
         write(target/'report.json',dict(runs=summary,latest='latest.dat',status='replanning',
             assessment=assessment,goal_met=assessment['goal_met'],game_status=outcome['status']))
         print('结算',item,flush=True)
+        if not item.get('scene_reads',{}).get('verified',True):
+            # Reopen and commit have already completed. Keep the genuine result
+            # but never initiate another trial after a failed observation check.
+            print('场景读取未通过核查。保留已验证保存点，暂停下一局。',flush=True)
+            status='observation_failed'
+            result=plan(observed,goal)
+            break
         if goal.challenge is not None:
             status,result=challenge_result(outcome,assessment)
             break
@@ -401,7 +412,7 @@ def main():
     p.add_argument('--name',help='新建的本地工作目录名')
     from .guard_runtime import select, MODES
     p.add_argument('--runtime',choices=MODES,default='standard',
-        help='standard 保留原启动方式，guarded 增加单实例资源保护，single 另指定一个 Unity 作业线程')
+        help='standard 保留原启动方式，guarded 增加单实例资源保护，single 另指定一个 Unity 作业线程，scene-check 全量核对，scene 对场景读取抽检')
     a=p.parse_args()
     if a.name is not None and not re.fullmatch(r'[A-Za-z0-9_-]{1,60}',a.name):p.error('工作目录名无效')
     goal=Goal.parse(json.loads(a.goal.read_text(encoding='utf-8-sig')))

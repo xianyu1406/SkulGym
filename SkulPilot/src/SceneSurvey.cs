@@ -46,20 +46,20 @@ namespace SkulGym {
                     File.WriteAllLines(Path.Combine(path,"scene-"+room+".txt"),text0.Distinct().ToArray());
                 }
             }
-            foreach(var v in U.FindObjectsOfType<Tutorials.Tutorial>()){
+            foreach(var v in QueryAudit.Of<Tutorials.Tutorial>("SceneSurvey")){
                 var a=HarmonyLib.AccessTools.Field(typeof(Tutorials.Tutorial),"_state");
                 notes.Add(v.GetType().Name+" "+Place(v)+" "+(a==null?"":a.GetValue(v).ToString()));
             }
-            foreach(var wave in U.FindObjectsOfType<EnemyWave>()){
+            foreach(var wave in QueryAudit.Of<EnemyWave>("SceneSurvey")){
                 notes.Add("wave "+Place(wave)+" "+wave.state+" "+wave.remains);
                 if(wave.characters!=null)foreach(var ch in wave.characters)if(ch)notes.Add("actor "+Place(ch)+" "+ch.liveAndActive);
             }
-            foreach(var a in U.FindObjectsOfType<InteractiveObject>()){
+            foreach(var a in QueryAudit.Of<InteractiveObject>("SceneSurvey")){
                 notes.Add("obj "+a.GetType().Name+" "+Place(a)+" "+a.activated+"/"+a.interactable+"/"+a.popupVisible);
             }
             if(entering||s.chapter=="Tutorial"&&s.frame%720==0){
                 var marks=new SortedSet<string>();
-                foreach(var c in U.FindObjectsOfType<Collider2D>()){
+                foreach(var c in QueryAudit.Of<Collider2D>("SceneSurvey")){
                     if(!c.enabled || !c.isTrigger)continue;
                     var parent=ComponentPath(c.transform);
                     if(parent.IndexOf("UI",StringComparison.OrdinalIgnoreCase)>=0||parent.Contains("Hitbox"))continue;

@@ -33,7 +33,7 @@ namespace SkulGym {
             }
             if(s.fleshLimit<=0)return;
             if(bits==null||s.room!=room||s.frame<seen||s.frame-seen>=20){
-                bits=U.FindObjectsOfType<DroppedGhoulFlesh>();seen=s.frame;room=s.room;
+                bits=QueryAudit.Of<DroppedGhoulFlesh>("Sustain");seen=s.frame;room=s.room;
             }
             List<float> available=null;
             foreach(var a in bits){

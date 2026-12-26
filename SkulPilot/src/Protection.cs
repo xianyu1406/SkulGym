@@ -30,7 +30,7 @@ namespace SkulGym {
         public static void Read(State s,Character[] foes){
             if(foes.Length==0)return;
             if(room!=s.room||s.frame-last>53||s.frame<=last&&s.frame==0 || s.frame<last||active==null){
-                active=U.FindObjectsOfType(cls);room=s.room;last=s.frame;
+                active=QueryAudit.Of(cls,"Protection");room=s.room;last=s.frame;
             }
             foreach(var anchor in active){
                 if(!anchor)continue;

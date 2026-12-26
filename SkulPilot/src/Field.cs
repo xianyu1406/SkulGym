@@ -45,7 +45,7 @@ namespace SkulGym {
             if(s.frame!=0 && s.room==previousRoom && s.map==previousMap && s.frame-lastSample<221)return;
             previousRoom=s.room;previousMap=s.map;lastSample=s.frame;
             var pads=new List<float>();
-            foreach(var pad in U.FindObjectsOfType<Level.Traps.JumpPlatform>()){
+            foreach(var pad in QueryAudit.Of<Level.Traps.JumpPlatform>("Field")){
                 if(!pad.isActiveAndEnabled)continue;
                 var plate=spring.GetValue(pad) as Collider2D;
                 if(plate!=null&&plate.enabled){var pb=plate.bounds;pads.Add(pb.center.x);pads.Add(pb.max.y+.027f);pads.Add(pb.size.x);}
@@ -55,7 +55,7 @@ namespace SkulGym {
             foreach(Type ty in new Type[]{typeof(Level.Traps.SpikeTrap),typeof(Level.Traps.ThornTrap2),typeof(Level.Traps.ThornTrap),typeof(Level.Traps.PoisonSwamp)}){
                 var field=ty.GetField("_range",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic)??ty.GetField("_collider",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic);
                 if(field==null)continue;
-                foreach(var tr in U.FindObjectsOfType(ty)){
+                foreach(var tr in QueryAudit.Of(ty,"Field")){
                     var c=field.GetValue(tr) as Collider2D;if(!c)continue;
                     var bp=c.bounds;var box=c as BoxCollider2D;
                     if(bp.size.x<.05f&&box){
@@ -187,7 +187,7 @@ namespace SkulGym {
             }
             if(s.frame%12!=0)return;
             var ui=new List<string>();
-            foreach(var v in U.FindObjectsOfType<UI.Upgrades.UpgradeElement>()){
+            foreach(var v in QueryAudit.Of<UI.Upgrades.UpgradeElement>("Field")){
                 if(!v.isActiveAndEnabled||v.reference==null)continue;
                 var button=v.selectable;
                 var pt=button.transform.position;
@@ -196,7 +196,7 @@ namespace SkulGym {
             s.focusOptions=ui.ToArray();
             if(s.frame%60!=0)return;
             var txt=new List<string>();
-            foreach(var l in U.FindObjectsOfType<TMPro.TMP_Text>()){
+            foreach(var l in QueryAudit.Of<TMPro.TMP_Text>("Field")){
                 if(!l.isActiveAndEnabled||l.color.a<.05f||String.IsNullOrEmpty(l.text)||l.text.Length>256)continue;
                 if(l.canvasRenderer!=null&&l.canvasRenderer.GetInheritedAlpha()<.03f)continue;
                 if(txt.Count>52)break;

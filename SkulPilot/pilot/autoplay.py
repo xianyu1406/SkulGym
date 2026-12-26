@@ -399,9 +399,17 @@ def main():
     p.add_argument('--inspect',action='store_true',help='只查看状态并制订计划')
     p.add_argument('--ticks',type=int,default=1400000)
     p.add_argument('--name',help='新建的本地工作目录名')
+    from .guard_runtime import select, MODES
+    p.add_argument('--runtime',choices=MODES,default='standard',
+        help='standard 保留原启动方式，guarded 增加单实例资源保护，single 另指定一个 Unity 作业线程')
     a=p.parse_args()
     if a.name is not None and not re.fullmatch(r'[A-Za-z0-9_-]{1,60}',a.name):p.error('工作目录名无效')
     goal=Goal.parse(json.loads(a.goal.read_text(encoding='utf-8-sig')))
-    pursue(a.source,goal,limit=a.runs,max_ticks=a.ticks,observe_only=a.inspect,
-           folder=(sandbox.WORK/'campaigns'/a.name)if a.name else None)
+    if a.runtime!='standard':
+        from .guard_runtime import pre_copy
+        pre_copy()
+    stops=[Path(os.environ[k])/'STOP'for k in ('SKUL_LAB','SKUL_EVIDENCE','SKUL_REGISTER')if os.environ.get(k)]
+    with select(a.runtime,stops):
+        pursue(a.source,goal,limit=a.runs,max_ticks=a.ticks,observe_only=a.inspect,
+               folder=(sandbox.WORK/'campaigns'/a.name)if a.name else None)
 if __name__=='__main__':main()

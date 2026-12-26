@@ -32,12 +32,16 @@ def newest(work=WORK):
         if report.get('runs') and report['runs'][-1].get('verified'):
             good.append(p)
     return max(good,key=lambda p:p.stat().st_mtime_ns,default=None)
-def command(name,goal_file,source,limit,only=False):
+RUNTIMES={'standard':'原设置','guarded':'启用资源保护','single':'资源保护与单作业线程'}
+
+def command(name,goal_file,source,limit,only=False,runtime='standard'):
+    if runtime not in RUNTIMES:raise ValueError('未知运行环境')
     if limit<0:raise ValueError('局数不能为负数')
     args=[sys.executable,'-B','-u','-m','pilot.autoplay','--name',name,'--goal',str(goal_file),'--runs',str(limit)]
     if source is None:args+=['--blank']
     else:args+=['--source',str(source)]
     if only:args+=['--inspect']
+    if runtime!='standard':args+=['--runtime',runtime]
     return args
 def numbered(p,stem):
     try:return max(p.glob(stem+'-*'),key=lambda f:int(f.name.split('-')[-1]),default=None)
@@ -107,7 +111,7 @@ class CampaignDesk:
         var=lambda v='':tk.StringVar(q,value=v)
         self.source=var();self.blank=tk.BooleanVar(q,True);self.scope=var(MANY);self.goal=var('魔镜 10')
         self.dark=tk.BooleanVar(q);self.king=tk.BooleanVar(q);self.help=tk.BooleanVar(q)
-        self.hidden=var('魔镜 0');self.limit=var('0');self.aim=var('均衡');self.shop=var('策略精选')
+        self.hidden=var('魔镜 0');self.limit=var('0');self.runtime=var(RUNTIMES['standard']);self.aim=var('均衡');self.shop=var('策略精选')
         self.invest=var(INVEST[0]);self.device=var(DEVICE[0]);self.style=var('自主配装')
         self.levels=[tk.StringVar(q,value=str(i))for i in CAPS];self.enable=[tk.BooleanVar(q)for _ in TECH]
         self.states={};self.controls={};self.tabs={};self.status=var('就绪');self.instruction=var('从新档或副本出发，游戏始终在隔离目录中运行。')
@@ -172,8 +176,12 @@ class CampaignDesk:
         check(row,'挑战黑暗小骨',self.dark,self.update_scope).pack(side='left')
         self.dark_box=ttk.Combobox(row,textvariable=self.hidden,values=CHOICES[1:],width=12,state='disabled',font=(F,10))
         self.dark_box.pack(side='left',padx=(10,0))
+        row=panel(shell);row.grid(row=5,column=0,columnspan=2,sticky='ew',pady=(6,0))
+        label(row,text='运行环境',fg=FG,size=10).pack(side='left')
+        self.engine=ttk.Combobox(row,textvariable=self.runtime,values=list(RUNTIMES.values()),width=24,state='readonly',font=(F,10))
+        self.engine.pack(side='left',fill='x',expand=True,padx=(10,0))
         self.hint=tk.StringVar(self.window)
-        label(shell,textvariable=self.hint,fg=GOLD,size=9,wraplength=405,justify='left').grid(row=5,column=0,columnspan=2,sticky='ew',pady=(12,0))
+        label(shell,textvariable=self.hint,fg=GOLD,size=9,wraplength=405,justify='left').grid(row=6,column=0,columnspan=2,sticky='ew',pady=(12,0))
         self.scope.trace_add('write',self.update_scope);self.goal.trace_add('write',self.update_scope)
         self.update_scope()
     def update_scope(self,*_):
@@ -299,7 +307,7 @@ class CampaignDesk:
             cfg=WORK/(name+'.json')
             with cfg.open('x',encoding='utf8')as f:json.dump(asdict(goal),f,ensure_ascii=False,indent=2)
             log=WORK/(name+'.log');self.handle=log.open('xb')
-            self.proc=subprocess.Popen(command(name,cfg,source,n,only),cwd=ROOT,
+            self.proc=subprocess.Popen(command(name,cfg,source,n,only,code(RUNTIMES,self.runtime.get())),cwd=ROOT,
                 creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0),stdin=subprocess.DEVNULL,
                 env=dict(os.environ,PYTHONUTF8='1',PYTHONDONTWRITEBYTECODE='1'),stdout=self.handle,stderr=subprocess.STDOUT)
             self.folder=WORK/'campaigns'/name;self.goal_used=goal;self.log=log;self.inspect_only=only

@@ -14,7 +14,7 @@ def checked(command):
     return proc.stdout.decode('utf8','replace').strip()
 
 def main():
-    for test in ('test_mission.py','test_objectives.py','test_campaign.py','test_goal_receipt.py','test_desk.py','test_controls.py'):
+    for test in ('test_mission.py','test_objectives.py','test_campaign.py','test_goal_receipt.py','test_guard_runtime.py','test_desk.py','test_controls.py'):
         checked([sys.executable,'-B',ROOT/'tests'/test])
     print('任意进度规划、科技边界、装备目标和重复挑战检查通过。',flush=True)
     checked([sys.executable,'-B',ROOT/'tests/test_core.py'])

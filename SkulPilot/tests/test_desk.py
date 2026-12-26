@@ -24,6 +24,9 @@ class Files(unittest.TestCase):
             self.assertIn('--inspect',args);self.assertIn(str(newest(p)),args)
             self.assertNotIn('--blank',args)
             self.assertIn('--blank',command('x',p/'x.json',None,1))
+            self.assertNotIn('--runtime',command('x',p/'x.json',None,1))
+            self.assertEqual(command('x',p/'x.json',None,1,False,'single')[-2:],['--runtime','single'])
+            with self.assertRaises(ValueError):command('x',p/'x.json',None,1,True,'unknown')
             with self.assertRaises(ValueError):command('x',p/'x.json',None,-1)
     def test_text(self):
         x=save(2,True,continued=True,activeFlags=3,witch=[0]*12)

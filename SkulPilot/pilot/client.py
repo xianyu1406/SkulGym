@@ -95,6 +95,7 @@ class Session:
         self.before: dict[str, str] | None = None
         self.save_unchanged: bool | None = None
         self.status: dict[str, Any] = {}
+        self._watcher = None
         self.log = self.logs / f"player-{time.strftime('%Y%m%d-%H%M%S')}.log"
 
     def start(self) -> Session:
@@ -135,19 +136,35 @@ class Session:
             args += ["-batchmode", "-nographics"]
         self.bridge.parent.mkdir(exist_ok=True)
         try:
+            from .guard_runtime import configuration, Watch, worker_args
+            settings = configuration()
+            flags = getattr(subprocess, "CREATE_NO_WINDOW", 0)
+            if settings:
+                args.extend(worker_args(settings[0], self.window))
+                flags |= subprocess.BELOW_NORMAL_PRIORITY_CLASS
+                self._watcher = Watch(settings, self.game, self.logs, self.before, profile_hashes)
+                self._watcher.prepare()
+                if running():
+                    raise GameError("另一个游戏进程已经启动，保留该进程")
             # A power loss may have left a previous identical, inert copy.
             if not self.bridge.exists() or self.bridge.read_bytes() != binary:
                 with self.bridge.open("xb") as file:
                     file.write(binary)
             self.installed_hash = hashlib.sha256(binary).hexdigest()
+            if self._watcher:
+                self._watcher.recheck()
             self.process = subprocess.Popen(
                 args,
                 cwd=self.game,
                 env=env,
-                creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+                creationflags=flags,
             )
+            if self._watcher:
+                self._watcher.attach(self.process)
             deadline = time.monotonic() + 90
             while time.monotonic() < deadline:
+                if self._watcher:
+                    self._watcher.check()
                 if self.process.poll() is not None:
                     raise GameError(f"Skul exited during startup, see {self.log}")
                 if self.client is None:
@@ -168,13 +185,28 @@ class Session:
     def call(self, op: str, **kwargs: Any) -> dict[str, Any]:
         if self.client is None:
             raise GameError("Session not started")
-        return self.client.call(op, **kwargs)
+        if self._watcher:
+            self._watcher.check()
+        response = self.client.call(op, **kwargs)
+        if self._watcher:
+            self._watcher.check()
+        return response
 
     def close(self) -> None:
+        watcher, self._watcher = self._watcher, None
+        try:
+            self._close_owned(watcher is not None)
+        finally:
+            if watcher:
+                watcher.close()
+
+    def _close_owned(self, guarded: bool) -> None:
         if self.process:
             if self.client:
                 if self.process.poll() is None:
                     with contextlib.suppress(OSError, ValueError, GameError):
+                        if guarded:
+                            self.client.sock.settimeout(6)
                         self.client.call("quit")
                 self.client.close()
                 self.client = None

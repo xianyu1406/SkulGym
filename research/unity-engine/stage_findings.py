@@ -307,14 +307,17 @@ def shifted_presses(b,key,contrast):
     b.add('timing','提前或推后一次冲刺',text)
 def availability(b,key):
     a=b.get('核验/'+key+'.json');c=a['totals'];calls=c.get('comparisons_next_dash',0)
-    text=line(f"未参与发现现象的 {c['origins']} 个首领起点中，{c.get('eligible',0)} 个出现登记条件，{c.get('matched',0)} 个通过未干预参考与两种时机的完整复核。每个条件都单独复验两次，重复不增加独立起点数。")
+    eligible=sum(row.get('edge')is not None for row in a['selection'].values())
+    complete=len(a['results'])
+    text=line(f"未参与发现现象的 {c['origins']} 个首领起点中，{eligible} 个出现登记条件，{complete} 个有全部六条重放，{c.get('matched',0)} 个通过未干预参考与两种时机的完整复核。重复不增加独立起点数。")
     if calls:
         text+=tb(['判断方法','比较数','下一状态预测不符','之后三个状态预测不符'],[
            ['只看冷却归零',calls,c['cooldown_errors_next_dash'],c['cooldown_errors_within_three']],
            ['读取当前冲刺可用标志',calls,c['ready_errors_next_dash'],c['ready_errors_within_three']]])
     entries=[]
     for case,profile in sorted(a['profiles'].items()):
-        x=a['results'].get(case);label='无合格事件'if x is None else'未匹配'if x['issues']else'已匹配'
+        x=a['results'].get(case)
+        label=('缺少重复'if a['selection'][case].get('edge')is not None else'无合格事件')if x is None else'未匹配'if x['issues']else'已匹配'
         def state(name):
             if not x:return '—'
             v=x['states'][name]
@@ -325,3 +328,19 @@ def availability(b,key):
     text+=detail('按真实触发位置查看',tb(['章节','模式','魔女天赋','资格','前一次按','刚恢复时按'],entries))
     text+=line('只选冷却连续为零、动作从不可用变成可用的时刻。两个预测只涉及能否发动，无法回答应不应该冲刺或最终是否无伤。未匹配的案例不参与预测计数。','caption')
     b.add('availability','冷却归零时，冲刺一定能发动吗',text)
+def incident(b,name):
+    z=b.get('核验/'+name+'.json')
+    q=z['interruption'];v=q['series'][q['first_warning']]
+    t=line(f"某次新起点的第 47 个重放在进入可控状态前中断。启动前可提交余量 {q['starting']:,} MiB，首次压力保护时 {v['available']:,} MiB，最低 {q['minimum']:,} MiB。未发送控制，等待退出未果后只强制结束了该私有客户端。",'key')
+    t+=line('中断时 60 个预留窗口里有 46 个完成，42 个属于有完整重复的 7 个入口。另有 1 次启动未就绪及 13 个未启动窗口。保留这一时点的证据，无论是否继续研究都有一次受保护退出。')
+    t+=detail('额外留量和可执行工作之间的关系',tb(['另留 MiB','历史单路预检','仍能启动','将被推迟','其中曾有压力'],[
+              [x['extra'],x['snapshots'],x['would_start'],x['deferred'],len(x['prior_reserve_alerts_deferred'])]for x in z['review']])+
+              line('同一批历史记录的事后判断。多留余量也会推迟部分原本正常的启动。没有降低保护线或改变系统分页。','caption'))
+    b.add('burst','为什么需要实时保护',t)
+
+def interrupted_inventory(b,cost,summary):
+    x=b.get('成本/'+cost+'/summary.json');z=b.get('核验/'+summary+'.json')['totals']
+    t=line(f"在本次保护中断的统计时点，累计 {x['closed']:,} 条工作，{z['admissions']:,} 个准入客户端，{z['clean_exits']:,} 个正常退出。另有 {z['forcibly_ended']} 次保护性强制退出。")
+    t+=line(f"原件或存档保护警报共 {z['save_or_binary_alerts']} 次。历史上有 {z['gaps_over_two_seconds']} 次工作出现超过两秒的监测间隔。该累计数已包含此前的工程试验。")
+    t+=line('本版尚未包含最后一组未执行的控制窗口，亦不把尚未完成的全量原始文件复核计入。完整文件指纹与各项专门核查请见下方数据来源。','caption')
+    b.add('accounting','中断时点的累计记录',t)

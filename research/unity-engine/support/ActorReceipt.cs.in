@@ -1,0 +1,88 @@
+// Read-only linkage for the stand-alone player's actual actions on a private, fresh experiment.
+// No policy, timing, game state or inputs are supplied by this observer.
+using System;
+using System.IO;
+using System.Collections.Generic;
+using UnityEngine;
+using Stopwatch=System.Diagnostics.Stopwatch;
+
+namespace SkulGym {
+    internal static class ActorReceipt {
+        static readonly string[] fields=("tick unity fixed room requested held pressed released sampled bind unityAfter fixedAfter roomAfter "+
+          "x y footX footY hp maxHp shield damage taken kills bosses gold bones enemyCount cleared blocked dialogue interacting "+
+          "hasDash invulnerable dashCd risk9 expectedStrike skull second map "+
+          "time scale fixedDt step_dt globalDt reading planning journal before end work heap").Split(' ');
+        static readonly double[] row=new double[fields.Length];
+        static readonly byte[] block=new byte[fields.Length*8];
+        static readonly Dictionary<string,int> identifiers=new Dictionary<string,int>();
+        static BinaryWriter sink;
+        static string root;
+        static long steps,t0,started,observed,planned;
+        static bool active;
+        static int completed;
+        internal static void Fixed(){steps++;}
+        static int Token(string key){
+            if(String.IsNullOrEmpty(key))return 0;
+            int v;
+            if(!identifiers.TryGetValue(key,out v)){
+                if(identifiers.Count>=16384)throw new InvalidOperationException("actor labels");
+                v=identifiers.Count+1;identifiers.Add(key,v);
+            }
+            return v;
+        }
+        internal static void Open(){
+            if(NativeSlot.Enabled||root!=null||!Application.isBatchMode||
+              SystemInfo.graphicsDeviceType!=UnityEngine.Rendering.GraphicsDeviceType.Null||
+              Environment.GetEnvironmentVariable("LAB_MODE")!="auto"||
+              Environment.GetEnvironmentVariable("LAB_CALLBACKS")!="1"||
+              Environment.GetEnvironmentVariable("LAB_ACTOR_RECEIPT")!="1"||
+              !String.IsNullOrEmpty(Environment.GetEnvironmentVariable("LAB_TAPE")))
+                throw new InvalidOperationException("diagnostic observer only");
+            root=Environment.GetEnvironmentVariable("PILOT_LOG");
+            sink=new BinaryWriter(new FileStream(Path.Combine(root,"actor.f64"),FileMode.CreateNew,FileAccess.Write,FileShare.Read,1048576));
+            File.WriteAllLines(Path.Combine(root,"actor.columns"),new string[]{
+                String.Join(" ",fields),Stopwatch.Frequency.ToString(),Unity.Jobs.LowLevel.Unsafe.JobsUtility.JobWorkerCount.ToString()});
+            CallbackWatch.Prepare(root,0);
+        }
+        internal static void Begin(MonoBehaviour bridge,int t,int room){
+            if(active||sink==null||completed!=t)throw new InvalidOperationException("unexpected decision boundary");
+            CallbackWatch.Begin(bridge,t);active=true;
+            started=Stopwatch.GetTimestamp();if(t==0)t0=started;
+            row[0]=t;row[1]=Time.frameCount;row[2]=steps;row[3]=room;
+            row[39]=Time.timeAsDouble;row[40]=Time.timeScale;row[41]=Time.fixedDeltaTime;
+            row[42]=Time.deltaTime;row[43]=Chronometer.global.deltaTime;
+            row[50]=t%120==0?UnityEngine.Profiling.Profiler.GetMonoUsedSizeLong():-1;
+        }
+        internal static void Sensed(State s){
+            observed=Stopwatch.GetTimestamp();
+            row[13]=s.x;row[14]=s.y;row[15]=s.footX;row[16]=s.footY;
+            row[17]=s.hp;row[18]=s.maxHp;row[19]=s.shield;row[20]=s.damage;row[21]=s.taken;
+            row[22]=s.kills;row[23]=s.bossKills;row[24]=s.gold;row[25]=s.bones;
+            row[26]=s.enemyCount;row[27]=s.cleared?1:0;row[28]=s.blocked?1:0;row[29]=s.dialogue?1:0;
+            row[30]=s.interacting;row[31]=s.hasDash?1:0;row[32]=s.invulnerability?1:0;row[33]=s.dashCd;
+            row[34]=s.harm9;row[35]=s.expectedStrike;row[36]=Token(s.skull);row[37]=Token(s.nextSkull);
+            row[38]=Token(s.map);
+            if(!String.IsNullOrEmpty(s.sensorError))throw new InvalidOperationException("incomplete observation");
+        }
+        internal static void Planned(int action){planned=Stopwatch.GetTimestamp();row[4]=action;}
+        internal static void Issued(){
+            long stamp=Stopwatch.GetTimestamp();
+            row[44]=observed-started;row[45]=planned-observed;row[46]=stamp-planned;row[47]=started-t0;
+        }
+        internal static void End(int n,int room){
+            if(!active||n!=completed+1)throw new InvalidOperationException("missing action");
+            long stop=Stopwatch.GetTimestamp();CallbackWatch.Finish();
+            row[5]=Bridge.held;row[6]=Bridge.pressed;row[7]=Bridge.released;row[8]=Bridge.sampled;row[9]=Bridge.bindFrame;
+            row[10]=Time.frameCount;row[11]=steps;row[12]=room;row[48]=stop-t0;row[49]=stop-started;
+            Buffer.BlockCopy(row,0,block,0,block.Length);sink.Write(block);completed++;active=false;
+        }
+        internal static void Close(){
+            if(sink==null)return;
+            sink.Dispose();sink=null;CallbackWatch.Close();
+            using(var w=new StreamWriter(File.Open(Path.Combine(root,"actor.labels"),FileMode.CreateNew))){
+                foreach(var x in identifiers)w.WriteLine(x.Value+"\t"+Convert.ToBase64String(System.Text.Encoding.UTF8.GetBytes(x.Key)));
+            }
+            File.WriteAllText(Path.Combine(root,"actor.stop"),completed+" "+(active?1:0));
+        }
+    }
+}

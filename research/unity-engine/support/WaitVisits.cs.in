@@ -1,0 +1,69 @@
+// Observe actual time inputs and the returned boolean of prior managed waits.
+// Never set a wait end, modify a boolean or advance a coroutine from this code.
+using System;
+using System.IO;
+using UnityEngine;
+namespace SkulGym {
+    internal static class WaitVisits {
+        struct Event {
+            internal int kind,index,frame;
+            internal float duration,value;
+        }
+        static Event[] rows;
+        static WaitForSecondsRealtime[] items;
+        static int n,count,otherClocks,otherResults,begin;
+        static bool live;
+        internal static void Start(){
+            if(live||rows!=null||!Application.isBatchMode||NativeSlot.Enabled||
+               Environment.GetEnvironmentVariable("LAB_MODE")!="engine"||
+               Environment.GetEnvironmentVariable("LAB_WAIT_EVIDENCE")!="record"||
+               Environment.GetEnvironmentVariable("LAB_LOAD_TEST")!="passive"||
+               SystemInfo.graphicsDeviceType!=UnityEngine.Rendering.GraphicsDeviceType.Null)
+                throw new InvalidOperationException("read-only wait observer");
+            rows=new Event[32768];items=new WaitForSecondsRealtime[128];live=true;begin=Time.frameCount;
+        }
+        static int Index(WaitForSecondsRealtime value){
+            for(int i=0;i<count;i++)if(System.Object.ReferenceEquals(items[i],value))return i;
+            return -1;
+        }
+        static void Write(int kind,int index,float duration,float value){
+            if(n>=rows.Length)throw new InvalidOperationException("wait evidence limit");
+            Event row=new Event();
+            row.kind=kind;row.index=index;row.frame=Time.frameCount-begin;row.duration=duration;row.value=value;
+            rows[n++]=row;
+        }
+        internal static void NewWait(WaitForSecondsRealtime item,float duration){
+            if(!live)return;
+            if(count>=items.Length||Index(item)>=0)throw new InvalidOperationException("wait creation");
+            int index=count++;
+            items[index]=item;Write(0,index,duration,0f);
+        }
+        internal static float Sample(WaitForSecondsRealtime item,float value,bool simulated){
+            if(live){
+                int index=Index(item);
+                if(index<0)otherClocks++;
+                else Write(simulated?2:1,index,item.waitTime,value);
+            }
+            return value;
+        }
+        internal static void After(WaitForSecondsRealtime __instance,bool __result){
+            if(!live)return;
+            int index=Index(__instance);
+            if(index<0)otherResults++;
+            else Write(3,index,__instance.waitTime,__result?1f:0f);
+        }
+        internal static void Finish(){
+            if(!live)throw new InvalidOperationException("wait evidence missing");
+            live=false;
+            using(var w=new BinaryWriter(File.Open(Path.Combine(Environment.GetEnvironmentVariable("PILOT_LOG"),
+                     "wait-visits.bin"),FileMode.CreateNew))){
+                w.Write(1);w.Write(begin);w.Write(Time.frameCount);w.Write(n);w.Write(count);
+                w.Write(otherClocks);w.Write(otherResults);
+                for(int j=0;j<n;j++){
+                    var a=rows[j];w.Write(a.kind);w.Write(a.index);w.Write(a.frame);w.Write(a.duration);w.Write(a.value);
+                }
+            }
+            items=null;rows=null;
+        }
+    }
+}

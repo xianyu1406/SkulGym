@@ -1,5 +1,6 @@
 """Optional measured additions to the standalone research report. No game or network I/O."""
 from research_report import esc,tb,detail,pct
+from statistics import median
 
 def line(s,cls=''):
     return '<p'+(f' class="{cls}"'if cls else'')+'>'+esc(s)+'</p>'
@@ -212,3 +213,32 @@ def late_game(b,key):
     body+=detail('实测成本及宝箱相关异常',tb(['程序','进程','实际控制','输入/秒','战斗观察/秒','每万输入 CPU 秒','私有峰值 MiB','宝箱异常'],rows)+
             line('早期结束按实际执行量保留。可用战斗观察不包含对话和不可行动的时刻，未计为奖励。','caption'))
     b.add('later','更长观察中推进到哪一章',body)
+def ending_events(b,key):
+    x=b.get('核验/'+key+'.json')
+    rows=[]
+    def seconds(s):
+        m,r=divmod(round(s),60)
+        return f"{m} 分 {r:02d} 秒"
+    for i,r in enumerate(x['trials']):
+        end=r['last'];name='原生结算与标志相符'if r['confirmed']else'需要进一步检查'if r['ending']=='needs review'else'自然死亡'if r['terminal']=='death'else'至上限未见结算'if r['terminal']=='budget'else'未确认'
+        rows.append([i+1,name,end['room'],f"{r['frames']:,}",seconds(r['game_timer']),seconds(r['elapsed_active']),seconds(r['elapsed_inclusive']),sum(r['exceptions'].values())])
+    t=tb(['运行','实际结束','末房间','输入','游戏内计时','活跃时间','含启停时间','原生异常'],rows)
+    examples=[r for r in x['trials']if r['confirmed']]
+    if examples:
+        a=examples[0]
+        duration=median(r['elapsed_inclusive']for r in examples)
+        game=median(r['game_timer']for r in examples)
+        t=line(f"同一入口共 {len(x['trials'])} 次运行，其中 {len(examples)} 次有相符结算。结算记录用时的中位数为游戏内 {seconds(game)}，含启停 {seconds(duration)}。",'lead')+t
+        t+=line(f"首条核对相符的记录从城堡开始，普通通关标志由未完成变为已完成，终点来源为游戏结算界面。{a['frames']:,} 次控制有 {a['callbacks']:,} 次帧末回调和 {a['fixed']:,} 次固定更新。")
+    t+=line('这些是同一普通满天赋工程起点的长段性能记录。实际标志与结算界面同属一个引擎。三种时间使用不同分母。没有恢复个人进度、评估稳定胜率或验证其他难度。','caption')
+    b.add('events','长段中的游戏结算证据',t)
+def mirror_events(b,key):
+    v=b.get('核验/'+key+'.json');rows=[]
+    for j,x in enumerate(v['observations']):
+        start=x['state']['start'];end=x['state']['end'];r=x['read'];m=x['verification']
+        status='证据异常'if not x['evidence_ok']or x['native_alert']else'结算已核对'if m['ending_observed']else'自然死亡'if r['terminal']=='death'else'到达上限'if r['terminal']=='budget'else'未确认'
+        chapter=end['chapter'].replace('HardmodeChapter','第 ')+' 章'if 'HardmodeChapter'in end['chapter']else end['chapter']
+        rows.append([j+1,'满'if x['role']=='full'else'零',len(start['tech']),f"{r['frames']:,}",chapter,end['room'],number(r['wall']),status])
+    t=tb(['进程','魔女天赋','魔镜科技','实际控制','最后章节','房间','活跃秒','状态'],rows)
+    t+=line('魔镜 10 的两个新起点各自用两个独立构建。保留全部可用科技。天赋与种子没有完全交叉，不估计天赋效应或稳定胜率。只有结算回调、等级和完成次数均有对应证据时才记为结算。','caption')
+    b.add('mirror','最高难度的边界观察',t)

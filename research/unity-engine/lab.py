@@ -86,6 +86,7 @@ def main():
     arm=subs.add_parser('appraisal');arm.add_argument('tag');arm.add_argument('--build',required=True)
     arm.add_argument('--case',default='castle');arm.add_argument('--frames',type=int,default=24000)
     arm.add_argument('--variant',choices=['original','check','text','file','both'],required=True)
+    arm.add_argument('--long-window',action='store_true',help='Allow one castle segment up to the measured 288000 control ceiling')
     result=subs.add_parser('appraisal-report');result.add_argument('tag')
     a=p.parse_args()
     if a.action=='build-appraisal':
@@ -96,7 +97,7 @@ def main():
         read_calls(inventory);generate(tag,inventory)
     if a.action=='appraisal':
         from appraisal_service import sample
-        sample(a.tag,a.build,a.case,a.frames,a.variant)
+        sample(a.tag,a.build,a.case,a.frames,a.variant,a.long_window)
     if a.action=='appraisal-report':
         from appraisal_service import audit as app_report
         app_report(a.tag)

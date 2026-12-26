@@ -25,7 +25,10 @@ class Book(Page):
         self.parts.append(f'<section id="{key}"><h2><span>{self.count:02d}</span>{esc(name)}</h2>{body}</section>')
     def render_stage(self,stamp):
         links=''.join(f'<a href="#{i}">{j+1:02d}　{esc(title)}</a>'for j,(i,title)in enumerate(self.links))
-        self.parts.insert(0,'<nav aria-label="章节">'+links+'</nav>')
+        order=dict(self.links)
+        quick=''.join(f'<a href="#{key}">{title}</a>' for key,title in [('independent','比较速度'),('events','普通结算'),('mirror','魔镜 10'),('intervention','防御冲刺'),('stream','样本更新'),('delta','资源边界')]if key in order)
+        toc='<details class="contents" id="contents"><summary>全部章节　'+str(self.count)+'</summary><nav aria-label="章节">'+links+'</nav></details>'
+        self.parts.insert(0,('<div class="quick">'+quick+'</div>'if quick else'')+toc)
         scope='在 Windows 本机的无图形私有客户端中核对输入、物理更新、交互机会、实际采样和进程生命周期。独立测试槽，行为参数冻结。'
         html=self.render('《小骨》原版引擎的性能与保真',scope,stamp)
         return html.replace('</style>',(HERE/'stage.css').read_text(encoding='utf8')+'</style>')
@@ -291,6 +294,8 @@ def write(args):
     import stage_findings as facts
     if args.finalists:facts.confirmation(b,args.finalists)
     if args.late:facts.late_game(b,args.late)
+    if args.ending:facts.ending_events(b,args.ending)
+    if args.mirror:facts.mirror_events(b,args.mirror)
     if args.live and args.demand:guide(b,args.live,args.demand)
     open_study(b)
     if args.live:live(b,args.live,args.demand)
@@ -334,6 +339,6 @@ if __name__=='__main__':
     p.add_argument('--press',nargs=2,metavar=('RECORDED','INDEPENDENT'))
     p.add_argument('--incidents')
     p.add_argument('--loops',nargs=2,metavar=('MAIN','CANVAS'))
-    for field in ('finalists','common','routes','transactions','action','stream','networks','increment','donor','exposure','mesh','late'):p.add_argument('--'+field)
+    for field in ('finalists','common','routes','transactions','action','stream','networks','increment','donor','exposure','mesh','late','ending','mirror'):p.add_argument('--'+field)
     p.add_argument('--stamp',default='Windows 11 · 独立环境实测')
     write(p.parse_args())

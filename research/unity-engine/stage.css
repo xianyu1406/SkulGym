@@ -25,3 +25,10 @@ section{scroll-margin-top:22px}
 .w3{background:color-mix(in srgb,var(--inkblue) 52%,var(--panel))}
 .w4{background:var(--ink)}
 @media print{.worktime,.workkey{print-color-adjust:exact}}
+.quick{display:flex;flex-wrap:wrap;gap:5px 18px;margin:1.25rem 0 4px}
+.quick a{display:inline-flex;align-items:center;min-height:36px;color:var(--accent);font-weight:600;text-underline-offset:4px}
+.contents{margin:0;border-bottom:1px solid var(--line)}
+.contents summary{font-weight:600;padding:10px 0 8px}
+.contents nav{margin:0 0 10px;padding-top:8px}
+@media (pointer:coarse){.quick a,.contents summary{min-height:44px}}
+@media print{.quick,.contents{display:none}}

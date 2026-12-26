@@ -15,10 +15,19 @@ def generate(tag,inventory):
     save(b/'calls.json',dict(source=sha(file),generation=sha(here/'build_wait_probe.py'),sequence=v['selected'],
        library=m['dll'],base=sha(here/'support/PendingObservation.cs.in'),predicate=m['sources']['PredicateAudit.cs'],
        journal_probe=m['sources']['JournalProbe.cs'],controller=m['controller'],assembly=sha(b/'src/Valuation.cs')))
-def configure(tag,build,case,n,condition):
+def configure(tag,build,case,n,condition,extended=False):
     from sample_lab import configure as single
     must(condition in ARMS,'unknown intervention')
-    v=single(tag,build,case,n,1,'required')
+    must(type(n)is int and 60<=n<=288000,'finite control budget')
+    if n<=120000:
+        v=single(tag,build,case,n,1,'required')
+    else:
+        # This is the one-client experiment used in the longer chapter comparison,
+        # with exactly its timeout, batch, options and live resource checks.
+        import argparse
+        must(extended is True and case in ('castle','mirror'),'use --long-window with a castle start for extended study')
+        v=argparse.Namespace(label=slug(tag),case=slug(case),build=slug(build),mode='auto',
+             frames=n,repeats=1,slots=1,threads=1,batch=960,timeout=2100,tape=None,emit=False,panel=None,envelope=None)
     v.extra=options(condition)
     validate_options(v)
     return v
@@ -45,10 +54,19 @@ def audit(key):
     r=check(root,names[0],calls['library'])
     s=dict(formal_training_allowed=False,episode=r,delivery_and_resources_ok=not any(r['issues'].values()),
        appraisal_observed=r['appraisal'].get('with_contexts',0)>0,transaction_observed=r['transactions']['n']>0,
-       scope='One closed displayless game segment. No full-world, game-win or training validation. A log-free run does not test file throughput.')
+       scope='One closed displayless game segment. No full-world equivalence, success-rate or training validation. A log-free run does not test file throughput.')
+    if m['case']['type']=='castle'and not m['case']['practice']:
+        start=read(root/'slot01/e000/entry.json');end=read(root/'slot01/e000/latest.json')
+        if start.get('difficulty')==-1:
+            from event_receipts import single
+            s['normal_ending']=single(envroot('SKUL_EVIDENCE'),key)
+        elif start.get('difficulty')==10:
+            from mirror_check import classify
+            s['mirror_receipt']=classify(start,end)
+        s['observed_game_seconds']=end.get('playSeconds',0)-start.get('playSeconds',0)
     print(json.dumps(s,allow_nan=False,indent=2,ensure_ascii=False))
     must(s['delivery_and_resources_ok'],'see preserved incident details')
     return s
-def sample(tag,build,case,frames,variant):
-    z=configure(tag,build,case,frames,variant);validate(z)
+def sample(tag,build,case,frames,variant,extended=False):
+    z=configure(tag,build,case,frames,variant,extended);validate(z)
     run(z);return audit(z.label)

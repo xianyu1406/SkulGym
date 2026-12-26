@@ -1,0 +1,48 @@
+// Sample the native action, its actual eligibility and its current defensive effects.
+// No skill command is constructed here and no action property is overridden.
+using System;
+using System.IO;
+using UnityEngine;
+using Characters;
+namespace SkulGym {
+    internal static class ActionAvailability {
+        static BinaryWriter sink;
+        static int expected;
+        internal static void Start(string path,int seq){
+            if(sink!=null||seq!=0||NativeSlot.Enabled||!Application.isBatchMode||
+                SystemInfo.graphicsDeviceType!=UnityEngine.Rendering.GraphicsDeviceType.Null||
+                Environment.GetEnvironmentVariable("LAB_MODE")!="engine"||
+                Environment.GetEnvironmentVariable("LAB_CALLBACKS")!="1"||
+                Environment.GetEnvironmentVariable("PILOT_DECISION_LOG")!="no"||
+                Environment.GetEnvironmentVariable("LAB_ACTION_AUDIT")!="1"||
+                String.IsNullOrEmpty(Environment.GetEnvironmentVariable("LAB_TAPE")))
+                throw new InvalidOperationException("isolated action study");
+            sink=new BinaryWriter(new FileStream(Path.Combine(path,"dash-window.bin"),FileMode.CreateNew,
+               FileAccess.Write,FileShare.Read,65536));
+        }
+        internal static void Read(int tick,Character p){
+            if(sink==null||expected++!=tick)throw new InvalidOperationException("action observation");
+            int dashed=0,running=0,usable=0;float remain=-1;
+            int dodge=-1,invulnerable=-1;
+            if(p!=null){
+                foreach(var a in p.actions){
+                    if(a==null||!a.isActiveAndEnabled||a.type!=Characters.Actions.Action.Type.Dash)continue;
+                    if(a.running)running++;
+                    if(a.canUse)usable++;
+                    var cooldown=a.cooldown;
+                    float now=cooldown==null?0f:cooldown.remainPercent;
+                    if(Single.IsNaN(now)||Single.IsInfinity(now))throw new InvalidOperationException("cooldown");
+                    remain=dashed==0?now:Math.Min(remain,now);
+                    dashed++;
+                }
+                if(p.evasion!=null)dodge=p.evasion.value?1:0;
+                if(p.invulnerable!=null)invulnerable=p.invulnerable.value?1:0;
+            }
+            sink.Write(tick);sink.Write(Time.frameCount);sink.Write(dashed);sink.Write(running);
+            sink.Write(usable);sink.Write(dodge);sink.Write(invulnerable);sink.Write(remain);
+        }
+        internal static void Close(){
+            if(sink!=null){sink.Dispose();sink=null;}
+        }
+    }
+}

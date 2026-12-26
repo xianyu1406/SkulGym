@@ -1,0 +1,96 @@
+// Isolated diagnostic. Duplicate the result of each native directional
+// double-press read on the evaluation stack. The original branch still
+// receives the native result. No keyboard, action state or flag is set.
+using System;
+using System.IO;
+using System.Collections.Generic;
+using System.Globalization;
+using System.Linq.Expressions;
+using System.Reflection;
+using System.Reflection.Emit;
+using HarmonyLib;
+using InControl;
+using UnityEngine;
+
+namespace SkulGym {
+    internal static class DirectionObserver {
+        static Func<PlayerAction,float> pressedAt;
+        static string output;
+        static bool active,opened;
+        static int leftSites,rightSites,first,unknown,invalid;
+        static readonly int[] last={-1,-1};
+        static int[] counts;
+        internal static bool Borrow;
+        internal static float Origin;
+        internal static void Install(Harmony h){
+            if(!Application.isBatchMode||Environment.GetEnvironmentVariable("LAB_CLOCK")!="simulation"||
+              Environment.GetEnvironmentVariable("LAB_WARM")!="1")throw new InvalidOperationException("isolated diagnostic");
+            var value=Environment.GetEnvironmentVariable("LAB_DIRECTION_EPOCH");
+            var mode=Environment.GetEnvironmentVariable("LAB_MODE");
+            Borrow=value!="own";
+            if(Borrow){
+                if(mode!="full")throw new InvalidDataException("fixed inputs only");
+                Origin=(float)Double.Parse(value,CultureInfo.InvariantCulture);
+                if(!(Origin>0f && Origin<3600f))throw new InvalidDataException("reference range");
+            }else if(mode!="auto")throw new InvalidOperationException("native source in observer");
+            var a=Expression.Parameter(typeof(PlayerAction),"action");
+            var stamp=AccessTools.Field(typeof(PlayerAction),"lastPressedTime");
+            if(stamp==null||stamp.FieldType!=typeof(float))throw new InvalidDataException("press clock schema");
+            pressedAt=Expression.Lambda<Func<PlayerAction,float>>(Expression.Field(a,stamp),a).Compile();
+            var target=AccessTools.Method(typeof(Characters.Actions.Action),"Process",Type.EmptyTypes);
+            if(target==null||target.ReturnType!=typeof(bool))throw new InvalidDataException("action signature");
+            h.Patch(target,null,null,new HarmonyMethod(typeof(DirectionObserver),"RecordCalls"));
+            if(leftSites!=1||rightSites!=1)throw new InvalidDataException("reader count");
+        }
+        static IEnumerable<CodeInstruction> RecordCalls(IEnumerable<CodeInstruction> input){
+            MethodInfo prior=null;
+            foreach(var ins in input){
+                yield return ins;
+                if(ins.Calls(AccessTools.PropertyGetter(typeof(PlayerAction),"IsDoublePressed"))){
+                    if(prior==null||prior.DeclaringType.FullName!="Characters.Controllers.PlayerInput"||
+                       (prior.Name!="get_left"&&prior.Name!="get_right"))throw new InvalidOperationException("unexpected reader");
+                    bool left=prior.Name=="get_left";
+                    if(left)leftSites++;else rightSites++;
+                    yield return new CodeInstruction(OpCodes.Dup);
+                    yield return new CodeInstruction(OpCodes.Ldc_I4,left?0:1);
+                    yield return new CodeInstruction(OpCodes.Call,AccessTools.Method(typeof(DirectionObserver),"Count"));
+                }
+                prior=ins.operand as MethodInfo;
+            }
+        }
+        internal static void Open(string root,int seq){
+            if(seq!=0||opened)throw new InvalidOperationException("single cold segment");
+            output=Path.Combine(root,"direction.tsv");
+            counts=new int[38400*8];opened=true;
+        }
+        internal static void Start(){
+            if(!opened||active)throw new InvalidOperationException("single measurement");
+            first=Time.frameCount;active=true;
+        }
+        internal static void Commit(int i){
+            if(active && (i==0||i==1))last[i]=Time.frameCount;
+        }
+        internal static void Stamps(double[] row,PlayerAction[] actions){
+            for(int i=0;i<18;i++)row[99+i]=actions[i]==null?-1d:(double)pressedAt(actions[i]);
+        }
+        static void Count(bool native,int axis){
+            if(!active)return;
+            int j=last[axis]-first,offset=Time.frameCount-last[axis];
+            if(j<0){unknown++;return;}
+            if(j>=38400||offset<0||offset>1){invalid++;return;}
+            int i=j*8+axis*4+offset*2;
+            counts[i]++;if(native)counts[i+1]++;
+        }
+        internal static void Finish(){
+            if(!active)return;active=false;
+            using(var w=new StreamWriter(File.Open(output,FileMode.CreateNew))){
+                w.WriteLine("first\tleft\tright\tunbound\tinvalid");
+                w.WriteLine(first+"\t"+leftSites+"\t"+rightSites+"\t"+unknown+"\t"+invalid);
+                w.WriteLine("tick\taxis\tlag\treads\tpositive");
+                for(int j=0;j<counts.Length;j+=2)if(counts[j]>0)
+                    w.WriteLine((j/8)+"\t"+((j%8)/4)+"\t"+((j%4)/2)+"\t"+counts[j]+"\t"+counts[j+1]);
+            }
+            counts=null;
+        }
+    }
+}

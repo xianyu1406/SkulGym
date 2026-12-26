@@ -32,6 +32,8 @@ def main():
             checked([csc,'/nologo','/warn:0','/optimize+','/codepage:65001','/reference:System.Web.Extensions.dll','/main:SkulGym.'+main_type,'/out:'+str(exe),*files])
             return exe
         new=build('evidence','WindowCheck',C/'ImpactForecast.cs',C/'EffectMath.cs',L/'WindowCheck.cs')
+        post=build('postscene','AftermathInputCheck',C/'BoundarySearch.cs',C/'AftermathInput.cs',ROOT/'tests/AftermathInputCheck.cs')
+        print('结果界面与可行动场景切换',checked([post]),flush=True)
         inp=root/'impact.bin'
         fixtures=json.loads(gzip.decompress((F/'impact_data.json.gz').read_bytes()))
         buf=b''.join(struct.pack('<85f',*q)for q in fixtures)

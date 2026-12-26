@@ -57,6 +57,7 @@ namespace SkulGym {
                 Hook(typeof(GameData.Gear),"SetUnlocked","GearUnlocked",true);
                 Hook(typeof(Scenes.Main),"CWaitForInput","SkipKey");
                 Hook(typeof(LevelManager),"LoadGame","TitleReady");
+                if(AftermathStudy.Enabled)Hook(typeof(LevelManager),"EnterOutTrack","TrackExit");
                 Hook(typeof(LevelManager),"InvokeOnMapChangedAndFadeIn","Entered",true);
                 Hook(typeof(InputManager),"UpdateInternal","GateFrame");
                 Hook(typeof(PlayerAction),"UpdateBindings","Bind");
@@ -129,6 +130,7 @@ namespace SkulGym {
             var kind=Level.currentChapter.type;
             return kind==Chapter.Type.Castle || kind==Chapter.Type.HardmodeCastle;
         }
+        static void TrackExit(){AftermathStudy.OutTrack();}
         static void Settle(){
             // The original ending and death screens own persistent progression.
             // Only emit ordinary Submit input until the game loads the castle.
@@ -144,6 +146,7 @@ namespace SkulGym {
                 mask=(credits!=null&&credits.isActiveAndEnabled&&credits.active)?1<<13:1<<12;
                 terminalSubmits++;
             }
+            if(AftermathStudy.Enabled)mask=AftermathStudy.Pick(Level,room,IsHome(),mask);
         }
         static bool TitleReady(){
             if(!isolated) {instance.Logger.LogError("No private save model");Application.Quit();return false;}
@@ -175,6 +178,7 @@ namespace SkulGym {
             if(WinOrigin==""){
                 WinOrigin=__originalMethod.DeclaringType.FullName+"."+__originalMethod.Name;
                 victoryFrame=episodeFrame;
+                if(AftermathStudy.Enabled)AftermathStudy.Ending(Level);
             }
             if(ReadCredit())outcome="victory";
         }
@@ -260,7 +264,7 @@ namespace SkulGym {
             if(command==null || command.token!=secret){Reply("unauthorized");return;}
             if(command.op=="status"){Reply();return;}
             if(command.op=="quit"){
-                QueryAudit.Close();Pilot.Close();Reply();quitting=true;Wake();closeIn=3;
+                AftermathStudy.Close();QueryAudit.Close();Pilot.Close();Reply();quitting=true;Wake();closeIn=3;
                 if(loads>0 && Level.currentChapter!=null){LeaveMenus();Level.currentChapter.Clear();}
                 return;
             }
@@ -277,7 +281,7 @@ namespace SkulGym {
                 if(!NativeSlot.Enabled||controlled||loads!=0||loading){Reply("Cannot resume");return;}
                 var view=NativeSlot.Observe();
                 Profile.configuring=null;Profile.NativeGears(view);
-                ActiveAttacks.Reset();Pilot.Reset();WinOrigin="";Rescues.Start();
+                ActiveAttacks.Reset();Pilot.Reset();WinOrigin="";Rescues.Start();AftermathStudy.Start();
                 requestedLevel=view.mirrorMode?view.selectedMirror:-1;initialWins=view.mirrorWins;victoryFrame=-1;
                 Wake();controlled=false;mask=remaining=episodeFrame=room=0;outcome="";
                 started=DateTime.UtcNow;loading=true;Time.captureFramerate=60;Application.targetFrameRate=-1;
@@ -422,7 +426,7 @@ namespace SkulGym {
             // Some loading screens temporarily stop InControl.
             else if(Time.frameCount>lastFrame+3 && (!controlled || loading || terminalUI)) GateFrame();
         }
-        void OnApplicationQuit(){if(channel!=null)channel.Close();QueryAudit.Close();Pilot.Close();}
+        void OnApplicationQuit(){if(channel!=null)channel.Close();AftermathStudy.Close();QueryAudit.Close();Pilot.Close();}
     }
 }
 

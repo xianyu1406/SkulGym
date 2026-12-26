@@ -1,0 +1,85 @@
+// Diagnostic only. No return value or argument is modified. Every original still runs.
+using System;
+using System.IO;
+using System.Reflection;
+using HarmonyLib;
+using UnityEngine;
+using Stopwatch=System.Diagnostics.Stopwatch;
+namespace SkulGym {
+    internal static class CanvasCost {
+        internal static readonly bool enabled=Environment.GetEnvironmentVariable("LAB_CANVAS_AUDIT")=="1";
+        static int stage=-1,depth,owner,window,errors;
+        static bool active;
+        static long[] all=new long[__TOTAL__],own=new long[__TOTAL__],count=new long[__TOTAL__];
+        static long[] nested=new long[128];
+        static int[] stack=new int[128];
+        static int[] visible=new int[__TOTAL__],sampled=new int[__TOTAL__],canCull=new int[__TOTAL__],transparent=new int[__TOTAL__];
+        static string[] tags=new string[__TOTAL__];
+        static string output;
+        internal static void Register(Harmony h){
+            if(!enabled)return;
+            if(!Application.isBatchMode||Environment.GetEnvironmentVariable("LAB_LOOP")!="1")
+                throw new InvalidOperationException("private loop required");
+            owner=System.Threading.Thread.CurrentThread.ManagedThreadId;
+__REGISTER__
+        }
+        static void Bind(Harmony h,int key,string type,string method,Type[] args){
+            var target=AccessTools.TypeByName(type);
+            if(target==null)throw new MissingMemberException(type);
+            var call=AccessTools.DeclaredMethod(target,method,args);
+            if(call==null||call.ReturnType!=typeof(void)||call.GetMethodBody()==null)
+                throw new MissingMethodException(type,method);
+            tags[key]=type+"."+method;
+            h.Patch(call,new HarmonyMethod(typeof(CanvasCost),"Begin"+key),new HarmonyMethod(typeof(CanvasCost),"End"+key));
+        }
+        internal static void Start(string home,int index){
+            if(!enabled)return;
+            if(index!=0||output!=null)throw new InvalidOperationException("single process sampling");
+            output=Path.Combine(home,"canvas.tsv");stage=-1;
+        }
+        internal static void Stage(int id,string name){if(enabled&&name=="PostLateUpdate/PlayerUpdateCanvases")stage=id;}
+        internal static void Move(int next){
+            if(!enabled)return;
+            if(depth!=0&&active)errors++;
+            active=next>=0&&next==stage;
+            if(active)window++;
+        }
+        static long Begin(int key){
+            if(!active||errors!=0)return 0;
+            if(System.Threading.Thread.CurrentThread.ManagedThreadId!=owner||depth>=stack.Length){errors++;return 0;}
+            nested[depth]=0;stack[depth++]=key;
+            return Stopwatch.GetTimestamp();
+        }
+        static void Sample(int key,Component item){
+            if(!active||errors!=0||count[key]%256!=0||item==null)return;
+            try{
+                var renderer=item.GetComponent<CanvasRenderer>();
+                if(renderer==null)return;
+                sampled[key]++;
+                if(renderer.cullTransparentMesh)canCull[key]++;
+                if(renderer.GetInheritedAlpha()<=0)transparent[key]++;
+                if(!renderer.cull)visible[key]++;
+            }catch(Exception){errors++;}
+        }
+        static void End(int key,long start){
+            if(start==0)return;
+            long d=Stopwatch.GetTimestamp()-start;
+            if(depth<=0||stack[depth-1]!=key){errors++;return;}
+            depth--;if(nested[depth]>d)errors++;
+            count[key]++;all[key]+=d;own[key]+=d-nested[depth];
+            if(depth>0)nested[depth-1]+=d;
+        }
+__METHODS__
+        internal static void Close(){
+            if(!enabled||output==null)return;
+            active=false;
+            using(var f=new StreamWriter(File.Open(output,FileMode.CreateNew))){
+                f.WriteLine("method\tstage\twindows\tdepth\terrors\tcalls\tinclusive\town\tfrequency\tsampled\tnoCullFlag\tcanCullTransparent\talphaZero");
+                for(int k=0;k<tags.Length;k++)f.WriteLine(tags[k]+"\t"+stage+"\t"+window+"\t"+depth+"\t"+errors+
+                    "\t"+count[k]+"\t"+all[k]+"\t"+own[k]+"\t"+Stopwatch.Frequency+"\t"+sampled[k]+
+                    "\t"+visible[k]+"\t"+canCull[k]+"\t"+transparent[k]);
+            }
+            output=null;
+        }
+    }
+}

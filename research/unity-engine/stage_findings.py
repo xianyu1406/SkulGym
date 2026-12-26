@@ -10,7 +10,7 @@ def span(v):
 def effect(v):return pct(v['estimate']-1)if v else'无法计算'
 def confirmation(b,key):
     v=b.get('核验/'+key+'.json')
-    labels={'stock':'封存旧程序','reference':'增强环境原路径','candidate':'追加优化'}
+    labels={'stock':'封存旧程序','reference':'同仪表参考','candidate':'选定配置'}
     arm=v['by_arm'];rows=[];metrics=[]
     for k,title in labels.items():
         if k not in arm:continue
@@ -32,7 +32,7 @@ def confirmation(b,key):
     top+=line(f"独立起点包括普通零与满天赋、魔镜 0、4、7、10，魔镜保留对应科技。两次重复按相反顺序运行。完成且无所列警报的起点为 {len(v['accepted'])}/6。表中速度以总量除以总时长，首行文字按起点配对。",'caption')
     choice=v['choice'];cost={'original':'沿用旧估值和文件追加','both':'报价内复用相同的文本判定，单段保持写入文件打开'}[choice['transactions']]
     index='独立对象池和场景树查询'if choice['index']else'只用受检的场景树查询'
-    top+=line(f"本次配置使用{index}，{cost}。统一按需等待，保留原生回调。追加优化只在程序测试许可范围内使用。")
+    top+=line(f"本次配置使用{index}，{cost}。两种工程配置都按需等待，保留原生回调。所有试验使用独立进程和冻结的玩家策略。")
     top+=detail('按起点配对的速率对照',tb(['版本','单位时间工作','相对变化','95% 区间','每秒绝对差'],contrasts)+
         line('配对变化按六个起点几何平均，绝对差是起点内重复值的算术均值差。自主运行的场景和动作可能变化。试验未估计胜率。','caption'))
     top+=detail('启动、重置、资源和延迟',tb(['条件','CPU 秒/万输入','峰值 MiB','启动秒','重置秒','最慢策略毫秒','间隔 P99 毫秒'],metrics)+
@@ -83,7 +83,7 @@ def cost_paths(b,key):
     for code,meaning in [('rate','活跃输入率'),('combat','可用战斗观察率'),('max_core','最长决策耗时')]:
         w=x['contrast'][code]['ratios']
         if w:meters.append([meaning,*[effect(w[k])for k in ['text','file','interaction','both_vs_old']],span(w['both_vs_old'])])
-    if meters:text+=detail('单独影响和组合表现',tb(['指标','判定主效应','写入主效应','交互比变化','联合比原版','联合 95% 区间'],meters)+
+    if meters:text+=detail('单独影响与组合表现',tb(['指标','判定主效应','写入主效应','交互比变化','联合比基线','联合 95% 区间'],meters)+
        line('主效应在另一开关两个取值上按乘法合并。区间反映相同起点的四次顺序轮换，不能外推至其他难度。','caption'))
     b.add('price','局部提速是否带来实际收益',text)
 
@@ -151,3 +151,43 @@ def final_samples(b,key):
     t=tb(['普通模式同起点','控制','样本','批次','采样更新/秒','含启停样本/秒','总排空毫秒'],rows)
     t+=line(f"每组两个新进程，单段上限 38,400 次控制。用冻结的真实玩家产生样本，仅更新独立内存副本并离线重算结果。首列速率按合格样本计。另有 {len(x['not_qualified'])} 段需复查。未测长期学习或策略反馈。",'caption')
     b.add('stream','新配置上的样本提取和临时更新',t)
+def loop_costs(b,clock,canvas):
+    x=b.get('核验/'+clock+'.json')
+    view=b.get('核验/'+canvas+'.json')
+    groups=x['by_mode'];f=groups['auto'];replay=groups['tape']
+    labels=[('Update/ScriptRunBehaviourUpdate','脚本更新'),
+      ('Update/ScriptRunDelayedDynamicFrameRate','延后脚本更新'),
+      ('PostLateUpdate/PlayerUpdateCanvases','画布'),
+      ('FixedUpdate/Physics2DFixedUpdate','二维物理'),
+      ('PreLateUpdate/ScriptRunBehaviourLateUpdate','较晚脚本更新'),
+      ('PreLateUpdate/DirectorUpdateAnimationBegin','动画开始')]
+    rows=[[name,number(dict(replay['main_phases']).get(k)),number(dict(f['main_phases']).get(k))]for k,name in labels]
+    text=tb(['主循环区间','固定按键重放，微秒/输入','自主片段，微秒/输入'],rows)
+    text+=line(f"116 个阶段分别标记，固定按键重放的共同前缀速率相对未加阶段标记变化 {effect(x['ratio'])}。两个带标记的自主片段共 {f['inputs']:,} 个控制。控制器和原生任务会在这些区间内运行，不能把这些时间和算法计时直接加在一起。",'caption')
+    z=view['stats']['auto'];weights=sorted(z['methods'].items(),key=lambda x:-x[1]['own_s'])
+    details=[[name,v['calls'],number(v['own_s']*1e6/z['inputs']),f"{v['own_s']/z['window_s']:.2%}"]for name,v in weights if v['calls']]
+    text+=detail('进一步测量画布管理方法',tb(['进入调用','次数','扣除已测子调用后微秒/输入','占画布区间'],details)+
+        line(f"另测两个带画布观察的自主进程。画布区间 {z['window_s']:.2f} 秒，已测方法内部合计 {z['measured_s']:.2f} 秒。未归入这些方法的 {z['other_s']:.2f} 秒可能包含原生工作、未观察到的逻辑和等待。额外观察器标记的异常组有 {len(view['issues'])} 个。"))
+    b.add('loopdetail','原引擎和画布时间分解',text)
+def independent_time(b,key):
+    z=b.get('核验/'+key+'.json')['summary']
+    rows=[]
+    for k,title in [('fixed','固定时长'),('normal','另一条普通轨迹'),('mirror','另一条魔镜轨迹')]:
+        t=z[k]
+        rows.append([title,f"{t['measured']:,}",number(t['mean_position']),f"{t['core']:.2%}",f"{t['room_agreement']}/8",f"{t['end_agreement']}/8",t['flagged']])
+    t=tb(['时间来源','输入','位置前缀','核心分歧','第三房间到达相符','终点相符','来源或运行警报'],rows)
+    t+=line('只改变已指定的时间读取点，不使用目标自身的未来时间间隔。使用另外一条魔镜时间序列也能延长部分位置前缀，终点一致数未增加。四个起点的历史固定按键分析不能说明自主操作应当使用哪一条时间带。','caption')
+    b.add('cadence','从无关的时钟记录能得到什么',t)
+def exposure(b,key):
+    x=b.get('核验/'+key+'.json')
+    rows=[]
+    for group,items in x['cohorts'].items():
+        for q in items:
+            w=q['exposure'];s=bool(w and w['observed'])
+            name='旧程序'if q['original']else'工程参考'if q['role']=='reference'else'选定配置'
+            rows.append([name,'默认'if not q['threads']else q['threads'],f"{q['maximum']:,}",f"{q['size']:,}",q['chamber'],
+               '见到'if s else '未见'if w else '缺数据',len(q['hooks'])])
+    t=line('用于比较食尸鬼组件的原生异常。相同起点不代表每次都遇到了同一个头骨。状态取样是稀疏的。')
+    t+=tb(['实际程序','作业线程','控制预算','实际输入','末房间','观察到食尸鬼','相关异常'],rows)
+    t+=line('延长旧程序观察时间会改变接触机会，只用于判断是否出现同类记录。不能从日志缺失推断未出错，也不比较错误发生率。','caption')
+    b.add('exposure','组件异常先核对接触机会',t)

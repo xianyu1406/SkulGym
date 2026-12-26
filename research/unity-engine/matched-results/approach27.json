@@ -1,0 +1,268 @@
+{
+ "runs": [
+  {
+   "actions": "2b6117eecaf4ab9864d722cea26df447d78580a23cce156c0cef81aa9c7418ba",
+   "arm": "a",
+   "changed": 12874,
+   "chapter": 13844,
+   "choices": 430,
+   "clients": 3,
+   "cpu": 73.765625,
+   "directed": 5477,
+   "elapsed": 81.74386620521545,
+   "ending": "paused",
+   "first": 4664,
+   "flips": 5461,
+   "last": 10140,
+   "n": 28800,
+   "observed_mismatch": 0,
+   "open": 1,
+   "peak": 862.0,
+   "receipt": "9cea3589728b15d1eb0b0101329f7b37e2bb99b173ee0c576b7a5f0f164a73b8",
+   "reopened": true,
+   "samples": 1984,
+   "targets": [
+    {
+     "button": null,
+     "focus": false,
+     "gap": null,
+     "got": false,
+     "kind": "Item",
+     "prior": false,
+     "retained": false,
+     "seen": null
+    },
+    {
+     "button": null,
+     "focus": false,
+     "gap": null,
+     "got": false,
+     "kind": "Weapon",
+     "prior": false,
+     "retained": false,
+     "seen": null
+    }
+   ],
+   "unobserved": 144,
+   "use": 0,
+   "wrong": 430
+  },
+  {
+   "actions": "28a9a2bc5cd80f577f27881c13af921e6468901ac15893385ef398d23071dd60",
+   "arm": "b",
+   "changed": 7637,
+   "chapter": 8570,
+   "choices": 5,
+   "clients": 3,
+   "cpu": 71.765625,
+   "directed": 23,
+   "elapsed": 79.8858413696289,
+   "ending": "paused",
+   "first": 4628,
+   "flips": 0,
+   "last": 4900,
+   "n": 28800,
+   "observed_mismatch": 0,
+   "open": 1,
+   "peak": 997.18,
+   "receipt": "4d6f84a111a9928ef59db0ada1e0040e13541bac9bb476bf5d291476467db46f",
+   "reopened": true,
+   "samples": 2774,
+   "targets": [
+    {
+     "button": 4641,
+     "focus": true,
+     "gap": 2,
+     "got": true,
+     "kind": "Item",
+     "prior": false,
+     "retained": true,
+     "seen": 4643
+    },
+    {
+     "button": 4899,
+     "focus": true,
+     "gap": 2,
+     "got": true,
+     "kind": "Weapon",
+     "prior": false,
+     "retained": true,
+     "seen": 4901
+    }
+   ],
+   "unobserved": 148,
+   "use": 2,
+   "wrong": 0
+  },
+  {
+   "actions": "c291fc583218b2db2ac99fadc8bf7b553b7d7703121e4c043a1d95c0d133fa79",
+   "arm": "b",
+   "changed": 7562,
+   "chapter": 8506,
+   "choices": 5,
+   "clients": 3,
+   "cpu": 74.5,
+   "directed": 24,
+   "elapsed": 81.72841048240662,
+   "ending": "paused",
+   "first": 4528,
+   "flips": 0,
+   "last": 4800,
+   "n": 28800,
+   "observed_mismatch": 0,
+   "open": 1,
+   "peak": 948.69,
+   "receipt": "63325cdb86980b8cd76f2e92608a94dfe53f345f156c23831c756c4c400a1de4",
+   "reopened": true,
+   "samples": 2146,
+   "targets": [
+    {
+     "button": 4542,
+     "focus": true,
+     "gap": 2,
+     "got": true,
+     "kind": "Item",
+     "prior": false,
+     "retained": true,
+     "seen": 4544
+    },
+    {
+     "button": 4800,
+     "focus": true,
+     "gap": 2,
+     "got": true,
+     "kind": "Weapon",
+     "prior": false,
+     "retained": true,
+     "seen": 4802
+    }
+   ],
+   "unobserved": 137,
+   "use": 2,
+   "wrong": 0
+  },
+  {
+   "actions": "e8378217c2d3dfb497c1b6f0a02f9bb83f177c3288943c78fdd6deef2b8662ed",
+   "arm": "a",
+   "changed": 12629,
+   "chapter": 13592,
+   "choices": 429,
+   "clients": 3,
+   "cpu": 74.453125,
+   "directed": 5477,
+   "elapsed": 82.57608652114868,
+   "ending": "paused",
+   "first": 4484,
+   "flips": 5461,
+   "last": 9960,
+   "n": 28800,
+   "observed_mismatch": 0,
+   "open": 1,
+   "peak": 855.44,
+   "receipt": "3ed22fe1062815b7bf2d5a1122bae6cc64cb609249634aabaf5157528dc37ca2",
+   "reopened": true,
+   "samples": 2047,
+   "targets": [
+    {
+     "button": null,
+     "focus": false,
+     "gap": null,
+     "got": false,
+     "kind": "Item",
+     "prior": false,
+     "retained": false,
+     "seen": null
+    },
+    {
+     "button": null,
+     "focus": false,
+     "gap": null,
+     "got": false,
+     "kind": "Weapon",
+     "prior": false,
+     "retained": false,
+     "seen": null
+    }
+   ],
+   "unobserved": 139,
+   "use": 0,
+   "wrong": 429
+  }
+ ],
+ "schema": "approach-proof/v1",
+ "scope": "Two repetitions per intervention on one private checkpoint with the same observed categories. Four paused prefixes, no final result. Collection span is between sampled reasons inclusive. Logical controls are not wall seconds or an engine gain.",
+ "source": "cda8d1a148fc7f873178e4f676c366d4d97d85e334526be1e8f05fb091d38c25",
+ "summary": {
+  "arms": {
+   "a": {
+    "acquisition": [
+     0,
+     0
+    ],
+    "attempts": [
+     0,
+     0
+    ],
+    "chapter": [
+     13844,
+     13592
+    ],
+    "collecting": [
+     5477,
+     5477
+    ],
+    "leaving": [
+     8210,
+     8145
+    ],
+    "turns": [
+     5461,
+     5461
+    ]
+   },
+   "b": {
+    "acquisition": [
+     2,
+     2
+    ],
+    "attempts": [
+     2,
+     2
+    ],
+    "chapter": [
+     8570,
+     8506
+    ],
+    "collecting": [
+     273,
+     273
+    ],
+    "leaving": [
+     3009,
+     3034
+    ],
+    "turns": [
+     0,
+     0
+    ]
+   }
+  },
+  "change": {
+   "acquisition": 2,
+   "attempts": 2,
+   "chapter": -5180,
+   "collecting": -5204,
+   "leaving": -5156.0,
+   "turns": -5461
+  },
+  "clients": 12,
+  "cpu": 294.484375,
+  "elapsed": 325.93420457839966,
+  "n": 115200,
+  "peak": 997.18
+ },
+ "versions": [
+  "20e3c0953a5d28512ab18ee2e3457be433c5792c",
+  "fef87075683d88d1a80f428d60aae975b3d9e400"
+ ]
+}

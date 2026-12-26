@@ -1,0 +1,1260 @@
+{
+ "result": {
+  "hero": {
+   "1": {
+    "count": 24000,
+    "mean_us": {
+     "next": 25.658620833333334,
+     "other": 743.627825,
+     "plan": 58.59812083333333,
+     "read": 452.1418125,
+     "record": 4.1769541666666665
+    },
+    "observation": 0.3520796129117663,
+    "plan": 0.04562993983299633,
+    "share": 0.08177838205787766,
+    "slow": 240,
+    "tail_us": {
+     "next": 2370.5225,
+     "other": 1493.6991666666668,
+     "plan": 263.2654166666667,
+     "read": 6300.105,
+     "record": 74.41499999999999
+    }
+   },
+   "2": {
+    "count": 48000,
+    "mean_us": {
+     "next": 27.2613125,
+     "other": 740.7041312499999,
+     "plan": 59.02366249999999,
+     "read": 456.3088583333333,
+     "record": 4.015135416666666
+    },
+    "observation": 0.35446610333828915,
+    "plan": 0.04585027721694124,
+    "share": 0.08376294747822681,
+    "slow": 480,
+    "tail_us": {
+     "next": 2551.8722916666666,
+     "other": 1391.0485416666668,
+     "plan": 262.82354166666664,
+     "read": 6501.542708333333,
+     "record": 75.626875
+    }
+   },
+   "3": {
+    "count": 72000,
+    "mean_us": {
+     "next": 27.503706944444442,
+     "other": 775.6414222222223,
+     "plan": 61.97751805555556,
+     "read": 487.58947361111103,
+     "record": 4.368181944444444
+    },
+    "observation": 0.35929301502134753,
+    "plan": 0.04566974992466926,
+    "share": 0.08344412145642514,
+    "slow": 720,
+    "tail_us": {
+     "next": 2509.571111111111,
+     "other": 1533.6011111111109,
+     "plan": 274.9233333333333,
+     "read": 6922.067083333334,
+     "record": 83.87472222222223
+    }
+   },
+   "4": {
+    "count": 96000,
+    "mean_us": {
+     "next": 37.57822083333333,
+     "other": 882.7330385416667,
+     "plan": 68.94906354166666,
+     "read": 569.3451229166666,
+     "record": 4.923172916666666
+    },
+    "observation": 0.36414115871562563,
+    "plan": 0.044098370004119036,
+    "share": 0.08706640012906598,
+    "slow": 960,
+    "tail_us": {
+     "next": 3511.8776041666665,
+     "other": 1835.3407291666667,
+     "plan": 311.8413541666667,
+     "read": 7864.599583333333,
+     "record": 89.4215625
+    }
+   },
+   "5": {
+    "count": 120000,
+    "mean_us": {
+     "next": 40.552425,
+     "other": 931.7453008333333,
+     "plan": 72.97955583333332,
+     "read": 608.6845408333334,
+     "record": 5.301615833333333
+    },
+    "observation": 0.3668402055822635,
+    "plan": 0.04398310367559144,
+    "share": 0.08774365127109619,
+    "slow": 1200,
+    "tail_us": {
+     "next": 3810.047666666667,
+     "other": 1964.7401666666667,
+     "plan": 330.8625833333333,
+     "read": 8358.6455,
+     "record": 94.68733333333334
+    }
+   },
+   "6": {
+    "count": 144000,
+    "mean_us": {
+     "next": 34.90878680555556,
+     "other": 890.8398326388889,
+     "plan": 70.55632013888889,
+     "read": 589.4107736111112,
+     "record": 5.033476388888889
+    },
+    "observation": 0.3705240131321369,
+    "plan": 0.04435414495315241,
+    "share": 0.08605173678662092,
+    "slow": 1440,
+    "tail_us": {
+     "next": 3243.584375,
+     "other": 1888.2445138888886,
+     "plan": 325.4849305555556,
+     "read": 8139.51375,
+     "record": 91.84548611111111
+    }
+   },
+   "7": {
+    "count": 168000,
+    "mean_us": {
+     "next": 37.43222142857143,
+     "other": 950.289144047619,
+     "plan": 73.96937261904762,
+     "read": 634.8981238095239,
+     "record": 5.572046428571429
+    },
+    "observation": 0.3729953617788008,
+    "plan": 0.04345615755649949,
+    "share": 0.08625033584148667,
+    "slow": 1680,
+    "tail_us": {
+     "next": 3464.3102976190476,
+     "other": 2108.3698809523808,
+     "plan": 341.54928571428576,
+     "read": 8662.113988095238,
+     "record": 104.85154761904762
+    }
+   },
+   "8": {
+    "count": 192000,
+    "mean_us": {
+     "next": 40.959635416666664,
+     "other": 971.4127713541668,
+     "plan": 75.36571822916666,
+     "read": 650.5598088541667,
+     "record": 5.717172916666668
+    },
+    "observation": 0.3730241821464058,
+    "plan": 0.04321391365050248,
+    "share": 0.08745460309729704,
+    "slow": 1920,
+    "tail_us": {
+     "next": 3789.0911979166663,
+     "other": 2136.66734375,
+     "plan": 345.56484375,
+     "read": 8881.484270833334,
+     "record": 99.40723958333335
+    }
+   }
+  },
+  "tree": {
+   "1": {
+    "count": 12000,
+    "mean_us": {
+     "next": 20.34100833333333,
+     "other": 843.654625,
+     "plan": 46.51125833333333,
+     "read": 363.8379,
+     "record": 3.08155
+    },
+    "observation": 0.2848210406600025,
+    "plan": 0.03641012934855389,
+    "share": 0.05700768356761288,
+    "slow": 120,
+    "tail_us": {
+     "next": 1888.4533333333334,
+     "other": 2507.5475,
+     "plan": 464.99083333333334,
+     "read": 2327.56,
+     "record": 93.76
+    }
+   },
+   "2": {
+    "count": 24000,
+    "mean_us": {
+     "next": 19.604416666666665,
+     "other": 812.5422083333333,
+     "plan": 45.95851249999999,
+     "read": 357.01076250000006,
+     "record": 3.1352291666666665
+    },
+    "observation": 0.2883185438645757,
+    "plan": 0.03711566371106781,
+    "share": 0.05738759152016521,
+    "slow": 240,
+    "tail_us": {
+     "next": 1818.8504166666667,
+     "other": 2406.7466666666664,
+     "plan": 465.28125,
+     "read": 2308.4212500000003,
+     "record": 106.72541666666666
+    }
+   },
+   "3": {
+    "count": 36000,
+    "mean_us": {
+     "next": 20.022375,
+     "other": 861.6514444444445,
+     "plan": 48.16650277777778,
+     "read": 402.5663694444445,
+     "record": 3.290747222222222
+    },
+    "observation": 0.30139038806522134,
+    "plan": 0.03606093818510687,
+    "share": 0.05667530186965704,
+    "slow": 360,
+    "tail_us": {
+     "next": 1814.993611111111,
+     "other": 2488.335555555556,
+     "plan": 481.60611111111115,
+     "read": 2675.3075,
+     "record": 109.86277777777778
+    }
+   },
+   "4": {
+    "count": 48000,
+    "mean_us": {
+     "next": 20.8802625,
+     "other": 962.7391166666667,
+     "plan": 53.674400000000006,
+     "read": 452.70166875,
+     "record": 3.698941666666667
+    },
+    "observation": 0.3030751617647043,
+    "plan": 0.035933990496524855,
+    "share": 0.05575174362802324,
+    "slow": 480,
+    "tail_us": {
+     "next": 1854.0204166666667,
+     "other": 2878.735833333333,
+     "plan": 537.2660416666666,
+     "read": 2941.453958333333,
+     "record": 116.13041666666666
+    }
+   },
+   "5": {
+    "count": 60000,
+    "mean_us": {
+     "next": 29.289810000000003,
+     "other": 1011.5676883333333,
+     "plan": 56.94978833333333,
+     "read": 484.67839,
+     "record": 4.020948333333334
+    },
+    "observation": 0.30550038831385273,
+    "plan": 0.03589634448159543,
+    "share": 0.06049449578146787,
+    "slow": 601,
+    "tail_us": {
+     "next": 2698.6108153078203,
+     "other": 3148.2429284525792,
+     "plan": 567.7582362728785,
+     "read": 3038.021630615641,
+     "record": 128.88901830282862
+    }
+   },
+   "6": {
+    "count": 72000,
+    "mean_us": {
+     "next": 26.232708333333335,
+     "other": 971.2529666666666,
+     "plan": 54.75783194444445,
+     "read": 467.9965861111111,
+     "record": 4.075377777777778
+    },
+    "observation": 0.3070208202080771,
+    "plan": 0.03592289981450408,
+    "share": 0.058797187468682156,
+    "slow": 720,
+    "tail_us": {
+     "next": 2391.5022222222224,
+     "other": 2779.606388888889,
+     "plan": 547.0993055555556,
+     "read": 3102.7654166666666,
+     "record": 141.57291666666666
+    }
+   },
+   "7": {
+    "count": 84000,
+    "mean_us": {
+     "next": 32.98763452380952,
+     "other": 1006.1498845238096,
+     "plan": 55.82340357142858,
+     "read": 494.56784880952375,
+     "record": 3.9704404761904764
+    },
+    "observation": 0.3103659199293551,
+    "plan": 0.03503196183241348,
+    "share": 0.06213573007444925,
+    "slow": 840,
+    "tail_us": {
+     "next": 3098.6784523809524,
+     "other": 2915.772142857143,
+     "plan": 556.620119047619,
+     "read": 3206.4625,
+     "record": 123.79047619047618
+    }
+   },
+   "8": {
+    "count": 96000,
+    "mean_us": {
+     "next": 31.03657708333333,
+     "other": 1048.0061770833333,
+     "plan": 58.11660208333333,
+     "read": 508.30587187500004,
+     "record": 4.248965624999999
+    },
+    "observation": 0.3081175356317686,
+    "plan": 0.03522828518025129,
+    "share": 0.06086683350793997,
+    "slow": 960,
+    "tail_us": {
+     "next": 2866.035625,
+     "other": 3281.5328125,
+     "plan": 600.3167708333333,
+     "read": 3163.4475,
+     "record": 129.95520833333333
+    }
+   }
+  }
+ },
+ "rows": [
+  {
+   "all": {
+    "next": 1276649,
+    "other": 47940892,
+    "plan": 2682636,
+    "read": 20726648,
+    "record": 174805
+   },
+   "frequency": 10000000,
+   "n": 6000,
+   "receipts": [
+    "9905b1473648296174c49575b417f73dbe30027c2984c22a3318b8c2173387b5"
+   ],
+   "slow": {
+    "next": 1210249,
+    "other": 1446460,
+    "plan": 267027,
+    "read": 1343920,
+    "record": 55939
+   },
+   "source": "5aed3e60e0d8f1f2d99041395db207f8f15795f18693b035ed28ffd8c819f50a",
+   "sum": 72801630,
+   "tail": 4323595,
+   "tail_n": 60
+  },
+  {
+   "all": {
+    "next": 3050397,
+    "other": 90707564,
+    "plan": 7067912,
+    "read": 53930040,
+    "record": 491687
+   },
+   "frequency": 10000000,
+   "n": 12000,
+   "receipts": [
+    "37d5f3ec65fcbb083f94691ef62bd5412c0d10c07b7c61ac1a9a190c7279dad9"
+   ],
+   "slow": {
+    "next": 2850887,
+    "other": 1882537,
+    "plan": 316147,
+    "read": 7364445,
+    "record": 88124
+   },
+   "source": "487fe03e07c6bd680744f72861c0f87a9cbe993ff67c900bf14ec410402a2a00",
+   "sum": 155247600,
+   "tail": 12502140,
+   "tail_n": 120
+  },
+  {
+   "all": {
+    "next": 6394220,
+    "other": 177465004,
+    "plan": 14102072,
+    "read": 111274516,
+    "record": 974975
+   },
+   "frequency": 10000000,
+   "n": 24000,
+   "receipts": [
+    "06d94bfe4c78a729cafdfe7349426969d7490ff00d8d8d949b33ba35a19384fd",
+    "f03d4ee841effe2c98f3ce1ba9c405d819904e6fff6508f70b8a8de5cdaaf741"
+   ],
+   "slow": {
+    "next": 5946980,
+    "other": 3338221,
+    "plan": 640502,
+    "read": 15870906,
+    "record": 184510
+   },
+   "source": "db8bec51e8cce962a892551c9960f328e7349589d41765f7185a399a4a59deaa",
+   "sum": 310210787,
+   "tail": 25981119,
+   "tail_n": 240
+  },
+  {
+   "all": {
+    "next": 2508610,
+    "other": 97046608,
+    "plan": 5492696,
+    "read": 42675703,
+    "record": 360615
+   },
+   "frequency": 10000000,
+   "n": 12000,
+   "receipts": [
+    "0e50a9a49e914e8e7ccecc0221940239f84a8f60f789b2cb292997366eb51468",
+    "53caa40e996bf1d2387c20beffcf57d301f1b90a99230262fb83b792518b3c93"
+   ],
+   "slow": {
+    "next": 2370350,
+    "other": 2925793,
+    "plan": 561040,
+    "read": 2781514,
+    "record": 113066
+   },
+   "source": "0fcaabfc65a17c9f383a5e6e36d6591f2d5f4e8cd3d48e169830cd3ecf3d0f18",
+   "sum": 148084232,
+   "tail": 8751763,
+   "tail_n": 120
+  },
+  {
+   "all": {
+    "next": 3803624,
+    "other": 155067248,
+    "plan": 8589518,
+    "read": 72739598,
+    "record": 573323
+   },
+   "frequency": 10000000,
+   "n": 18000,
+   "receipts": [
+    "228f902e42fa9a6abc1de88848311f9a04a34892eff028ec4ff0d40a89d4d191",
+    "de6f35cff1b018df847f2c5801fb639ede1a8727a0b32ea2d1722f1734d83cd3",
+    "5321f139204b3207e32a57e32254ba070b6c1e27aeb219883ab9d6b7bcb3d216"
+   ],
+   "slow": {
+    "next": 3517289,
+    "other": 4596825,
+    "plan": 853883,
+    "read": 4714407,
+    "record": 183475
+   },
+   "source": "af4c0ff63ec57a0a01e257f0746384dc27722867287e7decf8b8784cd0161f8c",
+   "sum": 240773311,
+   "tail": 13865879,
+   "tail_n": 180
+  },
+  {
+   "all": {
+    "next": 9664215,
+    "other": 276829351,
+    "plan": 22298163,
+    "read": 174518322,
+    "record": 1483623
+   },
+   "frequency": 10000000,
+   "n": 36000,
+   "receipts": [
+    "3631bf2af2228b8bef2845e7066e52a8f921e51140d99a4b36571ef3b6f2d21f",
+    "61023126f106e13a0eb202aeeb606f3dd3a4014b03c92ae7d6bf7614063c0efb",
+    "b780a5f57878de8b28669ba177fc5131e30a2cacf00966aba7bd60c892f93735"
+   ],
+   "slow": {
+    "next": 8827290,
+    "other": 5418192,
+    "plan": 981314,
+    "read": 24592882,
+    "record": 274540
+   },
+   "source": "cc3b6c00b9d200f24720bedb07a0ad31a209c85d2d1f5c4e1e0402ac08b253b2",
+   "sum": 484793674,
+   "tail": 40094218,
+   "tail_n": 360
+  },
+  {
+   "all": {
+    "next": 10138454,
+    "other": 281632473,
+    "plan": 22325650,
+    "read": 176546099,
+    "record": 1661468
+   },
+   "frequency": 10000000,
+   "n": 36000,
+   "receipts": [
+    "dfedabcad8d46dacd5c6cb207de731f2c15d50fcb57809ad65714c08ffa352e9",
+    "c2833fdd83523959c66fb9900af6b0f80166387c47f556ddd02c627fddf4156e",
+    "5c91f5bedfc8a2910948fe4b36cb2f3ee0e039511c4d5eecf170bda93c4ffb24"
+   ],
+   "slow": {
+    "next": 9241622,
+    "other": 5623736,
+    "plan": 998134,
+    "read": 25246001,
+    "record": 329358
+   },
+   "source": "f3957099a3eee1e90c974859da6203b20b99edfca274e733a710500cfe02ef94",
+   "sum": 492304144,
+   "tail": 41438851,
+   "tail_n": 360
+  },
+  {
+   "all": {
+    "next": 3404431,
+    "other": 155127272,
+    "plan": 8750423,
+    "read": 72184295,
+    "record": 611346
+   },
+   "frequency": 10000000,
+   "n": 18000,
+   "receipts": [
+    "79cb0aac1bf141b4b4729369a916eb1556c71494f595a7a30148f1db85fae9a9",
+    "bf3486e0a0ac618fd2efd85d468ce45c24e411c7697e3ae51ffd230e962ed39f",
+    "ccd25893337b89161af1e016a446fd154963fb30eb70627e27dee08c815b4f53"
+   ],
+   "slow": {
+    "next": 3016688,
+    "other": 4361183,
+    "plan": 879899,
+    "read": 4916700,
+    "record": 212031
+   },
+   "source": "61d1ee0784d4738204e37885aa637af7aaa8727f1b437d62d5420c00694c2f6b",
+   "sum": 240077767,
+   "tail": 13386501,
+   "tail_n": 180
+  },
+  {
+   "all": {
+    "next": 2196450,
+    "other": 97963522,
+    "plan": 5537347,
+    "read": 43006880,
+    "record": 391840
+   },
+   "frequency": 10000000,
+   "n": 12000,
+   "receipts": [
+    "ff2db4a7d4747adc609b89bcc30d2792131ae2a232fb4b6d85863d118bc9ed72",
+    "033fccefc0f652d128a13425cd7581e7499e2e8f42142b0f3b517200c2514acf"
+   ],
+   "slow": {
+    "next": 1994891,
+    "other": 2850399,
+    "plan": 555635,
+    "read": 2758697,
+    "record": 143075
+   },
+   "source": "164bf263ca67fde097386dc4470b0be2c43be0fefbab8ff0271fb0eeb3a07f76",
+   "sum": 149096039,
+   "tail": 8302697,
+   "tail_n": 120
+  },
+  {
+   "all": {
+    "next": 6691210,
+    "other": 178072979,
+    "plan": 14229286,
+    "read": 107753736,
+    "record": 952290
+   },
+   "frequency": 10000000,
+   "n": 24000,
+   "receipts": [
+    "cb42c4790fa0125a53f8d4257109f914ff848e691051190b0dc300030509f450",
+    "00264de90f5946e44fd28002449e2d6237310e1841f269312b1cbfae8dfb34bd"
+   ],
+   "slow": {
+    "next": 6302007,
+    "other": 3338812,
+    "plan": 621051,
+    "read": 15336499,
+    "record": 178499
+   },
+   "source": "7501893c59b432c0a0585d446e97bd86680f5eceed110c97c21f617b30651639",
+   "sum": 307699501,
+   "tail": 25776868,
+   "tail_n": 240
+  },
+  {
+   "all": {
+    "next": 3107672,
+    "other": 87763114,
+    "plan": 6995637,
+    "read": 54583995,
+    "record": 510782
+   },
+   "frequency": 10000000,
+   "n": 12000,
+   "receipts": [
+    "90ae94f1675e4e868c2050eac367150647686de5d75e6a1724c833b72f0ba0ee"
+   ],
+   "slow": {
+    "next": 2838367,
+    "other": 1702341,
+    "plan": 315690,
+    "read": 7755807,
+    "record": 90472
+   },
+   "source": "f23f60d04732cd9957f9ffc078c5a0cd9b590c3c0b5eb03b0bf42e038813568c",
+   "sum": 152961200,
+   "tail": 12702677,
+   "tail_n": 120
+  },
+  {
+   "all": {
+    "next": 1164272,
+    "other": 53297663,
+    "plan": 2898715,
+    "read": 22933900,
+    "record": 194981
+   },
+   "frequency": 10000000,
+   "n": 6000,
+   "receipts": [
+    "29a6553d68c8b5c372790ac51a54ccaf521078d818cd251bf4098caa77dc90da"
+   ],
+   "slow": {
+    "next": 1055895,
+    "other": 1562597,
+    "plan": 290962,
+    "read": 1449152,
+    "record": 56573
+   },
+   "source": "8ca48b107d9bd906c43986a94263ffc92e26be74defa954df957ec516a6e63b2",
+   "sum": 80489531,
+   "tail": 4415179,
+   "tail_n": 60
+  },
+  {
+   "all": {
+    "next": 4859891,
+    "other": 224377416,
+    "plan": 12574883,
+    "read": 105999506,
+    "record": 865632
+   },
+   "frequency": 10000000,
+   "n": 24000,
+   "receipts": [
+    "857250d7cb05f0c0bab4c24de1d680105dad548a9b44d23a91e0ec991e8c7c14",
+    "3abd380651c1139b149521ba0fbf3fbc42b6ba42ccc2afca6cba486a934e61ef",
+    "cec6501aca7a28caa564781c0963a863a92f30fe701d75d1300f8883f9d0bf50",
+    "355a47ed89415f5ef0edf0007882457226908a0b703dc34a791107ee1f2b678d"
+   ],
+   "slow": {
+    "next": 4257098,
+    "other": 6625221,
+    "plan": 1240130,
+    "read": 6830816,
+    "record": 273548
+   },
+   "source": "cd11f701266d5147be8f82205290301d1d46b16ad1276e30d7219d846068cdc6",
+   "sum": 348677328,
+   "tail": 19226813,
+   "tail_n": 240
+  },
+  {
+   "all": {
+    "next": 16304560,
+    "other": 416245232,
+    "plan": 32548796,
+    "read": 270448628,
+    "record": 2327953
+   },
+   "frequency": 10000000,
+   "n": 48000,
+   "receipts": [
+    "73a5120e7997eec57fa758aee9fccd44659096813e975c9560e85b28b6354843",
+    "ff4d33f6e3aafe57196e544a092dc84ffbf9ff0015744d659119f3156cdb1755",
+    "240e7e347acfc8ceb5b7320ac09ec890ed22a51eb8a067ac29df98696e6c89bb",
+    "0527fc693c15f22cf2667decb5535e0db1674fd11f541015312ef7a7e7d301b2"
+   ],
+   "slow": {
+    "next": 15040842,
+    "other": 8494054,
+    "plan": 1460397,
+    "read": 37687862,
+    "record": 406057
+   },
+   "source": "1d9c83562c59b5c009e65b975c9250b202b8bccd23f38aad6ceb145486c6e332",
+   "sum": 737875169,
+   "tail": 63089212,
+   "tail_n": 480
+  },
+  {
+   "all": {
+    "next": 19770532,
+    "other": 431178485,
+    "plan": 33642305,
+    "read": 276122690,
+    "record": 2398293
+   },
+   "frequency": 10000000,
+   "n": 48000,
+   "receipts": [
+    "c0346f5916dc09a8e24735fb4309b5ada248d8376245eff945cd0b9f78ebebd3",
+    "d7433c522756e69d7368648db95f8edeb659aad3482dc24e2c1b92673152e161",
+    "230f7e4a5cb91d3a18c451be55276766965aba2bea8a9413cea5d6025d18dcf9",
+    "af4f4b0b294015efe2c7017e6e99ab512f9cdb89c03d1a36184b867d2c842e66"
+   ],
+   "slow": {
+    "next": 18673183,
+    "other": 9125217,
+    "plan": 1533280,
+    "read": 37812294,
+    "record": 452390
+   },
+   "source": "74a8b8907d5554a862b8b2311d2c5512fd175eb388a798c230fb2dd4d995dd95",
+   "sum": 763112305,
+   "tail": 67596364,
+   "tail_n": 480
+  },
+  {
+   "all": {
+    "next": 5162635,
+    "other": 237737360,
+    "plan": 13188829,
+    "read": 111297295,
+    "record": 909860
+   },
+   "frequency": 10000000,
+   "n": 24000,
+   "receipts": [
+    "9187b1c5ff94ea81819b6eea8f822fa3973f3e2e9de1e2d5dc3e76f5eb5af049",
+    "7d808b98e17bd09d9d058fb3b2b2c67acefc7691e4ddcdc080f2f2eeddf6b5e9",
+    "f74e77926830fbfa5c4705c05e1840e31cce7767016977e1095523e9d7355e84",
+    "a9e965a46bd92a42e02e3442c8997e6d438efecb497eb7675df60ce1a742e5cd"
+   ],
+   "slow": {
+    "next": 4642200,
+    "other": 7192711,
+    "plan": 1338747,
+    "read": 7288163,
+    "record": 283878
+   },
+   "source": "ade56ddd36b5e9a4fb10c645977be417a46c1004f90719ff6d5f70f205eaf157",
+   "sum": 368295979,
+   "tail": 20745699,
+   "tail_n": 240
+  },
+  {
+   "all": {
+    "next": 23852592,
+    "other": 556585080,
+    "plan": 43568234,
+    "read": 363361158,
+    "record": 3155161
+   },
+   "frequency": 10000000,
+   "n": 60000,
+   "receipts": [
+    "60a4df1faf13d0c82ff4ff19b347d452e20471e0ad7e8e7fbacfbfba80411482",
+    "61262ef1bc31c2ae54dd8398742b78dbb14723b9a963c99f1dee4fb1b32803a4",
+    "5c5949464613415719b3bf0c313da7bda73d3b10a23b6a6f44bf4ab0e95130fb",
+    "0f6e98df3e979e9db447efa3691244d8293eaea1a6b8a479e6cabfd356c0d6e1",
+    "d0a36e299689d109b42d54dfdd7f0b8f1fc951e3401f7c7926e830a6c96031a3"
+   ],
+   "slow": {
+    "next": 22363396,
+    "other": 11731780,
+    "plan": 1981736,
+    "read": 50003964,
+    "record": 567825
+   },
+   "source": "72d3e1be420638275f39ebffcf720f50c2cc8337f01e85f681a66c0903b2767d",
+   "sum": 990522225,
+   "tail": 86648701,
+   "tail_n": 600
+  },
+  {
+   "all": {
+    "next": 10274820,
+    "other": 301725243,
+    "plan": 17117559,
+    "read": 142654311,
+    "record": 1227211
+   },
+   "frequency": 10000000,
+   "n": 30000,
+   "receipts": [
+    "8716648952ce6847edb1a3dbe36280f528c6cbe9dd3d4f4d09cfc101487d1397",
+    "732fa24218aa34e1341d1500c7a1bf063052d531693f7b236a724d1a6eaf1c6f",
+    "1e8382b9397defb7f50fc04375f3e001adb977129d401687b4390337f716342e",
+    "22f8930ef383d9b81039b9df4c3963d8f19714b0b4b5a857a3c0b5518241662d",
+    "d0984ea93bd7dcdb9dc9ede6d323e985752840fb45ca82cabc04936bdf352b75"
+   ],
+   "slow": {
+    "next": 9716162,
+    "other": 9362537,
+    "plan": 1696741,
+    "read": 8604806,
+    "record": 426305
+   },
+   "source": "d6ef2a0ee2510e6a60c29826a73bb34c0af4b32bdb66cbf6402ff10e30c51cd4",
+   "sum": 472999144,
+   "tail": 29806551,
+   "tail_n": 300
+  },
+  {
+   "all": {
+    "next": 7299066,
+    "other": 305215370,
+    "plan": 17052314,
+    "read": 148152723,
+    "record": 1185358
+   },
+   "frequency": 10000000,
+   "n": 30000,
+   "receipts": [
+    "653de0a46def7d5daa531439b18bc73018a19d0ffc210fd5cd037890f10b5458",
+    "07547503ada9608e6125f469bed68367a2a025c6f47e7b5cf66105bbf90965cb",
+    "34fa612cb496f4f5e495993782b9e60e1e07550cf256def6615970d43eb86caa",
+    "0ee557a65c8b8cf343a418092f39d1b58fc3cb9d9c523081d8e352cdf964980e",
+    "aa95f04f9913e4301d2a199e32a7de0d3ffb82f07be0021d643d458e104630ff"
+   ],
+   "slow": {
+    "next": 6502489,
+    "other": 9558403,
+    "plan": 1715486,
+    "read": 9653704,
+    "record": 348318
+   },
+   "source": "a2d5028286d5a8a0b0c831c949d7ee4945eeb59a7c26b7695960383454b43ff9",
+   "sum": 478904831,
+   "tail": 27778400,
+   "tail_n": 301
+  },
+  {
+   "all": {
+    "next": 24810318,
+    "other": 561509281,
+    "plan": 44007233,
+    "read": 367060291,
+    "record": 3206778
+   },
+   "frequency": 10000000,
+   "n": 60000,
+   "receipts": [
+    "8d1270476d517d51171d2e5ba4a80414bd9ced3c7916d562fe7342236827e870",
+    "984211c4d216c669ec19f638244213d82d1caf077dad242f779cb7849a9082a4",
+    "fead001cb19c4437988372aeed0fb1d4a1b42efd254f3501d634fcfb75ff40dc",
+    "16a22cd174a31d5a18d36623d6f3242715f11b7bf4014f55b67f3976f02f3f23",
+    "658191cad1eaf6eaa9fca1e2239826c59d3fe5afd3b7a7c51571db8a33a1d8c6"
+   ],
+   "slow": {
+    "next": 23357176,
+    "other": 11845102,
+    "plan": 1988615,
+    "read": 50299782,
+    "record": 568423
+   },
+   "source": "4b2b7e8917f6208897186840b47aee61693949b94759929a27daa3fed774caa6",
+   "sum": 1000593901,
+   "tail": 88059098,
+   "tail_n": 600
+  },
+  {
+   "all": {
+    "next": 10608091,
+    "other": 347103071,
+    "plan": 19830951,
+    "read": 166220414,
+    "record": 1383441
+   },
+   "frequency": 10000000,
+   "n": 36000,
+   "receipts": [
+    "74c88b8b60631599b90d87c01f54a0cb7686b9fbef6d629e4ff602e1d2d5c201",
+    "abb95b3bf5ce38848cb23b99534ea397c2176b9222a7f2ca7f88c399de426918",
+    "d6248f2b14cefcab9a2bbf6cc48891bc2edfcce16c8988f408917ff0ab59c30c",
+    "16e251d0a83b59921e710b54f52560bd0f26e8b45cd602512c1fedd4230ce0f4",
+    "38e08a3a6e9a3990653dfe838d0d9c5b5f1c476a18badc0b9221608842b33243",
+    "7d5ad762505b296004119e5365b777c4be8105c62225d8911bd68c9df3dea360"
+   ],
+   "slow": {
+    "next": 9804396,
+    "other": 9911438,
+    "plan": 1964131,
+    "read": 10969465,
+    "record": 475802
+   },
+   "source": "8bdd68cf96463ad8a2a7ab72ae8fc89ec83949c81570180e58850054de941949",
+   "sum": 545145968,
+   "tail": 33125232,
+   "tail_n": 360
+  },
+  {
+   "all": {
+    "next": 24219154,
+    "other": 643677136,
+    "plan": 51205467,
+    "read": 424123636,
+    "record": 3641589
+   },
+   "frequency": 10000000,
+   "n": 72000,
+   "receipts": [
+    "3b6bf2a9b2949f11ad075b77af5f483cade3599bcc808a3d923d00baa6c7359d",
+    "7d7c138aa1ad79a1ac541643b7233bda19a17a34d692b49469526b4a4e047c54",
+    "9551327458819af47c96c4a5cc7a67c1e8d415e8043c1dd6ccecb1836d416d1c",
+    "39eee342ada1ea60884f14944800f785639e06c25332672d40a29d6b1932ae27",
+    "fc5e77de1ccfc8da234e128203ca7c37500903e7f6c0856f3d360b8bb4bb0df9",
+    "29d4fca77b63db9b55b9eea34ca40e6df7d75c49d70475890de2ed2edd31599a"
+   ],
+   "slow": {
+    "next": 22400213,
+    "other": 13689294,
+    "plan": 2328606,
+    "read": 58532265,
+    "record": 680588
+   },
+   "source": "0280f250d411b3db7940a8cb4abf76d9101b8c6163831a73dd22b1f2eccdb088",
+   "sum": 1146866982,
+   "tail": 97630966,
+   "tail_n": 720
+  },
+  {
+   "all": {
+    "next": 26049499,
+    "other": 639132223,
+    "plan": 50395634,
+    "read": 424627878,
+    "record": 3606617
+   },
+   "frequency": 10000000,
+   "n": 72000,
+   "receipts": [
+    "ff1c1423291fcca481300249cb868f73d97aa009680850a6ee331278d5562a40",
+    "0731983d76e205e6718aac6f69aef1a9b5647280216cb994e0937651e405721d",
+    "64db183adba625d981f2f7dfeb98d9bed8ce5f8dbd68fe7988994a4573208ca3",
+    "e059f2a71111e0fb3651b812dad3b15bc6b415e1f77ac6120ac86324139c9d29",
+    "a13d4d7e5d085610add2349c1bb1331df4873be65894bb25c75dc54b090331c3",
+    "03472f8743d6f0d649c5ecf4bbc5214b0a938bf66bd3d3fbc379e00ba1d95699"
+   ],
+   "slow": {
+    "next": 24307402,
+    "other": 13501427,
+    "plan": 2358377,
+    "read": 58676733,
+    "record": 641987
+   },
+   "source": "ed101d9aa7ca85894865b0ca56a7b2feda0ea37592cdbb6148e6d69847cc9fcf",
+   "sum": 1143811851,
+   "tail": 99485926,
+   "tail_n": 720
+  },
+  {
+   "all": {
+    "next": 8279459,
+    "other": 352199065,
+    "plan": 19594688,
+    "read": 170737128,
+    "record": 1550831
+   },
+   "frequency": 10000000,
+   "n": 36000,
+   "receipts": [
+    "a8cac5ad4924821ae28db8d2acc2f3c0980da4ea4fdc73e288182337e515a856",
+    "cb490acf4db005bba29a64a6ea5ad2fdc08c749ebfefb04c41edfc2f40c9bf12",
+    "de929d3ff392af1fd4a9217b9377ed4234304ad38f28a3d53d07c1aeba7fff60",
+    "9df3d2491d253e575919d19c4a3af62fe5380695b1406be86dd0513a50d388bf",
+    "35041c7e733890a283de5eaa9a14391dae94544e3337671a051b2742adf6c712",
+    "74aa11d04e596511d6dd26d3812d1568bd07c7b0b50c176900039b6aba11f81a"
+   ],
+   "slow": {
+    "next": 7414420,
+    "other": 10101728,
+    "plan": 1974984,
+    "read": 11370446,
+    "record": 543523
+   },
+   "source": "3718a204f5395f1b4cc855fbecc7b436c27c47c738ea0dc7c19a08ea63d63bd7",
+   "sum": 552361171,
+   "tail": 31405101,
+   "tail_n": 360
+  },
+  {
+   "all": {
+    "next": 33629152,
+    "other": 796792403,
+    "plan": 61974953,
+    "read": 534483186,
+    "record": 4739869
+   },
+   "frequency": 10000000,
+   "n": 84000,
+   "receipts": [
+    "81fdc3d9fafee4a62d74b3fdd804615d19ec233cf3575e69c0468b8cd778d7fb",
+    "797defefea39e58c6028e2e7a8d2a122be63123b755aa5d617e670d61c9cddf5",
+    "86d1a9e398a657878c8cc5bef7afa9e7a07ddd0cb3952e72f13b7021e2d7b557",
+    "7d927f431b6207a00afd31faa2027949381b799d5cb1ce05793029938d8f98b3",
+    "af939eec66683dec2778e1169142b29e4f2b15e610633dc36173b619ef040a8f",
+    "ad19ec5c3375362be85807df6388588c4a61fcee02c732d9a72c8a7136c08c29",
+    "514410bebf97ed79d78146b5fd07ace99e38fcba9d3a439c3e37820d39234291"
+   ],
+   "slow": {
+    "next": 31436889,
+    "other": 17687730,
+    "plan": 2825554,
+    "read": 72420811,
+    "record": 911621
+   },
+   "source": "5a58f86ed0b854609a6c4d11b46d6fc11f2ac5a22c6c33a565146377df412733",
+   "sum": 1431619563,
+   "tail": 125282605,
+   "tail_n": 840
+  },
+  {
+   "all": {
+    "next": 17974153,
+    "other": 423538061,
+    "plan": 23669384,
+    "read": 208149788,
+    "record": 1722742
+   },
+   "frequency": 10000000,
+   "n": 42000,
+   "receipts": [
+    "f26721e6db65409d31a2727078439a84dfc388ae5be39022ce2d20d4702f563a",
+    "6b00fe8c77a44e21ca8a70e49960096ffbe005c2fe3bec7d2570edae5aab587f",
+    "73567a7a1c7f6760c4eeabee194f4a035f968bd54157c7753bbd213fb38eb74e",
+    "2cf84b2621fb1863f63d3ffd36b9821333bfb96a2d423dd3e2e874827c09c7db",
+    "3208209d9487556f0eff07a1000841231be99e5caa6884d0e4da49eaf201df99",
+    "3c9a22831b449804eaf8aafb78c87ad8dbc7b81aa4f72ec30709a3af0607c931",
+    "a083fe1156344b5bd528d3c475c277007be8b8726263a7198a39ab79afc40c3c"
+   ],
+   "slow": {
+    "next": 17137103,
+    "other": 12564591,
+    "plan": 2394027,
+    "read": 13262923,
+    "record": 571601
+   },
+   "source": "5389e3d31762d3c784c8bb160a56ce083415db1e4d9bd9805341a5c65185101b",
+   "sum": 675054128,
+   "tail": 45930245,
+   "tail_n": 420
+  },
+  {
+   "all": {
+    "next": 9735460,
+    "other": 421627842,
+    "plan": 23222275,
+    "read": 207287205,
+    "record": 1612428
+   },
+   "frequency": 10000000,
+   "n": 42000,
+   "receipts": [
+    "02f61007a478c87e8217cf5baf238fb811073e1108d3939851c6f969014f5d1c",
+    "f306d507c68e94fb59b4d5e04c9f141aa60085653e9c97571dfe5baee18034a8",
+    "2a95201d9ff7aa0e3ed3469f195e3b0cd0416e25939cd9d83fdde1e5b4ea7e33",
+    "e987cd43f19c46609e44258c15003f295005b1c78abe3717d1c0d6eee0a62144",
+    "e00e54da818ad8e97a2806ed9751447b4d86d7ccda6c1e2f19d58e1921bcc719",
+    "57c23a7ce62d9ff834f6c304d23d3f913678f1ea358ebd813b9b16530c3fe951",
+    "757a3b254576e88dcf40ba1ec733b0dc1650969ff69f6271bcc54af4cf128d66"
+   ],
+   "slow": {
+    "next": 8891796,
+    "other": 11927895,
+    "plan": 2281582,
+    "read": 13671362,
+    "record": 468239
+   },
+   "source": "1e49f9078068b2741ce90849353c0c5fc7bb61a23f824eeaacc356026345aa5f",
+   "sum": 663485210,
+   "tail": 37240874,
+   "tail_n": 420
+  },
+  {
+   "all": {
+    "next": 29256980,
+    "other": 799693359,
+    "plan": 62293593,
+    "read": 532145662,
+    "record": 4621169
+   },
+   "frequency": 10000000,
+   "n": 84000,
+   "receipts": [
+    "9c32df00b0ba31ceb0859c6fb04a7bc37c3fed2a43379902d7114d7013fb2900",
+    "de3566e17d476bb5456ca692cf9d59893ccbe3d94caf94f96c23e3679e5a09de",
+    "316bc5a8631e389f71a3cc416b267a14996d063cbd72f89647d228e11d89d774",
+    "9103aa1e1f74ee4fb633f7fd3bda2698d25400d7090c953ec4371fef8c638067",
+    "7d6a2ce2e1a05c1d7dd7015fae0fe1fc759ee94b1c129ab6741842a0de9c0a34",
+    "6a01f3d3a9ed69b83aa31d42fe201d89bde0dc672db6b2cce022c50939bbf12e",
+    "64fb7bdaa76af9e569dbf8a1f0d52b9bea22fdfc1ff5946cf73d261573d6b5eb"
+   ],
+   "slow": {
+    "next": 26763524,
+    "other": 17732884,
+    "plan": 2912474,
+    "read": 73102704,
+    "record": 849885
+   },
+   "source": "4595a0d343a92de139a43d724b0041528e6993cad91eccb7cead17d421cf6fd2",
+   "sum": 1428010763,
+   "tail": 121361471,
+   "tail_n": 840
+  },
+  {
+   "all": {
+    "next": 13165017,
+    "other": 501196364,
+    "plan": 27660879,
+    "read": 240943449,
+    "record": 2000408
+   },
+   "frequency": 10000000,
+   "n": 48000,
+   "receipts": [
+    "1768b4f5dfbc125e5391c8063c61af06112204235f1b053eb59965fe4f9ff115",
+    "d1b33e6799fe98b0825ab76b15557fff06301b1c820491f9aed126c83259b43a",
+    "6ae5c54d02f52c1ea861709dd8acf98a7158eb9fc08e768abe38633bebd5be37",
+    "ccbfce5a5014fcc583f211d29ac6ccff455d4d04ba576900aeff3b261381adaf",
+    "8e053d8d1e51de5eea581e44107d6e3650ba7f4cee05c3b5cffbd6e5915836e2",
+    "d655b1bc77115352b250b4ac53e0620ed63834fc6cc0b95f32c4f945333f47d9",
+    "5a6ceef51c66cfdd0719c4a9cba3e1b0f1b943ac803e62362aa8ebdd44a1e146",
+    "298a3e6557798790a72bc550de45f7ba71e8ffc91a844723b75d3449d3bfa8e7"
+   ],
+   "slow": {
+    "next": 11986454,
+    "other": 15740971,
+    "plan": 2784281,
+    "read": 15040743,
+    "record": 625514
+   },
+   "source": "d6daca7d30171509d75fc10488c4e04b099741a69018fba8289cf79427313d53",
+   "sum": 784966117,
+   "tail": 46177963,
+   "tail_n": 480
+  },
+  {
+   "all": {
+    "next": 39451312,
+    "other": 925657137,
+    "plan": 72036103,
+    "read": 619062136,
+    "record": 5391963
+   },
+   "frequency": 10000000,
+   "n": 96000,
+   "receipts": [
+    "7d0ebff7df13fe12973ed2daeb6cce348f134e8a3d4bd9b2bc79904480c7da13",
+    "f29b6fe490b4ab83fa022f6ec323e316da92aae22a1eb06fdf507c8fd890af78",
+    "f40dd48ba7f21b4ec6d2ecc51f2df5541d97616cd1d5e7cc1b4d233d9f9186a9",
+    "2f17388ea908913f047d198c276d2b0a7b618ccb44f133a99da2e755b414d483",
+    "2b092cd40bf2fb736ba9ff2d23865564726a89ebe3fc9a539a89e69d8c5c7cc9",
+    "0fc264ecf142207f482770a28d0f78fffe511f440f8c3cd138a81cf518a4e01e",
+    "37f71f3e420c85171b313668ea274acee3ea95c76e7be6f88bbc4f9f3a42bc12",
+    "e56d79977d5749ff9504abd0e45c60429e15996c073bfb971267c3fd26eec406"
+   ],
+   "slow": {
+    "next": 36576705,
+    "other": 20468749,
+    "plan": 3284335,
+    "read": 84746608,
+    "record": 942393
+   },
+   "source": "af0aa0461a81b77de56ab0a257cb928123c8f2e3180beb42afe57e423f59ab9e",
+   "sum": 1661598651,
+   "tail": 146018790,
+   "tail_n": 960
+  },
+  {
+   "all": {
+    "next": 39191188,
+    "other": 939455384,
+    "plan": 72666076,
+    "read": 630012697,
+    "record": 5585009
+   },
+   "frequency": 10000000,
+   "n": 96000,
+   "receipts": [
+    "44ed2290aef2fbf6413893b5c10444263df4d718bad980f55ff245032f86f675",
+    "f2490b7a648045b48b3d1c99fd17f7f467cb1620f504d6b2c888789d46edc8c4",
+    "a72fd7d885edbf745e2fffc5133379ae3c66bc8b615f30c30b2ae4a0d9474b4e",
+    "3f73251bb07638a98f1b3b2928783428cc14797968cf16233739083b28e308f2",
+    "5f987f5d10cf3e8c4ab5f398169447cd8de7278ddb9d3a26087d80be0d54a48d",
+    "f7a7f042fea26f5cfc2ce6fcdea51dc902f7ace50f690488a9e9ae8e0bb2db2b",
+    "2d1388ac415d7ba734e54141245fff92c2a6dddafdc7e10ea9236fdf9485ed7b",
+    "a95702ba6f96de42ff5537ef098be61f700f900883034f4242575d5e02a5245c"
+   ],
+   "slow": {
+    "next": 36173846,
+    "other": 20555264,
+    "plan": 3350510,
+    "read": 85777890,
+    "record": 966226
+   },
+   "source": "549b3d66ccf48a21a700399e8cdd3c635026f19f9870ba391727d8503142737a",
+   "sum": 1686910354,
+   "tail": 146823736,
+   "tail_n": 960
+  },
+  {
+   "all": {
+    "next": 16630097,
+    "other": 504889566,
+    "plan": 28131059,
+    "read": 247030188,
+    "record": 2078599
+   },
+   "frequency": 10000000,
+   "n": 48000,
+   "receipts": [
+    "118fbd804b78289683f940b779368260a79b014de69695de0dbc7e0a3a5c2710",
+    "7b3605312fdd52922616ebdb67ed251234492ea9ad4699255ec185ef63c2ddda",
+    "6b518e84dbd14653f42941f7f11275efdca934c0021c30a8efafcec001272c25",
+    "2f57382f0cf45cb6b4288a9d8279e735987cd561ba96d30d7b0fd1abeea4d7b4",
+    "d5421a5ba722e5bfb8d880765d86f1ed785a07ea664116ae86de73f3280e62fc",
+    "6fa37fb68a0e74b63b72b6e59a35b2ac21a85066feba675811337878ed4d95e8",
+    "11192fb43c2013f36f7ca1daec1fd01644b1eff3d5c1fb0b0bf7eda3f31ea4db",
+    "6ff4a61e07297ad65a7897c972774e52dc09b575cf7bcaea56863cf22c5e0b88"
+   ],
+   "slow": {
+    "next": 15527488,
+    "other": 15761744,
+    "plan": 2978760,
+    "read": 15328353,
+    "record": 622056
+   },
+   "source": "bb97d7dfc7b6c8fcfb6e44be23c52800c4ee82719efa156a6ab8ce72c59b4761",
+   "sum": 798759509,
+   "tail": 50218401,
+   "tail_n": 480
+  }
+ ],
+ "schema": "actor-windows/v1",
+ "scope": "Per-batch slowest percent of complete control intervals including ties. Sensor, planning and record regions are measured as nested elapsed wall time. Other contains Unity, bridge and instrumentation. Next contains the gap after acknowledgement. Absolute times cannot be subtracted from a different workload or converted into isolated engine costs."
+}

@@ -4,6 +4,7 @@ namespace SkulGym {
     }
     internal static partial class Pilot {
         static int darkAt=-1,kingAt=-1;
+        internal static int KingFrame {get{return kingAt;}}
         static void Encounter(State s){
             if(s.frame==0){darkAt=kingAt=-1;}
             if(s.difficulty<0||Chapter(s)!=6||s.deaths==null)return;

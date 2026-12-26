@@ -58,6 +58,7 @@ namespace SkulGym {
                 Hook(typeof(Scenes.Main),"CWaitForInput","SkipKey");
                 Hook(typeof(LevelManager),"LoadGame","TitleReady");
                 if(AftermathStudy.Enabled)Hook(typeof(LevelManager),"EnterOutTrack","TrackExit");
+                StoryReceipt.Hook(patches);
                 Hook(typeof(LevelManager),"InvokeOnMapChangedAndFadeIn","Entered",true);
                 Hook(typeof(InputManager),"UpdateInternal","GateFrame");
                 Hook(typeof(PlayerAction),"UpdateBindings","Bind");
@@ -146,6 +147,7 @@ namespace SkulGym {
                 mask=(credits!=null&&credits.isActiveAndEnabled&&credits.active)?1<<13:1<<12;
                 terminalSubmits++;
             }
+            if(StoryReceipt.Enabled)mask=StoryReceipt.Sample(mask);
             if(AftermathStudy.Enabled)mask=AftermathStudy.Pick(Level,room,IsHome(),mask);
         }
         static bool TitleReady(){
@@ -179,6 +181,7 @@ namespace SkulGym {
                 WinOrigin=__originalMethod.DeclaringType.FullName+"."+__originalMethod.Name;
                 victoryFrame=episodeFrame;
                 if(AftermathStudy.Enabled)AftermathStudy.Ending(Level);
+                StoryReceipt.First();
             }
             if(ReadCredit())outcome="victory";
         }
@@ -264,7 +267,7 @@ namespace SkulGym {
             if(command==null || command.token!=secret){Reply("unauthorized");return;}
             if(command.op=="status"){Reply();return;}
             if(command.op=="quit"){
-                AftermathStudy.Close();QueryAudit.Close();Pilot.Close();Reply();quitting=true;Wake();closeIn=3;
+                StoryReceipt.Close();AftermathStudy.Close();QueryAudit.Close();Pilot.Close();Reply();quitting=true;Wake();closeIn=3;
                 if(loads>0 && Level.currentChapter!=null){LeaveMenus();Level.currentChapter.Clear();}
                 return;
             }
@@ -283,6 +286,7 @@ namespace SkulGym {
                 Profile.configuring=null;Profile.NativeGears(view);
                 ActiveAttacks.Reset();Pilot.Reset();WinOrigin="";Rescues.Start();AftermathStudy.Start();
                 requestedLevel=view.mirrorMode?view.selectedMirror:-1;initialWins=view.mirrorWins;victoryFrame=-1;
+                StoryReceipt.SetOrigin(view.continued,view.chapterIndex,initialWins,requestedLevel,view.highestMirror);
                 Wake();controlled=false;mask=remaining=episodeFrame=room=0;outcome="";
                 started=DateTime.UtcNow;loading=true;Time.captureFramerate=60;Application.targetFrameRate=-1;
                 try{resuming=true;Level.LoadGame();}finally{resuming=false;}
@@ -380,7 +384,7 @@ namespace SkulGym {
                 Reply(null,true);
             } else if(active!=null && (command.op=="step" || command.op=="auto")){
                 episodeFrame++;
-                if(victoryFrame>=0 && outcome=="" && (ReadCredit() || episodeFrame-victoryFrame>=7200))outcome="victory";
+                if(victoryFrame>=0 && outcome=="" && (ReadCredit() || (StoryReceipt.Enabled && StoryReceipt.AcceptSignal(Level,requestedLevel,episodeFrame,Pilot.KingFrame)) || episodeFrame-victoryFrame>=7200))outcome="victory";
                 if(Level.player!=null && Level.player.health!=null && Level.player.health.dead && outcome=="")outcome="death";
                 if(--remaining>0 && outcome=="" && !Pilot.End){
                     if(command.op=="auto")Decide();
@@ -426,7 +430,7 @@ namespace SkulGym {
             // Some loading screens temporarily stop InControl.
             else if(Time.frameCount>lastFrame+3 && (!controlled || loading || terminalUI)) GateFrame();
         }
-        void OnApplicationQuit(){if(channel!=null)channel.Close();AftermathStudy.Close();QueryAudit.Close();Pilot.Close();}
+        void OnApplicationQuit(){if(channel!=null)channel.Close();StoryReceipt.Close();AftermathStudy.Close();QueryAudit.Close();Pilot.Close();}
     }
 }
 

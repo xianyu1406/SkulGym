@@ -1,0 +1,50 @@
+// Bounded per-frame masks sent on the already isolated, authenticated local channel.
+// A packet has many actions, not a time multiplier. Never synthesize or drop a frame.
+using System;
+using System.IO;
+namespace SkulGym {
+    internal static class FrameQueue {
+        internal static readonly bool live=Environment.GetEnvironmentVariable("LAB_FEED")=="packet";
+        static readonly int[] values=new int[960];
+        static int first,used,size,sent;
+        static BinaryWriter file;
+        internal static void Open(string root,int epoch){
+            if(!live)return;
+            if(epoch!=0||file!=null||NativeSlot.Enabled||!UnityEngine.Application.isBatchMode||
+               Environment.GetEnvironmentVariable("LAB_MODE")!="engine"||
+               Environment.GetEnvironmentVariable("PILOT_DECISION_LOG")!="no"||
+               Environment.GetEnvironmentVariable("LAB_CALLBACKS")!="1")
+                throw new InvalidOperationException("private engine stream only");
+            first=used=size=sent=0;
+            file=new BinaryWriter(new FileStream(Path.Combine(root,"packet-counts.bin"),
+                 FileMode.CreateNew,FileAccess.Write,FileShare.Read,32768));
+        }
+        internal static bool Accept(Command cmd,int offset){
+            if(!live)return String.IsNullOrEmpty(cmd.samples);
+            if(file==null||cmd.op!="auto"||cmd.sampleFirst!=offset||cmd.frames<1||cmd.frames>values.Length||
+               cmd.mask!=0||String.IsNullOrEmpty(cmd.samples)||cmd.samples.Length!=cmd.frames*4||
+               used!=size||offset!=sent)return false;
+            byte[] arr;
+            try{arr=Convert.FromBase64String(cmd.samples);}
+            catch(FormatException){return false;}
+            if(arr.Length!=cmd.frames*3)return false;
+            for(int i=0;i<cmd.frames;i++){
+                int j=3*i;int key=arr[j]|(arr[j+1]<<8)|(arr[j+2]<<16);
+                if(key>=262144||(key&3)==3||(key&12)==12)return false;
+                values[i]=key;
+            }
+            first=offset;size=cmd.frames;used=0;
+            file.Write(first);file.Write(size);file.Write(cmd.id);
+            return true;
+        }
+        internal static int Read(int tick){
+            if(file==null||used>=size||tick!=first+used||tick!=sent)throw new InvalidDataException("packet order");
+            sent++;return values[used++];
+        }
+        internal static void Close(){
+            if(file==null)return;
+            file.Write(sent);file.Write(size-used);file.Write(-1);
+            file.Dispose();file=null;
+        }
+    }
+}

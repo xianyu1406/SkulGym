@@ -1,0 +1,36 @@
+// Counting call sites and reference categories only. Does not resolve or invoke game code.
+using System;
+using System.IO;
+using Mono.Cecil;
+class FixedCosts {
+    static string Match(MethodReference q){
+        string t=q.DeclaringType.FullName,n=q.Name;
+        if(t=="UnityEngine.Physics2D"||t=="UnityEngine.PhysicsScene2D"||
+           t=="UnityEngine.Rigidbody2D"||t=="UnityEngine.Collider2D")return "physics";
+        if(t=="UnityEngine.Transform"&&(n.StartsWith("set_")||n=="Translate"||n.Contains("Rotate")))return "pose";
+        if(t=="UnityEngine.SpriteRenderer"||t=="UnityEngine.Renderer")return "render";
+        if(t=="UnityEngine.ParticleSystem"||t.StartsWith("UnityEngine.ParticleSystem/"))return "particle";
+        if(t=="UnityEngine.Sprite"||t=="UnityEngine.Material")return "graphic";
+        if(t=="UnityEngine.Screen"||t=="UnityEngine.Camera")return "screen";
+        if(t=="UnityEngine.Random"||t=="System.Random")return "rng";
+        if(t=="UnityEngine.Time")return "clock";
+        return null;
+    }
+    static void Visit(TypeDefinition t) {
+        foreach(var m in t.Methods)if(m.HasBody){
+            foreach(var i in m.Body.Instructions){
+                var p=i.Operand as MethodReference;if(p==null)continue;
+                string k=Match(p);
+                if(k!=null)Console.WriteLine(k+"\t"+t.FullName+"\t"+m.Name+"\t"+p.DeclaringType.FullName+"."+p.Name+"\t"+p.Parameters.Count);
+                if(p.DeclaringType.FullName==t.FullName && (m.Name=="LateUpdate"||m.Name=="Update"||m.Name=="FixedUpdate"))
+                    Console.WriteLine("local\t"+t.FullName+"\t"+m.Name+"\t"+p.Name+"\t"+p.Parameters.Count);
+            }
+        }
+        foreach(var other in t.NestedTypes)Visit(other);
+    }
+    static void Main(string[] files){
+        Console.OutputEncoding=new System.Text.UTF8Encoding(false);
+        using(var lib=AssemblyDefinition.ReadAssembly(files[0]))
+        foreach(var t in lib.MainModule.Types)Visit(t);
+    }
+}

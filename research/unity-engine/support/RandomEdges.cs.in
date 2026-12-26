@@ -1,0 +1,83 @@
+// Observe Unity RNG state at native PlayerLoop boundaries. Never restore, advance, or reseed.
+using System;
+using System.IO;
+using System.Reflection;
+using System.Runtime.InteropServices;
+using UnityEngine;
+using R=UnityEngine.Random;
+namespace SkulGym {
+    internal static class RandomEdges {
+        // A copy of a four-word value. Every entry is checked separately against
+        // the public State property as recorded by the previous meter.
+        [StructLayout(LayoutKind.Explicit)]
+        struct Observation {
+            [FieldOffset(0)]public R.State state;
+            [FieldOffset(0)]public int a;
+            [FieldOffset(4)]public int b;
+            [FieldOffset(8)]public int c;
+            [FieldOffset(12)]public int d;
+        }
+        static Observation Last;
+        static int phase=-1,active=-1,emitted,samples,changes,steps;
+        static BinaryWriter log;static string folder;
+        static Observation Sample(){
+            var o=new Observation();o.state=R.state;return o;
+        }
+        internal static void Open(string root,int seq){
+            if(Environment.GetEnvironmentVariable("LAB_SAMPLE_KIND")!="edges")return;
+            if(seq!=0||!Application.isBatchMode||NativeSlot.Enabled||
+               Environment.GetEnvironmentVariable("LAB_MODE")!="engine"||
+               Environment.GetEnvironmentVariable("LAB_LOOP")!="1"||
+               Environment.GetEnvironmentVariable("LAB_RANDOM")!="1"||
+               Environment.GetEnvironmentVariable("LAB_EVENTS")!="1"||
+               Environment.GetEnvironmentVariable("LAB_CALLBACKS")!="1"||log!=null)
+                throw new InvalidOperationException("fixed private phase probe");
+            var o=Sample();
+            var fields=typeof(R.State).GetFields(BindingFlags.Public|BindingFlags.NonPublic|BindingFlags.Instance);
+            Array.Sort(fields,(x,y)=>String.CompareOrdinal(x.Name,y.Name));
+            if(fields.Length!=4||Marshal.SizeOf(typeof(R.State))!=16)
+                throw new InvalidDataException("random state layout");
+            int[] input={o.a,o.b,o.c,o.d};
+            for(int k=0;k<4;k++){
+                if(fields[k].FieldType!=typeof(int)||(int)fields[k].GetValue(o.state)!=input[k])
+                    throw new InvalidDataException("non-matching state order");
+            }
+            folder=root;
+            log=new BinaryWriter(new FileStream(Path.Combine(root,"rng-edges.bin"),FileMode.CreateNew,FileAccess.Write,FileShare.Read,65536));
+        }
+        static void Put(int marker,int destination,Observation s){
+            log.Write(active);log.Write(marker);log.Write(phase);log.Write(destination);
+            log.Write(s.a);log.Write(s.b);log.Write(s.c);log.Write(s.d);
+            emitted++;
+        }
+        internal static void Begin(int tick){
+            if(log==null)return;
+            if(active>=0||steps!=tick)throw new InvalidDataException("tick order");
+            active=tick;Last=Sample();Put(0,phase,Last);
+        }
+        static void Observe(int destination){
+            Observation s=Sample();samples++;
+            if(s.a==Last.a&&s.b==Last.b&&s.c==Last.c&&s.d==Last.d)return;
+            changes++;Put(1,destination,s);Last=s;
+        }
+        internal static void Edge(int next){
+            if(log==null)return;
+            if(active>=0)Observe(next);
+            phase=next;
+        }
+        internal static void Finish(int after){
+            if(log==null)return;
+            if(active<0||active+1!=after)throw new InvalidDataException("end order");
+            Observe(phase);Put(2,phase,Last);
+            active=-1;steps++;
+        }
+        internal static void Close(){
+            if(log==null)return;
+            log.Dispose();log=null;
+            using(var w=new StreamWriter(File.Open(Path.Combine(folder,"rng-check.tsv"),FileMode.CreateNew))){
+                w.WriteLine("steps\tchanges\tsamples\trows\tactive");
+                w.WriteLine(steps+"\t"+changes+"\t"+samples+"\t"+emitted+"\t"+active);
+            }
+        }
+    }
+}

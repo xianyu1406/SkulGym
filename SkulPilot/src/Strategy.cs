@@ -164,7 +164,7 @@ namespace SkulGym {
             key=AuthorizeSpending(s,FinishPassage(s,key));if(!End)key=ProbeContact(s,key);
             Components.Watch(s,key,lastDodge==t&&s.enemyCount>0&&!s.cleared);
             skills.Record(s,key);
-            ArbitrationTrace.End(s,key);
+            BoundaryStudy.Record(s,key);ArbitrationTrace.End(s,key);
             priorKey=key;
             return key;
         }

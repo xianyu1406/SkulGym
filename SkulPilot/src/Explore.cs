@@ -93,6 +93,8 @@ namespace SkulGym {
                 if(x>s.bounds[2]+1.5f)dir++;
             }
             if(dir==0)return -1;
+            dir=BoundaryStudy.Select(s,dir);
+            if(dir==0)return -1;
             float edge=dir<0?s.bounds[0]+.14f:s.bounds[2]-.14f;
             // A newly opened scrolling region may begin much higher than the
             // current position. Select an actual floor reaching that edge.

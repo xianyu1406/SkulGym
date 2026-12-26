@@ -1,0 +1,2759 @@
+{
+ "examples": {
+  "hero": {
+   "arms": {
+    "extra": [
+     {
+      "alerts": 0,
+      "callback": 3603,
+      "covered": 3603,
+      "early": {
+       "action": 34,
+       "active_later": true,
+       "at": 3357,
+       "can": 1,
+       "edge": true,
+       "evading": 0,
+       "evasive_later": true,
+       "protected": 0,
+       "remaining": 0.0,
+       "running": 0
+      },
+      "late": {
+       "action": 33,
+       "active_later": false,
+       "at": 3416,
+       "can": 0,
+       "edge": true,
+       "evading": 0,
+       "evasive_later": false,
+       "protected": 0,
+       "remaining": 0.1666666567325592,
+       "running": 0
+      },
+      "n": 3603,
+      "page": 0,
+      "prefix": 3416,
+      "sample": "83ce68e1112c34b1dd0125b48944333a13bc5ddde7a543be35ad5f9d740ff85a",
+      "valid": true,
+      "windows": {
+       "180": {
+        "damage": 82.0,
+        "hp": -9.0,
+        "kills": 0.0,
+        "taken": 9.0
+       },
+       "60": {
+        "damage": 40.0,
+        "hp": -9.0,
+        "kills": 0.0,
+        "taken": 9.0
+       }
+      }
+     },
+     {
+      "alerts": 0,
+      "callback": 3603,
+      "covered": 3603,
+      "early": {
+       "action": 34,
+       "active_later": true,
+       "at": 3357,
+       "can": 1,
+       "edge": true,
+       "evading": 0,
+       "evasive_later": true,
+       "protected": 0,
+       "remaining": 0.0,
+       "running": 0
+      },
+      "late": {
+       "action": 33,
+       "active_later": false,
+       "at": 3416,
+       "can": 0,
+       "edge": true,
+       "evading": 0,
+       "evasive_later": false,
+       "protected": 0,
+       "remaining": 0.1666666567325592,
+       "running": 0
+      },
+      "n": 3603,
+      "page": 0,
+      "prefix": 3416,
+      "sample": "fdf4e50d0d029063bc61b7e769c4c97f373b9b5bfcad623f73cb4a2fd64b2f67",
+      "valid": true,
+      "windows": {
+       "180": {
+        "damage": 82.0,
+        "hp": -9.0,
+        "kills": 0.0,
+        "taken": 9.0
+       },
+       "60": {
+        "damage": 40.0,
+        "hp": -9.0,
+        "kills": 0.0,
+        "taken": 9.0
+       }
+      }
+     }
+    ],
+    "move": [
+     {
+      "alerts": 0,
+      "callback": 3603,
+      "covered": 3603,
+      "early": {
+       "action": 2,
+       "active_later": false,
+       "at": 3357,
+       "can": 1,
+       "edge": false,
+       "evading": 0,
+       "evasive_later": false,
+       "protected": 0,
+       "remaining": 0.0,
+       "running": 0
+      },
+      "late": {
+       "action": 33,
+       "active_later": true,
+       "at": 3416,
+       "can": 1,
+       "edge": true,
+       "evading": 0,
+       "evasive_later": true,
+       "protected": 0,
+       "remaining": 0.0,
+       "running": 0
+      },
+      "n": 3603,
+      "page": 0,
+      "prefix": 3357,
+      "sample": "e72bf0d3d3e58e51c2ad72edd39a953cc94883e8f51e57e117fbc95abaf555fb",
+      "valid": true,
+      "windows": {
+       "180": {
+        "damage": 134.0,
+        "hp": -16.0,
+        "kills": 0.0,
+        "taken": 16.0
+       },
+       "60": {
+        "damage": 73.0,
+        "hp": -16.0,
+        "kills": 0.0,
+        "taken": 16.0
+       }
+      }
+     },
+     {
+      "alerts": 0,
+      "callback": 3603,
+      "covered": 3603,
+      "early": {
+       "action": 2,
+       "active_later": false,
+       "at": 3357,
+       "can": 1,
+       "edge": false,
+       "evading": 0,
+       "evasive_later": false,
+       "protected": 0,
+       "remaining": 0.0,
+       "running": 0
+      },
+      "late": {
+       "action": 33,
+       "active_later": true,
+       "at": 3416,
+       "can": 1,
+       "edge": true,
+       "evading": 0,
+       "evasive_later": true,
+       "protected": 0,
+       "remaining": 0.0,
+       "running": 0
+      },
+      "n": 3603,
+      "page": 0,
+      "prefix": 3357,
+      "sample": "bced5c6ff3deeb8566450c90a6c2f7c6fd36bc43594f7ade6ff86b00ff98bd80",
+      "valid": true,
+      "windows": {
+       "180": {
+        "damage": 134.0,
+        "hp": -16.0,
+        "kills": 0.0,
+        "taken": 16.0
+       },
+       "60": {
+        "damage": 73.0,
+        "hp": -16.0,
+        "kills": 0.0,
+        "taken": 16.0
+       }
+      }
+     }
+    ],
+    "original": [
+     {
+      "alerts": 0,
+      "callback": 3603,
+      "covered": 3603,
+      "early": {
+       "action": 34,
+       "active_later": true,
+       "at": 3357,
+       "can": 1,
+       "edge": true,
+       "evading": 0,
+       "evasive_later": true,
+       "protected": 0,
+       "remaining": 0.0,
+       "running": 0
+      },
+      "late": {
+       "action": 1,
+       "active_later": false,
+       "at": 3416,
+       "can": 0,
+       "edge": false,
+       "evading": 0,
+       "evasive_later": false,
+       "protected": 0,
+       "remaining": 0.1666666567325592,
+       "running": 0
+      },
+      "n": 3603,
+      "page": 0,
+      "prefix": 3603,
+      "sample": "877537ef5b8f15321d4886c5d4f5b4e7f1ec6aaee90c68f9ac800096a2443492",
+      "valid": true,
+      "windows": {
+       "180": {
+        "damage": 82.0,
+        "hp": -9.0,
+        "kills": 0.0,
+        "taken": 9.0
+       },
+       "60": {
+        "damage": 40.0,
+        "hp": -9.0,
+        "kills": 0.0,
+        "taken": 9.0
+       }
+      }
+     },
+     {
+      "alerts": 0,
+      "callback": 3603,
+      "covered": 3603,
+      "early": {
+       "action": 34,
+       "active_later": true,
+       "at": 3357,
+       "can": 1,
+       "edge": true,
+       "evading": 0,
+       "evasive_later": true,
+       "protected": 0,
+       "remaining": 0.0,
+       "running": 0
+      },
+      "late": {
+       "action": 1,
+       "active_later": false,
+       "at": 3416,
+       "can": 0,
+       "edge": false,
+       "evading": 0,
+       "evasive_later": false,
+       "protected": 0,
+       "remaining": 0.1666666567325592,
+       "running": 0
+      },
+      "n": 3603,
+      "page": 0,
+      "prefix": 3603,
+      "sample": "eaadba3f1c75e5a740c3b06df25730ae808f0934c5982ada8280fe962db28def",
+      "valid": true,
+      "windows": {
+       "180": {
+        "damage": 82.0,
+        "hp": -9.0,
+        "kills": 0.0,
+        "taken": 9.0
+       },
+       "60": {
+        "damage": 40.0,
+        "hp": -9.0,
+        "kills": 0.0,
+        "taken": 9.0
+       }
+      }
+     }
+    ],
+    "release": [
+     {
+      "alerts": 0,
+      "callback": 3603,
+      "covered": 3603,
+      "early": {
+       "action": 2,
+       "active_later": false,
+       "at": 3357,
+       "can": 1,
+       "edge": false,
+       "evading": 0,
+       "evasive_later": false,
+       "protected": 0,
+       "remaining": 0.0,
+       "running": 0
+      },
+      "late": {
+       "action": 1,
+       "active_later": false,
+       "at": 3416,
+       "can": 1,
+       "edge": false,
+       "evading": 0,
+       "evasive_later": false,
+       "protected": 0,
+       "remaining": 0.0,
+       "running": 0
+      },
+      "n": 3603,
+      "page": 0,
+      "prefix": 3357,
+      "sample": "ce8e4c42d59b19a69f0cd2b519f9df7caf580f1d92b6cc8f754d3ed65b096d68",
+      "valid": true,
+      "windows": {
+       "180": {
+        "damage": 134.0,
+        "hp": -16.0,
+        "kills": 0.0,
+        "taken": 16.0
+       },
+       "60": {
+        "damage": 73.0,
+        "hp": -16.0,
+        "kills": 0.0,
+        "taken": 16.0
+       }
+      }
+     },
+     {
+      "alerts": 0,
+      "callback": 3603,
+      "covered": 3603,
+      "early": {
+       "action": 2,
+       "active_later": false,
+       "at": 3357,
+       "can": 1,
+       "edge": false,
+       "evading": 0,
+       "evasive_later": false,
+       "protected": 0,
+       "remaining": 0.0,
+       "running": 0
+      },
+      "late": {
+       "action": 1,
+       "active_later": false,
+       "at": 3416,
+       "can": 1,
+       "edge": false,
+       "evading": 0,
+       "evasive_later": false,
+       "protected": 0,
+       "remaining": 0.0,
+       "running": 0
+      },
+      "n": 3603,
+      "page": 0,
+      "prefix": 3357,
+      "sample": "d49194f29038289832c5d7a36542056e40a2c5af38c9754e8a4659b78974d5e4",
+      "valid": true,
+      "windows": {
+       "180": {
+        "damage": 134.0,
+        "hp": -16.0,
+        "kills": 0.0,
+        "taken": 16.0
+       },
+       "60": {
+        "damage": 73.0,
+        "hp": -16.0,
+        "kills": 0.0,
+        "taken": 16.0
+       }
+      }
+     }
+    ]
+   },
+   "availability": {
+    "absent": 0,
+    "any_9": 0,
+    "attempts_when_ready": 97,
+    "dash_attempts": 97,
+    "eligible": 10526,
+    "events": [
+     {
+      "age": 66,
+      "cooldown": 0.02380952052772045,
+      "hit": 3423,
+      "hp": -9.0,
+      "previous_dash": 3357,
+      "ranges": {
+       "1": {
+        "can": 0,
+        "dash": 0,
+        "dodge": 0,
+        "invulnerable": 0,
+        "n": 1,
+        "running": 0,
+        "shield": 0,
+        "swap": 0,
+        "unscaled": 1
+       },
+       "21": {
+        "can": 0,
+        "dash": 0,
+        "dodge": 0,
+        "invulnerable": 0,
+        "n": 21,
+        "running": 0,
+        "shield": 0,
+        "swap": 0,
+        "unscaled": 21
+       },
+       "3": {
+        "can": 0,
+        "dash": 0,
+        "dodge": 0,
+        "invulnerable": 0,
+        "n": 3,
+        "running": 0,
+        "shield": 0,
+        "swap": 0,
+        "unscaled": 3
+       },
+       "9": {
+        "can": 0,
+        "dash": 0,
+        "dodge": 0,
+        "invulnerable": 0,
+        "n": 9,
+        "running": 0,
+        "shield": 0,
+        "swap": 0,
+        "unscaled": 9
+       }
+      },
+      "taken": 9.0
+     },
+     {
+      "age": 50,
+      "cooldown": 0.4047619104385376,
+      "hit": 3711,
+      "hp": -8.0,
+      "previous_dash": 3661,
+      "ranges": {
+       "1": {
+        "can": 0,
+        "dash": 0,
+        "dodge": 0,
+        "invulnerable": 0,
+        "n": 1,
+        "running": 0,
+        "shield": 0,
+        "swap": 0,
+        "unscaled": 1
+       },
+       "21": {
+        "can": 0,
+        "dash": 0,
+        "dodge": 0,
+        "invulnerable": 0,
+        "n": 21,
+        "running": 0,
+        "shield": 0,
+        "swap": 0,
+        "unscaled": 21
+       },
+       "3": {
+        "can": 0,
+        "dash": 0,
+        "dodge": 0,
+        "invulnerable": 0,
+        "n": 3,
+        "running": 0,
+        "shield": 0,
+        "swap": 0,
+        "unscaled": 3
+       },
+       "9": {
+        "can": 0,
+        "dash": 0,
+        "dodge": 0,
+        "invulnerable": 0,
+        "n": 9,
+        "running": 0,
+        "shield": 0,
+        "swap": 0,
+        "unscaled": 9
+       }
+      },
+      "taken": 8.0
+     },
+     {
+      "age": 69,
+      "cooldown": 0.0,
+      "hit": 4152,
+      "hp": -7.0,
+      "previous_dash": 4083,
+      "ranges": {
+       "1": {
+        "can": 0,
+        "dash": 0,
+        "dodge": 0,
+        "invulnerable": 0,
+        "n": 1,
+        "running": 0,
+        "shield": 0,
+        "swap": 0,
+        "unscaled": 1
+       },
+       "21": {
+        "can": 1,
+        "dash": 0,
+        "dodge": 0,
+        "invulnerable": 0,
+        "n": 21,
+        "running": 0,
+        "shield": 0,
+        "swap": 0,
+        "unscaled": 21
+       },
+       "3": {
+        "can": 0,
+        "dash": 0,
+        "dodge": 0,
+        "invulnerable": 0,
+        "n": 3,
+        "running": 0,
+        "shield": 0,
+        "swap": 0,
+        "unscaled": 3
+       },
+       "9": {
+        "can": 0,
+        "dash": 0,
+        "dodge": 0,
+        "invulnerable": 0,
+        "n": 9,
+        "running": 0,
+        "shield": 0,
+        "swap": 0,
+        "unscaled": 9
+       }
+      },
+      "taken": 7.0
+     },
+     {
+      "age": 56,
+      "cooldown": 0.2619047462940216,
+      "hit": 4846,
+      "hp": -10.0,
+      "previous_dash": 4790,
+      "ranges": {
+       "1": {
+        "can": 0,
+        "dash": 0,
+        "dodge": 0,
+        "invulnerable": 0,
+        "n": 1,
+        "running": 0,
+        "shield": 0,
+        "swap": 0,
+        "unscaled": 1
+       },
+       "21": {
+        "can": 0,
+        "dash": 0,
+        "dodge": 0,
+        "invulnerable": 0,
+        "n": 21,
+        "running": 0,
+        "shield": 0,
+        "swap": 0,
+        "unscaled": 21
+       },
+       "3": {
+        "can": 0,
+        "dash": 0,
+        "dodge": 0,
+        "invulnerable": 0,
+        "n": 3,
+        "running": 0,
+        "shield": 0,
+        "swap": 0,
+        "unscaled": 3
+       },
+       "9": {
+        "can": 0,
+        "dash": 0,
+        "dodge": 0,
+        "invulnerable": 0,
+        "n": 9,
+        "running": 0,
+        "shield": 0,
+        "swap": 0,
+        "unscaled": 9
+       }
+      },
+      "taken": 10.0
+     },
+     {
+      "age": 66,
+      "cooldown": 0.02380952052772045,
+      "hit": 5313,
+      "hp": -9.0,
+      "previous_dash": 5247,
+      "ranges": {
+       "1": {
+        "can": 0,
+        "dash": 0,
+        "dodge": 0,
+        "invulnerable": 0,
+        "n": 1,
+        "running": 0,
+        "shield": 0,
+        "swap": 0,
+        "unscaled": 1
+       },
+       "21": {
+        "can": 0,
+        "dash": 0,
+        "dodge": 0,
+        "invulnerable": 0,
+        "n": 21,
+        "running": 0,
+        "shield": 0,
+        "swap": 0,
+        "unscaled": 21
+       },
+       "3": {
+        "can": 0,
+        "dash": 0,
+        "dodge": 0,
+        "invulnerable": 0,
+        "n": 3,
+        "running": 0,
+        "shield": 0,
+        "swap": 0,
+        "unscaled": 3
+       },
+       "9": {
+        "can": 0,
+        "dash": 0,
+        "dodge": 0,
+        "invulnerable": 0,
+        "n": 9,
+        "running": 0,
+        "shield": 0,
+        "swap": 0,
+        "unscaled": 9
+       }
+      },
+      "taken": 9.0
+     },
+     {
+      "age": 66,
+      "cooldown": 0.02380952052772045,
+      "hit": 5938,
+      "hp": -11.0,
+      "previous_dash": 5872,
+      "ranges": {
+       "1": {
+        "can": 0,
+        "dash": 0,
+        "dodge": 0,
+        "invulnerable": 0,
+        "n": 1,
+        "running": 0,
+        "shield": 0,
+        "swap": 0,
+        "unscaled": 1
+       },
+       "21": {
+        "can": 0,
+        "dash": 0,
+        "dodge": 0,
+        "invulnerable": 0,
+        "n": 21,
+        "running": 0,
+        "shield": 0,
+        "swap": 0,
+        "unscaled": 21
+       },
+       "3": {
+        "can": 0,
+        "dash": 0,
+        "dodge": 0,
+        "invulnerable": 0,
+        "n": 3,
+        "running": 0,
+        "shield": 0,
+        "swap": 0,
+        "unscaled": 3
+       },
+       "9": {
+        "can": 0,
+        "dash": 0,
+        "dodge": 0,
+        "invulnerable": 0,
+        "n": 9,
+        "running": 0,
+        "shield": 0,
+        "swap": 0,
+        "unscaled": 9
+       }
+      },
+      "taken": 11.0
+     },
+     {
+      "age": 47,
+      "cooldown": 0.4761905372142792,
+      "hit": 6552,
+      "hp": -9.0,
+      "previous_dash": 6505,
+      "ranges": {
+       "1": {
+        "can": 0,
+        "dash": 0,
+        "dodge": 0,
+        "invulnerable": 0,
+        "n": 1,
+        "running": 0,
+        "shield": 0,
+        "swap": 0,
+        "unscaled": 1
+       },
+       "21": {
+        "can": 0,
+        "dash": 0,
+        "dodge": 0,
+        "invulnerable": 0,
+        "n": 21,
+        "running": 0,
+        "shield": 0,
+        "swap": 0,
+        "unscaled": 21
+       },
+       "3": {
+        "can": 0,
+        "dash": 0,
+        "dodge": 0,
+        "invulnerable": 0,
+        "n": 3,
+        "running": 0,
+        "shield": 0,
+        "swap": 0,
+        "unscaled": 3
+       },
+       "9": {
+        "can": 0,
+        "dash": 0,
+        "dodge": 0,
+        "invulnerable": 0,
+        "n": 9,
+        "running": 0,
+        "shield": 0,
+        "swap": 0,
+        "unscaled": 9
+       }
+      },
+      "taken": 9.0
+     },
+     {
+      "age": 66,
+      "cooldown": 0.02380952052772045,
+      "hit": 7433,
+      "hp": -9.0,
+      "previous_dash": 7367,
+      "ranges": {
+       "1": {
+        "can": 0,
+        "dash": 0,
+        "dodge": 0,
+        "invulnerable": 0,
+        "n": 1,
+        "running": 0,
+        "shield": 0,
+        "swap": 0,
+        "unscaled": 1
+       },
+       "21": {
+        "can": 0,
+        "dash": 0,
+        "dodge": 0,
+        "invulnerable": 0,
+        "n": 21,
+        "running": 0,
+        "shield": 0,
+        "swap": 0,
+        "unscaled": 21
+       },
+       "3": {
+        "can": 0,
+        "dash": 0,
+        "dodge": 0,
+        "invulnerable": 0,
+        "n": 3,
+        "running": 0,
+        "shield": 0,
+        "swap": 0,
+        "unscaled": 3
+       },
+       "9": {
+        "can": 0,
+        "dash": 0,
+        "dodge": 0,
+        "invulnerable": 0,
+        "n": 9,
+        "running": 0,
+        "shield": 0,
+        "swap": 0,
+        "unscaled": 9
+       }
+      },
+      "taken": 9.0
+     },
+     {
+      "age": 66,
+      "cooldown": 0.02380952052772045,
+      "hit": 7768,
+      "hp": -9.0,
+      "previous_dash": 7702,
+      "ranges": {
+       "1": {
+        "can": 0,
+        "dash": 0,
+        "dodge": 0,
+        "invulnerable": 0,
+        "n": 1,
+        "running": 0,
+        "shield": 0,
+        "swap": 0,
+        "unscaled": 1
+       },
+       "21": {
+        "can": 0,
+        "dash": 0,
+        "dodge": 0,
+        "invulnerable": 0,
+        "n": 21,
+        "running": 0,
+        "shield": 0,
+        "swap": 0,
+        "unscaled": 21
+       },
+       "3": {
+        "can": 0,
+        "dash": 0,
+        "dodge": 0,
+        "invulnerable": 0,
+        "n": 3,
+        "running": 0,
+        "shield": 0,
+        "swap": 0,
+        "unscaled": 3
+       },
+       "9": {
+        "can": 0,
+        "dash": 0,
+        "dodge": 0,
+        "invulnerable": 0,
+        "n": 9,
+        "running": 0,
+        "shield": 0,
+        "swap": 0,
+        "unscaled": 9
+       }
+      },
+      "taken": 9.0
+     },
+     {
+      "age": 56,
+      "cooldown": 0.2619047462940216,
+      "hit": 8579,
+      "hp": -13.0,
+      "previous_dash": 8523,
+      "ranges": {
+       "1": {
+        "can": 0,
+        "dash": 0,
+        "dodge": 0,
+        "invulnerable": 0,
+        "n": 1,
+        "running": 0,
+        "shield": 0,
+        "swap": 0,
+        "unscaled": 1
+       },
+       "21": {
+        "can": 0,
+        "dash": 0,
+        "dodge": 0,
+        "invulnerable": 0,
+        "n": 21,
+        "running": 0,
+        "shield": 0,
+        "swap": 0,
+        "unscaled": 21
+       },
+       "3": {
+        "can": 0,
+        "dash": 0,
+        "dodge": 0,
+        "invulnerable": 0,
+        "n": 3,
+        "running": 0,
+        "shield": 0,
+        "swap": 0,
+        "unscaled": 3
+       },
+       "9": {
+        "can": 0,
+        "dash": 0,
+        "dodge": 0,
+        "invulnerable": 0,
+        "n": 9,
+        "running": 0,
+        "shield": 0,
+        "swap": 0,
+        "unscaled": 9
+       }
+      },
+      "taken": 13.0
+     },
+     {
+      "age": 43,
+      "cooldown": 0.5714287161827087,
+      "hit": 9033,
+      "hp": -7.0,
+      "previous_dash": 8990,
+      "ranges": {
+       "1": {
+        "can": 0,
+        "dash": 0,
+        "dodge": 0,
+        "invulnerable": 0,
+        "n": 1,
+        "running": 0,
+        "shield": 0,
+        "swap": 0,
+        "unscaled": 1
+       },
+       "21": {
+        "can": 3,
+        "dash": 0,
+        "dodge": 0,
+        "invulnerable": 0,
+        "n": 21,
+        "running": 3,
+        "shield": 0,
+        "swap": 0,
+        "unscaled": 21
+       },
+       "3": {
+        "can": 0,
+        "dash": 0,
+        "dodge": 0,
+        "invulnerable": 0,
+        "n": 3,
+        "running": 0,
+        "shield": 0,
+        "swap": 0,
+        "unscaled": 3
+       },
+       "9": {
+        "can": 0,
+        "dash": 0,
+        "dodge": 0,
+        "invulnerable": 0,
+        "n": 9,
+        "running": 0,
+        "shield": 0,
+        "swap": 0,
+        "unscaled": 9
+       }
+      },
+      "taken": 7.0
+     },
+     {
+      "age": 54,
+      "cooldown": 0.3095237910747528,
+      "hit": 9427,
+      "hp": -7.0,
+      "previous_dash": 9373,
+      "ranges": {
+       "1": {
+        "can": 0,
+        "dash": 0,
+        "dodge": 0,
+        "invulnerable": 0,
+        "n": 1,
+        "running": 0,
+        "shield": 0,
+        "swap": 0,
+        "unscaled": 1
+       },
+       "21": {
+        "can": 0,
+        "dash": 0,
+        "dodge": 0,
+        "invulnerable": 0,
+        "n": 21,
+        "running": 0,
+        "shield": 0,
+        "swap": 0,
+        "unscaled": 21
+       },
+       "3": {
+        "can": 0,
+        "dash": 0,
+        "dodge": 0,
+        "invulnerable": 0,
+        "n": 3,
+        "running": 0,
+        "shield": 0,
+        "swap": 0,
+        "unscaled": 3
+       },
+       "9": {
+        "can": 0,
+        "dash": 0,
+        "dodge": 0,
+        "invulnerable": 0,
+        "n": 9,
+        "running": 0,
+        "shield": 0,
+        "swap": 0,
+        "unscaled": 9
+       }
+      },
+      "taken": 7.0
+     },
+     {
+      "age": 42,
+      "cooldown": 0.5952382683753967,
+      "hit": 9738,
+      "hp": -15.0,
+      "previous_dash": 9696,
+      "ranges": {
+       "1": {
+        "can": 0,
+        "dash": 0,
+        "dodge": 0,
+        "invulnerable": 0,
+        "n": 1,
+        "running": 0,
+        "shield": 0,
+        "swap": 0,
+        "unscaled": 1
+       },
+       "21": {
+        "can": 0,
+        "dash": 0,
+        "dodge": 0,
+        "invulnerable": 0,
+        "n": 21,
+        "running": 0,
+        "shield": 0,
+        "swap": 0,
+        "unscaled": 21
+       },
+       "3": {
+        "can": 0,
+        "dash": 0,
+        "dodge": 0,
+        "invulnerable": 0,
+        "n": 3,
+        "running": 0,
+        "shield": 0,
+        "swap": 0,
+        "unscaled": 3
+       },
+       "9": {
+        "can": 0,
+        "dash": 0,
+        "dodge": 0,
+        "invulnerable": 0,
+        "n": 9,
+        "running": 0,
+        "shield": 0,
+        "swap": 0,
+        "unscaled": 9
+       }
+      },
+      "taken": 15.0
+     },
+     {
+      "age": 66,
+      "cooldown": 0.02380952052772045,
+      "hit": 10532,
+      "hp": -9.0,
+      "previous_dash": 10466,
+      "ranges": {
+       "1": {
+        "can": 0,
+        "dash": 0,
+        "dodge": 0,
+        "invulnerable": 0,
+        "n": 1,
+        "running": 0,
+        "shield": 0,
+        "swap": 0,
+        "unscaled": 1
+       },
+       "21": {
+        "can": 0,
+        "dash": 0,
+        "dodge": 0,
+        "invulnerable": 0,
+        "n": 21,
+        "running": 0,
+        "shield": 0,
+        "swap": 0,
+        "unscaled": 21
+       },
+       "3": {
+        "can": 0,
+        "dash": 0,
+        "dodge": 0,
+        "invulnerable": 0,
+        "n": 3,
+        "running": 0,
+        "shield": 0,
+        "swap": 0,
+        "unscaled": 3
+       },
+       "9": {
+        "can": 0,
+        "dash": 0,
+        "dodge": 0,
+        "invulnerable": 0,
+        "n": 9,
+        "running": 0,
+        "shield": 0,
+        "swap": 0,
+        "unscaled": 9
+       }
+      },
+      "taken": 9.0
+     },
+     {
+      "age": 66,
+      "cooldown": 0.02380952052772045,
+      "hit": 11612,
+      "hp": -11.0,
+      "previous_dash": 11546,
+      "ranges": {
+       "1": {
+        "can": 0,
+        "dash": 0,
+        "dodge": 0,
+        "invulnerable": 0,
+        "n": 1,
+        "running": 0,
+        "shield": 0,
+        "swap": 0,
+        "unscaled": 1
+       },
+       "21": {
+        "can": 0,
+        "dash": 0,
+        "dodge": 0,
+        "invulnerable": 0,
+        "n": 21,
+        "running": 0,
+        "shield": 0,
+        "swap": 0,
+        "unscaled": 21
+       },
+       "3": {
+        "can": 0,
+        "dash": 0,
+        "dodge": 0,
+        "invulnerable": 0,
+        "n": 3,
+        "running": 0,
+        "shield": 0,
+        "swap": 0,
+        "unscaled": 3
+       },
+       "9": {
+        "can": 0,
+        "dash": 0,
+        "dodge": 0,
+        "invulnerable": 0,
+        "n": 9,
+        "running": 0,
+        "shield": 0,
+        "swap": 0,
+        "unscaled": 9
+       }
+      },
+      "taken": 11.0
+     }
+    ],
+    "inputs": 12000,
+    "not_ready_at_damage": 15,
+    "positive_cooldown_but_ready": 0,
+    "ready": 6314
+   },
+   "effects": {
+    "180": {
+     "damage": {
+      "insert": 0.0,
+      "insert_after_omit": 0.0,
+      "interaction": 0.0,
+      "move": 52.0,
+      "omit": 52.0
+     },
+     "hp": {
+      "insert": 0.0,
+      "insert_after_omit": 0.0,
+      "interaction": 0.0,
+      "move": -7.0,
+      "omit": -7.0
+     },
+     "kills": {
+      "insert": 0.0,
+      "insert_after_omit": 0.0,
+      "interaction": 0.0,
+      "move": 0.0,
+      "omit": 0.0
+     },
+     "taken": {
+      "insert": 0.0,
+      "insert_after_omit": 0.0,
+      "interaction": 0.0,
+      "move": 7.0,
+      "omit": 7.0
+     }
+    },
+    "60": {
+     "damage": {
+      "insert": 0.0,
+      "insert_after_omit": 0.0,
+      "interaction": 0.0,
+      "move": 33.0,
+      "omit": 33.0
+     },
+     "hp": {
+      "insert": 0.0,
+      "insert_after_omit": 0.0,
+      "interaction": 0.0,
+      "move": -7.0,
+      "omit": -7.0
+     },
+     "kills": {
+      "insert": 0.0,
+      "insert_after_omit": 0.0,
+      "interaction": 0.0,
+      "move": 0.0,
+      "omit": 0.0
+     },
+     "taken": {
+      "insert": 0.0,
+      "insert_after_omit": 0.0,
+      "interaction": 0.0,
+      "move": 7.0,
+      "omit": 7.0
+     }
+    }
+   },
+   "same": {
+    "extra": true,
+    "move": true,
+    "original": true,
+    "release": true
+   },
+   "selection": {
+    "duration": 246,
+    "earlier": 3357,
+    "eligible": true,
+    "end": 3603,
+    "event": 3423,
+    "later": 3416
+   },
+   "unmodified": {
+    "during_evasion": 0,
+    "loss_during_evasion": 0
+   },
+   "witness": [
+    {
+     "alerts": 0,
+     "callback": 12000,
+     "covered": 12000,
+     "n": 12000,
+     "page": 0,
+     "prefix": 12000,
+     "sample": "dfd9a3876704135ced3e94942829fd2e0641830309cfd323673dc78f7c493626",
+     "valid": true
+    },
+    {
+     "alerts": 0,
+     "callback": 12000,
+     "covered": 12000,
+     "n": 12000,
+     "page": 0,
+     "prefix": 12000,
+     "sample": "b645f075733749fff52d37524b6af712f087c7a57e8e1b5b2d1bf3f31fe34822",
+     "valid": true
+    }
+   ]
+  },
+  "tree": {
+   "arms": {
+    "extra": [
+     {
+      "alerts": 0,
+      "callback": 1059,
+      "covered": 1059,
+      "early": {
+       "action": 34,
+       "active_later": true,
+       "at": 831,
+       "can": 1,
+       "edge": true,
+       "evading": 0,
+       "evasive_later": true,
+       "protected": 0,
+       "remaining": 0.0,
+       "running": 0
+      },
+      "late": {
+       "action": 33,
+       "active_later": false,
+       "at": 872,
+       "can": 0,
+       "edge": true,
+       "evading": 0,
+       "evasive_later": false,
+       "protected": 0,
+       "remaining": 0.5952382683753967,
+       "running": 0
+      },
+      "n": 1059,
+      "page": 0,
+      "prefix": 872,
+      "sample": "17557f8205b9f281e53f11160cd72a7f1cb94ce979f68354f402852f4b042d4a",
+      "valid": true,
+      "windows": {
+       "180": {
+        "damage": 66.0,
+        "hp": -11.0,
+        "kills": 0.0,
+        "taken": 11.0
+       },
+       "60": {
+        "damage": 66.0,
+        "hp": -11.0,
+        "kills": 0.0,
+        "taken": 11.0
+       }
+      }
+     },
+     {
+      "alerts": 0,
+      "callback": 1059,
+      "covered": 1059,
+      "early": {
+       "action": 34,
+       "active_later": true,
+       "at": 831,
+       "can": 1,
+       "edge": true,
+       "evading": 0,
+       "evasive_later": true,
+       "protected": 0,
+       "remaining": 0.0,
+       "running": 0
+      },
+      "late": {
+       "action": 33,
+       "active_later": false,
+       "at": 872,
+       "can": 0,
+       "edge": true,
+       "evading": 0,
+       "evasive_later": false,
+       "protected": 0,
+       "remaining": 0.5952382683753967,
+       "running": 0
+      },
+      "n": 1059,
+      "page": 0,
+      "prefix": 872,
+      "sample": "5123b5b6cc660a5da2ab4b258590ce0246614100bf1244fa3479de591b3adf3c",
+      "valid": true,
+      "windows": {
+       "180": {
+        "damage": 66.0,
+        "hp": -11.0,
+        "kills": 0.0,
+        "taken": 11.0
+       },
+       "60": {
+        "damage": 66.0,
+        "hp": -11.0,
+        "kills": 0.0,
+        "taken": 11.0
+       }
+      }
+     }
+    ],
+    "move": [
+     {
+      "alerts": 0,
+      "callback": 1059,
+      "covered": 1059,
+      "early": {
+       "action": 2,
+       "active_later": false,
+       "at": 831,
+       "can": 1,
+       "edge": false,
+       "evading": 0,
+       "evasive_later": false,
+       "protected": 0,
+       "remaining": 0.0,
+       "running": 0
+      },
+      "late": {
+       "action": 33,
+       "active_later": false,
+       "at": 872,
+       "can": 0,
+       "edge": true,
+       "evading": 0,
+       "evasive_later": false,
+       "protected": 0,
+       "remaining": 0.0,
+       "running": 0
+      },
+      "n": 1059,
+      "page": 0,
+      "prefix": 831,
+      "sample": "dbbca5203c47393044a99029faead39a8247cd2feabb7abe9ab482a5d6a240f5",
+      "valid": true,
+      "windows": {
+       "180": {
+        "damage": 0.0,
+        "hp": -16.0,
+        "kills": 0.0,
+        "taken": 16.0
+       },
+       "60": {
+        "damage": 0.0,
+        "hp": -16.0,
+        "kills": 0.0,
+        "taken": 16.0
+       }
+      }
+     },
+     {
+      "alerts": 0,
+      "callback": 1059,
+      "covered": 1059,
+      "early": {
+       "action": 2,
+       "active_later": false,
+       "at": 831,
+       "can": 1,
+       "edge": false,
+       "evading": 0,
+       "evasive_later": false,
+       "protected": 0,
+       "remaining": 0.0,
+       "running": 0
+      },
+      "late": {
+       "action": 33,
+       "active_later": false,
+       "at": 872,
+       "can": 0,
+       "edge": true,
+       "evading": 0,
+       "evasive_later": false,
+       "protected": 0,
+       "remaining": 0.0,
+       "running": 0
+      },
+      "n": 1059,
+      "page": 0,
+      "prefix": 831,
+      "sample": "b7e8fb4b4b60c6a9fadf96ddc2e58a8dcfc5cee32e31afb679cde7b723a56440",
+      "valid": true,
+      "windows": {
+       "180": {
+        "damage": 0.0,
+        "hp": -16.0,
+        "kills": 0.0,
+        "taken": 16.0
+       },
+       "60": {
+        "damage": 0.0,
+        "hp": -16.0,
+        "kills": 0.0,
+        "taken": 16.0
+       }
+      }
+     }
+    ],
+    "original": [
+     {
+      "alerts": 0,
+      "callback": 1059,
+      "covered": 1059,
+      "early": {
+       "action": 34,
+       "active_later": true,
+       "at": 831,
+       "can": 1,
+       "edge": true,
+       "evading": 0,
+       "evasive_later": true,
+       "protected": 0,
+       "remaining": 0.0,
+       "running": 0
+      },
+      "late": {
+       "action": 1,
+       "active_later": false,
+       "at": 872,
+       "can": 0,
+       "edge": false,
+       "evading": 0,
+       "evasive_later": false,
+       "protected": 0,
+       "remaining": 0.5952382683753967,
+       "running": 0
+      },
+      "n": 1059,
+      "page": 0,
+      "prefix": 1059,
+      "sample": "85112a8dc9fdee199bc9606ec011f6f2580f01b6f519556e1b6d1b8e846d2949",
+      "valid": true,
+      "windows": {
+       "180": {
+        "damage": 66.0,
+        "hp": -11.0,
+        "kills": 0.0,
+        "taken": 11.0
+       },
+       "60": {
+        "damage": 66.0,
+        "hp": -11.0,
+        "kills": 0.0,
+        "taken": 11.0
+       }
+      }
+     },
+     {
+      "alerts": 0,
+      "callback": 1059,
+      "covered": 1059,
+      "early": {
+       "action": 34,
+       "active_later": true,
+       "at": 831,
+       "can": 1,
+       "edge": true,
+       "evading": 0,
+       "evasive_later": true,
+       "protected": 0,
+       "remaining": 0.0,
+       "running": 0
+      },
+      "late": {
+       "action": 1,
+       "active_later": false,
+       "at": 872,
+       "can": 0,
+       "edge": false,
+       "evading": 0,
+       "evasive_later": false,
+       "protected": 0,
+       "remaining": 0.5952382683753967,
+       "running": 0
+      },
+      "n": 1059,
+      "page": 0,
+      "prefix": 1059,
+      "sample": "248c07a6036647024771da74635b853af4fc56eb11755a4ebaa1e97de5fc9990",
+      "valid": true,
+      "windows": {
+       "180": {
+        "damage": 66.0,
+        "hp": -11.0,
+        "kills": 0.0,
+        "taken": 11.0
+       },
+       "60": {
+        "damage": 66.0,
+        "hp": -11.0,
+        "kills": 0.0,
+        "taken": 11.0
+       }
+      }
+     }
+    ],
+    "release": [
+     {
+      "alerts": 0,
+      "callback": 1059,
+      "covered": 1059,
+      "early": {
+       "action": 2,
+       "active_later": false,
+       "at": 831,
+       "can": 1,
+       "edge": false,
+       "evading": 0,
+       "evasive_later": false,
+       "protected": 0,
+       "remaining": 0.0,
+       "running": 0
+      },
+      "late": {
+       "action": 1,
+       "active_later": false,
+       "at": 872,
+       "can": 0,
+       "edge": false,
+       "evading": 0,
+       "evasive_later": false,
+       "protected": 0,
+       "remaining": 0.0,
+       "running": 0
+      },
+      "n": 1059,
+      "page": 0,
+      "prefix": 831,
+      "sample": "f8875fc67513a11b75bd4f66ef545434fa9fe4b85706fbdf6691569e8f7b0f52",
+      "valid": true,
+      "windows": {
+       "180": {
+        "damage": 0.0,
+        "hp": -16.0,
+        "kills": 0.0,
+        "taken": 16.0
+       },
+       "60": {
+        "damage": 0.0,
+        "hp": -16.0,
+        "kills": 0.0,
+        "taken": 16.0
+       }
+      }
+     },
+     {
+      "alerts": 0,
+      "callback": 1059,
+      "covered": 1059,
+      "early": {
+       "action": 2,
+       "active_later": false,
+       "at": 831,
+       "can": 1,
+       "edge": false,
+       "evading": 0,
+       "evasive_later": false,
+       "protected": 0,
+       "remaining": 0.0,
+       "running": 0
+      },
+      "late": {
+       "action": 1,
+       "active_later": false,
+       "at": 872,
+       "can": 0,
+       "edge": false,
+       "evading": 0,
+       "evasive_later": false,
+       "protected": 0,
+       "remaining": 0.0,
+       "running": 0
+      },
+      "n": 1059,
+      "page": 0,
+      "prefix": 831,
+      "sample": "823be101f1d60ec2ef3147c909529b6e2c0a5c692f667d2133f8f39cbb84a025",
+      "valid": true,
+      "windows": {
+       "180": {
+        "damage": 0.0,
+        "hp": -16.0,
+        "kills": 0.0,
+        "taken": 16.0
+       },
+       "60": {
+        "damage": 0.0,
+        "hp": -16.0,
+        "kills": 0.0,
+        "taken": 16.0
+       }
+      }
+     }
+    ]
+   },
+   "availability": {
+    "absent": 0,
+    "any_9": 0,
+    "attempts_when_ready": 43,
+    "dash_attempts": 43,
+    "eligible": 5335,
+    "events": [
+     {
+      "age": 48,
+      "cooldown": 0.4523809850215912,
+      "hit": 879,
+      "hp": -11.0,
+      "previous_dash": 831,
+      "ranges": {
+       "1": {
+        "can": 0,
+        "dash": 0,
+        "dodge": 0,
+        "invulnerable": 0,
+        "n": 1,
+        "running": 0,
+        "shield": 0,
+        "swap": 0,
+        "unscaled": 1
+       },
+       "21": {
+        "can": 0,
+        "dash": 0,
+        "dodge": 0,
+        "invulnerable": 0,
+        "n": 21,
+        "running": 0,
+        "shield": 0,
+        "swap": 0,
+        "unscaled": 21
+       },
+       "3": {
+        "can": 0,
+        "dash": 0,
+        "dodge": 0,
+        "invulnerable": 0,
+        "n": 3,
+        "running": 0,
+        "shield": 0,
+        "swap": 0,
+        "unscaled": 3
+       },
+       "9": {
+        "can": 0,
+        "dash": 0,
+        "dodge": 0,
+        "invulnerable": 0,
+        "n": 9,
+        "running": 0,
+        "shield": 0,
+        "swap": 0,
+        "unscaled": 9
+       }
+      },
+      "taken": 11.0
+     },
+     {
+      "age": 61,
+      "cooldown": 0.0,
+      "hit": 1856,
+      "hp": -13.0,
+      "previous_dash": 1795,
+      "ranges": {
+       "1": {
+        "can": 0,
+        "dash": 0,
+        "dodge": 0,
+        "invulnerable": 0,
+        "n": 1,
+        "running": 0,
+        "shield": 0,
+        "swap": 0,
+        "unscaled": 1
+       },
+       "21": {
+        "can": 4,
+        "dash": 0,
+        "dodge": 0,
+        "invulnerable": 0,
+        "n": 21,
+        "running": 0,
+        "shield": 0,
+        "swap": 0,
+        "unscaled": 21
+       },
+       "3": {
+        "can": 0,
+        "dash": 0,
+        "dodge": 0,
+        "invulnerable": 0,
+        "n": 3,
+        "running": 0,
+        "shield": 0,
+        "swap": 0,
+        "unscaled": 3
+       },
+       "9": {
+        "can": 0,
+        "dash": 0,
+        "dodge": 0,
+        "invulnerable": 0,
+        "n": 9,
+        "running": 0,
+        "shield": 0,
+        "swap": 0,
+        "unscaled": 9
+       }
+      },
+      "taken": 13.0
+     },
+     {
+      "age": 50,
+      "cooldown": 0.4047619104385376,
+      "hit": 3543,
+      "hp": -14.0,
+      "previous_dash": 3493,
+      "ranges": {
+       "1": {
+        "can": 0,
+        "dash": 0,
+        "dodge": 0,
+        "invulnerable": 0,
+        "n": 1,
+        "running": 0,
+        "shield": 0,
+        "swap": 0,
+        "unscaled": 1
+       },
+       "21": {
+        "can": 0,
+        "dash": 0,
+        "dodge": 0,
+        "invulnerable": 0,
+        "n": 21,
+        "running": 0,
+        "shield": 0,
+        "swap": 0,
+        "unscaled": 21
+       },
+       "3": {
+        "can": 0,
+        "dash": 0,
+        "dodge": 0,
+        "invulnerable": 0,
+        "n": 3,
+        "running": 0,
+        "shield": 0,
+        "swap": 0,
+        "unscaled": 3
+       },
+       "9": {
+        "can": 0,
+        "dash": 0,
+        "dodge": 0,
+        "invulnerable": 0,
+        "n": 9,
+        "running": 0,
+        "shield": 0,
+        "swap": 0,
+        "unscaled": 9
+       }
+      },
+      "taken": 14.0
+     },
+     {
+      "age": 48,
+      "cooldown": 0.4523809850215912,
+      "hit": 3886,
+      "hp": -14.0,
+      "previous_dash": 3838,
+      "ranges": {
+       "1": {
+        "can": 0,
+        "dash": 0,
+        "dodge": 0,
+        "invulnerable": 0,
+        "n": 1,
+        "running": 0,
+        "shield": 0,
+        "swap": 0,
+        "unscaled": 1
+       },
+       "21": {
+        "can": 0,
+        "dash": 0,
+        "dodge": 0,
+        "invulnerable": 0,
+        "n": 21,
+        "running": 0,
+        "shield": 0,
+        "swap": 0,
+        "unscaled": 21
+       },
+       "3": {
+        "can": 0,
+        "dash": 0,
+        "dodge": 0,
+        "invulnerable": 0,
+        "n": 3,
+        "running": 0,
+        "shield": 0,
+        "swap": 0,
+        "unscaled": 3
+       },
+       "9": {
+        "can": 0,
+        "dash": 0,
+        "dodge": 0,
+        "invulnerable": 0,
+        "n": 9,
+        "running": 0,
+        "shield": 0,
+        "swap": 0,
+        "unscaled": 9
+       }
+      },
+      "taken": 14.0
+     },
+     {
+      "age": 65,
+      "cooldown": 0.0476190447807312,
+      "hit": 4523,
+      "hp": -12.0,
+      "previous_dash": 4458,
+      "ranges": {
+       "1": {
+        "can": 0,
+        "dash": 0,
+        "dodge": 0,
+        "invulnerable": 0,
+        "n": 1,
+        "running": 0,
+        "shield": 0,
+        "swap": 0,
+        "unscaled": 1
+       },
+       "21": {
+        "can": 0,
+        "dash": 0,
+        "dodge": 0,
+        "invulnerable": 0,
+        "n": 21,
+        "running": 0,
+        "shield": 0,
+        "swap": 0,
+        "unscaled": 21
+       },
+       "3": {
+        "can": 0,
+        "dash": 0,
+        "dodge": 0,
+        "invulnerable": 0,
+        "n": 3,
+        "running": 0,
+        "shield": 0,
+        "swap": 0,
+        "unscaled": 3
+       },
+       "9": {
+        "can": 0,
+        "dash": 0,
+        "dodge": 0,
+        "invulnerable": 0,
+        "n": 9,
+        "running": 0,
+        "shield": 0,
+        "swap": 0,
+        "unscaled": 9
+       }
+      },
+      "taken": 12.0
+     }
+    ],
+    "inputs": 6000,
+    "not_ready_at_damage": 5,
+    "positive_cooldown_but_ready": 0,
+    "ready": 3644
+   },
+   "effects": {
+    "180": {
+     "damage": {
+      "insert": 0.0,
+      "insert_after_omit": 0.0,
+      "interaction": 0.0,
+      "move": -66.0,
+      "omit": -66.0
+     },
+     "hp": {
+      "insert": 0.0,
+      "insert_after_omit": 0.0,
+      "interaction": 0.0,
+      "move": -5.0,
+      "omit": -5.0
+     },
+     "kills": {
+      "insert": 0.0,
+      "insert_after_omit": 0.0,
+      "interaction": 0.0,
+      "move": 0.0,
+      "omit": 0.0
+     },
+     "taken": {
+      "insert": 0.0,
+      "insert_after_omit": 0.0,
+      "interaction": 0.0,
+      "move": 5.0,
+      "omit": 5.0
+     }
+    },
+    "60": {
+     "damage": {
+      "insert": 0.0,
+      "insert_after_omit": 0.0,
+      "interaction": 0.0,
+      "move": -66.0,
+      "omit": -66.0
+     },
+     "hp": {
+      "insert": 0.0,
+      "insert_after_omit": 0.0,
+      "interaction": 0.0,
+      "move": -5.0,
+      "omit": -5.0
+     },
+     "kills": {
+      "insert": 0.0,
+      "insert_after_omit": 0.0,
+      "interaction": 0.0,
+      "move": 0.0,
+      "omit": 0.0
+     },
+     "taken": {
+      "insert": 0.0,
+      "insert_after_omit": 0.0,
+      "interaction": 0.0,
+      "move": 5.0,
+      "omit": 5.0
+     }
+    }
+   },
+   "same": {
+    "extra": true,
+    "move": true,
+    "original": true,
+    "release": true
+   },
+   "selection": {
+    "duration": 228,
+    "earlier": 831,
+    "eligible": true,
+    "end": 1059,
+    "event": 879,
+    "later": 872
+   },
+   "unmodified": {
+    "during_evasion": 0,
+    "loss_during_evasion": 0
+   },
+   "witness": [
+    {
+     "alerts": 0,
+     "callback": 6000,
+     "covered": 6000,
+     "n": 6000,
+     "page": 0,
+     "prefix": 6000,
+     "sample": "bd0dcb31d5f596c579245c6fc23cffe7b7cb125a74a74d7f0de22146895c56c1",
+     "valid": true
+    },
+    {
+     "alerts": 0,
+     "callback": 6000,
+     "covered": 6000,
+     "n": 6000,
+     "page": 0,
+     "prefix": 6000,
+     "sample": "a6766d6b9009990c695afb59ae97e501014ffbcdc3e980293b69b65e2caa2d5f",
+     "valid": true
+    }
+   ]
+  }
+ },
+ "schema": "fixed-response/1",
+ "scope": "Two reused starting scenes, conditional on a known hit, with fixed post-intervention actions. No autonomous rollout or statistical win-rate inference from these branches.",
+ "sources": {
+  "actor_controls27_result": "379c22b76300e1e0eec1136323448d4b60fc7e5634c16f5c4f87c2424b173e5a",
+  "attack_test27_result": "e7404afcc36e8a4d0302f4468bfcff0cfe0053067e640fd14c3e955599c1af2c",
+  "dash_first27_result": "9196543cd9dfe5a90875557c5f77492fb5f57308f556539ce90c5ccaa733f280"
+ },
+ "summary": {
+  "findings": {
+   "hero": {
+    "changed_early_press": 7.0,
+    "counter_events_on_evasion": 0,
+    "early_age_range": [
+     42,
+     69
+    ],
+    "followup": {
+     "no_attack": {
+      "damage180": 74.0,
+      "immediate": 9.0,
+      "post": 0,
+      "pre": 0,
+      "taken180": 9.0
+     },
+     "shifted": {
+      "damage180": 101.0,
+      "immediate": 9.0,
+      "post": 0,
+      "pre": 1,
+      "taken180": 9.0
+     },
+     "shifted_no_attack": {
+      "damage180": 0.0,
+      "immediate": 0.0,
+      "post": 1,
+      "pre": 1,
+      "taken180": 0.0
+     },
+     "unchanged": {
+      "damage180": 74.0,
+      "immediate": 9.0,
+      "post": 0,
+      "pre": 0,
+      "taken180": 9.0
+     }
+    },
+    "full": {
+     "180": {
+      "damage": {
+       "insert": 0.0,
+       "insert_after_omit": 0.0,
+       "interaction": 0.0,
+       "move": 52.0,
+       "omit": 52.0
+      },
+      "hp": {
+       "insert": 0.0,
+       "insert_after_omit": 0.0,
+       "interaction": 0.0,
+       "move": -7.0,
+       "omit": -7.0
+      },
+      "kills": {
+       "insert": 0.0,
+       "insert_after_omit": 0.0,
+       "interaction": 0.0,
+       "move": 0.0,
+       "omit": 0.0
+      },
+      "taken": {
+       "insert": 0.0,
+       "insert_after_omit": 0.0,
+       "interaction": 0.0,
+       "move": 7.0,
+       "omit": 7.0
+      }
+     },
+     "60": {
+      "damage": {
+       "insert": 0.0,
+       "insert_after_omit": 0.0,
+       "interaction": 0.0,
+       "move": 33.0,
+       "omit": 33.0
+      },
+      "hp": {
+       "insert": 0.0,
+       "insert_after_omit": 0.0,
+       "interaction": 0.0,
+       "move": -7.0,
+       "omit": -7.0
+      },
+      "kills": {
+       "insert": 0.0,
+       "insert_after_omit": 0.0,
+       "interaction": 0.0,
+       "move": 0.0,
+       "omit": 0.0
+      },
+      "taken": {
+       "insert": 0.0,
+       "insert_after_omit": 0.0,
+       "interaction": 0.0,
+       "move": 7.0,
+       "omit": 7.0
+      }
+     }
+    },
+    "new_press_succeeded": true,
+    "not_available_last_nine": 15,
+    "outgoing_change": 33.0,
+    "simultaneous_attacks": 0,
+    "unique_events": 15
+   },
+   "tree": {
+    "changed_early_press": 5.0,
+    "counter_events_on_evasion": 0,
+    "early_age_range": [
+     48,
+     65
+    ],
+    "full": {
+     "180": {
+      "damage": {
+       "insert": 0.0,
+       "insert_after_omit": 0.0,
+       "interaction": 0.0,
+       "move": -66.0,
+       "omit": -66.0
+      },
+      "hp": {
+       "insert": 0.0,
+       "insert_after_omit": 0.0,
+       "interaction": 0.0,
+       "move": -5.0,
+       "omit": -5.0
+      },
+      "kills": {
+       "insert": 0.0,
+       "insert_after_omit": 0.0,
+       "interaction": 0.0,
+       "move": 0.0,
+       "omit": 0.0
+      },
+      "taken": {
+       "insert": 0.0,
+       "insert_after_omit": 0.0,
+       "interaction": 0.0,
+       "move": 5.0,
+       "omit": 5.0
+      }
+     },
+     "60": {
+      "damage": {
+       "insert": 0.0,
+       "insert_after_omit": 0.0,
+       "interaction": 0.0,
+       "move": -66.0,
+       "omit": -66.0
+      },
+      "hp": {
+       "insert": 0.0,
+       "insert_after_omit": 0.0,
+       "interaction": 0.0,
+       "move": -5.0,
+       "omit": -5.0
+      },
+      "kills": {
+       "insert": 0.0,
+       "insert_after_omit": 0.0,
+       "interaction": 0.0,
+       "move": 0.0,
+       "omit": 0.0
+      },
+      "taken": {
+       "insert": 0.0,
+       "insert_after_omit": 0.0,
+       "interaction": 0.0,
+       "move": 5.0,
+       "omit": 5.0
+      }
+     }
+    },
+    "new_press_succeeded": false,
+    "not_available_last_nine": 5,
+    "outgoing_change": -66.0,
+    "simultaneous_attacks": 0,
+    "unique_events": 5
+   }
+  },
+  "native_updates": 102120,
+  "processes": 28
+ },
+ "supplement": {
+  "hero": {
+   "no_attack": [
+    {
+     "alerts": 0,
+     "callback": 3603,
+     "covered": 3603,
+     "n": 3603,
+     "outcome": {
+      "at_180": {
+       "damage": 74.0,
+       "hp": -9.0,
+       "kills": 0.0,
+       "taken": 9.0
+      },
+      "at_60": {
+       "damage": 32.0,
+       "hp": -9.0,
+       "kills": 0.0,
+       "taken": 9.0
+      },
+      "immediate": {
+       "damage": 0.0,
+       "hp": -9.0,
+       "kills": 0.0,
+       "taken": 9.0
+      }
+     },
+     "page": 0,
+     "prefix": 3422,
+     "sample": "b0d3c90b45a87e7104bea5d6adb9d3694879187d05da6a43cd021760675e084a",
+     "signals": [
+      {
+       "command": 2,
+       "evading": 0,
+       "hp": 150.0,
+       "interval": -1,
+       "running": 0,
+       "usable": 0
+      },
+      {
+       "command": 0,
+       "evading": 0,
+       "hp": 141.0,
+       "interval": 0,
+       "running": 0,
+       "usable": 0
+      },
+      {
+       "command": 34,
+       "evading": 0,
+       "hp": 141.0,
+       "interval": 1,
+       "running": 0,
+       "usable": 1
+      }
+     ],
+     "valid": true
+    },
+    {
+     "alerts": 0,
+     "callback": 3603,
+     "covered": 3603,
+     "n": 3603,
+     "outcome": {
+      "at_180": {
+       "damage": 74.0,
+       "hp": -9.0,
+       "kills": 0.0,
+       "taken": 9.0
+      },
+      "at_60": {
+       "damage": 32.0,
+       "hp": -9.0,
+       "kills": 0.0,
+       "taken": 9.0
+      },
+      "immediate": {
+       "damage": 0.0,
+       "hp": -9.0,
+       "kills": 0.0,
+       "taken": 9.0
+      }
+     },
+     "page": 0,
+     "prefix": 3422,
+     "sample": "9ea414ced11c9ded2ac00cdd19c0ad79d6c2e8ed8d67fa0ec6b3016c80746924",
+     "signals": [
+      {
+       "command": 2,
+       "evading": 0,
+       "hp": 150.0,
+       "interval": -1,
+       "running": 0,
+       "usable": 0
+      },
+      {
+       "command": 0,
+       "evading": 0,
+       "hp": 141.0,
+       "interval": 0,
+       "running": 0,
+       "usable": 0
+      },
+      {
+       "command": 34,
+       "evading": 0,
+       "hp": 141.0,
+       "interval": 1,
+       "running": 0,
+       "usable": 1
+      }
+     ],
+     "valid": true
+    }
+   ],
+   "shifted": [
+    {
+     "alerts": 0,
+     "callback": 3603,
+     "covered": 3603,
+     "n": 3603,
+     "outcome": {
+      "at_180": {
+       "damage": 101.0,
+       "hp": -9.0,
+       "kills": 0.0,
+       "taken": 9.0
+      },
+      "at_60": {
+       "damage": 40.0,
+       "hp": -9.0,
+       "kills": 0.0,
+       "taken": 9.0
+      },
+      "immediate": {
+       "damage": 0.0,
+       "hp": -9.0,
+       "kills": 0.0,
+       "taken": 9.0
+      }
+     },
+     "page": 0,
+     "prefix": 3603,
+     "sample": "ef2865a7248e6d7183ff5618a616023d60b2df924304039e579ab99536400616",
+     "signals": [
+      {
+       "command": 2,
+       "evading": 1,
+       "hp": 143.0,
+       "interval": -1,
+       "running": 1,
+       "usable": 1
+      },
+      {
+       "command": 64,
+       "evading": 1,
+       "hp": 134.0,
+       "interval": 0,
+       "running": 1,
+       "usable": 1
+      },
+      {
+       "command": 34,
+       "evading": 0,
+       "hp": 134.0,
+       "interval": 1,
+       "running": 0,
+       "usable": 1
+      }
+     ],
+     "valid": true
+    },
+    {
+     "alerts": 0,
+     "callback": 3603,
+     "covered": 3603,
+     "n": 3603,
+     "outcome": {
+      "at_180": {
+       "damage": 101.0,
+       "hp": -9.0,
+       "kills": 0.0,
+       "taken": 9.0
+      },
+      "at_60": {
+       "damage": 40.0,
+       "hp": -9.0,
+       "kills": 0.0,
+       "taken": 9.0
+      },
+      "immediate": {
+       "damage": 0.0,
+       "hp": -9.0,
+       "kills": 0.0,
+       "taken": 9.0
+      }
+     },
+     "page": 0,
+     "prefix": 3603,
+     "sample": "2b4d48a986fbabab00a4889c62562a901770413837f0f2ee00ee104a6877aeb1",
+     "signals": [
+      {
+       "command": 2,
+       "evading": 1,
+       "hp": 143.0,
+       "interval": -1,
+       "running": 1,
+       "usable": 1
+      },
+      {
+       "command": 64,
+       "evading": 1,
+       "hp": 134.0,
+       "interval": 0,
+       "running": 1,
+       "usable": 1
+      },
+      {
+       "command": 34,
+       "evading": 0,
+       "hp": 134.0,
+       "interval": 1,
+       "running": 0,
+       "usable": 1
+      }
+     ],
+     "valid": true
+    }
+   ],
+   "shifted_no_attack": [
+    {
+     "alerts": 0,
+     "callback": 3603,
+     "covered": 3603,
+     "n": 3603,
+     "outcome": {
+      "at_180": {
+       "damage": 0.0,
+       "hp": 0.0,
+       "kills": 0.0,
+       "taken": 0.0
+      },
+      "at_60": {
+       "damage": 0.0,
+       "hp": 0.0,
+       "kills": 0.0,
+       "taken": 0.0
+      },
+      "immediate": {
+       "damage": 0.0,
+       "hp": 0.0,
+       "kills": 0.0,
+       "taken": 0.0
+      }
+     },
+     "page": 0,
+     "prefix": 3422,
+     "sample": "c34c126ada2d8e0a4fa7e29e3684ee16c398544aff2380fad16e30bb110425bb",
+     "signals": [
+      {
+       "command": 2,
+       "evading": 1,
+       "hp": 143.0,
+       "interval": -1,
+       "running": 1,
+       "usable": 1
+      },
+      {
+       "command": 0,
+       "evading": 1,
+       "hp": 143.0,
+       "interval": 0,
+       "running": 1,
+       "usable": 1
+      },
+      {
+       "command": 34,
+       "evading": 1,
+       "hp": 143.0,
+       "interval": 1,
+       "running": 1,
+       "usable": 1
+      }
+     ],
+     "valid": true
+    },
+    {
+     "alerts": 0,
+     "callback": 3603,
+     "covered": 3603,
+     "n": 3603,
+     "outcome": {
+      "at_180": {
+       "damage": 0.0,
+       "hp": 0.0,
+       "kills": 0.0,
+       "taken": 0.0
+      },
+      "at_60": {
+       "damage": 0.0,
+       "hp": 0.0,
+       "kills": 0.0,
+       "taken": 0.0
+      },
+      "immediate": {
+       "damage": 0.0,
+       "hp": 0.0,
+       "kills": 0.0,
+       "taken": 0.0
+      }
+     },
+     "page": 0,
+     "prefix": 3422,
+     "sample": "e1ee9786ea0fd6eab3e6d64863326cb97217731e5b7b55b5f6842e6411607306",
+     "signals": [
+      {
+       "command": 2,
+       "evading": 1,
+       "hp": 143.0,
+       "interval": -1,
+       "running": 1,
+       "usable": 1
+      },
+      {
+       "command": 0,
+       "evading": 1,
+       "hp": 143.0,
+       "interval": 0,
+       "running": 1,
+       "usable": 1
+      },
+      {
+       "command": 34,
+       "evading": 1,
+       "hp": 143.0,
+       "interval": 1,
+       "running": 1,
+       "usable": 1
+      }
+     ],
+     "valid": true
+    }
+   ],
+   "unchanged": [
+    {
+     "alerts": 0,
+     "callback": 3603,
+     "covered": 3603,
+     "n": 3603,
+     "outcome": {
+      "at_180": {
+       "damage": 74.0,
+       "hp": -9.0,
+       "kills": 0.0,
+       "taken": 9.0
+      },
+      "at_60": {
+       "damage": 32.0,
+       "hp": -9.0,
+       "kills": 0.0,
+       "taken": 9.0
+      },
+      "immediate": {
+       "damage": 0.0,
+       "hp": -9.0,
+       "kills": 0.0,
+       "taken": 9.0
+      }
+     },
+     "page": 0,
+     "prefix": 3603,
+     "sample": "e8a7dce20e79559633309d3672e69b6d978302605f23810666eb9c3c3487bb22",
+     "signals": [
+      {
+       "command": 2,
+       "evading": 0,
+       "hp": 150.0,
+       "interval": -1,
+       "running": 0,
+       "usable": 0
+      },
+      {
+       "command": 64,
+       "evading": 0,
+       "hp": 141.0,
+       "interval": 0,
+       "running": 0,
+       "usable": 0
+      },
+      {
+       "command": 34,
+       "evading": 0,
+       "hp": 141.0,
+       "interval": 1,
+       "running": 0,
+       "usable": 1
+      }
+     ],
+     "valid": true
+    },
+    {
+     "alerts": 0,
+     "callback": 3603,
+     "covered": 3603,
+     "n": 3603,
+     "outcome": {
+      "at_180": {
+       "damage": 74.0,
+       "hp": -9.0,
+       "kills": 0.0,
+       "taken": 9.0
+      },
+      "at_60": {
+       "damage": 32.0,
+       "hp": -9.0,
+       "kills": 0.0,
+       "taken": 9.0
+      },
+      "immediate": {
+       "damage": 0.0,
+       "hp": -9.0,
+       "kills": 0.0,
+       "taken": 9.0
+      }
+     },
+     "page": 0,
+     "prefix": 3603,
+     "sample": "e3400ad1b216d6f33c5b7eb8971a0b71b4b37871d29c2d20a87b110d5e5a0d21",
+     "signals": [
+      {
+       "command": 2,
+       "evading": 0,
+       "hp": 150.0,
+       "interval": -1,
+       "running": 0,
+       "usable": 0
+      },
+      {
+       "command": 64,
+       "evading": 0,
+       "hp": 141.0,
+       "interval": 0,
+       "running": 0,
+       "usable": 0
+      },
+      {
+       "command": 34,
+       "evading": 0,
+       "hp": 141.0,
+       "interval": 1,
+       "running": 0,
+       "usable": 1
+      }
+     ],
+     "valid": true
+    }
+   ]
+  }
+ }
+}

@@ -65,7 +65,7 @@ def propose(name,profile,level,until):
         q['signature']['frames']==6000 and q['signature']['threads']==1 and q['floor']==2752,'one load')
     groups={'8':[8,8],'9':[9],'contrast':[7,9,8,8,9,7]}[level]
     must((level=='8')==(name=='cache_staged8_26'),'sequential 8 first')
-    parent=['cache7_confirm26_report','cache8_confirm26_report']
+    parent=['cache6_confirm26_report','cache7_confirm26_report','cache8_confirm26_report']
     if level!='8':parent.append('cache_staged8_26_report')
     if level=='contrast':
         test=read(e/'核验/cache_staged9_26_report.json')

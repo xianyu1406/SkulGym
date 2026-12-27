@@ -1,0 +1,64 @@
+// Diagnostic only. All quantities belong to the current private client.
+// Adjacent marks measure an interval and cannot identify the allocating thread.
+using System;
+using System.IO;
+using System.Runtime.InteropServices;
+using Stopwatch=System.Diagnostics.Stopwatch;
+namespace SkulGym {
+    internal static class PeakPhase {
+        [StructLayout(LayoutKind.Sequential)]
+        struct Counters {
+            internal uint bytes,faults;
+            internal UIntPtr highSet,set,pagedHigh,paged,nonPagedHigh,nonPaged,commit,high,privateBytes;
+        }
+        [DllImport("kernel32.dll")]
+        static extern IntPtr GetCurrentProcess();
+        [DllImport("kernel32.dll",SetLastError=true)]
+        static extern bool K32GetProcessMemoryInfo(IntPtr handle,ref Counters counters,uint size);
+        static IntPtr self;
+        static uint size;
+        static int next,step;
+        static long spent;
+        static bool enabled,initialized;
+        static BinaryWriter log;
+        static void Open(){
+            string requested=Environment.GetEnvironmentVariable("LAB_PEAK_PHASE");
+            if(NativeSlot.Enabled||!UnityEngine.Application.isBatchMode||IntPtr.Size!=8||
+              UnityEngine.SystemInfo.graphicsDeviceType!=UnityEngine.Rendering.GraphicsDeviceType.Null||
+              Environment.GetEnvironmentVariable("LAB_ACTOR_RECEIPT")!="1"||
+              Environment.GetEnvironmentVariable("LAB_QUERY")!="guarded"||
+              Environment.GetEnvironmentVariable("LAB_MODE")!="auto"||
+              (requested!="observe"&&requested!="baseline"))
+                throw new InvalidOperationException("restricted observation");
+            initialized=true;enabled=requested=="observe";spent=0;
+            if(!enabled)return;
+            size=(uint)Marshal.SizeOf(typeof(Counters));
+            if(size!=80)throw new InvalidOperationException("layout");
+            self=GetCurrentProcess();
+            string path=Path.Combine(Environment.GetEnvironmentVariable("PILOT_LOG"),"peak-intervals.bin");
+            log=new BinaryWriter(new FileStream(path,FileMode.CreateNew,FileAccess.Write,FileShare.Read,262144));
+            log.Write(Stopwatch.Frequency);
+        }
+        internal static void Observe(int tick,int slot){
+            if(!initialized)Open();
+            if(!enabled)return;
+            if(tick!=next||slot!=step)throw new InvalidOperationException("phase order");
+            long stamp=Stopwatch.GetTimestamp();
+            Counters usage=new Counters();usage.bytes=size;
+            if(!K32GetProcessMemoryInfo(self,ref usage,size)||usage.bytes!=size)
+                throw new InvalidOperationException("process counters unavailable");
+            log.Write(tick);log.Write(slot);log.Write(stamp);
+            log.Write(usage.privateBytes.ToUInt64());log.Write(usage.high.ToUInt64());
+            spent+=Stopwatch.GetTimestamp()-stamp;
+            if(++step==5){step=0;next++;}
+        }
+        internal static void Finish(int completed){
+            if(log==null)return;
+            var file=log;log=null;enabled=false;
+            try{
+                file.Write(spent);file.Write(next);file.Write(step);
+            }finally{file.Dispose();}
+            if(next!=completed||step!=0)throw new InvalidDataException("incomplete five-phase observation");
+        }
+    }
+}

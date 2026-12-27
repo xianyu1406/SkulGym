@@ -6,7 +6,7 @@ using D=SkulGym.MotionFeedback.Dynamics;
 namespace SkulGym {
     // Rolling sequences of control primitives on measured surfaces. A graph
     // edge proposes a contact. A simulated first landing decides feasibility.
-    internal sealed class ContactPlanner {
+    internal sealed partial class ContactPlanner {
         internal struct Link {
             internal int source,target,op,index;
             internal float origin,goal,price;

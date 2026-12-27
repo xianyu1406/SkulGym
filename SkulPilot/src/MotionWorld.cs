@@ -4,7 +4,7 @@ using System.Collections.Generic;
 namespace SkulGym {
     // Predict an actor only. This does not step, edit, or replace the game.
     // x,y are the centre of the foot. vy is signed distance per interval.
-    internal sealed class MotionWorld {
+    internal sealed partial class MotionWorld {
         internal struct Line {
             internal float low,high,cut;
             internal Line(float a,float b,float c){low=a;high=b;cut=c;}

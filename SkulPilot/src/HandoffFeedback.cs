@@ -4,7 +4,7 @@ using System.Collections.Generic;
 namespace SkulGym {
     // A route edge can be physically possible but consistently redirected
     // by the actuator. Keep that evidence separate from geometric reach.
-    internal sealed class HandoffFeedback {
+    internal sealed partial class HandoffFeedback {
         struct Promise : IEquatable<Promise> {
             public int origin,claimed,goal;
             public bool Equals(Promise other){

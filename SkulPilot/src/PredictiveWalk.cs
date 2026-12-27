@@ -114,6 +114,12 @@ namespace SkulGym {
                 if(s.skull!=planHead||s.frame-lastCommand>160)planner.Release();
                 long copyStart=Stopwatch.GetTimestamp();
                 bool paired=Paths.AllowPair&&planner.handoff.Changes>0;
+                long captureTicks=0;
+                if(paired){
+                    long captureStart=Stopwatch.GetTimestamp();
+                    Paths.checkpoint.Before(s.frame,s.room,version,planner,b,dst.id,gx,d);
+                    captureTicks=Stopwatch.GetTimestamp()-captureStart;
+                }
                 var check=paired?planner.Fork(true):null;
                 var without=paired?planner.Fork(false):null;
                 long cloneTicks=Stopwatch.GetTimestamp()-copyStart;
@@ -125,7 +131,8 @@ namespace SkulGym {
                     long compareStart=Stopwatch.GetTimestamp();
                     var repeated=check.Solve(b,dst.id,gx,d);
                     var alternative=without.Solve(b,dst.id,gx,d);
-                    long elapsed=Stopwatch.GetTimestamp()-compareStart+cloneTicks;
+                    long elapsed=Stopwatch.GetTimestamp()-compareStart+cloneTicks-captureTicks;
+                    Paths.checkpoint.After(planner,plan,check,repeated,without,alternative);
                     Paths.Pair(s,b.floor,dst.id,gx,plan,repeated,alternative,elapsed,
                         planner.handoff.Changes,planner.Rerouted);
                 }

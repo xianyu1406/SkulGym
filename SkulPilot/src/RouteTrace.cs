@@ -15,6 +15,7 @@ namespace SkulGym {
         }
         internal static class Paths {
             static StreamWriter motions,rooms,geometry,pairs;
+            internal static RouteCheckpoint checkpoint;
             internal static bool AllowPair {get{return active&&pairs!=null;}}
             static int followUntil;
             static bool active;
@@ -32,6 +33,8 @@ namespace SkulGym {
                     throw new InvalidOperationException("Private observation only");
                 motions=Open(folder,"steering.tsv");rooms=Open(folder,"graph.tsv");
                 pairs=Open(folder,"route_pair.tsv");
+                checkpoint=new RouteCheckpoint(new FileStream(Path.Combine(folder,"solve-inputs.bin"),
+                    FileMode.CreateNew,FileAccess.Write,FileShare.Read,65536),RouteCheckpoint.Live);
                 pairs.WriteLine("tick\troom\tfrom\tgoal\tgoalX\tx\ty\tmarks\tfiltered\tcopyMatch\tchanged\tfirstChanged\tto\top\tdepth\tlaunch\taim\tdelay\tjump\tdash\taltTo\taltOp\taltDepth\taltLaunch\taltAim\taltDelay\taltJump\taltDash\tmicros");
                 geometry=Open(folder,"geometry.tsv");
                 geometry.WriteLine("tick\troom\tversion\tshape\ta\tb\tc\td");
@@ -55,6 +58,8 @@ namespace SkulGym {
                     F(duration*1000000f/System.Diagnostics.Stopwatch.Frequency)));
             }
             internal static void Close(){
+                if(checkpoint!=null)checkpoint.Dispose();
+                checkpoint=null;
                 if(pairs!=null)pairs.Dispose();
                 pairs=null;
                 if(motions!=null)motions.Dispose();

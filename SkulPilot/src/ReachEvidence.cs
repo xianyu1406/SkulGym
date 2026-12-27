@@ -3,7 +3,7 @@ using System;
 namespace SkulGym {
     // Conditional negative evidence. Only local to one live geometry,
     // motion profile and class of takeoff. Never deletes a graph edge.
-    internal sealed class ReachEvidence {
+    internal sealed partial class ReachEvidence {
         readonly float[] upper;
         readonly bool[] observed;
         readonly bool[][] doubt;

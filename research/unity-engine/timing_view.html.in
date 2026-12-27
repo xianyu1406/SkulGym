@@ -1,0 +1,178 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'">
+<title>城堡到第一间房 · 原版引擎时钟</title>
+<style>
+*{box-sizing:border-box}
+:root{--fg:#152e3d;--soft:#48616b;--light:#e1e9e9;--paper:#fff;--green:#106959;--a:#457b8d;--b:#ea9b3c;--c:#9eacc5;--d:#2c9780;--e:#9176ad}
+body{margin:0;color:var(--fg);background:#f2f5f3;font:15px/1.65 "Microsoft YaHei UI","Microsoft YaHei",sans-serif}
+h1,h2,h3,p,dl,dd{margin:0}main{max-width:1190px;width:95%;margin:0 auto;padding:36px 0 52px}
+header,.row,.controls{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+header{padding:14px 0 24px;border-top:4px solid var(--fg);color:var(--soft);font-size:13px}
+.eyebrow{font:700 13px/1.45 Consolas,monospace;letter-spacing:.09em;color:var(--green)}
+h1{line-height:1.31;font-size:clamp(27px,3.32vw,46px);letter-spacing:-.03em}
+h2{font-size:22px}h3{font-size:16px}
+.intro{font-size:16px;max-width:850px;margin:10px 0 23px;color:var(--soft)}
+.block{margin:16px 0;background:var(--paper);border:1px solid #d6e1e0;border-radius:16px;padding:24px 26px}
+.control{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+select,button{font:inherit;cursor:pointer;color:var(--fg);background:white;border:1px solid #b8c9d0;border-radius:7px;padding:8px 12px;min-height:40px}
+button[aria-pressed=true]{background:var(--fg);color:#fff;border-color:var(--fg)}
+button:hover,select:hover{border-color:var(--green)}button:focus-visible,select:focus-visible{outline:3px solid #af6100;outline-offset:2px}
+.control label,.minor{font-size:13px;color:var(--soft)}
+.controls{padding-bottom:17px;border-bottom:1px solid var(--light)}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:22px 0 18px}
+.metrics div{padding:3px 0 4px 13px;border-left:3px solid var(--light)}
+.metrics div:first-child{border-color:var(--green)}
+.metrics dd{font:700 clamp(24px,3vw,36px)/1.4 Consolas,"Microsoft YaHei",sans-serif}
+.metrics dt{color:var(--soft);font-size:13px}.metrics small{font-size:13px;color:var(--soft);font-weight:400}
+.legend{display:flex;gap:5px 20px;flex-wrap:wrap;margin:20px 0 12px;font-size:13px;color:var(--soft)}
+i{display:inline-block;border-radius:3px;background:var(--a);height:12px;width:12px;margin-right:6px}
+.seg0{background:var(--a)}.seg1{background:var(--b)}.seg2{background:var(--c)}.seg3{background:var(--d)}.seg4{background:var(--e)}
+.lines{margin:0 0 16px}
+.item{display:grid;grid-template-columns:150px minmax(30px,1fr) 94px;align-items:center;gap:10px;margin:5px 0;padding:9px 11px;border-radius:7px;border:1px solid transparent;width:100%;text-align:left}
+.item.active{border-color:#389381;background:#eef8f5;color:var(--fg)}
+.item strong{text-align:right;font:700 16px Consolas,monospace}
+.rail{height:21px;display:flex;background:#f0f2f3;border-radius:4px;overflow:hidden;align-items:stretch}
+.tip{padding:14px 17px;background:#eff6f6;border-left:3px solid #689292;border-radius:4px;font-size:14px}
+.note{color:var(--soft);font-size:14px;margin:13px 0 0}
+.parts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
+.part{background:#f5f7f7;border-radius:8px;padding:12px 14px}
+.part p{font-weight:700;font-size:20px;font-variant-numeric:tabular-nums}
+.part small{color:var(--soft);font-size:13px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:20px}.cards p{margin-top:8px;color:var(--soft);font-size:14px}
+caption{text-align:left;color:var(--soft);margin-bottom:8px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px;margin-top:16px}
+th,td{text-align:right;padding:11px 9px;border-bottom:1px solid var(--light)}th{font-weight:400;color:var(--soft);background:#f6f8f8}
+th:first-child,td:first-child{text-align:left}tr.chosen{background:#ecf8f5;color:#075749}
+.shown{padding:14px;background:#f5f8fb;margin-top:13px;border-radius:7px}
+.row s{text-decoration:none;color:var(--green);font-weight:600}
+details{margin:18px 0;color:var(--soft);font-size:14px}
+summary{cursor:pointer;font-weight:700;color:var(--fg)}
+details p{margin:8px 0}
+footer{padding:15px 0 0;border-top:1px solid var(--light);color:var(--soft);font-size:13px}
+@media(max-width:820px){.metrics,.parts{grid-template-columns:repeat(2,1fr)}.cards{grid-template-columns:1fr}
+table,thead,tbody,th,td,tr{display:block}thead{display:none}tbody{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+tbody tr{padding:6px 12px;border:1px solid var(--light);border-radius:8px}
+td{padding:6px 0;font-size:13px;display:flex;justify-content:space-between;gap:12px}
+td:first-child{font-weight:700}td:last-child{border:0}td:not(:first-child):before{content:attr(data-name);color:var(--soft)}}
+@media(max-width:580px){.block{padding:14px;margin:12px 0}main{width:94%;padding-top:16px}
+header{gap:8px;padding-bottom:16px}h2{font-size:19px}.intro{font-size:15px}.metrics div{padding-left:8px}
+.metrics dt,.control label{font-size:12px}.metrics{gap:10px 6px}.item{grid-template-columns:1fr auto;gap:6px;padding:8px 6px}
+.rail{grid-column:1 / -1;grid-row:2;height:17px}.part{padding:8px 10px}.part p{font-size:18px}
+button,select{font-size:14px;max-width:100%}.controls{gap:10px}.control{max-width:100%}.tip{padding:12px}
+tbody{grid-template-columns:1fr}.legend{gap:5px 11px}.minor{font-size:12px}}
+</style></head><body><main>
+<header><span class="eyebrow">SKULGYM　/　ENGINE CLOCKS</span><span>相同输入复验　·　普通模式　·　单实例</span></header>
+<h1>离开城堡，第一间房要等多久？</h1>
+<p class="intro">每次执行同一串 6,624 个按键。每秒处理多少控制、多久进入房间、实际推进了多少物理步，是三个分别测量的问题。</p>
+<section class="block">
+<div class="controls">
+<div class="control"><label for="set">选择试验</label><select id="set"></select></div>
+<div id="source" class="control"><button data-label="median">两次中值</button><button data-label="0">第 1 次</button><button data-label="1">第 2 次</button></div>
+</div>
+<dl class="metrics">
+<div><dt>到新房间的实秒</dt><dd id="wall"></dd></div>
+<div><dt>首次换房下标</dt><dd id="arrival"></dd></div>
+<div><dt>实际物理步 / 秒</dt><dd id="physics"></dd></div>
+<div><dt>完整控制 / 秒</dt><dd id="hz"></dd></div></dl>
+<div class="row"><h2>入房前经历的控制</h2><span class="minor">点击一行切换读数</span></div>
+<div class="legend"><span><i></i>淡出之前</span><span><i class="seg1"></i>淡出</span><span><i class="seg2"></i>两段之间</span><span><i class="seg3"></i>淡入</span></div>
+<div id="lanes" class="lines"></div>
+<div class="row"><h3 id="picked"></h3><span class="minor" id="startIdx"></span></div>
+<div id="parts" class="parts"></div>
+<div class="tip" id="note"></div>
+<p class="note">下标从 0 起算，包含交接当步的控制总数比下标多 1。淡出前可能包含移动、相机切换及其他游戏逻辑。中间的间隔也可能包含异步加载。没有删去任何控制。</p>
+</section>
+<section class="block">
+<div class="row"><h2>整段控制与资源成本</h2><span class="minor">不同速度口径不能互换</span></div>
+<table><thead><tr><th>条件</th><th>活动秒</th><th>含启停秒</th><th>暂停步数</th><th>实际物理步</th><th>万步 CPU 秒</th><th>私有 MiB</th></tr></thead><tbody id="values"></tbody></table>
+<p class="note">暂停指原版全局逻辑增量为零的控制。物理步数读取固定更新次数。私有内存为各进程历史峰值。CPU 用量为控制阶段的进程 CPU 时间。计时从首次活动开始，含启停另列。</p>
+</section>
+<section class="block">
+<div class="row"><h2>同一输入走了多远</h2><span class="minor">核对选定状态、随机状态与终点</span></div>
+<div class="controls" style="margin-top:12px"><div class="control"><label for="first">记录 A</label><select id="first"></select></div><div class="control"><label for="second">记录 B</label><select id="second"></select></div></div>
+<p class="shown" id="comparison" aria-live="polite"></p>
+<p class="note">共同前缀覆盖可见角色、物理步、地图、输入和策略诊断。Unity 随机状态单独比较，未包含在前缀内。终点取已记录清单，不包含角色位置等所有引擎状态。相同终点无法证明途中一致。</p>
+</section>
+<details><summary>实验口径与限制</summary>
+<p>各程序使用相同的隔离工程开局、输入、读取程序和玩家权重。先后登记的试验使用不同的计时检查组件，只在各自组内作对照。游戏仍会计算动作建议，实际执行预先固定的输入。每组只有两个新进程。接近实时指控制间隔约为六十分之一秒，仍然使用无画面的隔离进程。</p>
+<p>逻辑时钟只改候选指定的非缩放时间读取。加载仍然按原版机制等待，原生物理、场景、操作与回调继续运行。页面中的记录不代表已经满足训练、策略提升或通关率的要求。</p>
+<p>地图缺失时的节奏对照只在地图尚不可用时让出时间，仍按原版更新每步。选择个别记录时，所有数字和条形都切换到相同组内顺序。每个条形的单位是实际控制数，入房前的真实耗时另列。页面使用已核验的数值轨迹，可在本地复算包重建。</p></details>
+<footer>通用智能体训练与迁移　/　原版引擎与保真　·　离线报告</footer></main>
+<script id="clock-data" type="application/json">__TIMING__</script>
+<script>
+'use strict';
+const el=id=>document.getElementById(id),data=JSON.parse(el('clock-data').textContent);
+const fields=['lead','fade_out','gap','fade_in'],legend=['淡出之前','淡出','两段之间','淡入'];
+const who={original:'未限速原读取',reference:'接近实时参照',logical:'仅通用过渡',camera:'仅相机',both:'相机和通用过渡',map:'联合加地图等待'};
+const sheets=[['最初的通用过渡对照',['interval/replicate/reference','interval/replicate/original','interval/candidate/logical']],['相机计时校准',['components/watch/reference','components/watch/original']],['相机和过渡的组合',['components/watch/reference',...['original','logical','camera','both'].map(x=>'components/factor/'+x)]],['地图缺失时的节奏对照',['mapwait/fixed/reference','mapwait/fixed/both','mapwait/fixed/map']]].filter(s=>s[1].every(name=>data.groups.some(g=>g.name===name)));
+const groups=Object.fromEntries(data.groups.map(x=>[x.name,x]));
+let mode='median',selected=0;
+const fmt=(n,d=1)=>n==null?'未到达':n.toLocaleString('zh-CN',{minimumFractionDigits:d,maximumFractionDigits:d});
+const count=n=>n==null?'未到达':fmt(n,Number.isInteger(n)?0:1);
+const kind=name=>name.split('/').pop(),label=name=>who[kind(name)];
+const value=name=>mode==='median'?groups[name].m:data.values[groups[name].rows[Number(mode)]];
+const panel=()=>sheets[Number(el('set').value)][1];
+function option(s,key,word){const o=document.createElement('option');o.textContent=word;o.value=key;el(s).append(o)}
+function caption(id,text){el(id).textContent=text}
+function compare(){
+ const a=el('first').value,b=el('second').value;
+ if(a===b){caption('comparison','当前选中了同一条记录。请选择两条不同的记录。');return}
+ const v=data.pairs.find(q=>(q.a===a&&q.b===b)||(q.a===b&&q.b===a));
+ if(!v){caption('comparison','这两条记录没有直接的逐步对照，不能计算共同前缀。');return}
+ const loc=t=>t==null?'未见差异':'第 '+count(t)+' 步开始不同';
+ caption('comparison','选定投影连续相同 '+count(v.projection)+' 步。世界状态'+loc(v.position)+'，时钟'+loc(v.clock)+'。随机状态'+loc(v.random)+'。'+(v.outcomes.length?'终点有 '+v.outcomes.length+' 项差异。':'所核对的终点项目一致。'))
+}
+function paint(){
+ const options=panel();const name=options[selected],a=value(name),t=value(options[0]);
+ document.querySelectorAll('#source button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.label===mode)));
+ caption('wall',fmt(a.wall,3));caption('arrival',count(a.arrival));caption('physics',fmt(a.physical_hz));caption('hz',fmt(a.control_hz));
+ caption('picked',label(name));caption('startIdx',mode==='median'?'两个进程的中值':'进程 '+groups[name].rows[Number(mode)]);
+ const max=Math.max(...options.map(k=>value(k).arrival+1),1);
+ el('lanes').replaceChildren();el('values').replaceChildren();
+ const columns=['duration','total','paused','physical','cost','peak'];
+ options.forEach((k,i)=>{
+  const v=value(k);const button=document.createElement('button');button.className='item'+(i===selected?' active':'');
+  button.onclick=()=>{selected=i;paint();el('lanes').children[i].focus({preventScroll:true})};
+  const title=document.createElement('span');title.textContent=label(k);button.append(title);
+  const bar=document.createElement('span');bar.className='rail';
+  fields.forEach((f,n)=>{
+    let cell=document.createElement('span');cell.className='seg'+n;cell.style.width=(100*(v[f]||0)/max)+'%';
+    cell.title=legend[n]+' '+count(v[f]);bar.append(cell);
+  });
+  const size=document.createElement('strong');size.textContent=v.arrival==null?'未到达':count(v.arrival+1)+' 步';
+  button.append(bar,size);el('lanes').append(button);
+  const row=document.createElement('tr');if(i===selected)row.className='chosen';
+  [null,...columns].forEach((f,j)=>{
+   const td=document.createElement('td');td.dataset.name=document.querySelectorAll('th')[j].textContent;
+   td.textContent=f?(j===3||j===4?count(v[f]):fmt(v[f],j===6?1:2)):label(k);row.append(td);
+  });el('values').append(row)
+ });
+ el('parts').replaceChildren();
+ fields.forEach((field,i)=>{
+   const item=document.createElement('div');item.className='part';
+   item.innerHTML='<small><i class="seg'+i+'"></i>'+legend[i]+'</small><p>'+count(a[field])+' 步</p>';el('parts').append(item)
+ });
+ let result='两份参照配合固定的同一串按键，实际逐步运行。';
+ if(selected&&t.wall&&a.wall){
+   const delta=a.arrival-t.arrival, diff=a.physical-t.physical;
+   result='用时为接近实时参照的 '+fmt(a.wall/t.wall*100,1)+'%。换房下标'+(delta===0?'相同':(delta>0?'晚 ':'早 ')+count(Math.abs(delta))+' 步')+'，全段实际物理步'+(diff===0?'相同':(diff>0?'多 ':'少 ')+count(Math.abs(diff))+' 次')+'。'
+ }
+ caption('note',result)
+}
+function configure(){
+ const mask=panel();selected=mask.length-1;
+ el('first').replaceChildren();el('second').replaceChildren();
+ for(const k of mask)groups[k].rows.forEach((id,i)=>{
+   for(const dst of ['first','second'])option(dst,id,label(k)+' · '+(i+1))
+ });
+ el('first').value=groups[mask[0]].rows[0];el('second').value=groups[mask[selected]].rows[0];
+ paint();compare()
+}
+sheets.forEach(([word],idx)=>option('set',idx,word));
+el('set').value=sheets.length-1;el('set').onchange=configure;
+el('first').onchange=el('second').onchange=compare;
+document.querySelectorAll('#source button').forEach(b=>b.onclick=()=>{mode=b.dataset.label;paint()});
+configure();
+</script></body></html>

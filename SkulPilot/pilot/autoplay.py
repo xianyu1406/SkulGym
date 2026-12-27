@@ -312,6 +312,32 @@ def terminal_readout(mark,previous=None):
             (not previous['virtualOnly']or all(a[k]==previous[k]for k in fields[5:])),'界面核对序列中断')
     return {key:a[key]for key in fields}
 
+def finish_native(game,directory,*,max_batches=150,max_seconds=180.):
+    """A fast engine may exhaust a frame budget before a real-time UI wait.
+    Use wall time only as a safety bound. Never set a scene or a result flag.
+    """
+    start=time.monotonic()
+    terminal=None
+    with (directory/'settlement.jsonl').open('x',encoding='utf8')as out:
+        for turn in range(max_batches):
+            if (directory.parent/'STOP').exists():
+                raise RuntimeError('请求停止，未提交仍在结算的存档')
+            if time.monotonic()-start>=max_seconds:break
+            mark=game.call('settle',frames=600)
+            elapsed=round(time.monotonic()-start,6)
+            trace=dict(turn=turn,seconds=elapsed,scene=mark.get('scene'),home=mark.get('home'),
+                       presses=mark.get('presses'),terminal=mark.get('terminal'))
+            out.write(json.dumps(trace,allow_nan=False,separators=(',',':'))+'\n');out.flush()
+            current=terminal_readout(mark,terminal)
+            require(type(trace['home'])is bool and isinstance(trace['scene'],str),'界面状态不完整')
+            require(0<=current['controls']-(terminal or {'controls':0})['controls']<=600,'界面更新数异常')
+            terminal=current
+            print('settling',turn,mark['scene'],mark['home'],flush=True)
+            if mark['home']:
+                require(mark['scene']in ('Castle','HardmodeCastle'),'回城场景无法确认')
+                return dict(terminal,seconds=elapsed,scene=mark['scene'],home=True,batches=turn+1)
+    raise RuntimeError('未能从结果界面正常返回城堡，未提交本次存档')
+
 def play(directory,source,initial,goal,decision,max_ticks,step=360):
     state=World.observe(initial)
     env,plan_cost=preferences(initial,goal,decision)
@@ -363,14 +389,7 @@ def play(directory,source,initial,goal,decision,max_ticks,step=360):
                 require(s['resultSource'] in ('UI.GameResult.ShowEndingResult','UI.EndingGameResult.Show') and s['hp']>0,'没有游戏通关结算')
                 if s['difficulty']>=0:
                     receipt=mirror_receipt(initial,entry,s,end,decision.next)
-            settling_start=time.monotonic()
-            for turn in range(50):
-                mark=game.call('settle',frames=600)
-                terminal=terminal_readout(mark,terminal)
-                print('settling',turn,mark['scene'],mark['home'],flush=True)
-                if mark['home']:break
-            else:raise RuntimeError('未能从结果界面正常返回城堡，未提交本次存档')
-            terminal.update(seconds=round(time.monotonic()-settling_start,4),scene=mark['scene'],home=True)
+            terminal=finish_native(game,directory)
         after=game.call('export')['campaign']
         if outcome in ('victory','death'):require(not after['continued'],'仍处在上局房间，未提交本次存档')
         require((directory/'native-slot/checkpoint.dat').is_file(),'没有生成独立存档')

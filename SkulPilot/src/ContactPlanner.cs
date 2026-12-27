@@ -27,6 +27,12 @@ namespace SkulGym {
             internal bool complete,boundary;
         }
         readonly MotionWorld scene;
+        readonly ReachEvidence history;
+        internal int Trained {get{return history.Recorded;}}
+        internal int Deferred {get{return history.Current;}}
+        internal int Excluded {get;private set;}
+        internal float Upper {get;private set;}
+        internal void ChangeActor(){history.Clear();Release();}
         readonly Link[][] graph;
         readonly float[] offsets=new float[7];
         static readonly int[] repeats={-1,15,21,25,30};
@@ -35,7 +41,7 @@ namespace SkulGym {
         internal int steps,shots,extensions,rejected,ceilings;
         internal bool Limited {get{return remainingBudget<=0;}}
         internal ContactPlanner(MotionWorld world,Link[][] routes){
-            scene=world;graph=routes;
+            scene=world;graph=routes;history=new ReachEvidence(routes);
             if(world.decks.Length!=graph.Length)throw new ArgumentException("graph size");
             begin=new int[graph.Length+1];firstIn=new int[graph.Length];prefix=new bool[graph.Length];
         }
@@ -231,11 +237,13 @@ namespace SkulGym {
             }
             return result;
         }
-        int Route(B b,int goal,float gx,float speed,bool consistent){
+        int Route(B b,int goal,float gx,float speed,bool consistent,bool reopen=false){
             LastSearches++;queued=0;
             for(int j=0;j<edgeCount;j++){
                 var h=option[j];
-                closed[j]=invalid[j]||h.target==b.floor||consistent&&prefix[h.target];
+                bool rejected=!reopen&&h.op==4&&history.Unlikely(h.source,j-begin[h.source]);
+                if(rejected)Excluded++;
+                closed[j]=invalid[j]||h.target==b.floor||consistent&&prefix[h.target]||rejected;
                 slot[j]=-1;successor[j]=-1;value[j]=float.PositiveInfinity;
                 if(h.target==goal)Cheaper(j,BaseTime(h)+Abs(gx-h.goal)/speed,-1);
             }
@@ -257,7 +265,7 @@ namespace SkulGym {
             return pick;
         }
         internal void Begin(int budget){
-            remainingBudget=Math.Max(0,budget);steps=shots=extensions=rejected=ceilings=0;
+            remainingBudget=Math.Max(0,budget);steps=shots=extensions=rejected=ceilings=Excluded=0;Upper=0;
         }
         // Candidate transitions are validated lazily. Invalidating an edge
         // only affects this solve. A new pose can make it executable later.
@@ -266,10 +274,11 @@ namespace SkulGym {
             var empty=new Plan{cost=float.PositiveInfinity};
             if(b.floor<0||goal<0||goal==b.floor||b.floor>=graph.Length||goal>=graph.Length||
                horizon<1||b.width<=0||b.height<=0||d.walk<=0)return empty;
-            Prepare(b.floor,goal,gx);
+            history.Bind(b,d);Prepare(b.floor,goal,gx);
             bool preserve=true;
             for(int pass=0;pass<12&&remainingBudget>0;pass++){
                 int pick=Route(b,goal,gx,d.walk,preserve);
+                if(pick<0&&!preserve&&history.Current>0)pick=Route(b,goal,gx,d.walk,false,true);
                 if(pick<0){
                     // A change of reachability can require backtracking.
                     // Relax the executed prefix only when no route remains.
@@ -329,9 +338,17 @@ namespace SkulGym {
             if(support<0||support>=graph.Length||goal<0||goal>=graph.Length||goal==support||
                live.floor>=0||live.vy<=0||live.width<=0||live.height<=0||d.walk<=0)return choice;
             var root=live;root.floor=support;
+            history.Bind(live,d);
+            // No extrapolation before a live residual has been measured.
+            bool measured=live.extra!=null&&live.extra.Length>0&&live.extra[0]>0&&live.extraAt==0;
+            if(measured){
+                Upper=ReachEvidence.Envelope(live,d);
+                history.Takeoff(support,Upper);
+            }
             Prepare(support,goal,gx);
             int first=Route(root,goal,gx,d.walk,true);
             if(first<0)first=Route(root,goal,gx,d.walk,false);
+            if(first<0&&history.Current>0)first=Route(root,goal,gx,d.walk,false,true);
             int laneCount=scene.Corridors(live,lanes);
             // Use at most four landings; retain time to evaluate a detour.
             int candidates=0;
@@ -358,6 +375,8 @@ namespace SkulGym {
                             }
                         }
                     }
+                    if(measured)history.Result(h.source,first-begin[h.source],surface.y,
+                        best.valid,remainingBudget>stop);
                     if(best.valid){
                         extensions++;
                         B end;var test=best;

@@ -5,6 +5,9 @@ namespace SkulGym {
     internal sealed partial class Walk {
         readonly ImpulseFeedback impulse=new ImpulseFeedback();
         int liftProposals,liftDecision;
+        int omitted;
+        float forecastHeight;
+        string previousActor;
         readonly MotionFeedback motor=new MotionFeedback();
         MotionWorld world;
         ContactPlanner planner;
@@ -35,7 +38,11 @@ namespace SkulGym {
             motor.Observe(observation,previous);
             var under=s.grounded&&room==s.room?Here(s.footX,s.footY):null;
             impulse.Observe(observation,under!=null&&under.pad,previous);
-            liftProposals=liftDecision=0;
+            liftProposals=liftDecision=omitted=0;forecastHeight=0;
+            if(previousActor!=s.skull){
+                if(planner!=null)planner.ChangeActor();
+                CancelPlan();previousActor=s.skull;
+            }
             if(s.frame==expectedAt&&s.room==room){
                 float dx=s.footX-expectedFoot.x,dy=s.footY-expectedFoot.y;
                 lastResidual=(float)Math.Sqrt(dx*dx+dy*dy);
@@ -77,6 +84,8 @@ namespace SkulGym {
         }
         void CountWork(long began){
             solverTime+=Stopwatch.GetTimestamp()-began;
+            omitted+=planner.Excluded;
+            if(planner.Upper!=0)forecastHeight=planner.Upper;
             solverCalls+=planner.shots;solverWork+=planner.steps;
         }
         // Return -1 when the existing controller should decide the move.

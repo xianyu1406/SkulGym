@@ -33,7 +33,7 @@ namespace SkulGym {
                 geometry=Open(folder,"geometry.tsv");
                 geometry.WriteLine("tick\troom\tversion\tshape\ta\tb\tc\td");
                 followUntil=-1;
-                motions.WriteLine("tick\troom\tversion\tx\ty\tvx\tvy\twidth\theight\tground\tleft\tright\tceiling\tdash\tevade\tswap\tvisible\tfocused\theld\tmask\trequested\tgoalX\tgoalY\texact\tfrom\tto\tsource\ttarget\tmovement\tlaunch\tland\tage\tattempts\tblocked\tfacing\twhy\thead\tsampled\tair\tjump\tdt\taction\tinputLock\tactorReady\troll\tnominal\tproposals\tselected\ttouchdowns\tdamageTaken\tkills\tstateRoom\tstateMap\tcoins\tshownHp\tplanStage\tdepth\tchoice\tshots\tmodelSteps\tsolveMicroseconds\terror\tproposedMask\tguided\tpredictedTicks\tsecond\tboost\tdelay\tgraphSolves\tmodelDenied\tboundary\tboundaryTarget\tlaunchModel\tlaunchShots\tlearnedImpulse\timpulseAge\tliftColumn");
+                motions.WriteLine("tick\troom\tversion\tx\ty\tvx\tvy\twidth\theight\tground\tleft\tright\tceiling\tdash\tevade\tswap\tvisible\tfocused\theld\tmask\trequested\tgoalX\tgoalY\texact\tfrom\tto\tsource\ttarget\tmovement\tlaunch\tland\tage\tattempts\tblocked\tfacing\twhy\thead\tsampled\tair\tjump\tdt\taction\tinputLock\tactorReady\troll\tnominal\tproposals\tselected\ttouchdowns\tdamageTaken\tkills\tstateRoom\tstateMap\tcoins\tshownHp\tplanStage\tdepth\tchoice\tshots\tmodelSteps\tsolveMicroseconds\terror\tproposedMask\tguided\tpredictedTicks\tsecond\tboost\tdelay\tgraphSolves\tmodelDenied\tboundary\tboundaryTarget\tlaunchModel\tlaunchShots\tlearnedImpulse\timpulseAge\tliftColumn\treachMarks\tweakLinks\tfeedbackSkips\theightEstimate");
                 rooms.WriteLine("tick\troom\tversion\tkind\tid\ttarget\tleft\tright\ty\tflags\tseconds\tpenalty");
                 active=true;
             }
@@ -89,7 +89,8 @@ namespace SkulGym {
                     x!=null&&x.guided?x.control.boost:-1,x!=null&&x.guided?x.control.delay:-1,w.graphSolves,w.graphMisses,
                     w.plan.boundary?1:0,x!=null&&x.b.pad?1:0,
                     w.liftDecision,w.liftProposals,w.impulse.Count,w.impulse.Age,
-                    x!=null&&x.guided&&x.op==4?F(x.control.lane):""));
+                    x!=null&&x.guided&&x.op==4?F(x.control.lane):"",
+                    w.planner==null?0:w.planner.Trained,w.planner==null?0:w.planner.Deferred,w.omitted,F(w.forecastHeight)));
             }
         }
     }

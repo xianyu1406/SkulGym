@@ -74,7 +74,7 @@ class ImpulseCheck {
             while((line=f.ReadLine())!=null)yield return line.Split('\t');
         }
     }
-    static void Trace(string folder){
+    static void Trace(string folder,bool compare){
         var scenes=new Dictionary<int,Stage>();
         foreach(var a in Rows(Path.Combine(folder,"geometry.tsv"))){
             int v=I(a[2]);if(!scenes.ContainsKey(v))scenes[v]=new Stage();
@@ -90,7 +90,8 @@ class ImpulseCheck {
         }
         var motor=new MotionFeedback();var lift=new ImpulseFeedback();
         MotorFrame previous=new MotorFrame();int previousButton=0;
-        Console.WriteLine("tick\troom\tfrom\tgoal\tsamples\tchoice\testimate\tstartX\tlane\tdelay\tjump\ttoX\tsteps");
+        if(compare)Console.WriteLine("tick\troom\tfrom\tgoal\toriginal\tfresh\tupdated\tremaining\tavoided");
+        else Console.WriteLine("tick\troom\tfrom\tgoal\tsamples\tchoice\testimate\tstartX\tlane\tdelay\tjump\ttoX\tsteps\tupper\tdefer\tskipped");
         foreach(var a in Rows(Path.Combine(folder,"steering.tsv"))){
             int version=I(a[2]);
             Stage field;bool has=scenes.TryGetValue(version,out field);
@@ -104,8 +105,23 @@ class ImpulseCheck {
                 field.Build();var b=MotionWorld.From(s);lift.Apply(ref b);
                 var r=field.planner.Launch(b,previous.surface,I(a[25]),F(a[21]),motor.Estimate());
                 var m=r.first;
-                Console.WriteLine(String.Join("\t",s.tick,s.room,previous.surface,a[25],lift.Count,
-                  m.valid?m.edge.target:-1,m.frames,s.x,m.lane,m.delay,m.second,m.aim,field.planner.steps));
+                if(!compare)Console.WriteLine(String.Join("\t",s.tick,s.room,previous.surface,a[25],lift.Count,
+                  m.valid?m.edge.target:-1,m.frames,s.x,m.lane,m.delay,m.second,m.aim,field.planner.steps,field.planner.Upper,field.planner.Deferred,field.planner.Excluded));
+            }
+            if(compare&&has&&field.planner!=null&&field.planner.Deferred>0&&s.valid&&s.ground&&
+               s.surface>=0&&a[20]=="1"&&I(a[25])>=0&&a.Length>55&&(a[55]=="1"||a[55]=="2")){
+                var arcs=new Link[field.graph.Count][];
+                for(int i=0;i<arcs.Length;i++)arcs[i]=field.graph[i].ToArray();
+                var fresh=new ContactPlanner(field.world,arcs);
+                var b=MotionWorld.From(s);int goal=I(a[25]);
+                float gx=F(a[21]);
+                // Compare a common state with and without the stored launch observation.
+                field.planner.Release();
+                var old=fresh.Solve(b,goal,gx,motor.Estimate());
+                var next=field.planner.Solve(b,goal,gx,motor.Estimate());
+                Console.WriteLine(String.Join("\t",s.tick,s.room,s.surface,goal,a[57],
+                    old.first.valid?old.first.edge.target:-1,next.first.valid?next.first.edge.target:-1,
+                    field.planner.Deferred,field.planner.Excluded));
             }
             previous=s;previousButton=I(a[19]);
         }
@@ -116,7 +132,7 @@ class ImpulseCheck {
         foreach(float x in new[]{0f,23.5f,-7.3f}){
             Arc(x,-1);Arc(x,1);
         }
-        if(args.Length>0)Trace(args[0]);else Console.WriteLine("Impulse checks passed "+n);
+        if(args.Length>0)Trace(args[0],args.Length>1);else Console.WriteLine("Impulse checks passed "+n);
         return 0;
     }
 }

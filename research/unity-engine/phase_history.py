@@ -67,7 +67,10 @@ def save(m,label,names):
     design=next((e/'方法').glob('191-*.md'))
     data=summarize(m,names)
     source={k:sha(ROOT/k)for k in ('launch_impact.py','overlap_launch.py','phase_history.py','phase_forecast.py')}
+    d=m.envroot('SKUL_LAB')
     result=dict(schema='title-phase-audit/v1',plan=sha(design),groups=data,source=source,basis=list(names),
+         application=sha(d/'builds/pureclock26/bin/SkulGym.dll'),engine=sha(d/'content/UnityPlayer.dll'),
+         workloads={c:m.donor(c)for c in ('tree','hero')},
          valid=all(r['test']['supported']for r in data),driver=m.generator(),hardware=m.layout(),
          scope='Fixed short work, identical title loading policy for each class. Retrospective, no launched clients or estimated savings in private allocation.')
     dst=e/'核验'/(m.slug(label)+'.json')

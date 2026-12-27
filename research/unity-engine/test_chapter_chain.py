@@ -1,4 +1,4 @@
-import unittest
+import unittest,json
 from chapter_chain import totals,verify_doc
 from climb_report import draw
 class Check(unittest.TestCase):
@@ -30,5 +30,6 @@ class Check(unittest.TestCase):
         a=dict(schema='chapter-chain/v1',runs=[self.x])
         self.assertEqual(verify_doc(a)['achieved'],1)
         txt=draw(a);self.assertNotIn('@@RECORD@@',txt);self.assertNotIn('@@TAIL@@',txt)
+        self.assertEqual(txt,draw(json.loads(json.dumps(a,sort_keys=True))))
         with self.assertRaises(ValueError):verify_doc(a|dict(runs=[self.x,self.x]))
 if __name__=='__main__':unittest.main()

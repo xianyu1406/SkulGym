@@ -73,7 +73,7 @@ function draw(){
  for(let i=0;i<cut.length;i++){
   const s=cut[i],a=scale(points.find(t=>t.control===s.start)),b=i+1===cut.length?right:scale(points.find(t=>t.control===cut[i+1].start));
   svg('rect',{x:a,y:28,width:Math.max(0,b-a),height:193,fill:i%2?'#f3f3fa':'#fafbfe'});
-  if(b-a>45)svg('text',{x:(a+b)/2,y:18,'text-anchor':'middle',class:'marker'},chapter(s.chapter))
+  if(b-a>18)svg('text',{x:(a+b)/2,y:18,'text-anchor':'middle',class:'marker'},b-a>41?chapter(s.chapter):s.chapter.slice(-1)+'章')
  }
  for(let i=0;i<=4;i++){
   let v=i*ceiling/4;

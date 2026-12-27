@@ -338,7 +338,15 @@ def finish_native(game,directory,*,max_batches=150,max_seconds=180.):
                 return dict(terminal,seconds=elapsed,scene=mark['scene'],home=True,batches=turn+1)
     raise RuntimeError('未能从结果界面正常返回城堡，未提交本次存档')
 
+def reached_observation_boundary(s,target):
+    """A private sample boundary. This function never issues a game command."""
+    return bool(target and s.get('frame',0)>0 and s.get('chapter')==target
+       and s.get('map') and s.get('hp',0)>0 and not s.get('blocked',True)
+       and not s.get('dialogue',True) and not s.get('outcome') and not s.get('stop'))
+
 def play(directory,source,initial,goal,decision,max_ticks,step=360):
+    marker=os.environ.get('SKUL_SAMPLE_CHAPTER','')
+    if marker:require(re.fullmatch(r'(?:Hardmode)?Chapter[1-6]',marker),'无效的观测截止点')
     state=World.observe(initial)
     env,plan_cost=preferences(initial,goal,decision)
     outcome='paused'
@@ -379,6 +387,10 @@ def play(directory,source,initial,goal,decision,max_ticks,step=360):
                     outcome='dark_cleared' if expected and cleared and s['hp']>0 else 'stalled'
                     break
                 if (directory.parent/'STOP').exists()or s['frame']>=max_ticks:break
+                if reached_observation_boundary(s,marker):
+                    write(directory/'boundary.json',dict(frame=s['frame'],room=s['room'],chapter=marker,
+                         map=s['map'],health=s['hp'],source='game state at next input boundary'))
+                    break
                 if shutil.disk_usage(directory).free<500_000_000:raise OSError('剩余空间不足')
                 n=min(step,max_ticks-s['frame']);prev=s['frame']
                 s=game.call('auto',frames=n)['state']

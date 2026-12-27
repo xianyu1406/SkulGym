@@ -24,3 +24,8 @@ class Axes(unittest.TestCase):
         def make(t):return [dict(arm=role,data=dict(used=dict(spans=[dict(kind=1,first=y)])))for role,y in zip(settings(True),t)]
         self.assertTrue(early(make([1,52,53,2])))
         self.assertFalse(early(make([1,32,43,2])))
+
+    def test_method_coverage(self):
+        from phase_components import CLOCK_SITES
+        self.assertEqual(CLOCK_SITES,(1,1,2,1,1,1,1,1))
+        self.assertEqual(sum(CLOCK_SITES),9)

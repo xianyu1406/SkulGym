@@ -12,6 +12,7 @@ import numpy as np
 FILES=(*simple.FILES,'phase_components.py')
 ENVIRONMENT=simple.ENVIRONMENT
 TARGETS=simple.TARGETS
+CLOCK_SITES=(1,1,2,1,1,1,1,1)
 DOMAINS={'reference':(), 'original':(), 'logical':(0,1), 'camera':(2,3), 'both':(0,1,2,3)}
 
 def deploy(name):
@@ -21,12 +22,14 @@ def deploy(name):
     originals=read(root/'source.json')['reference'];edits={}
     # Keep the original launcher's complete integrity contract and only add
     # an observer type and a readback checker argument in the private copy.
-    for k in ('interval_trial.py','player_overlay.py'):
+    for k in ('interval_trial.py','player_overlay.py','transition_intervals.py'):
         f=root/k;must(sha(f)==originals[k],'clean input');s=f.read_text('utf8')
         if k=='interval_trial.py':
             s=replace(s,'def measure(v,f,actor,q):','def measure(v,f,actor,q,check_clock=clock_records):')
             s=replace(s,"observers=clock_records(raw,sent,int(m['unity'][0]),n,t=='logical')",
                          "observers=check_clock(raw,sent,int(m['unity'][0]),n,t=='logical')")
+        elif k=='transition_intervals.py':
+            s=replace(s,"struct.unpack_from('<8i',data)==(1,)*8","struct.unpack_from('<8i',data)=="+repr(CLOCK_SITES))
         else:s=before(s,"    elif mode=='motor':","    elif mode=='components':\n        import phase_components as impl\n")
         f.write_text(s,encoding='utf8',newline='\n');edits[k]=sha(f)
     save(root/'timing-source.json',dict(originals={k:originals[k]for k in edits},edits=edits,agent=sha(here/'phase_components.py')))
@@ -37,6 +40,13 @@ def edit(src):
     s=out['TransitionReads.cs'].decode('utf8')
     s=replace(s,'Services.FadeInOut+<CCustomFadeOut>d__16','CastleCameraController+<CTransitionToInside>d__18')
     s=replace(s,'Services.FadeInOut+<CCustomFadeIn>d__17','CastleCameraController+<CTransitionToOutside>d__19')
+    # Eight functions, nine call sites. Keep actual counts in the file header.
+    s=replace(s,'if(Array.Exists(coverage,v=>v!=1))throw new InvalidOperationException("Changed clock readers");',
+        '''int[] expected={'''+','.join(map(str,CLOCK_SITES))+'''};
+            File.WriteAllText(Path.Combine(Environment.GetEnvironmentVariable("PILOT_LOG"),"clock-sites.txt"),
+                String.Join(",",Array.ConvertAll(coverage,n=>n.ToString())));
+            for(int j=0;j<expected.Length;j++)if(coverage[j]!=expected[j])
+                throw new InvalidOperationException("Unsupported clock method "+j+" calls "+coverage[j]);''')
     out['TransitionReads.cs']=s.encode('utf8')
     s=out['IntervalSource.cs'].decode('utf8')
     s=replace(s,'static bool simulated,paced;','static bool simulated,paced,camera;')
@@ -78,7 +88,9 @@ def inputs(e,tag,stage,prior,write):
         dest.parent.mkdir()
         with dest.open('xb')as w:w.write(origin.read_bytes())
     must(sha(dest)==sha(origin),'fixed stream')
-    return [('castle',N,k)for k in settings(stage=='watch')],dict(original=sha(a),proof=sha(b),stream=sha(dest),
+    failure=e/'核验/axis_start27_stop.json';old=read(failure)
+    must(old['controls']==0 and old['safety']['save_unchanged']and old['exit']['removed'],'prior failure')
+    return [('castle',N,k)for k in settings(stage=='watch')],dict(original=sha(a),proof=sha(b),stream=sha(dest),failure=sha(failure),
           verified=ref,adapted=sha(here/'timing-source.json'))
 
 def switches(s,r,e):
@@ -99,7 +111,10 @@ def check_readback(raw,sent,frame,n,arm):
     return count
 def measure(v,f,actor,q):
     def verify(a,b,c,d,_):return check_readback(a,b,c,d,v['variant'])
-    return simple.measure(v,f,actor,q,check_clock=verify)
+    proof=f/'clock-sites.txt'
+    values=tuple(map(int,proof.read_text('utf-8-sig').split(',')))
+    must(values==CLOCK_SITES,'reader coverage')
+    return dict(simple.measure(v,f,actor,q,check_clock=verify),sites=list(values),initialization=sha(proof))
 
 def timing(r):
     x=r['data'];u=x['used'];first=service_start(r)

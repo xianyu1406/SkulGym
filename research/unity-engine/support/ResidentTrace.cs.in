@@ -1,0 +1,71 @@
+// Resource counters from the current private game process only.
+// No heap walks, allocation requests, GC calls or changes to game assets.
+using System;
+using System.IO;
+using System.Diagnostics;
+using System.Runtime.InteropServices;
+using UnityEngine;
+using Profiler=UnityEngine.Profiling.Profiler;
+
+namespace SkulGym {
+    internal static class ResidentTrace {
+        [StructLayout(LayoutKind.Sequential)]
+        struct Usage {
+            internal uint bytes, faults;
+            internal UIntPtr highSet, currentSet, pageQuotaHigh, pageQuota, fixedQuotaHigh, fixedQuota;
+            internal UIntPtr commit, highCommit, privateCommit;
+        }
+        [DllImport("kernel32.dll")]
+        static extern IntPtr GetCurrentProcess();
+        [DllImport("kernel32.dll",SetLastError=true)]
+        static extern bool K32GetProcessMemoryInfo(IntPtr process, ref Usage counters, uint size);
+        static BinaryWriter writer;
+        static uint size;
+        static int previous=-1,total,next;
+        static IntPtr self;
+        static void Open(){
+            if(NativeSlot.Enabled||!Application.isBatchMode||IntPtr.Size!=8||
+                SystemInfo.graphicsDeviceType!=UnityEngine.Rendering.GraphicsDeviceType.Null||
+                Environment.GetEnvironmentVariable("LAB_RESIDENT_TRACE")!="sample"||
+                Environment.GetEnvironmentVariable("LAB_ACTOR_RECEIPT")!="1"||
+                Environment.GetEnvironmentVariable("LAB_MODE")!="auto"||
+                Environment.GetEnvironmentVariable("LAB_QUERY")!="guarded")
+                throw new InvalidOperationException("Private memory accounting");
+            size=(uint)Marshal.SizeOf(typeof(Usage));
+            if(size!=80)throw new InvalidOperationException("Counter layout");
+            self=GetCurrentProcess();
+            string path=Path.Combine(Environment.GetEnvironmentVariable("PILOT_LOG"),"resident.bin");
+            writer=new BinaryWriter(new FileStream(path,FileMode.CreateNew,FileAccess.Write,FileShare.Read,65536));
+            writer.Write(Stopwatch.Frequency);
+        }
+        static void Sample(int tick,int room){
+            long a=Stopwatch.GetTimestamp();
+            Usage m=new Usage();m.bytes=size;
+            if(!K32GetProcessMemoryInfo(self,ref m,size)||m.bytes!=size)
+                throw new InvalidOperationException("Counter unavailable");
+            int gc=GC.CollectionCount(0);
+            long cap=Profiler.GetMonoHeapSizeLong(),used=Profiler.GetMonoUsedSizeLong();
+            long allocated=Profiler.GetTotalAllocatedMemoryLong();
+            long reserved=Profiler.GetTotalReservedMemoryLong();
+            long unused=Profiler.GetTotalUnusedReservedMemoryLong();
+            writer.Write(tick);writer.Write(Time.frameCount);writer.Write(room);writer.Write(gc);
+            writer.Write(cap);writer.Write(used);writer.Write(allocated);writer.Write(reserved);writer.Write(unused);
+            writer.Write(m.privateCommit.ToUInt64());writer.Write(m.highCommit.ToUInt64());
+            writer.Write(m.currentSet.ToUInt64());writer.Write(m.highSet.ToUInt64());
+            writer.Write(a);writer.Write(Stopwatch.GetTimestamp());
+            total++;
+        }
+        internal static void Begin(int tick,int room){
+            if(tick!=next)throw new InvalidOperationException("Missing counter update");
+            if(tick==0)Open();
+            if(tick%120==0 || previous!=room)Sample(tick,room);
+            previous=room;next++;
+        }
+        internal static void Finish(int tick,int room){
+            if(writer==null)return;
+            if(tick!=next)throw new InvalidOperationException("Counter endpoint");
+            Sample(tick,room);
+            writer.Write(total);writer.Dispose();writer=null;
+        }
+    }
+}

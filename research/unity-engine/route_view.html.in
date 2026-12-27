@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'">
+<title>出口前的反复动作 · 原生实战对照</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f4ee;color:#172c37;font:15px/1.7 "Microsoft YaHei UI","Microsoft YaHei",sans-serif}
+main{width:min(1150px,94vw);margin:auto;padding:32px 0 60px}
+header,.row,.controls,.rail,.legend{display:flex;align-items:center;gap:16px;justify-content:space-between;flex-wrap:wrap}
+header{padding:13px 0 22px;border-top:4px solid #172c37;font-size:13px;color:#455d68}header b{font:700 13px Consolas,monospace;color:#016c60;letter-spacing:.12em}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(27px,3.4vw,44px);line-height:1.35}h2{font-size:21px}
+.intro{font-size:16px;color:#405b65;margin:10px 0 20px;max-width:900px}
+section{margin:15px 0;padding:22px 25px;border:1px solid #d9e2de;background:#fff;border-radius:16px}
+button,select{font:inherit;min-height:40px;border:1px solid #bbcbc8;background:#fff;color:inherit;cursor:pointer;border-radius:7px;padding:6px 14px}
+button[aria-pressed=true]{background:#213d4a;border-color:#213d4a;color:#fff}
+button:hover{border-color:#087466}button:disabled{opacity:.5;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #df8212;outline-offset:2px}
+#arms,#rep{display:flex;flex-wrap:wrap;gap:6px}
+.controls{border-bottom:1px solid #dae4df;padding:0 0 18px}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:20px 0}
+.metrics div{border-left:3px solid #ccdad7;padding:3px 0 5px 14px}
+.metrics div:first-child{border-color:#157164}.metrics b{display:block;font:700 26px/1.4 Consolas,"Microsoft YaHei",sans-serif}
+small,.soft{font-size:13px;color:#4c656d}.stage{background:#f1f5f5;border-radius:10px;padding:14px 12px}
+.legend{justify-content:flex-start;font-size:13px;gap:10px 18px;color:#435963}
+.legend span{display:flex;align-items:center;gap:6px}.legend i{display:inline-block;border-radius:5px;height:10px;width:10px}
+.rail{display:grid;grid-template-columns:42px minmax(80px,1fr) 42px}
+.rail button{padding:0;font-size:20px}input{width:100%;accent-color:#075c91;cursor:pointer}
+svg{display:block;width:100%;height:auto;margin:7px 0}
+svg text{font-family:Consolas,"Microsoft YaHei",sans-serif;font-size:13px;fill:#4a626a}
+.note{font-size:14px;margin:13px 0 0;color:#435d67}
+#hint{background:#e7f3ef;color:#135b52;padding:12px 14px;border-left:3px solid #238273;margin:16px 0 0}
+#hint[data-bad="yes"]{background:#fff1e7;color:#8b3528;border-color:#b54935}
+.row strong{font-variant-numeric:tabular-nums}.badge{display:inline-block;background:#e1f2ec;color:#086451;padding:1px 9px;border-radius:5px;font-size:13px}
+td,th{padding:10px 8px;text-align:right;border-bottom:1px solid #d8e2df;font-size:14px;font-variant-numeric:tabular-nums}
+th{background:#f4f7f6;color:#526771;font-weight:400}
+td:first-child,th:first-child{text-align:left}td button{min-height:30px;padding:2px 8px}
+table{width:100%;border-collapse:collapse;margin-top:12px}
+tr.current{background:#e9f6f1}details{margin:18px 0;font-size:14px;color:#405b65}
+summary{cursor:pointer;color:#152e3d;font-weight:700}details p{margin-top:9px}
+footer{font-size:13px;color:#54696e;border-top:1px solid #cedad5;padding-top:12px}
+@media(max-width:830px){.metrics{grid-template-columns:1fr 1fr}.metrics b{font-size:21px}section{padding:15px}td,th{font-size:13px;padding:8px 4px}header,.row{gap:8px}#arms{display:grid;grid-template-columns:1fr 1fr}#arms button{font-size:14px;padding:5px 10px}}
+@media(max-width:630px){body{font-size:14px}main{padding-top:16px}.intro{font-size:15px}.metrics{gap:11px}.metrics div{padding-left:9px}.stage{padding:11px 8px}h2{font-size:18px}.controls{gap:10px}#arms{width:100%}.legend{font-size:12px;gap:5px 10px}table,thead,tbody,tr,td,th{display:block}thead{display:none}tbody{display:grid;grid-template-columns:1fr 1fr;gap:8px}tbody tr{border:1px solid #d4e0dc;border-radius:9px;padding:6px 9px}td{display:flex;justify-content:space-between;gap:5px;text-align:right}td:before{content:attr(data-label);color:#50666c;font-size:12px}td:first-child{justify-content:flex-start}td:last-child{border-bottom:0}td:first-child:before{content:none}td button{width:100%;font-size:13px}header{gap:4px}}
+@media(max-width:375px){tbody{grid-template-columns:1fr}#arms button{font-size:12px}}
+</style></head><body><main>
+<header><b>SKULGYM　/　PLAYER BEHAVIOR</b><span>魔镜 3　·　第二章奖励房　·　同档重开</span></header>
+<h1>首领倒下后，为何没能离房？</h1>
+<p class="intro">从同一保存点重开八次。分别改变精华价值的计算方式和对原生交互焦点的判断，观察它们如何影响换装、移动与换房。</p>
+<section>
+<div class="controls"><div id="arms" role="group" aria-label="实验版本"></div><div id="rep" role="group" aria-label="重复次序"><button data-index="a">第 1 次</button><button data-index="b">第 2 次</button></div></div>
+<div class="metrics"><div><small>房间结果</small><b id="done"></b></div><div><small>精华实际交换</small><b id="changes"></b></div><div><small>反向再换回</small><b id="flips"></b></div><div><small>出口使用下标</small><b id="press"></b></div></div>
+<div class="row"><h2>出口附近的实际移动</h2><span class="soft" id="stamp"></span></div>
+<div class="stage">
+<div class="legend"><span><i style="background:#344956"></i>支撑面</span><span><i style="background:#1766a3"></i>角色脚底</span><span><i style="background:#aa4335"></i>目标原点</span><span><i style="background:#008369"></i>使用键位置</span></div>
+<svg id="plot" aria-label="观察到的地形高度与运动位置"></svg>
+<div class="rail"><button id="prev" aria-label="上个位置">‹</button><input type="range" id="step" min="0" step="1" aria-label="查看实测位置"><button id="next" aria-label="下个位置">›</button></div>
+<div class="row"><span class="soft" id="pose"></span><strong id="key"></strong></div>
+</div>
+<p class="note">拖动查看实际观测位置。图中只画最终交换之后与出口有关的导航请求，若没有交换则从开箱后开始。蓝色线段最多回看 180 次记录。不连续的时刻分开显示。目标原点和能交互的位置可能相距较远。</p>
+<p id="hint"></p></section>
+<section><h2>同一检查点的四组对照</h2>
+<table><thead><tr><th>条件</th><th>精华变化</th><th>换回</th><th>有焦点时仍赶路</th><th>出口按键</th><th>首个后继观测</th><th>进入下一章</th></tr></thead><tbody id="summary"></tbody></table>
+<p class="note">原生焦点移动指前往剧情目标期间，原版已经把交互焦点给了入口一类物件的移动记录。为避免把经过的每一步都看作单独机会，按下交互键和后继房间单独核对。</p>
+</section>
+<details><summary>数据边界和复算</summary><p>每份运行都从同一原生存档独立读入。四个版本各两次，每次最多 48,000 个控制。换房并进入下一章表示短段到达目标，不代表整局通关。没有使用传送、修改掉落、强制发出事件或调整伤害。游戏仍可出现不同的战斗时长与原生随机状态。</p>
+<p>图上的运动样本取自主导航请求。若存在多种地形图，选择出现次数最多的版本，保留其他版本未在图上显示的数量。支撑面是玩家依据当前碰撞边界构建的简化表示，并不包含完整地图。表格的统计覆盖第一间房的全部记录。实际焦点及按键位置由原生状态与按键日志独立查得。</p></details>
+<footer>通用智能体训练与迁移　/　自主玩家　·　原版实测数值　·　离线可用</footer>
+</main><script id="trial-data" type="application/json">__EVENTS__</script>
+<script>
+'use strict';
+const by=id=>document.getElementById(id),meta=JSON.parse(by('trial-data').textContent);
+const palette={A:'旧策略',B:'统一估值',C:'确认焦点',D:'两项合用'},names={a:'1',b:'2'};
+const fmt=v=>v==null?'未发生':v.toLocaleString('zh-CN');
+let choice='A',rep='a',trial,row;
+const set=(k,t)=>{by(k).textContent=t};
+function show(n){
+ const dots=trial.points,i=Math.min(Math.max(0,n),dots.length-1),dot=dots[i],t=trial.target;
+ by('step').value=i;by('prev').disabled=i<=0;by('next').disabled=i>=dots.length-1;
+ const x0=trial.x0,x1=trial.x1;
+ const svg=by('plot'),w=Math.max(220,Math.round(svg.getBoundingClientRect().width)),h=w>600?315:236;
+ const X=a=>28+(w-46)*(a-x0)/(x1-x0),Y=b=>15+(h-43)*(trial.y1-b)/(trial.y1-trial.y0);
+ function ln(x,y,z,v,c,d){return '<line x1="'+x+'" y1="'+y+'" x2="'+z+'" y2="'+v+'" stroke="'+c+'" stroke-width="'+d+'" stroke-linecap="round"/>'}
+ function txt(x,y,s){return '<text x="'+x+'" y="'+y+'" text-anchor="middle">'+s+'</text>'}
+ function point(x,y,r,col){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+col+'" stroke="white" stroke-width="2"/>'}
+ let layers='<title>当前观测 '+dot[0]+'</title>';
+ for(let y=Math.ceil(trial.y0);y<trial.y1;y++){
+    layers+=ln(24,Y(y),w-12,Y(y),'#d7e2e4',1)+txt(12,Y(y)+4,y)
+ }
+ const per=w>590?1:2;
+ for(let x=Math.ceil(x0);x<x1;x+=per)layers+=txt(X(x),h-3,x);
+ for(const [idx,a,b,y] of trial.ground){
+    const l=Math.max(a,x0),r=Math.min(b,x1);if(r<l||y>trial.y1||y<trial.y0)continue;
+    layers+=ln(X(l),Y(y),X(r),Y(y),'#435968',4)
+ }
+ let path='';for(let j=Math.max(i-179,0);j<=i;j++){
+   const value=dots[j],join=path&&value[0]===dots[j-1][0]+1;
+   path+=(join?'L':'M')+X(value[1])+','+Y(value[2]);
+ }
+ layers+='<path d="'+path+'" fill="none" stroke="#1766a3" stroke-width="2.7" stroke-linecap="round" opacity=".85"/>';
+ layers+=point(X(t[0]),Y(t[1]),7,'#aa4335');
+ if(trial.passage)layers+=point(X(trial.passage[1]),Y(trial.passage[2]),9,'#008369');
+ layers+=point(X(dot[1]),Y(dot[2]),5.5,'#1766a3');
+ svg.setAttribute('viewBox','0 0 '+w+' '+h);svg.innerHTML=layers;
+ set('stamp','记录 '+fmt(i+1)+' / '+fmt(dots.length)+'　·　下标 '+fmt(dot[0]));
+ set('pose','x '+dot[1].toFixed(2)+'　y '+dot[2].toFixed(2)+'　'+(dot[3]?'落地':'空中'));
+ const keys=[[1,'左'],[2,'右'],[4,'上'],[8,'下'],[16,'跳'],[32,'冲刺'],[64,'攻击'],[512,'切换'],[2048,'交互']];
+ set('key','按键　'+(keys.filter(([r])=>dot[5]&r).map(z=>z[1]).join(' + ')||(dot[5]?'其他':'松开')))
+}
+function select(a,b){
+ choice=a;rep=b;const tag=a+b;
+ trial=meta.trials.find(x=>x.code===tag);row=meta.statistics.find(x=>x.trial===tag);
+ const p=trial.passage;
+ by('arms').querySelectorAll('button').forEach(z=>z.setAttribute('aria-pressed',String(z.dataset.arm===a)));
+ by('rep').querySelectorAll('button').forEach(z=>z.setAttribute('aria-pressed',String(z.dataset.index===b)));
+ const x=trial.points.map(v=>v[1]),y=trial.points.map(v=>v[2]);x.push(trial.target[0]);y.push(trial.target[1]);
+ if(p){x.push(p[1]);y.push(p[2])}
+ trial.x0=Math.min(...x)-.65;trial.x1=Math.max(...x)+.65;
+ trial.y0=Math.min(...y,-.2)-.5;trial.y1=Math.max(2.55,...y)+.5;
+ set('changes',row.changes+' 次');set('flips',row.reversals+' 次');set('press',fmt(row.contact_tick));
+ set('done',row.next_chapter?'进入第三章':row.terminal==='stalled'?'没有离房':'未确认');
+ by('hint').dataset.bad=row.next_chapter?'no':'yes';
+ set('hint',(p?'实际使用键位置为 ('+p[1].toFixed(2)+', '+p[2].toFixed(2)+')。':'未观察到符合原生焦点的出口按键。')+
+  ' 目标原点为 ('+trial.target[0].toFixed(2)+', '+trial.target[1].toFixed(2)+')。本段有 '+fmt(row.backtracks)+' 次支撑面往返记录，按相邻三次着地滑动计数，可重叠。'+(trial.excluded?' 图外还有 '+fmt(trial.excluded)+' 个其他地形版本的请求。':''));
+ by('step').max=trial.points.length-1;show(trial.points.length-1);
+ by('summary').querySelectorAll('tr').forEach(tr=>tr.classList.toggle('current',tr.dataset.value===tag))
+}
+for(const [key,name] of Object.entries(palette)){
+ let b=document.createElement('button');b.textContent=key+'　'+name;b.dataset.arm=key;b.onclick=()=>select(key,rep);by('arms').append(b)
+}
+for(const b of by('rep').querySelectorAll('button'))b.onclick=()=>select(choice,b.dataset.index);
+for(const r of meta.statistics.slice().sort((a,b)=>a.trial.localeCompare(b.trial))){
+ const t=document.createElement('tr');t.dataset.value=r.trial;const [a,b]=r.trial;
+ const d=document.createElement('td'),btn=document.createElement('button');
+ btn.textContent=a+names[b]+' · '+palette[a];btn.onclick=()=>select(a,b);d.append(btn);t.append(d);
+ [r.changes,r.reversals,r.focus,r.contact_tick,r.first_next,r.next_chapter?'是':'否'].forEach((val,i)=>{
+   const cell=document.createElement('td');cell.dataset.label=document.querySelectorAll('th')[i+1].textContent;
+   cell.textContent=fmt(val);t.append(cell)
+ });by('summary').append(t);
+}
+by('step').oninput=e=>show(Number(e.target.value));by('prev').onclick=()=>show(+by('step').value-1);
+by('next').onclick=()=>show(+by('step').value+1);window.addEventListener('resize',()=>show(+by('step').value));select(choice,rep);
+</script></body></html>

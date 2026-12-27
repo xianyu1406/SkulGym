@@ -4,7 +4,7 @@ This optional entry point never starts a policy, training, or an outcome panel.
 from pathlib import Path
 import hashlib,json,sys,os,uuid,time,shutil
 import launch_impact
-from overlap_choice import rank,offers
+from overlap_choice import rank,offers,combine_repeats
 from launch_impact import sha,read,must
 ROOT=Path(__file__).resolve().parent
 
@@ -28,15 +28,16 @@ def connect(directory,fingerprint):
 def library(m,tags,case):
     e=m.envroot('SKUL_EVIDENCE');d=m.envroot('SKUL_LAB');z=e/'核验'
     rows=[];refs={};clock=m.generator()
-    must(case in ('tree','hero')and tags and len(set(tags))==len(tags)and len(tags)<=4,'profile')
-    for number,name in enumerate(tags):
-        targets=(0,6,7,8)
+    must(case in ('tree','hero')and tags and len(set(tags))==len(tags)and len(tags)<=6,'profile')
+    observed=[]
+    for name in tags:
         raw=z/(m.slug(name)+'_report.json');gate=z/(name+'_stage.json');cost=z/(name+'_costs.json')
         spec=e/'work'/(name+'.json');q=read(spec);report=read(raw);v=read(gate)
         must(report['protocol']==sha(spec)and q['methods']==m.methods()and q['topology']==m.layout()
              and q['engine']==sha(d/'content/UnityPlayer.dll')and q['design']==sha(e/'基准/design02.json')
              and q['controller']==sha(e/'基准/controller.json')and q['tapes'][case]==m.donor(case)
-             and v['gate']==clock and v['extend']and v['kind']==targets[number],'scope')
+             and v['gate']==clock and v['extend']and v['kind']in (0,5,6,7,8),'scope')
+        observed.append(v['kind'])
         costs=launch_impact.audit(raw,gate)
         must(read(cost)==costs and v['plan']==sha(e/'work'/(name+'.launch.json')),'recompute')
         for path in (raw,gate,cost,z/(name+'_clock.json')):refs[path.stem]=sha(path)
@@ -46,6 +47,8 @@ def library(m,tags,case):
         for candidate in offers(costs,report['runs'],case):
             candidate.update(experiment=name)
             rows.append(candidate)
+    must(any(observed==q[:len(observed)]for q in ([0,6,7,8],[0,5,5,6,7,8])),'must include predecessors')
+    rows=combine_repeats(rows)
     profiles={str(depth):m.envelope(tags,m.cell(case,3,depth))for depth in (1,3)}
     reference=dict(versions={k:sha(ROOT/k)for k in ('overlap_launch.py','overlap_choice.py','launch_impact.py','capacity_choice.py')},
         sources=refs,rows=rows,profiles=profiles,measurements=tags,case=case,controller=clock,hardware=m.layout(),extra_mib=2752)

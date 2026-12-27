@@ -34,10 +34,33 @@ def offers(costs,raw,case):
                floor_cold=min(a['cold']for a in m),evidence=costs['raw'],outside_s=cell[method]['other_s']))
     require(set(records)==seen and seen,'workloads')
     return out
+def combine_repeats(rows):
+    """Use both balanced repeats. Do not keep the faster run or duplicate evidence."""
+    groups=defaultdict(list)
+    for r in rows:
+        require(not r['problems']and r['batches']==2,'validation before live filtering')
+        groups[r['case'],r['width'],r['depth']].append(r)
+    output=[]
+    for key,pair in groups.items():
+        require(len(pair)<=2 and len({r['evidence']for r in pair})==len(pair)and
+                len({r['experiment']for r in pair})==len(pair),'reused measurement')
+        v=pair[0].copy()
+        if len(pair)>1:
+            for k in ('active_hz','cold_hz'):
+                v[k]=math.exp(sum(math.log(r[k])for r in pair)/len(pair))
+            for k in ('cpu10k','outside_s'):v[k]=sum(r[k]for r in pair)/len(pair)
+            for k in ('p99','group_private'):v[k]=max(r[k]for r in pair)
+            for k in ('floor_rate','floor_cold'):v[k]=min(r[k]for r in pair)
+            for k in ('evidence','experiment'):v[k]=[r[k]for r in pair]
+            v['qualified']=all(r['qualified']for r in pair)
+            v['batches']=sum(r['batches']for r in pair)
+        output.append(v)
+    return output
+
 def rank(rows,goal,limit):
     require(goal in ('cold','throughput')and type(limit)is int and 3<=limit<=8,'options')
     require(rows and len({p['case']for p in rows})==1 and
-        all(p['batches']==2 and p['depth']in(1,3)and p['width']>=3 and
+        all(p['batches']in (2,4) and p['depth']in(1,3)and p['width']>=3 and
            0<p['floor_cold']<=p['floor_rate'] and
            0<p['floor_rate']<=p['active_hz']*(1+1e-10)and
            math.isfinite(p['outside_s'])and p['outside_s']>=0 for p in rows),'receipts')

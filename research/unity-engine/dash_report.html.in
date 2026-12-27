@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'">
+<title>方向键与冲刺 · 原版动作核验</title>
+<style>
+:root{--text:#152c38;--soft:#526876;--bg:#f3f5f0;--paper:#fff;--line:#d6dfdf;--blue:#145a94;--teal:#007566;--red:#a23828;--tint:#edf5f5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Microsoft YaHei UI","Microsoft YaHei","PingFang SC",sans-serif;font-size:15px;line-height:1.7}
+main{width:min(1176px,94vw);margin:0 auto;padding:34px 0 60px}
+header,.row,.legend,.readout,.headnote{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+header{border-top:4px solid var(--text);padding:15px 0 24px}
+.id,.idx{font:700 13px/1.3 Consolas,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--teal)}
+.sub{font-size:13px;color:var(--soft)}.lead{font-size:17px;margin:12px 0 22px;max-width:900px;color:#3d5563}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(29px,3.4vw,48px);font-weight:800;line-height:1.3;letter-spacing:-.04em}
+h2{font-size:22px;line-height:1.4}h3{font-size:16px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:24px;margin:18px 0;box-shadow:0 4px 13px #10273305}
+.tools{display:flex;align-items:end;flex-wrap:wrap;gap:12px 24px;padding:0 0 19px;border-bottom:1px solid var(--line)}
+.tools label,.group span{font-size:13px;color:var(--soft);display:block;margin-bottom:4px}
+.choices{display:flex;border:1px solid #b8c9d0;border-radius:8px;overflow:hidden}
+button{border:0;border-right:1px solid #c9d7db;background:white;color:var(--text);font:inherit;cursor:pointer;padding:7px 17px;min-height:40px}
+button:last-child{border-right:0}button:hover{background:var(--tint)}button[aria-pressed=true]{color:#fff;background:var(--text)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #cc7e0c;outline-offset:-4px}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin:19px 0}
+.stat{border-left:3px solid #cadadd;padding-left:13px}
+.stat:first-child{border-color:var(--blue)}.stat:last-child{border-color:var(--teal)}
+.stat span{display:block;font-size:13px;color:var(--soft)}.stat b,.num{font:700 24px/1.4 Consolas,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+.stat .bad{color:var(--red)}.stat .good{color:var(--teal)}
+.graphzone{display:grid;grid-template-columns:minmax(0,1fr) 294px;gap:26px;margin-top:20px}
+.graphzone>div{min-width:0}.plot{position:relative}
+.legend{justify-content:flex-start;gap:8px 20px;color:var(--soft);font-size:13px;margin-bottom:8px}
+.legend i{display:inline-block;width:23px;height:0;border-top:3px solid var(--blue);vertical-align:middle;margin-right:6px}.legend i.grey{border-top:2px dashed #718899}
+svg{display:block;width:100%;overflow:visible;touch-action:pan-y;cursor:crosshair}
+svg text{font-family:Consolas,"Microsoft YaHei",sans-serif;fill:var(--soft);font-size:12px}
+.scrub{display:grid;grid-template-columns:42px minmax(50px,1fr) 42px;align-items:center;gap:10px;margin:5px 0}
+.scrub button{border:1px solid #c1d1d5;border-radius:7px;padding:3px;color:var(--blue);font-size:20px}
+.scrub button:disabled{color:#8f9fa6;cursor:default}
+input{width:100%;margin:0;accent-color:var(--blue);cursor:ew-resize}
+.side{background:#f1f5f5;border-radius:12px;padding:18px 20px}
+.side h3{display:flex;justify-content:space-between;align-items:center;font-size:16px}
+#mark{font:700 23px Consolas,monospace;color:var(--teal)}
+dl{margin:12px 0 0}dl div{display:flex;justify-content:space-between;gap:14px;border-top:1px solid #d9e2e3;padding:6px 0;font-size:14px}
+dt{color:var(--soft)}dd{margin:0;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.readout{background:#e7f4f0;border-radius:9px;padding:14px;color:#155e54;margin-top:16px;font-size:14px}
+.note{color:var(--soft);margin:11px 0 0;font-size:14px}
+.headnote{margin-bottom:14px}.headnote .idx{margin-right:12px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{font-weight:400;text-align:right;padding:10px 8px;border-bottom:1px solid #dfE7e7;font-variant-numeric:tabular-nums}
+th{color:var(--soft);font-size:13px;background:#f3f6f6}
+th:first-child,td:first-child{text-align:left}
+tr[aria-current=true]{background:#eaf3fe}
+td strong{color:var(--blue)}
+td button{padding:1px 7px;min-height:30px;font-weight:600;border:1px solid var(--line)!important;border-radius:6px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.box{border:1px solid var(--line);border-radius:10px;padding:17px 20px}
+.track{height:8px;background:#ecf0ef;border-radius:4px;overflow:hidden}
+.track div{height:100%;background:var(--teal);border-radius:4px}
+.track .opposite{background:var(--red)}
+.barrow{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;flex-wrap:wrap;margin:12px 0 5px}
+.barrow b{font-variant-numeric:tabular-nums}
+details{margin:21px 0;color:var(--soft);font-size:14px;overflow-wrap:anywhere}
+summary{cursor:pointer;font-weight:700;color:var(--text)}details p{margin-top:9px}
+footer{font-size:13px;color:var(--soft);border-top:1px solid var(--line);padding-top:15px}
+@media(max-width:840px){.graphzone{grid-template-columns:1fr;gap:12px}.metrics{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}.card{padding:18px}.side dl{display:grid;grid-template-columns:1fr 1fr;gap:0 22px}}
+@media(max-width:580px){main{width:94%;padding:18px 0 30px}.card{padding:14px;border-radius:12px}.two{gap:10px}.box{padding:13px}.side dl{display:block}.metrics{gap:13px 6px}.stat{padding-left:9px}.stat b{font-size:21px}.stat span{font-size:12px}h2{font-size:19px}.lead{font-size:15px}.id{font-size:12px}.tools{gap:10px 14px}.tools button{padding:5px 11px}.sub{font-size:12px}header{gap:5px;padding-bottom:15px}.row,.headnote{gap:7px}td,th{padding:7px 3px;font-size:12px}td button{font-size:12px;padding:2px 4px}.barrow{font-size:13px}.legend{font-size:12px}.note{font-size:13px}}
+@media print{body{background:#fff}.card{box-shadow:none;break-inside:avoid}main{width:100%;padding:0}.scrub{display:none}}
+</style>
+</head><body><main>
+<header><span class="id">SKULGYM &nbsp;/&nbsp; ACTION STUDY</span><span class="sub">原版游戏实测　·　输入与动作　·　2026.12.27</span></header>
+<h1>按下冲刺后，角色往哪边走？</h1>
+<p class="lead">两个起点都面朝右。同步按左和冲刺时，角色仍向右冲。提前一步按左，冲刺就转向左边。两种操作都触发了回避。</p>
+<section class="card">
+<div class="tools">
+<div class="group"><span>战斗起点</span><div class="choices" id="scene" role="group" aria-label="战斗起点"><button data-v="tree">树人</button><button data-v="hero">勇者</button></div></div>
+<div class="group"><span>请求方向</span><div class="choices" id="direction" role="group" aria-label="请求方向"><button data-v="-1">← 左</button><button data-v="1">右 →</button></div></div>
+<div class="group"><span>方向键提前量</span><div class="choices" id="lead" role="group" aria-label="方向键提前量"><button data-v="0">同帧</button><button data-v="1">1 步</button><button data-v="2">2 步</button><button data-v="3">3 步</button></div></div>
+<div class="group"><span>测量位置</span><div class="choices" id="point" role="group" aria-label="测量位置"><button data-v="root">角色根部</button><button data-v="foot">脚底中心</button></div></div>
+</div>
+<div class="metrics">
+<div class="stat"><span>第 6 步实际方向</span><b id="actual"></b></div>
+<div class="stat"><span>第 6 步水平位移</span><b id="dx"></b></div>
+<div class="stat"><span>按冲刺前的朝向</span><b id="beforeDir"></b></div>
+<div class="stat"><span>首次观测到回避</span><b id="evadeAt"></b></div>
+</div>
+<div class="graphzone">
+<div>
+<div class="legend"><span><i></i>按冲刺</span><span><i class="grey"></i>只按方向</span><span>正数向右，负数向左</span></div>
+<div class="plot"><svg id="graph" aria-label="角色相对按键前位置的水平位移"></svg></div>
+<div class="scrub"><button id="back" aria-label="上一步">‹</button><input id="tick" type="range" min="-3" max="12" value="6" step="1" aria-label="相对冲刺键的控制下标"><button id="next" aria-label="下一步">›</button></div>
+<p class="sub">拖动滑块查看逐步反馈。第 0 步为发出冲刺按键前的观测时刻。</p>
+</div>
+<aside class="side" aria-live="polite">
+<h3>逐步读数 <b id="mark"></b></h3>
+<dl><div><dt>本步指令</dt><dd id="held"></dd></div>
+<div><dt>角色朝向</dt><dd id="look"></dd></div>
+<div><dt>冲刺动作</dt><dd id="running"></dd></div>
+<div><dt>回避效果</dt><dd id="evading"></dd></div>
+<div><dt>独立无敌标记</dt><dd id="invul"></dd></div>
+<div><dt>冲刺组位移</dt><dd id="moved"></dd></div>
+<div><dt>只按方向位移</dt><dd id="walked"></dd></div>
+</dl></aside></div><div id="remark" class="readout"></div>
+</section>
+<section class="card">
+<div class="headnote"><h2><span class="idx">01</span>改变提前量</h2><span class="sub" id="groupnote"></span></div>
+<table><thead><tr><th>提前量</th><th>第 3 步</th><th>第 6 步</th><th>第 12 步</th><th>6 步对照差</th></tr></thead><tbody id="table"></tbody></table>
+<p class="note">每行来自一条独立的冲刺记录和一条只走路的记录。水平位移都以冲刺当步为原点。最后一列为冲刺组减去只走路组，未把转向之前的路程算进去。</p>
+</section>
+<section class="card">
+<div class="headnote"><h2><span class="idx">02</span>长段中出现反向位移的比例</h2><span class="sub">反向次数 / 有效窗口数</span></div>
+<div class="two" id="bars"></div>
+<p class="note">取当前冲刺键水平分量与之前三步最后一次水平键比较。仅保留有敌人、输入有效、六步内未受击且没有再转向的窗口。与请求方向相反且至少移动 0.25 单位才计为反向。每个进程内的按键互有关联。</p>
+</section>
+<details><summary>证据范围和核验方式</summary>
+<p>本页由本机原版游戏的数值轨迹生成。树人和勇者的两个固定输入起点都使用初始头骨。先有四次原样校准，随后有三十二次动作试验。每个场景的每个输入组合只跑了一次，核对了共同前缀、原生回调、按键回读与安全退出。游戏内冲刺时刻保持不变，提前的是方向键。</p>
+<p>方向、回避与最终收益分别观察。勇者战里 8 次只按方向的对照每次承伤 14，8 次按冲刺的记录每次承伤为 0。方向不合意时也能在短时间回避。不能由此推断未来应统一延迟冲刺，或通关率已经提升。</p>
+<p>长段为普通模式和魔镜 10 的工程记录，包含自然死亡。足部位移是可见反馈，无法单独证明动作已经启动。压缩包内附标准库复算程序和控制表，未提供个人存档或游戏资源。数据摘要为 <code id="digest"></code>。</p></details>
+<footer>SkulGym　/　通用智能体训练与迁移　·　原版动作观测　·　离线可用</footer>
+</main><script id="source-data" type="application/json">__LOCAL_DATA__</script>
+<script>
+'use strict';
+const el=id=>document.getElementById(id),info=JSON.parse(el('source-data').textContent),cases=info.cases;
+const choice={scene:'hero',direction:-1,lead:0,point:'root'},left=v=>v<0?'向左':v>0?'向右':'不变';
+const stat=v=>v>0?'生效':v===0?'无':'未读到',fmt=x=>Math.abs(x)<0.0005?'0.000':(x<0?'−':'+')+Math.abs(x).toFixed(3);
+const sign=i=>i>0?'+'+i:String(i),zhScene=()=>choice.scene==='tree'?'树人':'勇者';
+function get(h,b){return cases.find(r=>r.scene===choice.scene&&r.d===choice.direction&&r.h===h&&r.dash===b)}
+function delta(r,t){const p=r.state[choice.point];return p[t+3]-p[3]}
+function set(id,value){el(id).textContent=String(value)}
+function draw(){
+ const svg=el('graph'),width=Math.max(220,Math.round(svg.getBoundingClientRect().width)),small=width<510;
+ const height=small?230:272,margin=small?30:38,span=width-margin-12;
+ const x=t=>margin+(t+3)*span/15,y=v=>16+(2.55-v)*(height-49)/5.1;
+ const now=Number(el('tick').value),a=get(choice.lead,true),b=get(choice.lead,false);
+ let out='<title>角色与对照组的水平位移，单位为游戏坐标</title>';
+ function line(x1,y1,x2,y2,color,w=1,more=''){
+  return '<line x1="'+x1+'" x2="'+x2+'" y1="'+y1+'" y2="'+y2+'" stroke="'+color+'" stroke-width="'+w+'" '+more+'/>'
+ }
+ function text(x,y,s,anchor='middle'){return '<text text-anchor="'+anchor+'" x="'+x+'" y="'+y+'">'+s+'</text>'}
+ out+='<rect x="'+margin+'" y="10" width="'+(x(0)-margin)+'" height="'+(height-40)+'" fill="#f1f4f4"/>';
+ for(const v of [-2,-1,0,1,2]){
+  out+=line(x(-3),y(v),x(12),y(v),v===0?'#a3bbc3':'#e2e8e9');
+  out+=text(x(-3)-8,y(v)+4,sign(v),'end')
+ }
+ for(let t=-3;t<=12;t++){
+  out+=line(x(t),height-29,x(t),height-25,'#7b969c');
+  if(!small||t%3===0)out+=text(x(t),height-8,sign(t))
+ }
+ out+=line(x(0),10,x(0),height-30,'#91abae',1,'stroke-dasharray="4 3"');
+ out+=text(x(0)+7,17,small?'按键':'按下冲刺','start');
+ for(const r of [b,a]){
+  const color=r.dash?'#145a94':'#718899';
+  const pts=Array.from({length:16},(_,i)=>x(i-3)+','+y(delta(r,i-3)));
+  out+='<polyline points="'+pts.join(' ')+'" fill="none" stroke="'+color+'" stroke-linecap="round" stroke-linejoin="round" stroke-width="'+(r.dash?3:2)+'" '+(r.dash?'':'stroke-dasharray="6 5"')+'/>';
+ }
+ out+=line(x(now),16,x(now),height-30,'#007566',1.5);
+ for(const r of [b,a])out+='<circle r="'+(r.dash?5:4)+'" fill="'+(r.dash?'#145a94':'#718899')+'" stroke="white" stroke-width="1.6" cx="'+x(now)+'" cy="'+y(delta(r,now))+'"/>';
+ svg.setAttribute('viewBox','0 0 '+width+' '+height);svg.innerHTML=out;
+ svg.onclick=e=>{const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;
+   const t=pt.matrixTransform(svg.getScreenCTM().inverse());scrub(Math.round((t.x-margin)*15/span)-3)};
+}
+function scrub(t){
+ t=Math.max(-3,Math.min(12,t));el('tick').value=t;
+ el('back').disabled=t<=-3;el('next').disabled=t>=12;
+ const a=get(choice.lead,true),b=get(choice.lead,false),i=t+3;
+ set('mark','t '+(t===0?'0':sign(t)));
+ set('held',t< -choice.lead||t>0?'松开':left(choice.direction)+(t===0?' + 冲刺':''));
+ set('look',left(a.state.face[i]));set('running',a.state.running[i]?'运行中':'未运行');
+ set('evading',stat(a.state.evading[i]));set('invul',stat(a.state.invulnerable[i]));
+ set('moved',fmt(delta(a,t)));set('walked',fmt(delta(b,t)));draw()
+}
+function show(){
+ for(const [k,v] of Object.entries(choice)){
+   for(const b of el(k).querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.v===String(v)))
+ }
+ const a=get(choice.lead,true),dir=delta(a,6),against=dir*choice.direction<0;
+ set('actual',(dir<0?'← 左':'右 →')+(against?' · 反向':' · 同向'));el('actual').className=against?'bad':'good';
+ set('dx',fmt(dir));set('beforeDir',left(a.state.face[3]));
+ const pos=a.state.evading.slice(4).findIndex(x=>x>0);set('evadeAt',pos<0?'未读到':'第 '+(pos+1)+' 步');
+ set('groupnote',zhScene()+'　·　请求'+left(choice.direction)+'　·　'+(choice.point==='root'?'角色根部':'脚底中心'));
+ set('remark',against?'按键已生效，角色实际沿原方向冲刺。短期回避仍然触发。':
+     a.state.face[3]*choice.direction<0?'这次按冲刺前仍读到朝右。方向键已在上一控制发出，随后朝左冲刺。':
+     choice.direction<0?'按冲刺前已读到朝左。位移方向与按键相同。':'按键与原朝向相同。这组中提前量没有改变冲刺方向。');
+ const grid=el('table');grid.replaceChildren();
+ for(let h=0;h<=3;h++){
+    const run=get(h,true),walk=get(h,false),tr=document.createElement('tr');
+    tr.setAttribute('aria-current',String(h===choice.lead));
+    const td=document.createElement('td'),button=document.createElement('button');button.textContent=h===0?'同帧':h+' 步';
+    button.onclick=()=>{choice.lead=h;show();el('table').querySelectorAll('button')[h].focus({preventScroll:true})};
+    td.append(button);tr.append(td);
+    for(const v of [delta(run,3),delta(run,6),delta(run,12),delta(run,6)-delta(walk,6)]){
+      const col=document.createElement('td');col.textContent=fmt(v);tr.append(col)
+    }
+    grid.append(tr)
+ }
+ scrub(Number(el('tick').value))
+}
+for(const k of Object.keys(choice)){
+ for(const b of el(k).querySelectorAll('button'))b.onclick=()=>{
+    choice[k]=typeof choice[k]==='number'?Number(b.dataset.v):b.dataset.v;show()
+ }
+}
+el('tick').oninput=e=>scrub(Number(e.target.value));el('back').onclick=()=>scrub(Number(el('tick').value)-1);
+el('next').onclick=()=>scrub(Number(el('tick').value)+1);
+for(const n of [0,1]){
+ const q=info.stats[n],block=document.createElement('div');block.className='box';
+ let label='<h3>'+(n?'复验 · 另六条轨迹':'探索 · 六条轨迹')+'</h3>';
+ label+='<p class="sub">'+q.events.toLocaleString('zh-CN')+' 次按键，筛选后保留 '+q.kept.toLocaleString('zh-CN')+' 个窗口</p>';
+ for(const [k,name] of [['reverse','变向时按下'],['same','延续原方向'],['none','前三步无方向']]){
+    const a=q[k],ratio=a.opposite*100/a.n;
+    label+='<div class="barrow"><span>'+name+'</span><b>'+a.opposite+' / '+a.n+'　'+ratio.toFixed(1)+'%</b></div>';
+    label+='<div class="track"><div class="'+(k==='reverse'?'opposite':'')+'" style="width:'+ratio+'%"></div></div>'
+ }
+ block.innerHTML=label;el('bars').append(block)
+}
+set('digest',info.proof);show();window.addEventListener('resize',draw);
+</script></body></html>

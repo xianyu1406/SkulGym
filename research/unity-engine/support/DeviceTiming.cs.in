@@ -1,0 +1,62 @@
+// Metadata only. No sample data, asset identifiers, playback or device changes.
+using System;
+using System.IO;
+using System.Globalization;
+using UnityEngine;
+using UnityEngine.Profiling;
+using Stopwatch=System.Diagnostics.Stopwatch;
+namespace SkulGym {
+    internal static class DeviceTiming {
+        static StreamWriter writer;
+        static int last=-1;
+        static long start;
+        internal static void Open(string path,int episode){
+            if(writer!=null||episode!=0||!Application.isBatchMode||NativeSlot.Enabled||
+               Environment.GetEnvironmentVariable("LAB_AUDIO_CLOCK")!="observe"||
+               Environment.GetEnvironmentVariable("LAB_MODE")!="engine"||
+               Environment.GetEnvironmentVariable("LAB_CALLBACKS")!="1"||
+               Environment.GetEnvironmentVariable("PILOT_DECISION_LOG")!="no"||
+               String.IsNullOrEmpty(Environment.GetEnvironmentVariable("LAB_TAPE"))||
+               SystemInfo.graphicsDeviceType!=UnityEngine.Rendering.GraphicsDeviceType.Null)
+                 throw new InvalidOperationException("Isolated metadata study required");
+            writer=new StreamWriter(File.Open(Path.Combine(path,"device-times.tsv"),FileMode.CreateNew));
+            writer.WriteLine("tick\troom\twall\tclock\trate\tbuffer\tvoices\tvirtual_voices\tclips\tmissing\tunloaded\tloading\tloaded\tfailed\tother\treported\tunknown\tsources\tactive\tplaying\tscan\tfrequency");
+            start=Stopwatch.GetTimestamp();
+        }
+        internal static void Frame(int tick,int room){
+            if(writer==null||(room==last&&tick!=240&&tick%3600!=0))return;
+            long stamp=Stopwatch.GetTimestamp();
+            last=room;
+            double seconds=AudioSettings.dspTime;
+            AudioConfiguration settings=AudioSettings.GetConfiguration();
+            int missing=0,unloaded=0,loading=0,loaded=0,failed=0,other=0,unknown=0;
+            long bytes=0;
+            AudioClip[] entries=Resources.FindObjectsOfTypeAll<AudioClip>();
+            foreach(var entry in entries){
+                if(entry==null){missing++;continue;}
+                switch(entry.loadState){
+                    case AudioDataLoadState.Loaded:loaded++;break;
+                    case AudioDataLoadState.Loading:loading++;break;
+                    case AudioDataLoadState.Unloaded:unloaded++;break;
+                    case AudioDataLoadState.Failed:failed++;break;
+                    default:other++;break;
+                }
+                long cost=Profiler.GetRuntimeMemorySizeLong(entry);
+                if(cost<=0)unknown++;else bytes+=cost;
+            }
+            var voices=Resources.FindObjectsOfTypeAll<AudioSource>();
+            int active=0,playing=0;
+            foreach(var source in voices){
+                if(source==null||!source.isActiveAndEnabled)continue;
+                active++;if(source.isPlaying)playing++;
+            }
+            writer.WriteLine(String.Join("\t",new object[]{tick,room,stamp-start,seconds.ToString("R",CultureInfo.InvariantCulture),
+                settings.sampleRate,settings.dspBufferSize,settings.numRealVoices,settings.numVirtualVoices,
+                entries.Length,missing,unloaded,loading,loaded,failed,other,bytes,unknown,voices.Length,active,playing,
+                Stopwatch.GetTimestamp()-stamp,Stopwatch.Frequency}));
+        }
+        internal static void Close(){
+            if(writer!=null){writer.Dispose();writer=null;}
+        }
+    }
+}

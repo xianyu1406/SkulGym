@@ -4,6 +4,20 @@ using System.Diagnostics;
 namespace SkulGym {
     internal sealed partial class Walk {
         readonly MotionFeedback motor=new MotionFeedback();
+        readonly DepartureFeedback departure=new DepartureFeedback();
+        bool launchReturned;
+        void CheckDeparture(State s,Floor support){
+            // Do not mark a failed route until movement actually started.
+            if(!s.grounded||active==null||!active.guided||s.frame!=begin+1||support!=active.a||
+                (phaseMask&J)==0||s.ceiling||s.frame!=expectedAt||active.op!=1&&active.op!=2)return;
+            if(!departure.Stayed&&!departure.Unconfirmed&&s.held==phaseMask)return;
+            launchReturned=true;
+            active=null;expectedAt=-1;
+            // Keep the calculated takeoff when the body is still in place.
+            // Replan immediately if another action carried us elsewhere.
+            if(Math.Abs(plan.first.departure-s.footX)>.30f)CancelPlan();
+            else plannedAt=s.frame;
+        }
         MotionWorld world;
         ContactPlanner planner;
         ContactPlanner.Link[][] worldEdges;
@@ -29,7 +43,10 @@ namespace SkulGym {
             graphSolves=graphMisses=0;solverTime=0;solverDepth=solverCalls=solverWork=solverStage=0;solverChoice=-1;solverTick=s.frame;
             lastResidual=-1;
             if(s.frame==0){motor.Reset();CancelPlan();}
-            motor.Observe(Motor(s,-1),previous);
+            launchReturned=false;
+            MotorFrame now=Motor(s,-1);
+            motor.Observe(now,previous);
+            departure.Observe(now,s.actionType,previous);
             if(s.frame==expectedAt&&s.room==room){
                 float dx=s.footX-expectedFoot.x,dy=s.footY-expectedFoot.y;
                 lastResidual=(float)Math.Sqrt(dx*dx+dy*dy);
@@ -108,6 +125,10 @@ namespace SkulGym {
                 int key=dx<0?L:R;
                 note="course "+cur+">"+floors[h.target];
                 return key;
+            }
+            if((h.op==1||h.op==2)&&departure.ShouldHold()){
+                note="await actuator";
+                return 0;
             }
             active=new Hop{a=cur,b=floors[h.target],from=s.footX,to=move.aim,op=h.op,guided=true,
                 control=move};

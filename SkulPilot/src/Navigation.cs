@@ -604,6 +604,7 @@ namespace SkulGym {
             Floor cur=Here(x,y),dest=Target(gx,gy);
             // The landing frame still carries the previous downward velocity.
             bool grounded=s.grounded;
+            CheckDeparture(s,cur);
             if(Crossing(s)){
                 // Keep the take-off point as the immediate objective while airborne.
                 float remain=crossingX-x;

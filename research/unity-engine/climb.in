@@ -1,0 +1,147 @@
+<!doctype html><html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>魔镜 2 双首领 · 同局回看</title>
+<style>
+:root{font:15px/1.67 "Microsoft YaHei UI","PingFang SC",system-ui,sans-serif;background:#f4f5fa;color:#1e2942;--edge:#dfe3ed;--low:#53617c;--accent:#5043ad;--teal:#007768;--dark:#202945}
+*{box-sizing:border-box}body,h1,h2,p,h3{margin:0}header,main,footer{max-width:1230px;padding:0 28px;margin:auto}.row,.switch{display:flex;align-items:center;flex-wrap:wrap;gap:11px;justify-content:space-between}.small{font-size:.87rem;color:var(--low)}header{padding-top:27px;padding-bottom:21px}.name{display:flex;gap:10px;align-items:center;font-weight:600;font-size:.88rem;letter-spacing:.04em;color:#514393}.name svg{height:24px;width:30px}header p{margin-top:5px;color:var(--low)}h1{font-size:clamp(1.95rem,3.3vw,2.67rem);line-height:1.33;margin-top:18px}h2{font-size:1.14rem;margin-bottom:4px}button{font:inherit;cursor:pointer;border:1px solid var(--edge);background:white;color:#354864;padding:6px 14px;font-size:.92rem;border-radius:7px}button[aria-pressed=true]{background:var(--accent);color:white;border-color:var(--accent);font-weight:600}button:hover{border-color:var(--accent)}button:disabled{cursor:default;opacity:.48}.switch{gap:6px}input:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #008774;outline-offset:3px}
+.stats{background:var(--dark);color:white;border-radius:14px;overflow:hidden;display:grid;grid-template-columns:1.08fr repeat(3,1fr);margin-bottom:16px}.stats>div{padding:17px 21px;border-left:1px solid #424a63}.stats>div:first-child{border:0}.stats strong{font-size:1.92rem;line-height:1.5;display:block;font-weight:630}.stats .ok{color:#79dfc3}.stats .bad{color:#ffc37d}.stats p{font-size:.83rem;color:#c4d0e9}
+.panel{background:white;border:1px solid var(--edge);border-radius:14px;margin-bottom:16px;padding:23px 25px;min-width:0}.plot{position:relative;margin-top:17px}.plot svg{width:100%;display:block;min-height:225px;cursor:crosshair}.plot text{font:12px "Microsoft YaHei",system-ui,sans-serif;fill:#576780}.plot .marker{fill:#514393;font-weight:600}.plot .number{font:12px Consolas,monospace}.plot line,.plot path{vector-effect:non-scaling-stroke}.dot{display:inline-block;vertical-align:1px;height:10px;width:10px;border-radius:3px;margin:0 5px 0 12px}.events{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px}.events button{background:#f5f4fd;color:#443b97;border-color:#e6e3fd;font-size:.87rem;padding:7px 11px}.events button.active{background:var(--accent);color:white}.events b{font-weight:600}.events small{margin-left:5px;font-size: .82rem;opacity:.88}.control{display:grid;grid-template-columns:auto 1fr auto;column-gap:13px;align-items:center}.control input{width:100%;accent-color:#5043ad;display:block;margin:0}.control button{font-size:.83rem}.where{margin:12px 0;padding:11px 14px;border-left:3px solid #8675ce;background:#f4f3fb;min-height:43px;font-size:.94rem}.readings{display:grid;grid-template-columns:1.25fr repeat(3,1fr) 2.3fr;gap:12px}.readings span{display:block;color:var(--low);font-size:.83rem}.readings b{font-size:1.15rem;overflow-wrap:anywhere}.readings>div{min-width:0;padding:1px 9px 3px}.readings>div+div{border-left:1px solid var(--edge)}
+.grid{display:grid;grid-template-columns:1.22fr 1fr;gap:16px}.ledger div{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #edf0f5}.ledger b{color:var(--teal);text-align:right;font-weight:600}.table{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:.9rem}td,th{padding:9px 8px;text-align:right;border-bottom:1px solid var(--edge);font-variant-numeric:tabular-nums}th{font-weight:500;color:var(--low);background:#f5f7fb}td:first-child,th:first-child{text-align:left}td:first-child{color:#41378f}td button{padding:3px 8px}.stats,.readings,output{font-variant-numeric:tabular-nums}details{margin-top:16px;color:var(--low);font-size:.89rem}summary{cursor:pointer;color:#403882;font-weight:600}details code{overflow-wrap:anywhere}details p,.note{margin-top:11px}.warn{padding:10px 14px;border-radius:6px;background:#fff4e5;color:#844115;font-size:.9rem}.info{background:#eef6f4;color:#146253}footer{font-size:.86rem;color:var(--low);padding-bottom:26px}.hint{margin-top:10px;font-size:.83rem;color:var(--low)}
+@media(max-width:820px){header,main,footer{padding-left:14px;padding-right:14px}.grid{display:block}.stats{grid-template-columns:1fr 1fr}.stats>div{padding:13px}.stats>div:nth-child(n+3){border-top:1px solid #414d67}.stats strong{font-size:1.5rem}.stats>div:nth-child(3){border-left:0}.panel{padding:16px 13px}.readings{grid-template-columns:1fr 1fr;gap:7px 9px}.readings>div:nth-child(odd){border-left:0}.readings>div:last-child{grid-column:1/-1}.switch button{padding:5px 10px}.events button{padding:6px 8px}.row{gap:9px}.control{gap:8px}.control button{padding:6px 8px}header{padding-top:17px}.dot{margin-left:6px}}
+</style></head>
+<body>
+<header>
+<div class="row"><span class="name"><svg viewBox="0 0 35 26" fill="none" aria-hidden="true"><path d="M2 21L10 5l8 16M18 21l8-16 7 16" stroke="#5043ad" stroke-width="4"/><circle cx="18" cy="12" r="3" fill="#009882"/></svg>原版实机 · 进度复核</span><div class="switch" id="runs" aria-label="选择起点"></div></div>
+<h1>魔镜 2 · 黑暗小骨与国王</h1><p>从第三章的原生存档接手。跟踪线索、当局首领事件和独立重开后的进度。这里的测试起点来自同一个上游存档。</p></header>
+<main>
+<div id="numbers" class="stats"></div>
+<section class="panel">
+<div class="row"><div><h2>生命与关键事件</h2><p class="small">选择事件可跳转到对应的进度样本，也可以在图中定位。</p></div><div class="switch" id="axis"><button data-by="control">控制数</button><button data-by="wall">实际耗时</button><button data-by="game">游戏计时</button></div></div>
+<div class="events" id="jumps"></div>
+<div id="view" class="plot"><svg id="trace" role="img" aria-label="实际生命与生命上限随进度的变化"></svg></div>
+<div class="control"><button id="before">前一条</button><input id="sample" type="range" min="0" max="1" value="0" aria-label="选择进度样本"><button id="after">后一条</button></div>
+<div class="where" aria-live="polite" id="cursor"></div><div class="readings" id="facts"></div>
+<p class="hint">折线连接相邻实测点，不能恢复两点之间的每一次变化。实线为生命，虚线为上限，紫点标记事件。按事件定位时显示该时刻或之后的首个样本。游戏暂停计时时，多个样本在同一横坐标重合。</p>
+</section>
+<div class="grid">
+<section class="panel"><h2>主控制阶段的用时</h2><div class="table" tabindex="0"><table><thead><tr><th>章节</th><th>控制数</th><th>实际时间</th><th>游戏时间</th><th>计时比</th></tr></thead><tbody id="steps"></tbody></table></div>
+<p class="note small" id="times"></p><p class="hint">切换章节以首个可见样本划分。实际时间从开始控制算起。含启动口径包含导入、当局、返回和独立复读进程的监测时间。</p></section>
+<section class="panel"><h2>重新打开存档</h2><div id="receipt" class="ledger"></div><p class="note small" id="long"></p></section>
+</div>
+<section class="panel"><h2>可验证范围</h2><p id="issue" class="warn note"></p><p id="quality" class="small note"></p>
+<details><summary>状态字段与复算信息</summary><p>游戏结算、永久记录和整个存档目标分别校验。第六条线索与胜场增加是首次可见的读数，击败序号由游戏事件提供。相同上游存档的不同轨迹不支持推断稳定通关率。</p><p id="exceptions"></p><p class="code"><code id="fingerprint"></code></p></details></section>
+</main><footer>离线研究材料 · 仅展示本次实测数据，不启动游戏。可以用左右方向键在进度滑块上逐项查看。</footer>
+<script id="record" type="application/json">@@RECORD@@</script>
+<script>
+"use strict";
+const gid=k=>document.getElementById(k),doc=JSON.parse(gid("record").textContent),all=doc.runs;
+let current,selected=0,axis='control',index=0,scale,width,height,points,events;
+const n=q=>q.toLocaleString('zh-CN'),sec=x=>Math.floor(x/60)+"分"+String(Math.floor(x%60)).padStart(2,'0')+"秒",r=x=>x.toFixed(2)+"×";
+const names={six_clues:'六条线索',clear:'主线计数增加',encounter:'进入隐藏战',dark:'黑暗小骨',king:'国王心脏',end:'本局结算'};
+const chapter=s=>({"HardmodeChapter3":"第三章","HardmodeChapter4":"第四章","HardmodeChapter5":"第五章","HardmodeChapter6":"第六章"})[s]||s;
+const skull=k=>({"AquaSkull_2":"水骨 · 2 阶","AquaSkull_3":"水骨 · 传说","GlacialSkull_2":"冰骨 · 2 阶","GlacialSkull_3":"冰骨 · 传说","Skul_EmperorEnding":"结局形态","":"空位"})[k]||k;
+function child(tag,text,cls){let o=document.createElement(tag); if(text!==undefined)o.textContent=text;if(cls)o.className=cls;return o}
+function stat(title,big,detail,cls){let t=child("div");t.append(child("p",title),child("strong",big,cls),child("p",detail));return t}
+function svg(tag,attributes,text){
+ const el=document.createElementNS("http://www.w3.org/2000/svg",tag);for(const [k,v]of Object.entries(attributes))el.setAttribute(k,v);
+ if(text!==undefined)el.textContent=text;
+ gid('trace').append(el);return el
+}
+function goto(i,marker){
+ index=Math.min(points.length-1,Math.max(0,i));let s=points[index],u=scale(s),mark=marker?names[marker]+' · 事件序号 '+n(events[marker])+'　':'';
+ const m=gid('cursorLine'),p=gid('cursorPoint');
+ m.setAttribute('x1',u);m.setAttribute('x2',u);p.setAttribute('cx',u);p.setAttribute('cy',height(s.hp));
+ gid('sample').value=index;gid('before').disabled=!index;gid('after').disabled=index===points.length-1;
+ const here=chapter(s.chapter)+' · 第 '+s.room+' 房　控制 '+n(s.control)+'　实际 '+sec(s.wall)+'　游戏 '+sec(s.game-points[0].game);
+ gid('cursor').textContent=mark+here;gid('sample').setAttribute('aria-valuetext',here);
+ const facts=gid('facts');facts.replaceChildren();
+ for(const [key,value]of [['生命',s.hp+' / '+s.limit],['线索',s.clues+' / 6'],['金币',n(s.cash)],['骨头碎片',n(s.bones)],['当前与备用头骨',skull(s.skull)+'　'+skull(s.backup)]]){
+  let t=child('div');t.append(child('span',key),child('b',value));facts.append(t);
+ }
+ for(const b of document.querySelectorAll('#jumps button'))b.classList.toggle('active',marker===b.dataset.event);
+}
+function draw(){
+ const object=gid('trace');width=gid('view').clientWidth;let h=256;
+ object.setAttribute('viewBox','0 0 '+width+' '+h);object.setAttribute('height',h);object.replaceChildren();
+ const left=36,right=width-12,end=points.at(-1)[axis],begin=points[0][axis],span=Math.max(1,end-begin);
+ const ceiling=Math.ceil(Math.max(...points.map(x=>Math.max(x.hp,x.limit)))/100)*100;
+ scale=p=>left+(p[axis]-begin)/span*(right-left);height=q=>221-q/ceiling*184;
+ const line=(x1,y1,x2,y2,color)=>svg('line',{x1,y1,x2,y2,stroke:color});
+ const cut=current.summary.chapters;
+ for(let i=0;i<cut.length;i++){
+  const s=cut[i],a=scale(points.find(t=>t.control===s.start)),b=i+1===cut.length?right:scale(points.find(t=>t.control===cut[i+1].start));
+  svg('rect',{x:a,y:28,width:Math.max(0,b-a),height:193,fill:i%2?'#f3f3fa':'#fafbfe'});
+  if(b-a>45)svg('text',{x:(a+b)/2,y:18,'text-anchor':'middle',class:'marker'},chapter(s.chapter))
+ }
+ for(let i=0;i<=4;i++){
+  let v=i*ceiling/4;
+  line(left,height(v),right,height(v),'#e0e4eb');
+  svg('text',{x:left-7,y:height(v)+4,'text-anchor':'end',class:'number'},v);
+ }
+ const ticks=width<550?3:6;
+ for(let i=0;i<=ticks;i++){
+  const t=span*i/ticks;svg('text',{x:left+(right-left)*i/ticks,y:244,'text-anchor':i===ticks?'end':i?'middle':'start',class:'number'},axis==='control'?n(Math.round(t)):Math.round(t)+'s');
+ }
+ for(const [k,color,dash]of [['limit','#7386a7','5 4'],['hp','#007d73','']]){
+  const path=points.map((p,i)=>(i?'L':'M')+scale(p).toFixed(2)+' '+height(p[k]).toFixed(2)).join(' ');
+  svg('path',{d:path,stroke:color,fill:'none','stroke-width':k==='hp'?2.2:1.6,'stroke-dasharray':dash});
+ }
+ for(const [key,tick]of Object.entries(events)){
+  const p=points.find(v=>v.control>=tick);const x=scale(p),y=height(p.hp);
+  svg('circle',{cx:x,cy:y,r:4.8,fill:'#5944b3',stroke:'white','stroke-width':1.5});
+ }
+ const m=line(left,28,left,221,'#35436a');m.setAttribute('id','cursorLine');m.setAttribute('stroke-dasharray','3 3');
+ svg('circle',{id:'cursorPoint',r:5.8,stroke:'#18203a',fill:'#fff','stroke-width':2});
+ object.onclick=e=>{let x=e.clientX-object.getBoundingClientRect().left;let nearest=0;
+ points.forEach((a,i)=>{if(Math.abs(scale(a)-x)<Math.abs(scale(points[nearest])-x))nearest=i});goto(nearest)};
+ document.querySelectorAll('#axis button').forEach(b=>b.setAttribute('aria-pressed',String(axis===b.dataset.by)));
+ goto(index);
+}
+function choose(j){
+ selected=j;current=all[j];points=current.samples;events={};
+ for(const [k,v] of Object.entries({...current.events,end:current.count}))if(names[k])events[k]=v;
+ for(const [i,b]of Array.from(gid('runs').children).entries())b.setAttribute('aria-pressed',String(i===j));
+ let z=current.summary,proof=current.proof;
+ gid('numbers').replaceChildren(
+   stat('同局双首领验收',z.achieved?'通过':'未通过',z.dual_events?'已确认两次击败记录':'缺少当次双击败证据',z.achieved?'ok':'bad'),
+   stat('实际时间 · 含启停',sec(current.host),'主控制用时 '+sec(z.active_s)),
+   stat('主控制期间的游戏计时',sec(z.timer_s),'计时净增与实际用时之比 '+r(z.game_ratio)),
+   stat('结算时生命',n(z.hp),'主控制 '+n(current.count)+' 次'));
+ gid('sample').max=points.length-1;
+ let buttons=gid('jumps');buttons.replaceChildren();
+ for(const [k,v]of Object.entries(events).sort((a,b)=>a[1]-b[1])){
+  let b=child('button');b.append(child('b',names[k]),child('small',n(v)));b.dataset.event=k;b.onclick=()=>goto(points.findIndex(x=>x.control>=v),k);buttons.append(b)
+ }
+ let steps=gid('steps');steps.replaceChildren();
+ for(const c of z.chapters){
+  let tr=child('tr'),td=child('td'),b=child('button',chapter(c.chapter));b.onclick=()=>goto(points.findIndex(t=>t.control===c.start));td.append(b);tr.append(td);
+  for(const v of [n(c.controls),sec(c.seconds),sec(c.game),c.seconds>0?r(c.game/c.seconds):'—'])tr.append(child('td',v));steps.append(tr);
+ }
+ gid('times').textContent='主控制平均每秒 '+n(Math.round(z.controls_hz))+' 次。含独立进程启停和复读时，游戏计时净增与监测总时间之比为 '+r(z.total_ratio)+'。该比值随场景和剧情变化。';
+ let dst=gid('receipt');dst.replaceChildren();
+ const rank=v=>v<0?'未通过':'魔镜 '+v;
+ for(const [k,v]of [['主线胜场',proof.wins_before+' → '+proof.wins_after],['黑暗小骨记录',rank(proof.dark_before)+' → '+rank(proof.dark_after)],
+  ['国王剧情记录',(proof.permanent_before?'已保留':'未完成')+' → '+(proof.permanent_after?'已保留':'未完成')],
+  ['重新读取存档',z.reopened?'内容核对通过':'尚未验证'],['返回时间',fmtSeconds(current.post_seconds)+' 秒 · '+current.batches+' 轮']]){
+   let d=child('div');d.append(child('span',k),child('b',v));dst.append(d)
+ }
+ const gained=current.unlocks.map(s=>s.split('|').at(-1)).join('、');
+ gid('long').textContent=(gained?'这次新增 '+gained+'。':'没有新增永久装备。')+
+           (proof.goal?'整个目标已达成。':'长期收集目标仍差 '+proof.missing+' 项。');
+ let errors=current.exceptions;gid('issue').textContent=errors.length?'游玩日志中读到 '+errors.length+' 条异常。它们与存档结果单独报告，日志顺序无法证明异常是否影响实际行动。':'本次游玩日志未观察到已识别的异常栈。该检查不保证所有内部状态正确。';
+ gid('issue').className='warn note'+(errors.length?'':' info');
+ gid('quality').textContent='主控样本 '+n(points.length)+' 个，较密集的动作日志中有 '+n(current.confirmed)+' 次相邻按键一致，'+n(current.mismatches)+' 次不一致，'+n(current.missing)+' 次采样缺失。单进程最高私有内存 '+Math.ceil(current.peak)+' MiB，采样 CPU 约 '+Math.round(current.cpu)+' 秒。';
+ gid('exceptions').textContent=errors.map(o=>'第 '+n(o.line)+' 行　'+o.kind+'　'+o.method).join('。');
+ gid('exceptions').style.overflowWrap='anywhere';
+ gid('fingerprint').textContent='验收数据摘要　'+current.receipt;
+ index=points.length-1;draw();goto(index,'end');
+}
+function fmtSeconds(x){return x.toFixed(2)}
+all.forEach((a,i)=>{const t=child('button','存档 '+String.fromCharCode(65+i));t.onclick=()=>choose(i);gid('runs').append(t)});
+gid('before').onclick=()=>goto(index-1);gid('after').onclick=()=>goto(index+1);gid('sample').oninput=e=>goto(Number(e.currentTarget.value));
+document.querySelectorAll('#axis button').forEach(b=>b.onclick=()=>{axis=b.dataset.by;draw()});
+window.addEventListener('resize',draw);
+choose(0);
+</script></body></html>

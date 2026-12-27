@@ -1,4 +1,4 @@
-// Opt-in only on a fresh, private, headless game. Retain the same native inputs.
+// Use observed boundary progress in native sessions. Detailed logging is opt-in.
 using System;
 using System.Globalization;
 using System.IO;
@@ -14,7 +14,7 @@ namespace SkulGym {
             internal static void Begin(){
                 Close();search.Reset();enabled=false;last=0;
                 used=advice=proposed=0;seen=-1;
-                if(mode=="")return;
+                if(mode==""){enabled=NativeSlot.Enabled;return;}
                 if(!NativeSlot.Enabled||!Application.isBatchMode||
                    SystemInfo.graphicsDeviceType!=UnityEngine.Rendering.GraphicsDeviceType.Null||
                    String.IsNullOrEmpty(folder)||!Path.IsPathRooted(folder)||
@@ -32,15 +32,15 @@ namespace SkulGym {
                 advice=hint;seen=s.frame;
                 proposed=search.Choose(s.frame,s.room,s.map,hint,s.bounds[0],s.bounds[2],s.footX,
                     Math.Max(.1f,2*s.halfWidth),held,s.unityDt);
-                used=mode=="both"?proposed:hint;
-                if(last!=used&&last!=0&&mode=="both"&&search.Excluded!=0)nav.Forget();
+                used=mode=="reference"?hint:proposed;
+                if(last!=used&&last!=0&&mode!="reference"&&search.Excluded!=0)nav.Forget();
                 last=used;
                 return used;
             }
             static string Q(string s){return (s??"").Replace('\t',' ').Replace('\n',' ').Replace('\r',' ');}
             static string F(float x){return x.ToString("R",CultureInfo.InvariantCulture);}
             internal static void Record(State s,int key){
-                if(!enabled)return;
+                if(!enabled||mode=="")return;
                 bool vote=seen==s.frame;
                 if(!vote && (key&Use)==0 && (s.frame%30!=0||s.interacting==0))return;
                 if(log==null){

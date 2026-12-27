@@ -57,6 +57,7 @@ namespace SkulGym {
                 Hook(typeof(GameData.Gear),"SetUnlocked","GearUnlocked",true);
                 Hook(typeof(Scenes.Main),"CWaitForInput","SkipKey");
                 Hook(typeof(LevelManager),"LoadGame","TitleReady");
+                TerminalInput.Install(patches);
                 Hook(typeof(LevelManager),"InvokeOnMapChangedAndFadeIn","Entered",true);
                 Hook(typeof(InputManager),"UpdateInternal","GateFrame");
                 Hook(typeof(PlayerAction),"UpdateBindings","Bind");
@@ -139,6 +140,7 @@ namespace SkulGym {
                 terminalUI=false;Reply();return;
             }
             if(terminalSteps>=command.frames){Reply();return;}
+            TerminalInput.stats.controls++;
             if(!IsHome()&&terminalSteps%12==2){
                 var credits=UnityEngine.Object.FindObjectOfType<EndingCredit.CreditRoll>();
                 mask=(credits!=null&&credits.isActiveAndEnabled&&credits.active)?1<<13:1<<12;
@@ -203,6 +205,10 @@ namespace SkulGym {
             return -1;
         }
         internal static int held, pressed, released, sampled, bindFrame;
+        internal static int ActiveUIInput {
+            get{return isolated&&NativeSlot.Enabled&&controlled&&terminalUI&&active!=null&&command!=null&&
+                command.op=="settle"?mask:-1;}
+        }
         static bool Bind(PlayerAction __instance,ulong updateTick,float deltaTime) {
             if(!boot)return true;
             int i=Index(__instance);
@@ -240,7 +246,7 @@ namespace SkulGym {
             if(command!=null && command.op=="status"){r.caps=caps;r.names=names;}
             string raw=JsonUtility.ToJson(r);
             if(err==null&&command!=null&&command.op=="settle")
-                raw=raw.Substring(0,raw.Length-1)+",\"home\":"+(!terminalUI?"true":"false")+",\"presses\":"+terminalSubmits+",\"scene\":\""+(Level.currentChapter==null?"":Level.currentChapter.type.ToString())+"\"}";
+                raw=raw.Substring(0,raw.Length-1)+",\"home\":"+(!terminalUI?"true":"false")+",\"presses\":"+terminalSubmits+",\"terminal\":"+JsonUtility.ToJson(TerminalInput.stats)+",\"scene\":\""+(Level.currentChapter==null?"":Level.currentChapter.type.ToString())+"\"}";
             if(err==null && command!=null && (command.op=="inspect"||command.op=="export"))
                 raw=raw.Substring(0,raw.Length-1)+",\"campaign\":"+JsonUtility.ToJson(NativeSlot.Observe())+"}";
             if(state){
@@ -276,6 +282,7 @@ namespace SkulGym {
             if(command.op=="resume"){
                 if(!NativeSlot.Enabled||controlled||loads!=0||loading){Reply("Cannot resume");return;}
                 var view=NativeSlot.Observe();
+                TerminalInput.Begin(view);
                 Profile.configuring=null;Profile.NativeGears(view);
                 ActiveAttacks.Reset();Pilot.Reset();WinOrigin="";Rescues.Start();
                 requestedLevel=view.mirrorMode?view.selectedMirror:-1;initialWins=view.mirrorWins;victoryFrame=-1;
@@ -376,7 +383,7 @@ namespace SkulGym {
                 Reply(null,true);
             } else if(active!=null && (command.op=="step" || command.op=="auto")){
                 episodeFrame++;
-                if(victoryFrame>=0 && outcome=="" && (ReadCredit() || episodeFrame-victoryFrame>=7200))outcome="victory";
+                if(victoryFrame>=0 && outcome=="" && (ReadCredit() || TerminalInput.ExistingCredit(Level,requestedLevel,episodeFrame,Pilot.KingFrame) || episodeFrame-victoryFrame>=7200))outcome="victory";
                 if(Level.player!=null && Level.player.health!=null && Level.player.health.dead && outcome=="")outcome="death";
                 if(--remaining>0 && outcome=="" && !Pilot.End){
                     if(command.op=="auto")Decide();

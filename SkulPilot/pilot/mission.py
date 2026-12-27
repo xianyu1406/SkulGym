@@ -102,10 +102,14 @@ class World:
         if owned&potential or owned&unavailable or potential&unavailable:raise ValueError('装备归属冲突')
         levels=tuple(x['witch'])
         if len(levels)!=12 or any(type(n)is not int or n<0 or n>limit for n,limit in zip(levels,CAPS)):raise ValueError('魔女天赋')
+        # Current bridges expose the independent ending key. Archived observations
+        # predate that key and retain their original interpretation for replay.
+        king=boolean('emperor')
+        if 'emperorEnding'in x:king=boolean('emperorEnding')
         return cls(boolean('tutorial'),boolean('continued'),boolean('normalEnding'),number('highestMirror',-1,LIMIT),
             number('mirrorWins'),number('selectedMirror',0,LIMIT),boolean('mirrorMode'),number('rescued',0,15),levels,
             number('darkQuartz'),owned,potential,unavailable,number('availableFlags'),number('activeFlags'),
-            number('hiddenLevel',-1,LIMIT),boolean('emperor'),number('clues',0,63),number('health',-1),
+            number('hiddenLevel',-1,LIMIT),king,number('clues',0,63),number('health',-1),
             number('chapterIndex',-1),tuple(number(k,-1)for k in ('stageIndex','pathIndex','nodeIndex')))
     @property
     def current(self):return self.selected if self.mode else -1

@@ -32,6 +32,8 @@ def main():
             checked([csc,'/nologo','/warn:0','/optimize+','/codepage:65001','/reference:System.Web.Extensions.dll','/main:SkulGym.'+main_type,'/out:'+str(exe),*files])
             return exe
         new=build('evidence','WindowCheck',C/'ImpactForecast.cs',C/'EffectMath.cs',L/'WindowCheck.cs')
+        keyboard=build('keyboard','DeviceAggregateCheck',C/'DeviceAggregate.cs',ROOT/'tests/DeviceAggregateCheck.cs')
+        print('逐帧按键合并与未确认输入隔离',checked([keyboard]),flush=True)
         inp=root/'impact.bin'
         fixtures=json.loads(gzip.decompress((F/'impact_data.json.gz').read_bytes()))
         buf=b''.join(struct.pack('<85f',*q)for q in fixtures)

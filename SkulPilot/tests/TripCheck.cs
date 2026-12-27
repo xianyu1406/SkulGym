@@ -23,6 +23,7 @@ class TripCheck {
             for(int j=1;j<=8;j++){
                 cost.Begin(1000+j,1,883+j*4,true);
                 cost.Attempt(2,there,0,2.1f,1);
+                if(j==2)Check(!cost.Price(2,there,0,2.1f,1,0,.1f,.15f,false).defer);
             }
             Check(cost.Price(2,there,0,2.1f,1,0,.1f,10,false).defer);
             Check(!cost.Price(2,there,0,2.1f,1,0,.1f,10,true).defer);

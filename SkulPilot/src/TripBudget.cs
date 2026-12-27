@@ -10,7 +10,7 @@ namespace SkulGym {
             internal bool defer;
         }
         sealed class Access {
-            internal float x,y,best,previous,loss,credit;
+            internal float x,y,best,previous,loss,credit,largest;
             internal int tick;
         }
         readonly Dictionary<int,Access> approaches=new Dictionary<int,Access>();
@@ -53,6 +53,7 @@ namespace SkulGym {
                 // of exposure from the obstruction left behind.
                 float retain=(float)Math.Exp(-gain/Math.Max(.1f,width));
                 a.loss=a.loss*retain+loss;a.credit=a.credit*retain+gain;
+                a.largest=Math.Max(a.largest*retain,loss);
             }
             a.best=Math.Min(a.best,distance);a.previous=previous;a.tick=last;
         }
@@ -65,7 +66,10 @@ namespace SkulGym {
             Access a;
             if(pathPrice&&approaches.TryGetValue(id,out a)&&Distance(a.x,a.y,x,y)<=width){
                 float unearned=Math.Max(0,Math.Min(a.best,distance)-width);
-                q.exposure=a.loss*unearned/(width+a.credit);
+                // A single hit is not enough to attribute recurring route cost.
+                // Measure the exposure which survives removal of the largest
+                // individual loss, with the same progress discount.
+                q.exposure=Math.Max(0,a.loss-a.largest)*unearned/(width+a.credit);
             }
             // The two costs overlap. Use the stronger estimate, not a sum.
             q.defer=Math.Max(q.exposure,q.opportunity)>q.gain;

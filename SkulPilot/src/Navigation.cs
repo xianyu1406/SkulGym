@@ -187,7 +187,7 @@ namespace SkulGym {
                 bool drift=shapeCode!=nextCode;
                 if(floors.Count==0 || !s.blocked && (drift || s.grounded && s.frame-born>200 && Here(s.footX,s.footY,.28f)==null)){
                     if(drift)avoid.Clear();
-                    Build(s);shapeCode=nextCode;born=s.frame;
+                    Build(s);shapeCode=nextCode;born=s.frame;Paths.Graph(this,s);
                 }
             }
             if(s.grounded)lastGround=s.frame;
@@ -566,6 +566,7 @@ namespace SkulGym {
             return -1;
         }
         public int Go(State s,float gx,float gy,bool precise=false){
+            Request(s,gx,gy,precise);
             int ride=Transport(s,ref gx,ref gy);if(ride>=0)return ride;
             if(s.frame<steadyUntil && s.frame-lastNav<3 && Math.Abs(s.footY-previousDY)<.26f &&
                 Math.Abs(s.footX-previousDX)<.75f && !s.ceiling && Math.Abs(s.vy)<2.1f){

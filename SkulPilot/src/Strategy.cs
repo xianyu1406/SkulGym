@@ -165,6 +165,7 @@ namespace SkulGym {
             Components.Watch(s,key,lastDodge==t&&s.enemyCount>0&&!s.cleared);
             skills.Record(s,key);
             BoundaryStudy.Record(s,key);ArbitrationTrace.End(s,key);
+            Walk.Paths.Observe(nav,s,key,Why);
             priorKey=key;
             return key;
         }

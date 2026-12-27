@@ -1,0 +1,101 @@
+// Passive observer only. No scheduler calls, draw values, seed changes, or return-value hooks.
+using System;
+using System.IO;
+using System.Collections;
+using System.Collections.Generic;
+using System.Threading;
+using System.Reflection;
+using UnityEngine;
+using HarmonyLib;
+using R=UnityEngine.Random;
+
+namespace SkulGym {
+    internal static class ResumeTrace {
+        const string Phase="Update/ScriptRunDelayedDynamicFrameRate";
+        static int marker=-1,stamp=-1,thread,calls,depth,unbound,inside,gaps,errors;
+        static bool enabled,running;
+        static StreamWriter frames,edges;
+        static R.State origin,last;
+        static Type[] names=new Type[96];
+        static int[] seq=new int[96];
+        static readonly Dictionary<Type,string> labels=new Dictionary<Type,string>();
+        internal static void Install(Harmony h){
+            if(Environment.GetEnvironmentVariable("LAB_RESUME_TRACE")!="record"||!Application.isBatchMode||
+              SystemInfo.graphicsDeviceType!=UnityEngine.Rendering.GraphicsDeviceType.Null||NativeSlot.Enabled||
+              Environment.GetEnvironmentVariable("LAB_MODE")!="engine"||
+              Environment.GetEnvironmentVariable("LAB_SAMPLE_KIND")!="edges"||
+              Environment.GetEnvironmentVariable("LAB_PRESENT_PATH")!="original"||
+              Environment.GetEnvironmentVariable("LAB_LOOP")!="1"||
+              Environment.GetEnvironmentVariable("LAB_EVENTS")!="1"||
+              Environment.GetEnvironmentVariable("LAB_CALLBACKS")!="1")
+                throw new InvalidOperationException("isolated observer");
+            var type=typeof(MonoBehaviour).Assembly.GetType("UnityEngine.SetupCoroutine",true);
+            var method=AccessTools.DeclaredMethod(type,"InvokeMoveNext",new[]{typeof(IEnumerator),typeof(IntPtr)});
+            if(method==null||!method.IsStatic||method.ReturnType!=typeof(void))throw new MissingMethodException("coroutine marker");
+            h.Patch(method,new HarmonyMethod(typeof(ResumeTrace),"Enter"),new HarmonyMethod(typeof(ResumeTrace),"Leave"));
+        }
+        static string Name(Type t){
+            string label;
+            if(!labels.TryGetValue(t,out label)){
+                label=t.Assembly==typeof(Level.LevelManager).Assembly?t.FullName:t.Assembly.GetName().Name+"."+t.Name;
+                label=label.Replace('\t',' ').Replace('\n',' ').Replace('\r',' ');
+                labels.Add(t,label);
+            }
+            return label;
+        }
+        internal static void Begin(string dir,int episode,List<string> phases){
+            if(episode!=0||frames!=null||phases.IndexOf(Phase)<0)throw new InvalidOperationException("observed interval");
+            thread=Thread.CurrentThread.ManagedThreadId;marker=phases.IndexOf(Phase);stamp=-1;
+            frames=new StreamWriter(File.Open(Path.Combine(dir,"resume-windows.tsv"),FileMode.CreateNew));
+            edges=new StreamWriter(File.Open(Path.Combine(dir,"resume-sources.tsv"),FileMode.CreateNew));
+            frames.WriteLine("tick\tstage\tinvocations\tobserved\tgaps\tnet\tdrops\terrors");
+            edges.WriteLine("tick\torder\touter\tinner\tdepth\troot\tleaf\tgap");
+            enabled=true;
+        }
+        internal static void Frame(int t){if(enabled){if(running)errors++;stamp=t;}}
+        internal static void Finish(){if(enabled){if(running)errors++;stamp=-1;}}
+        static void Observe(){
+            var now=R.state;
+            if(!last.Equals(now)){
+                int i=depth-1;bool gap=i<0;
+                edges.WriteLine(stamp+"\t"+(inside+gaps)+"\t"+(gap?-1:seq[0])+"\t"+(gap?-1:seq[i])+"\t"+depth+
+                    "\t"+(gap?"":Name(names[0]))+"\t"+(gap?"":Name(names[i]))+"\t"+(gap?1:0));
+                if(gap)gaps++;else inside++;
+                last=now;
+            }
+        }
+        internal static void PhaseChanged(int next){
+            if(!enabled)return;
+            if(running){
+                running=false;
+                if(depth!=0)errors++;
+                Observe();
+                frames.WriteLine(stamp+"\t"+marker+"\t"+calls+"\t"+inside+"\t"+gaps+"\t"+
+                     (origin.Equals(last)?0:1)+"\t"+unbound+"\t"+errors);
+            }
+            if(next==marker&&stamp>=0){
+                calls=depth=inside=gaps=unbound=0;origin=last=R.state;running=true;
+            }
+        }
+        // Neither method inspects the native return address or touches any enumerator.
+        static void Enter(IEnumerator __0,out int __state){
+            __state=0;
+            if(!running)return;
+            if(Thread.CurrentThread.ManagedThreadId!=thread||__0==null||depth==names.Length){unbound++;return;}
+            try{
+                Observe();names[depth]=__0.GetType();seq[depth]=calls++;__state=++depth;
+            }catch(Exception){errors++;}
+        }
+        static void Leave(int __state){
+            if(__state==0)return;
+            if(!running||depth!=__state){errors++;return;}
+            try{Observe();}catch(Exception){errors++;}
+            depth--;names[depth]=null;
+        }
+        internal static void Close(){
+            enabled=running=false;
+            if(frames!=null){frames.Dispose();frames=null;}
+            if(edges!=null){edges.Dispose();edges=null;}
+        }
+    }
+}

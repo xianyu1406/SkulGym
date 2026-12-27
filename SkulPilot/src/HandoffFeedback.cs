@@ -20,6 +20,11 @@ namespace SkulGym {
         internal bool Observing {get;private set;}
         internal int Changes {get{return revised.Count;}}
         internal int Accepted {get;private set;}
+        internal void CopyAppliedInto(HandoffFeedback other){
+            other.Clear();
+            foreach(var entry in revised)other.revised.Add(entry);
+            other.Accepted=Accepted;
+        }
         internal void Clear(){revised.Clear();Observing=false;Accepted=0;}
         internal void Goal(int support){
             if(Observing&&support!=pending.goal)Observing=false;

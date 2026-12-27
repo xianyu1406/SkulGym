@@ -14,7 +14,8 @@ namespace SkulGym {
             requestTick=s.frame;requestX=gx;requestY=gy;exact=precise;
         }
         internal static class Paths {
-            static StreamWriter motions,rooms,geometry;
+            static StreamWriter motions,rooms,geometry,pairs;
+            internal static bool AllowPair {get{return active&&pairs!=null;}}
             static int followUntil;
             static bool active;
             static string F(float x){return x.ToString("R",CultureInfo.InvariantCulture);}
@@ -30,6 +31,8 @@ namespace SkulGym {
                     SystemInfo.graphicsDeviceType!=UnityEngine.Rendering.GraphicsDeviceType.Null)
                     throw new InvalidOperationException("Private observation only");
                 motions=Open(folder,"steering.tsv");rooms=Open(folder,"graph.tsv");
+                pairs=Open(folder,"route_pair.tsv");
+                pairs.WriteLine("tick\troom\tfrom\tgoal\tgoalX\tx\ty\tmarks\tfiltered\tcopyMatch\tchanged\tfirstChanged\tto\top\tdepth\tlaunch\taim\tdelay\tjump\tdash\taltTo\taltOp\taltDepth\taltLaunch\taltAim\taltDelay\taltJump\taltDash\tmicros");
                 geometry=Open(folder,"geometry.tsv");
                 geometry.WriteLine("tick\troom\tversion\tshape\ta\tb\tc\td");
                 followUntil=-1;
@@ -37,7 +40,23 @@ namespace SkulGym {
                 rooms.WriteLine("tick\troom\tversion\tkind\tid\ttarget\tleft\tright\ty\tflags\tseconds\tpenalty");
                 active=true;
             }
+            static string Code(ContactPlanner.Plan p){
+                var m=p.first;
+                return String.Join("\t",m.valid?m.edge.target:-1,m.valid?m.edge.op:-1,p.depth,
+                    F(m.departure),F(m.aim),m.delay,m.second,m.boost);
+            }
+            internal static void Pair(State state,int src,int dst,float gx,ContactPlanner.Plan live,ContactPlanner.Plan check,
+                                      ContactPlanner.Plan off,long duration,int marks,int removed){
+                if(!AllowPair)return;
+                bool same=live.Equals(check);
+                bool changed=live.first.valid!=off.first.valid||(live.first.valid&&live.first.edge.target!=off.first.edge.target);
+                pairs.WriteLine(String.Join("\t",state.frame,state.room,src,dst,F(gx),F(state.footX),F(state.footY),marks,
+                    removed,same?1:0,live.Equals(off)?0:1,changed?1:0,Code(live),Code(off),
+                    F(duration*1000000f/System.Diagnostics.Stopwatch.Frequency)));
+            }
             internal static void Close(){
+                if(pairs!=null)pairs.Dispose();
+                pairs=null;
                 if(motions!=null)motions.Dispose();
                 if(rooms!=null)rooms.Dispose();
                 if(geometry!=null)geometry.Dispose();

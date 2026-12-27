@@ -34,8 +34,12 @@ class HandoffCheck {
         var z=p.Solve(b,3,x,d);
         Is(z.first.valid&&z.first.edge.target==1&&z.boundary,"initial corridor");
         p.handoff.Begin(0,1,3,3,0);Is(p.handoff.Advance(1,true,0,true),"redirected");
+        var on=p.Fork(true);var off=p.Fork(false);
         z=p.Solve(b,3,x,d);
         Is(z.first.valid&&z.first.edge.target==2&&z.complete&&p.Rerouted>0,"route feedback");
+        Is(z.Equals(on.Solve(b,3,x,d)),"same full plan");
+        Is(off.Solve(b,3,x,d).first.edge.target==1,"redirect changed next support");
+        Is(p.handoff.Changes==1&&off.handoff.Changes==0,"no shared writes");
         graph[0]=new[]{graph[0][0]};
         z=p.Solve(b,3,x,d);
         Is(z.first.valid&&z.first.edge.target==1&&z.boundary,"last resort remains available");

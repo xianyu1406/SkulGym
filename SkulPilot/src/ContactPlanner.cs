@@ -47,6 +47,17 @@ namespace SkulGym {
             if(world.decks.Length!=graph.Length)throw new ArgumentException("graph size");
             begin=new int[graph.Length+1];firstIn=new int[graph.Length];prefix=new bool[graph.Length];
         }
+        // These copies are scoped to an immediate, synchronous comparison
+        // inside a single decision. Neither can control the actor. Terrain and
+        // this tick's edge quotes are immutable until all three solves return.
+        internal ContactPlanner Fork(bool keep){
+            var other=new ContactPlanner(scene,graph);
+            history.CopyInto(other.history);
+            if(keep)handoff.CopyAppliedInto(other.handoff);
+            other.lastFloor=lastFloor;other.priorGoal=priorGoal;other.priorX=priorX;
+            Array.Copy(prefix,other.prefix,prefix.Length);
+            return other;
+        }
         static float Abs(float x){return Math.Abs(x);}
         static float Clip(float x,float a,float b){return Math.Max(a,Math.Min(b,x));}
         static int Direction(float dx,float band){return dx>band?2:dx< -band?1:0;}

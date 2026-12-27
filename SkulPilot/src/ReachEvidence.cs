@@ -18,6 +18,13 @@ namespace SkulGym {
             doubt=new bool[graph.Length][];
             for(int i=0;i<graph.Length;i++)doubt[i]=new bool[sizes[i]=graph[i].Length];
         }
+        internal void CopyInto(ReachEvidence other){
+            Array.Copy(upper,other.upper,upper.Length);
+            Array.Copy(observed,other.observed,observed.Length);
+            for(int i=0;i<doubt.Length;i++)Array.Copy(doubt[i],other.doubt[i],doubt[i].Length);
+            other.height=height;other.width=width;other.g=g;other.jump=jump;
+            other.Recorded=Recorded;other.Current=Current;
+        }
         internal void Clear(){
             for(int i=0;i<observed.Length;i++){
                 observed[i]=false;upper[i]=0;

@@ -112,9 +112,23 @@ namespace SkulGym {
                 long before=Stopwatch.GetTimestamp();
                 PrepareWorld();RefreshCosts();
                 if(s.skull!=planHead||s.frame-lastCommand>160)planner.Release();
+                long copyStart=Stopwatch.GetTimestamp();
+                bool paired=Paths.AllowPair&&planner.handoff.Changes>0;
+                var check=paired?planner.Fork(true):null;
+                var without=paired?planner.Fork(false):null;
+                long cloneTicks=Stopwatch.GetTimestamp()-copyStart;
                 plan=planner.Solve(b,dst.id,gx,d);
                 graphSolves=planner.LastSearches;graphMisses=planner.LastDenied;
                 CountWork(before);
+                if(paired){
+                    solverTime-=cloneTicks;
+                    long compareStart=Stopwatch.GetTimestamp();
+                    var repeated=check.Solve(b,dst.id,gx,d);
+                    var alternative=without.Solve(b,dst.id,gx,d);
+                    long elapsed=Stopwatch.GetTimestamp()-compareStart+cloneTicks;
+                    Paths.Pair(s,b.floor,dst.id,gx,plan,repeated,alternative,elapsed,
+                        planner.handoff.Changes,planner.Rerouted);
+                }
                 plannedAt=s.frame;plannedFrom=cur.id;plannedTo=dst.id;destinationX=gx;
                 planHead=s.skull;planWidth=s.halfWidth;planHeight=s.bodyHeight;
                 solverStage=plan.first.valid?1:2;

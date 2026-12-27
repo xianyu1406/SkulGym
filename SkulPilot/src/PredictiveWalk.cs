@@ -5,7 +5,8 @@ namespace SkulGym {
     internal sealed partial class Walk {
         readonly ImpulseFeedback impulse=new ImpulseFeedback();
         int liftProposals,liftDecision;
-        int omitted;
+        int omitted,changedRoute;
+        bool justBound;
         float forecastHeight;
         string previousActor;
         readonly MotionFeedback motor=new MotionFeedback();
@@ -38,10 +39,16 @@ namespace SkulGym {
             motor.Observe(observation,previous);
             var under=s.grounded&&room==s.room?Here(s.footX,s.footY):null;
             impulse.Observe(observation,under!=null&&under.pad,previous);
-            liftProposals=liftDecision=omitted=0;forecastHeight=0;
+            liftProposals=liftDecision=omitted=changedRoute=0;forecastHeight=0;justBound=false;
             if(previousActor!=s.skull){
                 if(planner!=null)planner.ChangeActor();
                 CancelPlan();previousActor=s.skull;
+            }
+            if(planner!=null&&planner.handoff.Observing){
+                bool clean=observation.valid&&room==s.room&&map==s.map&&s.frame==lastCommand+1&&
+                    s.held==phaseMask&&previous==phaseMask&&(phaseMask&~(L|R|J|B|D))==0;
+                justBound=planner.handoff.Advance(s.frame,clean,under==null?-1:under.id,s.grounded);
+                if(justBound)CancelPlan();
             }
             if(s.frame==expectedAt&&s.room==room){
                 float dx=s.footX-expectedFoot.x,dy=s.footY-expectedFoot.y;
@@ -84,7 +91,7 @@ namespace SkulGym {
         }
         void CountWork(long began){
             solverTime+=Stopwatch.GetTimestamp()-began;
-            omitted+=planner.Excluded;
+            omitted+=planner.Excluded;changedRoute+=planner.Rerouted;
             if(planner.Upper!=0)forecastHeight=planner.Upper;
             solverCalls+=planner.shots;solverWork+=planner.steps;
         }
@@ -147,6 +154,7 @@ namespace SkulGym {
             nextRepair=s.frame+6;lastCommand=-1;plannedAt=-1000;
             liftDecision=1;
             var m=chosen.first;
+            planner.handoff.Begin(s.frame,liftFloor.id,dst.id,fallback.b.id,m.edge.target);
             return new Hop{a=liftFloor,b=floors[m.edge.target],op=4,from=s.footX,to=m.aim,guided=true,control=m};
         }
         int ContinueRoute(State s,Hop step,int age){

@@ -602,6 +602,7 @@ namespace SkulGym {
             if(blocked>=17){Miss(active);blocked=0;edgeHold=t+10;}
             if(t<edgeHold&&s.grounded &&(s.wallLeft||s.wallRight))return s.wallLeft?R:L;
             Floor cur=Here(x,y),dest=Target(gx,gy);
+            if(planner!=null)planner.handoff.Goal(dest==null?-1:dest.id);
             // The landing frame still carries the previous downward velocity.
             bool grounded=s.grounded;
             if(Crossing(s)){

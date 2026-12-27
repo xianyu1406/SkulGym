@@ -28,11 +28,13 @@ namespace SkulGym {
         }
         readonly MotionWorld scene;
         readonly ReachEvidence history;
+        internal readonly HandoffFeedback handoff=new HandoffFeedback();
+        internal int Rerouted {get;private set;}
         internal int Trained {get{return history.Recorded;}}
         internal int Deferred {get{return history.Current;}}
         internal int Excluded {get;private set;}
         internal float Upper {get;private set;}
-        internal void ChangeActor(){history.Clear();Release();}
+        internal void ChangeActor(){history.Clear();handoff.Clear();Release();}
         readonly Link[][] graph;
         readonly float[] offsets=new float[7];
         static readonly int[] repeats={-1,15,21,25,30};
@@ -242,6 +244,9 @@ namespace SkulGym {
             for(int j=0;j<edgeCount;j++){
                 var h=option[j];
                 bool rejected=!reopen&&h.op==4&&history.Unlikely(h.source,j-begin[h.source]);
+                if(!reopen&&handoff.Changes>0&&handoff.Redirected(h.source,h.target,goal)){
+                    rejected=true;Rerouted++;
+                }
                 if(rejected)Excluded++;
                 closed[j]=invalid[j]||h.target==b.floor||consistent&&prefix[h.target]||rejected;
                 slot[j]=-1;successor[j]=-1;value[j]=float.PositiveInfinity;
@@ -265,7 +270,7 @@ namespace SkulGym {
             return pick;
         }
         internal void Begin(int budget){
-            remainingBudget=Math.Max(0,budget);steps=shots=extensions=rejected=ceilings=Excluded=0;Upper=0;
+            remainingBudget=Math.Max(0,budget);steps=shots=extensions=rejected=ceilings=Excluded=Rerouted=0;Upper=0;
         }
         // Candidate transitions are validated lazily. Invalidating an edge
         // only affects this solve. A new pose can make it executable later.
@@ -278,7 +283,7 @@ namespace SkulGym {
             bool preserve=true;
             for(int pass=0;pass<12&&remainingBudget>0;pass++){
                 int pick=Route(b,goal,gx,d.walk,preserve);
-                if(pick<0&&!preserve&&history.Current>0)pick=Route(b,goal,gx,d.walk,false,true);
+                if(pick<0&&!preserve&&(history.Current>0||handoff.Changes>0))pick=Route(b,goal,gx,d.walk,false,true);
                 if(pick<0){
                     // A change of reachability can require backtracking.
                     // Relax the executed prefix only when no route remains.
@@ -348,7 +353,7 @@ namespace SkulGym {
             Prepare(support,goal,gx);
             int first=Route(root,goal,gx,d.walk,true);
             if(first<0)first=Route(root,goal,gx,d.walk,false);
-            if(first<0&&history.Current>0)first=Route(root,goal,gx,d.walk,false,true);
+            if(first<0&&(history.Current>0||handoff.Changes>0))first=Route(root,goal,gx,d.walk,false,true);
             int laneCount=scene.Corridors(live,lanes);
             // Use at most four landings; retain time to evaluate a detour.
             int candidates=0;

@@ -15,7 +15,7 @@ namespace SkulGym {
         }
         internal static class Paths {
             static StreamWriter motions,rooms,geometry;
-            static int followUntil;
+            static TakeoffCoverage coverage;
             static bool active;
             static string F(float x){return x.ToString("R",CultureInfo.InvariantCulture);}
             static string Clean(string s){return (s??"").Replace('\t',' ').Replace('\r',' ').Replace('\n',' ');}
@@ -32,8 +32,8 @@ namespace SkulGym {
                 motions=Open(folder,"steering.tsv");rooms=Open(folder,"graph.tsv");
                 geometry=Open(folder,"geometry.tsv");
                 geometry.WriteLine("tick\troom\tversion\tshape\ta\tb\tc\td");
-                followUntil=-1;
-                motions.WriteLine("tick\troom\tversion\tx\ty\tvx\tvy\twidth\theight\tground\tleft\tright\tceiling\tdash\tevade\tswap\tvisible\tfocused\theld\tmask\trequested\tgoalX\tgoalY\texact\tfrom\tto\tsource\ttarget\tmovement\tlaunch\tland\tage\tattempts\tblocked\tfacing\twhy\thead\tsampled\tair\tjump\tdt\taction\tinputLock\tactorReady\troll\tnominal\tproposals\tselected\ttouchdowns\tdamageTaken\tkills\tstateRoom\tstateMap\tcoins\tshownHp\tplanStage\tdepth\tchoice\tshots\tmodelSteps\tsolveMicroseconds\terror\tproposedMask\tguided\tpredictedTicks\tsecond\tboost\tdelay\tgraphSolves\tmodelDenied\tchance\tdeferred\tleft\tstill\tunconfirmed\tretryCount\tcancelLaunch");
+                coverage=new TakeoffCoverage();
+                motions.WriteLine("tick\troom\tversion\tx\ty\tvx\tvy\twidth\theight\tground\tleft\tright\tceiling\tdash\tevade\tswap\tvisible\tfocused\theld\tmask\trequested\tgoalX\tgoalY\texact\tfrom\tto\tsource\ttarget\tmovement\tlaunch\tland\tage\tattempts\tblocked\tfacing\twhy\thead\tsampled\tair\tjump\tdt\taction\tinputLock\tactorReady\troll\tnominal\tproposals\tselected\ttouchdowns\tdamageTaken\tkills\tstateRoom\tstateMap\tcoins\tshownHp\tplanStage\tdepth\tchoice\tshots\tmodelSteps\tsolveMicroseconds\terror\tproposedMask\tguided\tpredictedTicks\tsecond\tboost\tdelay\tgraphSolves\tmodelDenied\tchance\tdeferred\tdeparted\tstill\tunconfirmed\tretryCount\tcancelLaunch\ttransformed\tmotorValid\tupdateCount\tdepartureCount");
                 rooms.WriteLine("tick\troom\tversion\tkind\tid\ttarget\tleft\tright\ty\tflags\tseconds\tpenalty");
                 active=true;
             }
@@ -70,8 +70,7 @@ namespace SkulGym {
             internal static void Observe(Walk w,State s,int buttons,string reason){
                 if(!active)return;
                 bool requested=w.requestTick==s.frame;
-                if(requested)followUntil=s.frame+120;
-                if(s.frame>followUntil&&s.frame%120!=0)return;
+                if(!coverage.Include(s.frame,requested,buttons))return;
                 var x=w.active;var a=w.Here(s.footX,s.footY);var g=requested?w.Target(w.requestX,w.requestY):null;
                 motions.WriteLine(String.Join("\t",s.frame,s.room,w.version,F(s.footX),F(s.footY),F(s.vx),F(s.vy),F(s.halfWidth),
                     F(s.bodyHeight),s.grounded?1:0,s.wallLeft?1:0,s.wallRight?1:0,s.ceiling?1:0,s.dashReady?1:0,
@@ -88,7 +87,8 @@ namespace SkulGym {
                     x!=null&&x.guided?x.control.frames:-1,x!=null&&x.guided?x.control.second:-1,
                     x!=null&&x.guided?x.control.boost:-1,x!=null&&x.guided?x.control.delay:-1,w.graphSolves,w.graphMisses,
                     F(w.departure.Chance),w.departure.Waiting?1:0,w.departure.Departed?1:0,w.departure.Stayed?1:0,
-                    w.departure.Unconfirmed?1:0,w.departure.Consecutive,w.launchReturned?1:0));
+                    w.departure.Unconfirmed?1:0,w.departure.Consecutive,w.launchReturned?1:0,
+                    s.transformed?1:0,Motor(s,-1).valid?1:0,w.departure.Count,w.departure.Successes));
             }
         }
     }

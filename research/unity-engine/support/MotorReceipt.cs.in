@@ -1,0 +1,47 @@
+// Isolated observer. Read only the state already available to this policy.
+using System;
+using System.IO;
+using UnityEngine;
+namespace SkulGym {
+    internal static class MotorReceipt {
+        static BinaryWriter writer;
+        static int next;
+        static void Open(){
+            if(NativeSlot.Enabled||!Application.isBatchMode||
+               SystemInfo.graphicsDeviceType!=UnityEngine.Rendering.GraphicsDeviceType.Null||
+               Environment.GetEnvironmentVariable("LAB_MOTOR_READS")!="active"||
+               Environment.GetEnvironmentVariable("LAB_ACTOR_RECEIPT")!="1"||
+               Environment.GetEnvironmentVariable("LAB_MODE")!="auto"||
+               Environment.GetEnvironmentVariable("LAB_QUERY")!="guarded")
+                throw new InvalidOperationException("Private recording");
+            writer=new BinaryWriter(new FileStream(Path.Combine(Environment.GetEnvironmentVariable("PILOT_LOG"),
+                "motor.bin"),FileMode.CreateNew,FileAccess.Write,FileShare.Read,131072));
+        }
+        static int Motion(string k){
+            switch(k){
+                case null:case "":return 0;
+                case "BasicAttack":return 1;
+                case "JumpAttack":return 2;
+                case "Skill":return 3;
+                case "Dash":return 4;
+                case "Swap":return 5;
+                default:return 6;
+            }
+        }
+        internal static void Observe(int tick,State s){
+            if(tick!=next)throw new InvalidOperationException("Out of sequence");
+            if(tick==0)Open();
+            int flags=(s.grounded?1:0)|(s.wallLeft?2:0)|(s.wallRight?4:0)|(s.dashReady?8:0)|
+                      (s.evasion?16:0)|(s.hasEvasion?32:0)|(s.hasCollider?64:0)|(s.hasMotion?128:0)|
+                      (s.runningTypes!=null&&Array.IndexOf(s.runningTypes,"Dash")>=0?256:0)|
+                      (s.swapReady?512:0)|(s.ceiling?1024:0);
+            writer.Write(tick);writer.Write(Time.frameCount);writer.Write(s.facing);writer.Write(s.desired);
+            writer.Write(s.lastDx);writer.Write(flags);writer.Write(Motion(s.actionType));
+            next++;
+        }
+        internal static void Close(){
+            if(writer==null)return;
+            writer.Write(next);writer.Dispose();writer=null;
+        }
+    }
+}

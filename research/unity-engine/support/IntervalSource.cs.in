@@ -1,0 +1,83 @@
+// Closed-loop suggestions are retained for diagnostics only. The immutable
+// historical button stream, one entry for each real update, drives this test.
+using System;
+using System.IO;
+using System.Threading;
+using System.Diagnostics;
+using UnityEngine;
+namespace SkulGym {
+    internal static class IntervalSource {
+        static int index,origin;
+        static long ready;
+        static bool simulated,paced;
+        static int[] masks;
+        static BinaryWriter log,deliveries,rng;
+        static System.Reflection.FieldInfo[] fields;
+        static void Marker(int tick,int boundary){
+            object state=UnityEngine.Random.state;
+            rng.Write(Time.frameCount);rng.Write(tick);rng.Write(boundary);
+            for(int k=0;k<4;k++)rng.Write(Convert.ToInt64(fields[k].GetValue(state)));
+        }
+        internal static void End(int next){
+            if(rng==null||next!=index||Time.frameCount!=origin+next)throw new InvalidOperationException("State clock");
+            Marker(next-1,1);
+        }
+        internal static void Enter(int tick) {
+            if(tick==0){
+                if(log!=null||masks!=null||NativeSlot.Enabled||
+                   Environment.GetEnvironmentVariable("LAB_PHASE_RECORD")!="active"||
+                   !Application.isBatchMode||Time.captureFramerate!=60)
+                    throw new InvalidOperationException("Fixed inputs in the isolated clock trial only");
+                string name=Environment.GetEnvironmentVariable("LAB_PHASE_SETTING");
+                paced=name=="reference";
+                simulated=name=="logical";
+                if(!paced&&!simulated&&name!="original")throw new InvalidOperationException("Time domain");
+                string root=Environment.GetEnvironmentVariable("PILOT_LOG");
+                byte[] source=File.ReadAllBytes(Environment.GetEnvironmentVariable("LAB_PHASE_KEYS"));
+                if(source.Length%4!=0||source.Length<800||source.Length>1048576)
+                    throw new InvalidOperationException("Episode extent");
+                masks=new int[source.Length/4];Buffer.BlockCopy(source,0,masks,0,source.Length);
+                foreach(int k in masks)if(k<0||k>=1<<18||(k&3)==3||(k&12)==12)
+                    throw new InvalidOperationException("Invalid input sequence");
+                origin=Time.frameCount;
+                fields=typeof(UnityEngine.Random.State).GetFields(System.Reflection.BindingFlags.NonPublic|
+                    System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.Public);
+                if(fields.Length!=4)throw new InvalidOperationException("Unknown random observation");
+                Array.Sort(fields,(x,y)=>String.CompareOrdinal(x.Name,y.Name));
+                rng=new BinaryWriter(new FileStream(Path.Combine(root,"phase-random.bin"),FileMode.CreateNew,FileAccess.Write,FileShare.Read,131072));
+                log=new BinaryWriter(new FileStream(Path.Combine(root,"phase-inputs.bin"),FileMode.CreateNew,FileAccess.Write,FileShare.Read,65536));
+                deliveries=new BinaryWriter(new FileStream(Path.Combine(root,"phase-served.bin"),FileMode.CreateNew,FileAccess.Write,FileShare.Read,65536));
+            }
+            if(tick!=index||tick>=masks.Length||Time.frameCount!=origin+tick)throw new InvalidOperationException("Sequence drift");
+            long now=Stopwatch.GetTimestamp();
+            if(paced&&tick>0){
+                long target=ready+(Stopwatch.Frequency+59)/60;
+                while(now<target){
+                    long ms=(target-now)*1000/Stopwatch.Frequency;
+                    if(ms>=2)Thread.Sleep((int)(ms-1));
+                    else if(ms>0)Thread.Sleep(1);
+                    else Thread.Yield();
+                    now=Stopwatch.GetTimestamp();
+                }
+            }
+            ready=now;Marker(tick,0);
+        }
+        internal static int Apply(int tick,int proposed){
+            if(log==null||tick!=index||Time.frameCount!=origin+tick)throw new InvalidOperationException("Duplicate entry");
+            log.Write(Time.frameCount);log.Write(tick);log.Write(proposed);log.Write(masks[tick]);log.Write(ready);
+            index++;
+            return masks[tick];
+        }
+        internal static float Value(int kind,float raw){
+            if(deliveries==null)return raw;
+            int offset=Time.frameCount-origin;
+            float delivered=simulated&&offset>=0&&offset<masks.Length&&kind<2&&!Time.inFixedTimeStep?1f/60f:raw;
+            deliveries.Write(Time.frameCount);deliveries.Write(kind);deliveries.Write(delivered);
+            return delivered;
+        }
+        internal static void Close(){
+            if(log==null)return;
+            log.Dispose();deliveries.Dispose();rng.Dispose();log=deliveries=rng=null;
+        }
+    }
+}

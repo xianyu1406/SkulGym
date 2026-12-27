@@ -17,7 +17,7 @@ namespace SkulGym {
     [Serializable]
     public sealed class CampaignView {
         public int schema=1,highestMirror,mirrorWins,selectedMirror,defeats,rescued,availableFlags,activeFlags,hiddenLevel,clues;
-        public bool continued,tutorial,normalEnding,mirrorMode,rookie,hiddenDoor,hiddenEncountered,emperor,hasPackInRun;
+        public bool continued,tutorial,normalEnding,mirrorMode,rookie,hiddenDoor,hiddenEncountered,emperor,emperorEnding,hasPackInRun;
         public int health,chapterIndex,stageIndex,pathIndex,nodeIndex,darkQuartz,gold,bones,heartQuartz;
         public string first,second,essence,kind;
         public string[] unlocked,missing,unavailable,rescuedNames,tech,activeTech;
@@ -126,6 +126,9 @@ namespace SkulGym {
             for(int i=0;i<6;i++)if(defense.GetHiddenBossClues((Hardmode.DCDefense.HiddenBossClues.Type)i))s.clues|=1<<i;
             s.hiddenDoor=defense.openedHiddenBossDoor;s.hiddenEncountered=defense.encounteredHiddenBoss;
             s.hiddenLevel=defense.hiddenBossClearedLevel;s.emperor=defense.emperorCleared;
+            // The active fight flag is cleared on ordinary return. Observe
+            // the separately persisted ending in the game's own progression.
+            s.emperorEnding=GameData.Progress.cutscene.GetData(CutScenes.Key.emperor);
             var all=new List<GearReference>();var db=GearResource.instance;
             if(db==null)throw new InvalidOperationException("Game's item database not ready");
             all.AddRange(db.weapons);all.AddRange(db.items);all.AddRange(db.essences);

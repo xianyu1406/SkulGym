@@ -95,13 +95,21 @@ def mirror_receipt(initial,entry,terminal,live,choice):
             and entry.get('frame')==0 and entry.get('difficulty')==level
             and entry.get('chapter')==terminal.get('chapter')=='HardmodeChapter6'
             and not entry.get('resultSource') and entry.get('emperorDefeatFrame')==-1
-            and entry.get('emperorCleared') is old.emperor
+            and entry.get('emperorCleared') is initial['emperor']
             and entry.get('wins')==terminal.get('wins')==live['mirrorWins']==old.wins>0
             and entry.get('clearedLevel')==terminal.get('clearedLevel')==old.highest
             and proof['confirmed'] and proof['emperor'],'未获得最终魔镜记录')
         basis='resumed_epilogue'
     return dict(basis=basis,difficulty=level,before=old.wins,at_result=live['mirrorWins'],
                 highest=live['highestMirror'],emperor_frame=terminal.get('emperorDefeatFrame',-1))
+
+def verify_ending_record(outcome,hot,cold):
+    # A pre-existing story record cannot supply a missing fight. Conversely, a
+    # fresh kill alone cannot prove that the ending persisted after returning.
+    if not ('emperorEnding' in hot or 'emperorEnding' in cold):return
+    if outcome['status']=='victory' and outcome['encounter']['emperor']:
+        require(hot.get('emperorEnding') is True and cold.get('emperorEnding') is True,
+                '国王剧情完成记录在独立重开时未保留')
 
 def verify_epilogue(receipt,hot,cold):
     if receipt is None or receipt['basis']!='resumed_epilogue':return
@@ -136,6 +144,7 @@ def assess_goal(world,goal,choice=None,outcome=None):
             seen=end.get('difficulty')
             proof=objective_proof(end,choice,outcome.get('status'))
             stored=(world.hidden>=goal.challenge if ending=='dark' else world.normal and world.highest>=goal.challenge)
+            if ending in ('emperor','secret'):stored=stored and world.emperor
             confirmed=bool(stored and outcome.get('arrived') is True and end.get('frame',0)>0 and
                            type(seen)is int and seen==choice.difficulty==goal.challenge and choice.ending==ending and
                            proof==outcome.get('encounter') and proof['confirmed'])
@@ -371,6 +380,9 @@ def check_commit(before,hot,cold,decision,goal,ended):
     if not goal.buy_talents:require(now.witch==old.witch,'禁止升级时天赋发生变化')
     if goal.witch_cap:require(all(a<=b for a,b in zip(now.witch,goal.witch_cap)),'超过天赋上限')
     required='tutorial normalEnding highestMirror mirrorWins rescued witch unlocked emperor hiddenLevel continued activeFlags availableFlags'.split()
+    if any('emperorEnding'in x for x in (before,hot,cold)):
+        require(all(type(x.get('emperorEnding'))is bool for x in (before,hot,cold)),'缺少国王剧情状态')
+        required.append('emperorEnding')
     if hot['continued']:required+='chapterIndex stageIndex nodeIndex pathIndex first second health essence'.split()
     if ended:required+='darkQuartz gold bones heartQuartz'.split()
     delta=[k for k in required if hot[k]!=cold[k]]
@@ -426,6 +438,7 @@ def pursue(source,goal,*,limit=0,max_ticks=1400000,folder=None,observe_only=Fals
         cold=inspect(target/('reopen-%04d'%count),file)
         differences,phase=verify_handoff(snap,outcome['world'],cold,result,goal,
                 outcome['status']in ('victory','death'),file,target/('phase-%04d'%count))
+        verify_ending_record(outcome,outcome['world'],cold)
         verify_epilogue(outcome.get('mirror_receipt'),outcome['world'],cold)
         if outcome['status']=='dark_cleared':
             require(outcome['encounter']['confirmed'] and cold['hiddenLevel']>=result.next.difficulty,'黑暗小骨未完成存档核验')
@@ -446,6 +459,10 @@ def pursue(source,goal,*,limit=0,max_ticks=1400000,folder=None,observe_only=Fals
             checkpoint_changes=differences,encounter=outcome['encounter'],devices_observed=outcome['devices_observed'],
             devices_unconfirmed=outcome['devices_unconfirmed'],verified=True,assessment=assessment)
         if 'mirror_receipt'in outcome:item['mirror_receipt']=outcome['mirror_receipt']
+        if 'emperorEnding'in cold:
+            item['king_progress']=dict(ending_before=world.emperor,
+                ending_saved=observed.emperor,run_flag_after=cold['emperor'],
+                defeat_this_run=outcome['encounter']['emperor'])
         if 'clock'in outcome:item['clock']=outcome['clock']
         if phase is not None:
             item['phase_verification']=phase

@@ -33,7 +33,7 @@ namespace SkulGym {
                 geometry=Open(folder,"geometry.tsv");
                 geometry.WriteLine("tick\troom\tversion\tshape\ta\tb\tc\td");
                 followUntil=-1;
-                motions.WriteLine("tick\troom\tversion\tx\ty\tvx\tvy\twidth\theight\tground\tleft\tright\tceiling\tdash\tevade\tswap\tvisible\tfocused\theld\tmask\trequested\tgoalX\tgoalY\texact\tfrom\tto\tsource\ttarget\tmovement\tlaunch\tland\tage\tattempts\tblocked\tfacing\twhy\thead\tsampled\tair\tjump\tdt\taction\tinputLock\tactorReady\troll\tnominal\tproposals\tselected\ttouchdowns\tdamageTaken\tkills\tstateRoom\tstateMap\tcoins\tshownHp\tplanStage\tdepth\tchoice\tshots\tmodelSteps\tsolveMicroseconds\terror\tproposedMask\tguided\tpredictedTicks\tsecond\tboost\tdelay\tgraphSolves\tmodelDenied");
+                motions.WriteLine("tick\troom\tversion\tx\ty\tvx\tvy\twidth\theight\tground\tleft\tright\tceiling\tdash\tevade\tswap\tvisible\tfocused\theld\tmask\trequested\tgoalX\tgoalY\texact\tfrom\tto\tsource\ttarget\tmovement\tlaunch\tland\tage\tattempts\tblocked\tfacing\twhy\thead\tsampled\tair\tjump\tdt\taction\tinputLock\tactorReady\troll\tnominal\tproposals\tselected\ttouchdowns\tdamageTaken\tkills\tstateRoom\tstateMap\tcoins\tshownHp\tplanStage\tdepth\tchoice\tshots\tmodelSteps\tsolveMicroseconds\terror\tproposedMask\tguided\tpredictedTicks\tsecond\tboost\tdelay\tgraphSolves\tmodelDenied\tboundary\tboundaryTarget");
                 rooms.WriteLine("tick\troom\tversion\tkind\tid\ttarget\tleft\tright\ty\tflags\tseconds\tpenalty");
                 active=true;
             }
@@ -86,7 +86,8 @@ namespace SkulGym {
                     F(w.solverTime*1000000f/System.Diagnostics.Stopwatch.Frequency),F(w.lastResidual),
                     w.lastCommand==s.frame?w.phaseMask:-1,x!=null&&x.guided?1:0,
                     x!=null&&x.guided?x.control.frames:-1,x!=null&&x.guided?x.control.second:-1,
-                    x!=null&&x.guided?x.control.boost:-1,x!=null&&x.guided?x.control.delay:-1,w.graphSolves,w.graphMisses));
+                    x!=null&&x.guided?x.control.boost:-1,x!=null&&x.guided?x.control.delay:-1,w.graphSolves,w.graphMisses,
+                    w.plan.boundary?1:0,x!=null&&x.b.pad?1:0));
             }
         }
     }

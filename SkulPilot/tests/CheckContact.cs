@@ -113,9 +113,32 @@ class CheckContact {
         p.Release();
         Check(!p.Solve(b,4,0,d,0).first.valid,"no horizon");
     }
+    static void External(){
+        foreach(int dir in new int[]{-1,1})foreach(float origin in new float[]{-11,0,80}){
+            var d=Dynamics.Default;
+            var decks=new[]{new Platform(origin-3,origin+3,0),
+               new Platform(origin-.55f,origin+.55f,.45f,true,true),
+               new Platform(origin+2.5f*dir-.8f,origin+2.5f*dir+.8f,7.4f)};
+            var sim=new MotionWorld(decks,null,null);
+            Link[][] edges={new[]{new Link(0,1,1,origin,origin,0,0)},
+                new[]{new Link(1,2,4,origin,origin+2.5f*dir,0,1)},new Link[0]};
+            var p=new ContactPlanner(sim,edges);
+            var b=Start(origin-.5f*dir);
+            var r=p.Solve(b,2,origin+2.5f*dir,d);
+            Check(r.boundary&&r.depth==1&&r.first.valid&&!r.complete,"terminate prediction on external contact");
+            b.x=r.first.departure;
+            for(int j=0;j<r.first.frames;j++)sim.Step(ref b,d,ContactPlanner.Keys(b,r.first,j,d));
+            Check(b.floor==1,"land on external support");
+            var pass=p.Solve(b,2,origin+2.5f*dir,d);
+            Check(pass.boundary&&!pass.complete&&!pass.first.valid&&pass.depth==0,"no invented bounce");
+            edges[1]=new Link[0];
+            var none=p.Solve(Start(origin),2,origin+2.5f*dir,d);
+            Check(!none.first.valid&&!none.boundary,"no phantom connection");
+        }
+    }
     public static int Main(){
         for(int i=0;i<9;i++){Flight(1,i*5.13f-19);Flight(-1,i*3.77f+5);}
-        Fall();Surface();LowCeiling();Corridor();
+        Fall();Surface();LowCeiling();Corridor();External();
         Console.WriteLine("contact checks passed "+n);
         return 0;
     }

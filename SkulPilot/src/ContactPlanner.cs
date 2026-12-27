@@ -24,7 +24,7 @@ namespace SkulGym {
             internal Move first;
             internal float cost;
             internal int depth;
-            internal bool complete;
+            internal bool complete,boundary;
         }
         readonly MotionWorld scene;
         readonly Link[][] graph;
@@ -108,7 +108,7 @@ namespace SkulGym {
         }
         internal bool TryCross(B b,Link h,float after,D d,int breadth,out Move move,out B landing){
             move=new Move();landing=b;
-            if(h.op<0||h.op>3||scene.decks[h.source].pad||scene.decks[h.target].pad)return false;
+            if(h.op<0||h.op>3||scene.decks[h.source].pad)return false;
             var dst=scene.decks[h.target];float dy=dst.y-b.y;
             int count=Starts(b,h,after);float best=float.PositiveInfinity;
             float stride=Math.Max(.04f,d.walk);
@@ -122,6 +122,7 @@ namespace SkulGym {
                 float aim=dst.Center(h.goal,Math.Max(.23f,b.width+.07f));
                 if(h.op==2||h.op==1&&dst.thin&&dst.Gap(origin)<.1f)
                     aim=dst.Center(origin,b.width+.1f);
+                if(dst.pad)aim=(dst.l+dst.r)*.5f;
                 if(approach+.75f*Abs(aim-origin)/stride>best+12)continue;
                 B start=b;start.x=origin;start.y=scene.decks[h.source].y;start.vy=0;
                 if(approach>1)start.facing=origin>b.x?1:-1;
@@ -198,8 +199,9 @@ namespace SkulGym {
                 for(int k=0;k<graph[j].Length;k++){
                     Link h=graph[j][k];int at=begin[j]+k;
                     option[at]=h;inNext[at]=firstIn[h.target];firstIn[h.target]=at;
-                    invalid[at]=h.op<0||h.op>3||h.source==h.target||
-                        scene.decks[h.source].pad||scene.decks[h.target].pad;
+                    // A motion may belong to a different controller. Its
+                    // continuation still contributes to global reachability.
+                    invalid[at]=h.op<0||h.source==h.target;
                 }
             }
         }
@@ -278,6 +280,11 @@ namespace SkulGym {
                 bool failed=false;
                 for(int j=pick;j>=0&&result.depth<horizon;j=successor[j]){
                     var h=option[j];
+                    if(h.op>3||scene.decks[h.source].pad){
+                        result.boundary=true;
+                        result.cost+=value[j];
+                        return result;
+                    }
                     float aim=successor[j]<0?gx:option[successor[j]].origin;
                     Move m;B end;
                     if(!TryCross(pose,h,aim,d,result.depth==0?2:1,out m,out end)){
@@ -293,6 +300,13 @@ namespace SkulGym {
                         return result;
                     }
                     if(successor[j]<0)return empty;
+                    if(scene.decks[pose.floor].pad){
+                        // Report only the prefix the world actually rolled.
+                        // The incoming action owns no controls after contact.
+                        result.boundary=true;
+                        result.cost+=value[successor[j]];
+                        return result;
+                    }
                     if(result.depth==horizon){
                         result.cost+=value[successor[j]]+Abs(aim-pose.x)/d.walk;
                         return result;

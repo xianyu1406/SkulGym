@@ -3,6 +3,22 @@ using System.Collections.Generic;
 using System.Linq;
 namespace SkulGym {
     internal static partial class Pilot {
+        static CompanionQuote AssessCompanion(State s,string name,string grade,float mix){
+            if(String.IsNullOrEmpty(name))return new CompanionQuote();
+            bool preferred=Any(name,"Golem Ifrit Orc Slime EvilEye Medusa Cyclops Archdemon Succubus ShadowKnights");
+            float raw=CompanionQuote.Base(Grade(grade),preferred);
+            return new CompanionQuote(raw,ExchangePrice(s,name,mix,raw),Evidence.Companion(name));
+        }
+        static float CompareCompanion(State s,string name,string grade,float mix,Bid bid,out bool usable){
+            var candidate=AssessCompanion(s,name,grade,mix);
+            var equipped=AssessCompanion(s,s.hasEssence?s.essence:null,s.essenceRank,mix);
+            usable=candidate.usable>0;
+            bid.empirical=candidate.prior-equipped.prior;
+            bid.extra=String.Format(System.Globalization.CultureInfo.InvariantCulture,
+              "companion candidate={0:F3} incumbent={1:F3} adjusted={2:F3}",
+              candidate.Total,equipped.Total,candidate.usable-candidate.raw);
+            return CompanionQuote.Delta(candidate,equipped);
+        }
         static string inscriptionTarget="";
         static int glyphId,startGlyph,lastGlyph;
         static readonly HashSet<int> fixedGlyphs=new HashSet<int>();
@@ -54,9 +70,7 @@ namespace SkulGym {
                 offer.marginal=kit.Gain(option,out slot);offer.empirical=kit.EvidenceDelta(option,slot);
                 if(kit.len>=9)offer.replace=slot;
             }else if(data[0]=="Quintessence"){
-                float strength=35+10*Grade(data[4])+Evidence.Companion(data[1]);
-                float equipped=!s.hasEssence?0:54+Evidence.Companion(s.essence);
-                offer.marginal=ExchangePrice(s,data[1],kit.m,strength)-ExchangePrice(s,s.essence,kit.m,equipped);
+                bool usableCompanion;offer.marginal=CompareCompanion(s,data[1],data[4],kit.m,offer,out usableCompanion);
             }else if(data[0]=="Weapon"){
                 string current=s.skill1+" "+s.skill2;
                 float now=Pair(s,s.skull,s.rank,current,s.nextSkull,s.otherRank,s.otherSkills);
@@ -233,15 +247,9 @@ namespace SkulGym {
                             b.action="bones "+data[1];b.discard=true;b.reason="fund awakening";
                         }
                     }else{
-                        float q=35+10*Grade(data[4])+(Any(data[1],"Golem Ifrit Orc Slime EvilEye Medusa Cyclops Archdemon Succubus ShadowKnights")?42:0);
-                        float cur=!s.hasEssence?0:Any(s.essence,"Golem Ifrit Orc Slime EvilEye Medusa Cyclops Archdemon Succubus ShadowKnights")?88:54;
-                        float prior=q;
-                        q=ExchangePrice(s,data[1],kit.m,q);cur=ExchangePrice(s,s.essence,kit.m,cur);
-                        if(prior!=q)b.extra="active tradeoff "+(q-prior).ToString("F2",System.Globalization.CultureInfo.InvariantCulture);
-                        b.empirical=Evidence.Companion(data[1])-Evidence.Companion(s.essence);
-                        b.marginal=q-cur+b.empirical;
+                        bool usableCompanion;b.marginal=CompareCompanion(s,data[1],data[4],kit.m,b,out usableCompanion);
                         float expense=quartz?0:cost*StockOutlook.GoldValue(s,s.gold-reserve);
-                        if(q>0&&b.marginal>4+expense&&(!quartz?s.gold-cost>=reserve:true)){
+                        if(usableCompanion&&b.marginal>4+expense&&(!quartz?s.gold-cost>=reserve:true)){
                             b.value=74+b.marginal-expense;b.reason="quintessence";
                         }
                         else if(cost==0&&s.canSalvage[i]&&b.marginal<=0){b.discard=true;b.action="salvage "+data[1];b.value=45;b.reason="healing from spare";}

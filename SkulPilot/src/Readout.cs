@@ -29,6 +29,7 @@ namespace SkulGym {
         public float dt;
         public int unityFrame,bindFrame,held,pressed,released,sampled,airJumpCount;
         public int desired;
+        public string essenceRank;
         public bool hasLooseHead;
         public float looseX,looseY;
         public float lastDx;
@@ -171,7 +172,7 @@ namespace SkulGym {
             s.items=inv.item.items.Where(i=>i!=null).Select(i=>i.name).ToArray();
             s.upgrades=inv.upgrade.upgrades.Where(i=>i!=null).Select(i=>i.name+"/"+i.level).ToArray();
             var q=inv.quintessence.items.FirstOrDefault(i=>i!=null);
-            if(q!=null){s.essence=q.name;s.hasEssence=true;if(!Exchange.Seen(q.name))Exchange.Record(q.name,q.activeDescription);if(q.cooldown!=null)s.essenceCd=Finite(q.cooldown.remainPercent);}
+            if(q!=null){s.essence=q.name;s.essenceRank=q.rarity.ToString();s.hasEssence=true;if(!Exchange.Seen(q.name))Exchange.Record(q.name,q.activeDescription);if(q.cooldown!=null)s.essenceCd=Finite(q.cooldown.remainPercent);}
             s.transformed=inv.weapon.polymorphWeapon!=null;
             if(s.transformed)foreach(var act in p.actions){
                 if(act!=null && act.isActiveAndEnabled && act.button==Characters.Controllers.Button.Jump){s.nativeJump=true;break;}

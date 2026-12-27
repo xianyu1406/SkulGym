@@ -1,0 +1,30 @@
+// Replay the selector on raw counters without launching a client.
+using System;
+using System.IO;
+using SkulGym;
+class CheckPulseSelection {
+    static int Main(string[] args){
+        if(args.Length!=2)throw new ArgumentException("source and new destination");
+        var filter=new PulseSelection();
+        using(var src=new BinaryReader(File.OpenRead(args[0])))
+        using(var dest=new BinaryWriter(new FileStream(args[1],FileMode.CreateNew))){
+            long hz=src.ReadInt64();
+            if(hz<=0||(src.BaseStream.Length-24)%160!=0)throw new InvalidDataException("format");
+            int points=(int)((src.BaseStream.Length-24)/32);
+            long prev=-1;
+            for(int j=0;j<points;j++){
+                int t=src.ReadInt32(),part=src.ReadInt32();
+                long wall=src.ReadInt64(),current=src.ReadInt64(),high=src.ReadInt64();
+                if(t!=j/5||part!=j%5||wall<prev)throw new InvalidDataException("mark");
+                prev=wall;
+                int flags=filter.Mark(j,current,high);
+                if(flags!=0){dest.Write(j);dest.Write(flags);}
+            }
+            if(src.ReadInt64()<0||src.ReadInt32()*5!=points||src.ReadInt32()!=0||
+               src.BaseStream.Position!=src.BaseStream.Length||points!=filter.Next)
+                throw new InvalidDataException("bounds");
+            Console.WriteLine("checked "+points+" marks; selected "+(dest.BaseStream.Length/8));
+        }
+        return 0;
+    }
+}

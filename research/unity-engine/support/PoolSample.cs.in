@@ -1,0 +1,61 @@
+// A second operating system sample brackets engine counters. It cannot
+// guarantee atomicity across the loading, worker and main threads.
+using System;
+using System.IO;
+using Profiler=UnityEngine.Profiling.Profiler;
+using Quality=UnityEngine.QualitySettings;
+using Watch=System.Diagnostics.Stopwatch;
+
+namespace SkulGym {
+    internal static partial class PeakPhase {
+        static PulseSelection selection;
+        static BinaryWriter runtime;
+        static int total;
+        static void InitializeRuntime(){
+            string mode=Environment.GetEnvironmentVariable("LAB_POOL_SAMPLE");
+            if (mode=="control")return;
+            if (mode!="observe")throw new InvalidOperationException("invalid pool sample setting");
+            selection=new PulseSelection();
+            total=0;
+            string path=Path.Combine(Environment.GetEnvironmentVariable("PILOT_LOG"),"pool-samples.bin");
+            runtime=new BinaryWriter(new FileStream(path,FileMode.CreateNew,FileAccess.Write,FileShare.Read,65536));
+            runtime.Write(System.Text.Encoding.ASCII.GetBytes("PULSES01"));
+            runtime.Write(Watch.Frequency);
+        }
+
+        static void RecordRuntime(int index,Counters before) {
+            if(runtime==null)return;
+            long commit=(long)before.privateBytes.ToUInt64(),peak=(long)before.high.ToUInt64();
+            int mark=selection.Mark(index,commit,peak);
+            if(mark==0)return;
+            long start=Watch.GetTimestamp();
+            int gc=GC.CollectionCount(0);
+            long capacity=Profiler.GetMonoHeapSizeLong(),used=Profiler.GetMonoUsedSizeLong();
+            long alloc=Profiler.GetTotalAllocatedMemoryLong(),reserved=Profiler.GetTotalReservedMemoryLong();
+            long unused=Profiler.GetTotalUnusedReservedMemoryLong();
+            int setting=Quality.asyncUploadBufferSize;
+            int persist=Quality.asyncUploadPersistentBuffer?1:0;
+            int slice=Quality.asyncUploadTimeSlice;
+            Counters last=new Counters();last.bytes=size;
+            if(!K32GetProcessMemoryInfo(self,ref last,size)||last.bytes!=size)
+                throw new InvalidOperationException("missing bracket");
+            long end=Watch.GetTimestamp();
+            runtime.Write(index);runtime.Write(mark);runtime.Write(gc);
+            runtime.Write(setting);runtime.Write(persist);runtime.Write(slice);
+            runtime.Write(start);runtime.Write(commit);runtime.Write(peak);runtime.Write(before.set.ToUInt64());
+            runtime.Write(capacity);runtime.Write(used);runtime.Write(alloc);
+            runtime.Write(reserved);runtime.Write(unused);
+            runtime.Write(last.privateBytes.ToUInt64());runtime.Write(last.high.ToUInt64());
+            runtime.Write(last.set.ToUInt64());runtime.Write(end);
+            total++;
+        }
+
+        static void CloseRuntime(int controls) {
+            if(runtime==null)return;
+            BinaryWriter dest=runtime;runtime=null;
+            try { dest.Write(total);dest.Write(selection.Next); }
+            finally {dest.Dispose();}
+            if(selection.Next!=controls*5)throw new InvalidDataException("truncated pool series");
+        }
+    }
+}

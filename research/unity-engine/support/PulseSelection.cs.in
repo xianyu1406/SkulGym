@@ -1,0 +1,23 @@
+using System;
+
+namespace SkulGym {
+    // State local to one isolated control stream.
+    internal sealed class PulseSelection {
+        const long limit = 8L << 20;
+        long prior,priorHigh;
+        int countdown;
+        internal int Next {get;private set;}
+
+        internal int Mark(int index,long current,long high) {
+            if(index!=Next||current<=0||high<current||high<priorHigh)
+                throw new InvalidOperationException("pulse order or counters");
+            int flags=index%300==0?1:0;
+            if(countdown>0){flags|=4;countdown--;}
+            if(index>0&&(Math.Abs(current-prior)>=limit||high-priorHigh>=limit)) {
+                flags|=2;countdown=5;
+            }
+            prior=current;priorHigh=high;Next++;
+            return flags;
+        }
+    }
+}

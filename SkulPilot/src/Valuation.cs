@@ -8,7 +8,7 @@ namespace SkulGym {
     internal static partial class Pilot {
         [Serializable] internal class Bid {
             public int id,index,price,replace=-1;
-            public float value,marginal,combo,travel,empirical,itemStat;
+            public float value,marginal,combo,travel,empirical,itemStat,restoration;
             public string observedStats;
             public string action,kind,offer,reason,currency,extra;
             public bool discard,switchFirst;

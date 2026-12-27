@@ -14,7 +14,7 @@ namespace SkulGym {
             requestTick=s.frame;requestX=gx;requestY=gy;exact=precise;
         }
         internal static class Paths {
-            static StreamWriter motions,rooms,geometry;
+            static StreamWriter motions,rooms,geometry,prices;
             static int followUntil;
             static bool active;
             static string F(float x){return x.ToString("R",CultureInfo.InvariantCulture);}
@@ -30,6 +30,8 @@ namespace SkulGym {
                     SystemInfo.graphicsDeviceType!=UnityEngine.Rendering.GraphicsDeviceType.Null)
                     throw new InvalidOperationException("Private observation only");
                 motions=Open(folder,"steering.tsv");rooms=Open(folder,"graph.tsv");
+                prices=Open(folder,"opportunity.tsv");
+                prices.WriteLine("tick\troom\tobject\tx\ty\tgoalX\tgoalY\tstep\tcostRate\tcontact\tgain\textra\tdelay\topportunity\texposure\tdefer");
                 geometry=Open(folder,"geometry.tsv");
                 geometry.WriteLine("tick\troom\tversion\tshape\ta\tb\tc\td");
                 followUntil=-1;
@@ -37,7 +39,14 @@ namespace SkulGym {
                 rooms.WriteLine("tick\troom\tversion\tkind\tid\ttarget\tleft\tright\ty\tflags\tseconds\tpenalty");
                 active=true;
             }
+            internal static void Price(State s,TripBudget.Quote q,int id,float x,float y,float step,float rate,bool popup){
+                if(!active)return;
+                prices.WriteLine(String.Join("\t",s.frame,s.room,id,F(s.footX),F(s.footY),F(x),F(y),F(step),F(rate),
+                    popup?1:0,F(q.gain),F(q.extra),F(q.delay),F(q.opportunity),F(q.exposure),q.defer?1:0));
+            }
             internal static void Close(){
+                if(prices!=null)prices.Dispose();
+                prices=null;
                 if(motions!=null)motions.Dispose();
                 if(rooms!=null)rooms.Dispose();
                 if(geometry!=null)geometry.Dispose();

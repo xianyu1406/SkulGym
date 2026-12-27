@@ -273,7 +273,7 @@ namespace SkulGym {
                     if(words.Length==2&&words[0]=="Heal")Int32.TryParse(words[1],out healing);
                     float useful=Math.Min(Math.Max(0,s.maxHp-s.hp),healing>0?healing:s.maxHp*.20f);
                     float loss=cost>0?cost*StockOutlook.GoldValue(s,s.gold-cost):0;
-                    b.action="potion";b.marginal=104*useful/Math.Max(1,s.hp+s.shield)-loss;
+                    b.restoration=healing>0?healing:0;b.action="potion";b.marginal=104*useful/Math.Max(1,s.hp+s.shield)-loss;
                     b.reason=useful==0?"at full health":"recover missing health";
                     if(useful>0&&cost>=0&&(!quartz||cost==0)&&balance>=cost&&b.marginal>0)b.value=cost>0?119+Math.Min(b.marginal,65):298;
                 }else if(kind=="AbilityBuffDisplay"){

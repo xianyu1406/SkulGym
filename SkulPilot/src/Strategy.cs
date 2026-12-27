@@ -147,6 +147,7 @@ namespace SkulGym {
         }
         internal static int Plan(State s){
             ArbitrationTrace.Frame();
+            travelPrice.Begin(s.frame,s.room,s.taken,s.hasCollider&&s.hp>0&&!s.blocked&&!s.dialogue);
             nav.ObserveMotion(s,priorKey);
             WatchHealth(s);ObservePressure(s);recovery.Observe(s);steering.Observe(s);timeline.Observe(s);skills.Watch(s);recentHits.See(s);
             int previousDodge=lastDodge;int key=PlanCore(s);

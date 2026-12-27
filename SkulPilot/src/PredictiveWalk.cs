@@ -3,6 +3,7 @@ using System.Diagnostics;
 
 namespace SkulGym {
     internal sealed partial class Walk {
+        internal float WalkingStep(){return motor.Estimate().walk;}
         readonly MotionFeedback motor=new MotionFeedback();
         readonly DepartureFeedback departure=new DepartureFeedback();
         bool launchReturned;

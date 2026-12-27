@@ -5,6 +5,29 @@ namespace SkulGym {
     internal static partial class Pilot {
         static Dictionary<int,int> attempts=new Dictionary<int,int>(),skip=new Dictionary<int,int>();
         static readonly PursuitCosts travelEvidence=new PursuitCosts();
+        static readonly TripBudget travelPrice=new TripBudget();
+        static bool Priced(State s,Bid b){
+            // Only an optional, free offer with a measured health payoff
+            // can be compared to the cost in health units.
+            return b!=null&&b.restoration>0&&b.price==0&&s.cleared&&s.enemyCount==0;
+        }
+        static bool PriceDetour(State s,int index,Bid b){
+            if(!Priced(s,b))return false;
+            float x=X(s,index),y=Y(s,index);
+            float width=Math.Max(.35f,s.halfWidth*2),reach=Math.Max(width,s.bodyHeight);
+            float extra=float.PositiveInfinity;
+            for(int j=0;j<s.objectCount;j++)if(ExitOnMap(s,j)){
+                float path=TripBudget.Detour(s.footX,s.footY,x,y,X(s,j),Y(s,j),reach);
+                extra=Math.Min(extra,path);
+            }
+            if(float.IsInfinity(extra))return false;
+            float distance=TripBudget.Distance(s.footX,s.footY,x,y);
+            float benefit=Math.Min(b.restoration,Math.Max(0,s.maxHp-s.hp));
+            float speed=nav.WalkingStep();
+            var quote=travelPrice.Price(s.objectIds[index],x,y,distance,width,extra,speed,benefit,Popup(s,index));
+            Walk.Paths.Price(s,quote,s.objectIds[index],x,y,speed,travelPrice.Rate,Popup(s,index));
+            return quote.defer;
+        }
         static int rolls,waitLoot,seenGate=-1,uiStart,selectedSlot,toward,startedToward;
         static readonly Dictionary<int,int> focusFailures=new Dictionary<int,int>();
         static float bestTravel;
@@ -86,6 +109,7 @@ namespace SkulGym {
                 Bid propose;
                 if(offers.TryGetValue(id,out propose)){
                     if(propose.value<0)continue;
+                    if(!trader&&PriceDetour(s,i,propose))continue;
                     if(s.objects[6*i+5]!=0&&open&&t-seenGate<48)continue;
                     v=propose.value;tag=propose.action;destroy=propose.discard;
                     if(tag.StartsWith("service ") && attempts.TryGetValue(id,out n)&&n>=1)continue;
@@ -246,6 +270,8 @@ namespace SkulGym {
             if(s.objects[target*6+5]!=0){
                 int clear=ClearPassage(s,tx);if(clear>=0)return clear;
             }
+            if(!trader&&Priced(s,bid))
+                travelPrice.Attempt(selected,tx,ty,TripBudget.Distance(s.footX,s.footY,tx,ty),Math.Max(.35f,s.halfWidth*2));
             int mv=nav.Go(s,tx,ty,true);
             Why=action+" "+nav.note;
             if(Math.Abs(tx-s.footX)<.13f && Math.Abs(ty-s.footY)<1.9f && !Popup(s,target)){

@@ -202,7 +202,10 @@ namespace SkulGym {
             if(t-startedToward>patience){
                 skip[selected]=t+(exit?280:open?1600:360);toward=0;startedToward=t;nav.Forget();Why="reconsider inaccessible option";return 0;
             }
-            if((Popup(s,target) || action=="food"&&s.interacting==0&&s.grounded&& Math.Abs(tx-s.footX)<.57f && Math.Abs(ty-s.footY-1)<.7f) && (s.interacting==selected||Math.Abs(tx-s.footX)<(dismantle?.82f:1.52f)) && (s.grounded || Math.Abs(ty-s.footY)<1.32f)){
+            bool localEstimate=action=="food"&&s.interacting==0&&s.grounded&&Math.Abs(tx-s.footX)<.57f&&Math.Abs(ty-s.footY-1)<.7f;
+            bool immediate=s.interactionModes!=null&&target<s.interactionModes.Length&&s.interactionModes[target]=="Normal";
+            if(OfferContact.Within(selected,s.interacting,s.objects[target*6+4]!=0,immediate,dismantle,
+                s.grounded,tx-s.footX,ty-s.footY,localEstimate)){
                 if(bid!=null && bid.kind=="InscriptionSynthesisEquipmentSlot")return Glyph(s,target,bid);
                 Why="use "+action;
                 int key=DoUse();

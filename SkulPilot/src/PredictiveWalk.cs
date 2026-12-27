@@ -11,6 +11,7 @@ namespace SkulGym {
         MotionWorld.Body expectedFoot;
         int plannedAt=-1000,plannedFrom=-1,plannedTo=-1,expectedAt=-1,nextRepair,lastCommand=-1;
         int phaseMask;
+        int graphSolves,graphMisses;
         float destinationX,planHeight,planWidth;
         string planHead;
         int solverDepth,solverWork,solverCalls,solverTick=-1,solverChoice=-1,solverStage;
@@ -25,7 +26,7 @@ namespace SkulGym {
                     !s.blocked&&!s.dialogue&&!s.transformed&&s.hp>0};
         }
         internal void ObserveMotion(State s,int previous){
-            solverTime=0;solverDepth=solverCalls=solverWork=solverStage=0;solverChoice=-1;solverTick=s.frame;
+            graphSolves=graphMisses=0;solverTime=0;solverDepth=solverCalls=solverWork=solverStage=0;solverChoice=-1;solverTick=s.frame;
             lastResidual=-1;
             if(s.frame==0){motor.Reset();CancelPlan();}
             motor.Observe(Motor(s,-1),previous);
@@ -88,7 +89,9 @@ namespace SkulGym {
             if(changed||s.frame-plannedAt>=refresh||s.frame<plannedAt){
                 long before=Stopwatch.GetTimestamp();
                 PrepareWorld();RefreshCosts();
+                if(s.skull!=planHead||s.frame-lastCommand>160)planner.Release();
                 plan=planner.Solve(b,dst.id,gx,d);
+                graphSolves=planner.LastSearches;graphMisses=planner.LastDenied;
                 CountWork(before);
                 plannedAt=s.frame;plannedFrom=cur.id;plannedTo=dst.id;destinationX=gx;
                 planHead=s.skull;planWidth=s.halfWidth;planHeight=s.bodyHeight;

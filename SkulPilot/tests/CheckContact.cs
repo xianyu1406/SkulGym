@@ -89,9 +89,33 @@ class CheckContact {
         var other=Start(0,0);world.Step(ref other,d,24);
         Check(other.launched&&!other.dropped,"solid floor cannot be passed through");
     }
+    static void Corridor(){
+        var d=Dynamics.Default;
+        var b=Start();
+        var decks=new[]{new Platform(-2,2,0),new Platform(-2,2,2,true),
+            new Platform(-2,2,4,true),new Platform(-2,2,6,true),new Platform(-2,2,8,true)};
+        var sim=new MotionWorld(decks,null,null);
+        Link[][] edges={new[]{new Link(0,1,1,0,0,0,0)},
+             new[]{new Link(1,2,1,0,0,0,1),new Link(1,0,2,0,0,0,2)},
+             new[]{new Link(2,1,2,0,0,0,3),new Link(2,3,1,0,0,0,4)},
+             new[]{new Link(3,4,1,0,0,0,5)},new Link[0]};
+        var p=new ContactPlanner(sim,edges);
+        for(int i=0;i<4;i++){
+            var r=p.Solve(b,4,0,d);
+            Check(r.first.valid&&r.first.edge.target==i+1,"advance");
+            Check(r.depth==Math.Min(4-i,3)&&r.complete==(i>0),"finite prefix");
+            b.x=r.first.departure;
+            for(int t=0;t<r.first.frames;t++)sim.Step(ref b,d,ContactPlanner.Keys(b,r.first,t,d));
+            Check(b.floor==i+1,"measured support");
+        }
+        b=Start(0,4,2);
+        Check(p.Solve(b,0,0,d).first.edge.target==1,"new goal can backtrack");
+        p.Release();
+        Check(!p.Solve(b,4,0,d,0).first.valid,"no horizon");
+    }
     public static int Main(){
         for(int i=0;i<9;i++){Flight(1,i*5.13f-19);Flight(-1,i*3.77f+5);}
-        Fall();Surface();LowCeiling();
+        Fall();Surface();LowCeiling();Corridor();
         Console.WriteLine("contact checks passed "+n);
         return 0;
     }

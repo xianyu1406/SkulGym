@@ -26,31 +26,18 @@ namespace SkulGym {
             internal int depth;
             internal bool complete;
         }
-        struct Node {
-            internal B body;
-            internal int depth,parent;
-            internal Move first;
-            internal float score,paid;
-            internal bool used;
-        }
         readonly MotionWorld scene;
         readonly Link[][] graph;
-        readonly float[] remaining;
-        readonly bool[] settled;
-        readonly Node[] beam=new Node[64];
         readonly float[] offsets=new float[7];
-        readonly int[] choices=new int[8];
-        readonly float[] order=new float[8];
         static readonly int[] repeats={-1,15,21,25,30};
         static readonly int[] shifts={0,10,18,26,34};
-        int destination,remainingBudget;
-        float target;
+        int remainingBudget;
         internal int steps,shots,extensions,rejected,ceilings;
         internal bool Limited {get{return remainingBudget<=0;}}
         internal ContactPlanner(MotionWorld world,Link[][] routes){
             scene=world;graph=routes;
             if(world.decks.Length!=graph.Length)throw new ArgumentException("graph size");
-            remaining=new float[graph.Length];settled=new bool[graph.Length];
+            begin=new int[graph.Length+1];firstIn=new int[graph.Length];prefix=new bool[graph.Length];
         }
         static float Abs(float x){return Math.Abs(x);}
         static float Clip(float x,float a,float b){return Math.Max(a,Math.Min(b,x));}
@@ -175,106 +162,145 @@ namespace SkulGym {
             float rise=scene.decks[h.target].y-scene.decks[h.source].y;
             return h.price+(h.op==1?(rise>2.34f?50:34):h.op==0?6:22);
         }
-        void LowerGuide(int goal){
-            for(int j=0;j<graph.Length;j++){remaining[j]=float.PositiveInfinity;settled[j]=false;}
-            remaining[goal]=0;
-            for(int i=0;i<graph.Length;i++){
-                float best=float.PositiveInfinity;int p=-1;
-                for(int j=0;j<graph.Length;j++)if(!settled[j]&&remaining[j]<best){
-                    best=remaining[j];p=j;
-                }
-                if(p<0)break;
-                settled[p]=true;
-                for(int j=0;j<graph.Length;j++)if(!settled[j]){
-                    foreach(var h in graph[j])if(h.target==p)
-                        remaining[j]=Math.Min(remaining[j],best+BaseTime(h));
+        // The state in this reverse shortest path is an arrival through a
+        // particular directed edge. Merging two arrivals on the same platform
+        // would lose the walking distance to the next takeoff.
+        readonly int[] begin,firstIn;
+        int[] inNext,successor,heap,slot;
+        float[] value;
+        bool[] closed,invalid;
+        Link[] option;
+        int edgeCount,queued;
+        int priorGoal=-1,lastFloor=-1;
+        float priorX;
+        readonly bool[] prefix;
+        internal int LastSearches {get;private set;}
+        internal int LastDenied {get;private set;}
+        internal void Release(){
+            lastFloor=priorGoal=-1;
+            Array.Clear(prefix,0,prefix.Length);
+        }
+        void Prepare(int start,int goal,float gx){
+            if(priorGoal!=goal||Math.Abs(priorX-gx)>.65f){
+                Release();priorGoal=goal;priorX=gx;
+            }
+            if(lastFloor>=0&&lastFloor!=start)prefix[lastFloor]=true;
+            lastFloor=start;prefix[start]=false;
+            int n=0;
+            for(int j=0;j<graph.Length;j++){firstIn[j]=-1;begin[j]=n;n+=graph[j].Length;}
+            begin[graph.Length]=n;edgeCount=n;
+            if(option==null||n>option.Length){
+                option=new Link[n];closed=new bool[n];invalid=new bool[n];
+                value=new float[n];inNext=new int[n];successor=new int[n];
+                heap=new int[n];slot=new int[n];
+            }
+            for(int j=0;j<graph.Length;j++){
+                for(int k=0;k<graph[j].Length;k++){
+                    Link h=graph[j][k];int at=begin[j]+k;
+                    option[at]=h;inNext[at]=firstIn[h.target];firstIn[h.target]=at;
+                    invalid[at]=h.op<0||h.op>3||h.source==h.target||
+                        scene.decks[h.source].pad||scene.decks[h.target].pad;
                 }
             }
         }
-        float Tail(int floor,float x,float speed,out float guide){
-            if(floor==destination){guide=target;return Abs(x-target)/speed;}
-            float best=float.PositiveInfinity;guide=x;
-            foreach(var h in graph[floor]){
-                float price=BaseTime(h)+remaining[h.target]+Abs(x-h.origin)/speed;
-                if(price<best){best=price;guide=h.origin;}
+        void Cheaper(int id,float cost,int next){
+            if(closed[id]||value[id]<=cost)return;
+            value[id]=cost;successor[id]=next;
+            int at=slot[id];if(at<0)at=queued++;
+            while(at>0){
+                int parent=(at-1)/2,q=heap[parent];
+                if(value[q]<=cost)break;
+                heap[at]=q;slot[q]=at;at=parent;
             }
-            return best;
+            heap[at]=id;slot[id]=at;
         }
-        int Propose(int node,float speed){
-            var b=beam[node].body;int n=0;
-            var outgoing=graph[b.floor];
-            for(int k=0;k<outgoing.Length;k++){
-                var h=outgoing[k];float next;
-                if(h.op==4||float.IsInfinity(remaining[h.target]))continue;
-                bool loop=false;
-                for(int v=node;v>=0;v=beam[v].parent)if(beam[v].body.floor==h.target){loop=true;break;}
-                if(loop)continue;
-                float rank=Abs(b.x-h.origin)/speed+BaseTime(h)+Tail(h.target,h.goal,speed,out next);
-                int at=n;
-                while(at>0 && rank<order[at-1]){
-                    if(at<order.Length){order[at]=order[at-1];choices[at]=choices[at-1];}
-                    at--;
+        int Pop(){
+            int result=heap[0],v=heap[--queued];closed[result]=true;slot[result]=-1;
+            if(queued>0){
+                int at=0;
+                while(at*2+1<queued){
+                    int smaller=at*2+1;
+                    if(smaller+1<queued&&value[heap[smaller+1]]<value[heap[smaller]])smaller++;
+                    int q=heap[smaller];if(value[q]>=value[v])break;
+                    slot[q]=at;heap[at]=q;at=smaller;
                 }
-                if(at<order.Length){
-                    order[at]=rank;choices[at]=k;if(n<order.Length)n++;
+                heap[at]=v;slot[v]=at;
+            }
+            return result;
+        }
+        int Route(B b,int goal,float gx,float speed,bool consistent){
+            LastSearches++;queued=0;
+            for(int j=0;j<edgeCount;j++){
+                var h=option[j];
+                closed[j]=invalid[j]||h.target==b.floor||consistent&&prefix[h.target];
+                slot[j]=-1;successor[j]=-1;value[j]=float.PositiveInfinity;
+                if(h.target==goal)Cheaper(j,BaseTime(h)+Abs(gx-h.goal)/speed,-1);
+            }
+            while(queued>0){
+                int v=Pop();var path=option[v];
+                if(path.source==b.floor)continue;
+                for(int j=firstIn[path.source];j>=0;j=inNext[j])if(!closed[j]){
+                    var arc=option[j];
+                    if(path.target==arc.source)continue;
+                    float between=Abs(path.origin-arc.goal)/speed;
+                    Cheaper(j,BaseTime(arc)+between+value[v],v);
                 }
             }
-            return n;
+            int pick=-1;float cost=float.PositiveInfinity;
+            for(int i=begin[b.floor];i<begin[b.floor+1];i++){
+                float score=value[i]+Abs(b.x-option[i].origin)/speed;
+                if(score<cost){pick=i;cost=score;}
+            }
+            return pick;
         }
         internal void Begin(int budget){
             remainingBudget=Math.Max(0,budget);steps=shots=extensions=rejected=ceilings=0;
         }
+        // Candidate transitions are validated lazily. Invalidating an edge
+        // only affects this solve. A new pose can make it executable later.
         internal Plan Solve(B b,int goal,float gx,D d,int horizon=3,int budget=18000){
-            Begin(budget);
-            var result=new Plan{cost=float.PositiveInfinity};
+            Begin(budget);LastSearches=LastDenied=0;
+            var empty=new Plan{cost=float.PositiveInfinity};
             if(b.floor<0||goal<0||goal==b.floor||b.floor>=graph.Length||goal>=graph.Length||
-               horizon<1||b.width<=0||b.height<=0||d.walk<=0)return result;
-            destination=goal;target=gx;LowerGuide(goal);
-            if(float.IsInfinity(remaining[b.floor]))return result;
-            beam[0]=new Node{body=b,parent=-1};
-            int size=1;
-            for(int pass=0;pass<12&&remainingBudget>0&&size<beam.Length;pass++){
-                int i=-1;float best=float.PositiveInfinity;
-                for(int j=0;j<size;j++)if(!beam[j].used&&beam[j].score<best){
-                    i=j;best=beam[j].score;
+               horizon<1||b.width<=0||b.height<=0||d.walk<=0)return empty;
+            Prepare(b.floor,goal,gx);
+            bool preserve=true;
+            for(int pass=0;pass<12&&remainingBudget>0;pass++){
+                int pick=Route(b,goal,gx,d.walk,preserve);
+                if(pick<0){
+                    // A change of reachability can require backtracking.
+                    // Relax the executed prefix only when no route remains.
+                    if(preserve){preserve=false;continue;}
+                    break;
                 }
-                if(i<0)break;
-                beam[i].used=true;var cur=beam[i];int src=cur.body.floor;
-                if(cur.paid>=result.cost)continue;
-                int count=Propose(i,d.walk);
-                bool extended=false;
-                int cap=cur.depth==0?5:3;
-                for(int j=0;j<Math.Min(count,cap)&&size<beam.Length&&remainingBudget>0;j++){
-                    var h=graph[src][choices[j]];float next;
-                    Tail(h.target,h.goal,d.walk,out next);
-                    B arrival;Move m;
-                    if(!TryCross(cur.body,h,next,d,cur.depth==0?2:1,out m,out arrival))continue;
-                    float cost=cur.paid+m.cost+h.price;
-                    float estimate=cost+Tail(arrival.floor,arrival.x,d.walk,out next);
-                    var head=cur.depth==0?m:cur.first;
-                    bool done=arrival.floor==goal;
-                    int depth=cur.depth+1;
-                    extended=true;extensions++;
-                    if(done||depth>=horizon){
-                        if(estimate<result.cost)
-                            result=new Plan{cost=estimate,first=head,complete=done,depth=depth};
-                    }else{
-                        beam[size++]=new Node{body=arrival,parent=i,depth=depth,paid=cost,score=estimate,first=head};
+                var result=new Plan();
+                var pose=b;
+                bool failed=false;
+                for(int j=pick;j>=0&&result.depth<horizon;j=successor[j]){
+                    var h=option[j];
+                    float aim=successor[j]<0?gx:option[successor[j]].origin;
+                    Move m;B end;
+                    if(!TryCross(pose,h,aim,d,result.depth==0?2:1,out m,out end)){
+                        if(Limited)return empty;
+                        invalid[j]=true;LastDenied++;failed=true;break;
                     }
-                    if(done&&h.price<1&&cost<26)break;
+                    if(result.depth==0)result.first=m;
+                    result.depth++;extensions++;
+                    result.cost+=m.cost+h.price;
+                    pose=end;
+                    if(pose.floor==goal){
+                        result.complete=true;result.cost+=Abs(gx-pose.x)/d.walk;
+                        return result;
+                    }
+                    if(successor[j]<0)return empty;
+                    if(result.depth==horizon){
+                        result.cost+=value[successor[j]]+Abs(aim-pose.x)/d.walk;
+                        return result;
+                    }
                 }
-                // A failed suffix is evidence against this sequence, not
-                // against the same first landing followed by another move.
-                if(cur.depth>0&&!extended)beam[i].score+=90;
+                if(!failed)return empty;
             }
-            // A bounded search may stop with only a prefix. Prefer a
-            // verified horizon. Do not export a fully explored dead end.
-            if(!result.first.valid)for(int i=1;i<size;i++){
-                var n=beam[i];
-                if(!n.used&&n.score<result.cost)
-                    result=new Plan{cost=n.score,first=n.first,depth=n.depth};
-            }
-            return result;
+            return empty;
         }
         // Measure the suffix again from the actual pose. Never copy a
         // predicted body into the actuator. Prefer the unchanged plan

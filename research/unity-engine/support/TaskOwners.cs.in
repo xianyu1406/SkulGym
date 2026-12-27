@@ -1,0 +1,101 @@
+// Read-only supplementary data for the coroutine timing experiment.
+// No behavior calls, scheduler calls, input generation, or game-state writes.
+using System;
+using System.IO;
+using System.Reflection;
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using Characters;
+using Characters.AI;
+using Motion=Characters.Actions.Motion;
+
+namespace SkulGym {
+    static class TaskOwners {
+        sealed class Descriptor {
+            public int which;
+            public FieldInfo source,actor,state,clock,duration,index;
+            const BindingFlags Info=BindingFlags.Public|BindingFlags.NonPublic|BindingFlags.Instance;
+            public Descriptor(Type t){
+                Type parent=t.DeclaringType;
+                if(parent==null)return;
+                if(parent.FullName=="Characters.AI.Behaviours.Idle"&&t.Name.StartsWith("<CRun>"))which=1;
+                if(parent.FullName=="Characters.AI.Behaviours.Attacks.ActionAttack"&&t.Name.StartsWith("<CRun>"))which=2;
+                if(parent==typeof(Motion)&&t.Name.StartsWith("<CRunOperations>"))which=3;
+                if(which==0)return;
+                state=t.GetField("<>1__state",Info);source=t.GetField("<>4__this",Info);actor=t.GetField("controller",Info);
+                foreach(var f in t.GetFields(Info)){
+                    if(f.Name.StartsWith("<duration>")&&f.FieldType==typeof(float))duration=f;
+                    if(f.Name.StartsWith("<elapsed>")&&f.FieldType==typeof(float))clock=f;
+                    if(f.Name.StartsWith("<operationIndex>")&&f.FieldType==typeof(int))index=f;
+                }
+            }
+        }
+        struct Frame {
+            public IEnumerator enumerator;
+            public Descriptor info;
+            public int tick,sequence;
+        }
+        static readonly Dictionary<Type,Descriptor> classes=new Dictionary<Type,Descriptor>();
+        static readonly Dictionary<string,int> labels=new Dictionary<string,int>();
+        static readonly Frame[] stack=new Frame[96];
+        static int faults,starts,ends;
+        static BinaryWriter records;
+        static string folder;
+        static int Code(string name){
+            if(String.IsNullOrEmpty(name))return 0;
+            int n;
+            if(!labels.TryGetValue(name,out n)){n=labels.Count+1;labels.Add(name,n);}
+            return n;
+        }
+        internal static void Open(string root){
+            if(records!=null||Environment.GetEnvironmentVariable("LAB_TASK_OWNER")!="record")
+                throw new InvalidOperationException("Private task observation");
+            folder=root;records=new BinaryWriter(new FileStream(Path.Combine(root,"owner.bin"),FileMode.CreateNew,
+                FileAccess.Write,FileShare.Read,262144));
+        }
+        internal static void Begin(IEnumerator e,int tick,int depth,int seq){
+            try{
+                var kind=e.GetType();Descriptor d;
+                if(!classes.TryGetValue(kind,out d)){d=new Descriptor(kind);classes.Add(kind,d);}
+                if(d.which==0)return;
+                stack[depth]=new Frame{enumerator=e,info=d,tick=tick,sequence=seq};
+                Write(stack[depth],depth,0);starts++;
+            }catch(Exception){faults++;}
+        }
+        internal static void End(int depth){
+            if(stack[depth].info==null)return;
+            try{Write(stack[depth],depth,1);ends++;}
+            catch(Exception){faults++;}
+            stack[depth]=default(Frame);
+        }
+        static void Write(Frame f,int depth,int endpoint){
+            var e=f.enumerator;var d=f.info;
+            int state=(int)d.state.GetValue(e),tag=0,op=-1;
+            Character unit=null;float time=0f,duration=0f;
+            if(d.which==3){
+                var m=d.source.GetValue(e)as Motion;
+                if(m!=null){unit=m.owner;time=m.time;tag=Code(m.key);}
+                op=(int)d.index.GetValue(e);
+            }else{
+                var ai=d.actor.GetValue(e)as AIController;
+                if(ai!=null)unit=ai.character;
+                if(d.which==1){time=(float)d.clock.GetValue(e);duration=(float)d.duration.GetValue(e);}
+            }
+            int id=0,key=0;Vector3 position=Vector3.zero;
+            if(unit!=null){id=unit.GetInstanceID();key=(int)unit.key;position=unit.transform.position;}
+            records.Write(f.tick);records.Write(f.sequence);records.Write(depth);records.Write(d.which);
+            records.Write(endpoint);records.Write(id);records.Write(key);records.Write(tag);records.Write(state);records.Write(op);
+            records.Write(position.x);records.Write(position.y);records.Write(time);records.Write(duration);
+        }
+        internal static void Close(){
+            if(records==null)return;
+            records.Dispose();records=null;
+            using(var names=new StreamWriter(File.Open(Path.Combine(folder,"owner-labels.tsv"),FileMode.CreateNew))){
+                names.WriteLine("code\tkey");
+                foreach(var entry in labels)names.WriteLine(entry.Value+"\t"+entry.Key.Replace('\t',' ').Replace('\r',' ').Replace('\n',' '));
+            }
+            File.WriteAllText(Path.Combine(folder,"owner.count"),starts+" "+ends+" "+faults);
+        }
+    }
+}

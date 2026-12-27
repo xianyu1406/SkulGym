@@ -23,7 +23,7 @@ namespace SkulGym {
         static string prevInventory,prevMap;
         static readonly string folder=Environment.GetEnvironmentVariable("PILOT_LOG");
         internal static void Reset(){
-            ArbitrationTrace.Reset();BoundaryStudy.Begin();Walk.Paths.Begin(folder);
+            ArbitrationTrace.Reset();BoundaryStudy.Begin();
             Components.Clear();equipmentBook.Clear();ResetDevices();estimatedContact.Reset();darkAt=kingAt=-1;LearnPlan();
             verticalRange.Init();contact.Reset();cluesPath.Clear();collection.Reset();riskCount=learnedActions=0;escapes.Reset();recovery.Reset();steering.Reset();Performance.Clear();Exchange.Clear();Consequences.Clear();LoadPool();LoadRewards();FutureRanks.Load(Environment.GetEnvironmentVariable("PILOT_PROGRESS"));OpeningEvidence.Load();
             Walk.forecast=null;
@@ -52,7 +52,7 @@ namespace SkulGym {
                 Risk.model=JsonUtility.FromJson<RiskNetwork>(File.ReadAllText(model));
                 if(Risk.model==null || !Risk.model.Ready())throw new InvalidDataException("Risk model mismatch");
             }
-            End=false;Why="";Close();prevRoom=-1;prevMap="";prevInventory="";}
+            End=false;Why="";Close();Walk.Paths.Begin(folder);prevRoom=-1;prevMap="";prevInventory="";}
         internal static void Flush(){if(experience!=null)experience.Flush();if(trace!=null)trace.Flush();if(tape!=null)tape.Flush();}
         static readonly ContactEstimate estimatedContact=new ContactEstimate();
         internal static void Report(State s){Components.Report(s);s.contactChecks=estimatedContact.trials;s.contactMoves=estimatedContact.shifts;s.contactRecoveries=estimatedContact.recovered;s.machinesRequested=devicePressed;s.machinesConfirmed=deviceDone;s.darkDefeatFrame=darkAt;s.emperorDefeatFrame=kingAt;s.optionalEngagements=pickupTime.optional;s.fieldUses=pickupTime.uses;s.rewardWaits=pickupTime.waits;s.skippedPursuits=pickupTime.ignored;timeline.TimingReport(s);ReportSales(s);verticalRange.Report(s);s.obstructionTrials=contact.trials;s.alignedAgain=contact.changes;s.obstructionResponses=contact.responses;s.riskChecks=riskCount;s.riskInputs=learnedActions;s.pathsTested=nav.proposals;s.pathsChosen=nav.plans;s.pathsLanded=nav.touchdowns;s.defensePlans=escapes.plans;s.defenseMoves=escapes.moves;s.anticipationActions=timing.actions;s.conservedActions=recovery.conserved;s.observedLocks=recovery.count;s.meals=confirmedMeals;s.counters=openings;s.refunds=returned;s.rhythmDodges=rhythm.dodges;s.steerRequests=steering.requests;s.steerSuccess=steering.completed;s.dashSamples=steering.samples;s.fieldPlans=fields.plans;s.fieldFrames=fields.frames;s.impactPlans=volley.plans;s.impactSteps=volley.steps;s.observedWaves=Persistence.observed;s.extendedWaves=Persistence.extended;s.sequencePredictions=timeline.count;s.guardOpportunities=timeline.Evaluated();s.guardChoices=timeline.Attempted();s.guardResponses=timeline.Responded();s.skillWindows=skills.windows;s.skillChoices=skills.chosen;s.priorityChanges=skills.changed;s.repeatedContacts=recentHits.repeats;s.repositions=recentHits.moves;}

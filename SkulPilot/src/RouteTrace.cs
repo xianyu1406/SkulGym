@@ -14,7 +14,8 @@ namespace SkulGym {
             requestTick=s.frame;requestX=gx;requestY=gy;exact=precise;
         }
         internal static class Paths {
-            static StreamWriter motions,rooms;
+            static StreamWriter motions,rooms,geometry;
+            static int followUntil;
             static bool active;
             static string F(float x){return x.ToString("R",CultureInfo.InvariantCulture);}
             static string Clean(string s){return (s??"").Replace('\t',' ').Replace('\r',' ').Replace('\n',' ');}
@@ -29,19 +30,32 @@ namespace SkulGym {
                     SystemInfo.graphicsDeviceType!=UnityEngine.Rendering.GraphicsDeviceType.Null)
                     throw new InvalidOperationException("Private observation only");
                 motions=Open(folder,"steering.tsv");rooms=Open(folder,"graph.tsv");
-                motions.WriteLine("tick\troom\tversion\tx\ty\tvx\tvy\twidth\theight\tground\tleft\tright\tceiling\tdash\tevade\tswap\tvisible\tfocused\theld\tmask\trequested\tgoalX\tgoalY\texact\tfrom\tto\tsource\ttarget\tmovement\tlaunch\tland\tage\tattempts\tblocked\tfacing\twhy\thead");
+                geometry=Open(folder,"geometry.tsv");
+                geometry.WriteLine("tick\troom\tversion\tshape\ta\tb\tc\td");
+                followUntil=-1;
+                motions.WriteLine("tick\troom\tversion\tx\ty\tvx\tvy\twidth\theight\tground\tleft\tright\tceiling\tdash\tevade\tswap\tvisible\tfocused\theld\tmask\trequested\tgoalX\tgoalY\texact\tfrom\tto\tsource\ttarget\tmovement\tlaunch\tland\tage\tattempts\tblocked\tfacing\twhy\thead\tsampled\tair\tjump\tdt\taction\tinputLock\tactorReady\troll\tnominal\tproposals\tselected\ttouchdowns\tdamageTaken\tkills\tstateRoom\tstateMap\tcoins\tshownHp");
                 rooms.WriteLine("tick\troom\tversion\tkind\tid\ttarget\tleft\tright\ty\tflags\tseconds\tpenalty");
                 active=true;
             }
             internal static void Close(){
                 if(motions!=null)motions.Dispose();
                 if(rooms!=null)rooms.Dispose();
-                motions=null;rooms=null;active=false;
+                if(geometry!=null)geometry.Dispose();
+                motions=null;rooms=null;geometry=null;active=false;
             }
             static int Id(Floor f){return f==null?-1:f.id;}
+            static void Vectors(State s,int version,string kind,float[] v,int stride){
+                if(v==null)return;
+                for(int i=0;i+stride<=v.Length;i+=stride)
+                    geometry.WriteLine(String.Join("\t",s.frame,s.room,version,kind,F(v[i]),F(v[i+1]),F(v[i+2]),stride==4?F(v[i+3]):""));
+            }
             internal static void Graph(Walk w,State s){
                 if(!active)return;
                 w.version++;
+                Vectors(s,w.version,"segment",s.segments,4);
+                Vectors(s,w.version,"bounds",s.bounds,4);
+                Vectors(s,w.version,"spring",s.springs,3);
+                Vectors(s,w.version,"spike",s.spikes,4);
                 foreach(var a in w.floors) {
                     rooms.WriteLine(String.Join("\t",s.frame,s.room,w.version,"ground",a.id,-1,F(a.l),F(a.r),F(a.y),
                         (a.thin?1:0)|(a.pad?2:0)|(a.harm?4:0),0,0));
@@ -56,14 +70,18 @@ namespace SkulGym {
             internal static void Observe(Walk w,State s,int buttons,string reason){
                 if(!active)return;
                 bool requested=w.requestTick==s.frame;
-                if(!requested&&s.frame%120!=0)return;
+                if(requested)followUntil=s.frame+120;
+                if(s.frame>followUntil&&s.frame%120!=0)return;
                 var x=w.active;var a=w.Here(s.footX,s.footY);var g=requested?w.Target(w.requestX,w.requestY):null;
                 motions.WriteLine(String.Join("\t",s.frame,s.room,w.version,F(s.footX),F(s.footY),F(s.vx),F(s.vy),F(s.halfWidth),
                     F(s.bodyHeight),s.grounded?1:0,s.wallLeft?1:0,s.wallRight?1:0,s.ceiling?1:0,s.dashReady?1:0,
                     s.evasion?1:0,s.swapReady?1:0,s.enemyCount,s.interacting,s.held,buttons,requested?1:0,
                     requested?F(w.requestX):"",requested?F(w.requestY):"",requested&&w.exact?1:0,Id(a),Id(g),
                     x==null?-1:x.a.id,x==null?-1:x.b.id,x==null?-1:x.op,x==null?"":F(x.from),x==null?"":F(x.to),
-                    x==null?-1:s.frame-w.begin,w.attempts,w.blocked,s.facing,Clean(reason),Clean(s.skull)));
+                    x==null?-1:s.frame-w.begin,w.attempts,w.blocked,s.facing,Clean(reason),Clean(s.skull),s.sampled,s.airJumpCount,
+                    s.nativeJump?1:0,F(s.unityDt),Clean(s.actionType),s.blocked||s.dialogue?1:0,s.hasCollider?1:0,
+                    x!=null&&x.flight.selected?1:0,x!=null&&x.flight.selected?x.flight.land:-1,
+                    w.proposals,w.plans,w.touchdowns,F(s.taken),s.kills,w.room,Clean(s.map),s.gold,F(s.hp)));
             }
         }
     }

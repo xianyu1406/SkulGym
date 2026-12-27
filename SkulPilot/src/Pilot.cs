@@ -78,6 +78,9 @@ namespace SkulGym {
             bool paid=previousGold!=s.gold||previousDark!=s.darkQuartz||previousBones!=s.bones||previousQ!=s.quartz;
             if(newEnding||(key&Use)!=0&&(priorTrace&Use)==0||s.frame-lastTradeKey<120&&paid||s.policyAction!=null||social||(t-idle>600 && t-idle<2300 && t%4==0)||s.hits!=null || s.deaths!=null || s.frame%60==0||prevRoom!=s.room||prevMap!=s.map||prevHp!=s.hp||prevShield!=s.shield||prevKills!=s.kills||items!=prevInventory||s.segments!=null||End){
                 s.why=Why;s.riskChecks=riskCount;s.riskInputs=learnedActions;
+                // Sparse evidence is written before the controller reply. The reply
+                // updates a separate object and cannot backfill these observations.
+                s.pathsTested=nav.proposals;s.pathsChosen=nav.plans;s.pathsLanded=nav.touchdowns;
                 trace.WriteLine(evidenceOnly?JsonUtility.ToJson(new EvidenceFrame(s)):JsonUtility.ToJson(s));
             }
             priorTrace=key;previousGold=s.gold;previousDark=s.darkQuartz;previousBones=s.bones;previousQ=s.quartz;

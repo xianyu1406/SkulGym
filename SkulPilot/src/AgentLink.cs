@@ -265,6 +265,7 @@ namespace SkulGym {
             command=JsonUtility.FromJson<Command>(active.raw);
             if(command==null || command.token!=secret){Reply("unauthorized");return;}
             if(command.op=="status"){Reply();return;}
+            EventReceipt.Command(command.op);
             if(command.op=="quit"){
                 QueryAudit.Close();Pilot.Close();Reply();quitting=true;Wake();closeIn=3;
                 if(loads>0 && Level.currentChapter!=null){LeaveMenus();Level.currentChapter.Clear();}
@@ -281,6 +282,7 @@ namespace SkulGym {
             }
             if(command.op=="resume"){
                 if(!NativeSlot.Enabled||controlled||loads!=0||loading){Reply("Cannot resume");return;}
+                EventReceipt.Start();
                 var view=NativeSlot.Observe();
                 TerminalInput.Begin(view);
                 Profile.configuring=null;Profile.NativeGears(view);
@@ -325,12 +327,13 @@ namespace SkulGym {
             if(command.op=="auto") Decide();
         }
         static void Decide(){
+            EventReceipt.Command("decide");
             QueryAudit.Begin(episodeFrame,room);
             var s=Sensors.Read(Level,episodeFrame,room,outcome);
             mask=Pilot.Plan(s);
             if(mask<0 || mask>=1<<18 || (mask&3)==3 || (mask&12)==12)
                 throw new InvalidOperationException("Invalid button chord");
-            Pilot.Record(s,mask);
+            EventReceipt.Issued(s,mask);Pilot.Record(s,mask);
         }
         static void Tick(){
             if(active!=null&&command.op=="settle"){
@@ -382,7 +385,7 @@ namespace SkulGym {
                 controlled=true;
                 Reply(null,true);
             } else if(active!=null && (command.op=="step" || command.op=="auto")){
-                episodeFrame++;
+                episodeFrame++;EventReceipt.Completed(episodeFrame);
                 if(victoryFrame>=0 && outcome=="" && (ReadCredit() || TerminalInput.ExistingCredit(Level,requestedLevel,episodeFrame,Pilot.KingFrame) || episodeFrame-victoryFrame>=7200))outcome="victory";
                 if(Level.player!=null && Level.player.health!=null && Level.player.health.dead && outcome=="")outcome="death";
                 if(--remaining>0 && outcome=="" && !Pilot.End){
@@ -429,7 +432,7 @@ namespace SkulGym {
             // Some loading screens temporarily stop InControl.
             else if(Time.frameCount>lastFrame+3 && (!controlled || loading || terminalUI)) GateFrame();
         }
-        void OnApplicationQuit(){if(channel!=null)channel.Close();QueryAudit.Close();Pilot.Close();}
+        void OnApplicationQuit(){EventReceipt.Finish();if(channel!=null)channel.Close();QueryAudit.Close();Pilot.Close();}
     }
 }
 

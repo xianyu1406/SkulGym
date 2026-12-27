@@ -16,8 +16,18 @@ def sha(path):
 
 def load(path):
     with path.open(encoding="utf-8-sig") as f:
-        for x in csv.DictReader(f,delimiter="\t"):
-            if None in x or None in x.values():raise ValueError("broken telemetry")
+        rows=csv.reader(f,delimiter="\t")
+        header=next(rows,None)
+        if not header:raise ValueError("missing header")
+        # Two early diagnostic builds re-used 'left' for both wall contact
+        # and acknowledged departure. Bind that exact layout by position.
+        if (header[10:12]==["left","right"] and header[-6:]==
+            ["deferred","left","still","unconfirmed","retryCount","cancelLaunch"]):
+            header[-5]="didDepart"
+        if len(set(header))!=len(header):raise ValueError("ambiguous column")
+        for raw in rows:
+            if len(raw)!=len(header):raise ValueError("broken telemetry")
+            x=dict(zip(header,raw))
             for k,v in x.items():
                 if k in {"action","head","why","stateMap","kind","shape"}:continue
                 if not v:x[k]=None

@@ -619,7 +619,7 @@ namespace SkulGym {
             if(launch!=null && t-lift<9 && dest!=null && launch.id<floors.Count && dest.y>launch.y+1){
                 var lifted=Next(launch,dest,x,gx);
                 if(lifted!=null && lifted.op==4){
-                    active=lifted;begin=t;launch=null;grounded=false;
+                    active=MeasureLift(s,launch,dest,gx,lifted);begin=t;launch=null;grounded=false;
                 }
             }
             if(!grounded && active!=null && active.op==1 && active.b.thin && !active.b.pad && y>active.b.y+.28f && s.vy<1.35f && active.b.Gap(x)<.32f && active.b!=dest){

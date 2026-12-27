@@ -17,7 +17,7 @@ namespace SkulGym {
         internal struct Move {
             internal Link edge;
             internal int second,boost,delay,frames;
-            internal float departure,aim,arrival,cost;
+            internal float departure,aim,arrival,cost,lane;
             internal bool valid;
         }
         internal struct Plan {
@@ -48,6 +48,7 @@ namespace SkulGym {
             if(op==3 && b.floor==m.edge.source)k=m.edge.goal<m.edge.origin?1:2;
             if(op==2&&t<4)k=MotionFeedback.Down;
             if(op==1 && t<m.delay)k=0;
+            if(op==4 && t<m.delay)k=Direction(m.lane-b.x,d.air*.54f);
             if(t==0 && (op==1||op==2))k|=MotionFeedback.Jump;
             if(t==m.second&&b.floor<0&&b.airLeft>0&&b.dashLeft==0)k|=MotionFeedback.Jump;
             if(t==m.boost&&b.canDash&&(k&3)!=0&&MotionFeedback.Sign(k)==b.facing)k|=MotionFeedback.Dash;
@@ -315,6 +316,65 @@ namespace SkulGym {
                 if(!failed)return empty;
             }
             return empty;
+        }
+        readonly float[] lanes=new float[8];
+        static readonly int[] liftTurns={0,14,22,29,37,44,51};
+        static readonly int[] liftJumps={-1,20,28,34,41};
+        // Evaluate the actual upward motion only after it has been seen.
+        // Never issue a synthetic takeoff for a spring. Project possible
+        // ascent columns from the underside endpoints and the body width.
+        internal Plan Launch(B live,int support,int goal,float gx,D d,int budget=18000){
+            Begin(budget);LastSearches=LastDenied=0;
+            var choice=new Plan{cost=float.PositiveInfinity,boundary=true};
+            if(support<0||support>=graph.Length||goal<0||goal>=graph.Length||goal==support||
+               live.floor>=0||live.vy<=0||live.width<=0||live.height<=0||d.walk<=0)return choice;
+            var root=live;root.floor=support;
+            Prepare(support,goal,gx);
+            int first=Route(root,goal,gx,d.walk,true);
+            if(first<0)first=Route(root,goal,gx,d.walk,false);
+            int laneCount=scene.Corridors(live,lanes);
+            // Use at most four landings; retain time to evaluate a detour.
+            int candidates=0;
+            while(first>=0&&candidates<4&&remainingBudget>0){
+                var h=option[first];var surface=scene.decks[h.target];
+                if(h.op==4&&!surface.pad){
+                    int per=candidates==0?9200:3200;
+                    int stop=Math.Max(0,remainingBudget-per);candidates++;
+                    float after=successor[first]<0?gx:option[successor[first]].origin;
+                    float aim=surface.Center(h.goal,live.width+.09f);
+                    Move best=new Move();float price=float.PositiveInfinity;
+                    // Search direct departure, aligned lift and offset lift.
+                    // Delay is a lateral switch time, independent of jump timing.
+                    for(int j=0;j<liftTurns.Length&&remainingBudget>stop;j++){
+                        for(int col=0;col<(j==0?1:laneCount)&&remainingBudget>stop;col++){
+                            for(int i=0;i<liftJumps.Length&&remainingBudget>stop;i++){
+                                if(i>0&&live.airLeft==0)continue;
+                                var m=new Move{edge=h,aim=aim,departure=live.x,lane=lanes[col],
+                                    delay=liftTurns[j],boost=-1,second=liftJumps[i]};
+                                B touch;if(!Fly(live,d,ref m,0,1,out touch))continue;
+                                float score=m.cost+Abs(touch.x-after)/d.walk;
+                                if(score>=price)continue;
+                                best=m;price=score;
+                            }
+                        }
+                    }
+                    if(best.valid){
+                        extensions++;
+                        B end;var test=best;
+                        if(!Fly(live,d,ref test,0,.96f,out end))price+=24;
+                        test=best;
+                        if(!Fly(live,d,ref test,0,1.04f,out end))price+=24;
+                        float full=price+h.price+(successor[first]<0?0:value[successor[first]]);
+                        if(full<choice.cost)choice=new Plan{cost=full,complete=h.target==goal,first=best,depth=1};
+                        if(h.target==goal&&h.price<1)break;
+                    }else{
+                        rejected++;LastDenied++;
+                    }
+                }
+                invalid[first]=true;
+                first=Route(root,goal,gx,d.walk,true);
+            }
+            return choice;
         }
         // Measure the suffix again from the actual pose. Never copy a
         // predicted body into the actuator. Prefer the unchanged plan

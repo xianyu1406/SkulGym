@@ -26,7 +26,8 @@ namespace SkulGym {
             internal float x,y,vy,width,height;
             internal int facing,floor,airLeft,dashLeft,dashSide;
             internal bool canDash,wall,ceiling,launched,dropped,boosted;
-            internal int ignore;
+            internal int ignore,extraAt;
+            internal float[] extra;
         }
         internal readonly Deck[] decks;
         readonly Line[] walls,ceilings;
@@ -93,6 +94,8 @@ namespace SkulGym {
                 }
             }
             dy=a.vy=Math.Max(-25f/60f,a.vy-d.g);
+            if(a.launched||a.boosted||dy<=0)a.extra=null;
+            if(a.extra!=null&&a.extraAt<a.extra.Length)dy+=a.extra[a.extraAt++];
             float nextY=a.y+dy;
             if(dy>0)foreach(var cap in ceilings){
                 if(next+a.width<=cap.low+.012f||next-a.width>=cap.high-.012f)continue;
@@ -115,6 +118,19 @@ namespace SkulGym {
             }
             if(a.ignore>=0 && (nextY<decks[a.ignore].y-.12f||land>=0))a.ignore=-1;
             a.floor=land;a.x=next;a.y=nextY;
+        }
+        internal int Corridors(Body b,float[] points){
+            int n=1;points[0]=b.x;
+            float left=float.NegativeInfinity,right=float.PositiveInfinity;
+            foreach(var roof in ceilings){
+                if(roof.cut<b.y+b.height-.02f||roof.cut>b.y+b.height+11)continue;
+                if(roof.high<b.x-b.width||roof.low>b.x+b.width)continue;
+                left=Math.Max(left,roof.low-b.width-.09f);
+                right=Math.Min(right,roof.high+b.width+.09f);
+            }
+            if(b.x-left<3.5f)points[n++]=left;
+            if(right-b.x<3.5f)points[n++]=right;
+            return n;
         }
         // Check a grounded approach with horizontal body clearance. Unknown
         // ramps or transitions still have the original graph as a fallback.

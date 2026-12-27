@@ -3,6 +3,8 @@ using System.Diagnostics;
 
 namespace SkulGym {
     internal sealed partial class Walk {
+        readonly ImpulseFeedback impulse=new ImpulseFeedback();
+        int liftProposals,liftDecision;
         readonly MotionFeedback motor=new MotionFeedback();
         MotionWorld world;
         ContactPlanner planner;
@@ -29,7 +31,11 @@ namespace SkulGym {
             graphSolves=graphMisses=0;solverTime=0;solverDepth=solverCalls=solverWork=solverStage=0;solverChoice=-1;solverTick=s.frame;
             lastResidual=-1;
             if(s.frame==0){motor.Reset();CancelPlan();}
-            motor.Observe(Motor(s,-1),previous);
+            var observation=Motor(s,-1);
+            motor.Observe(observation,previous);
+            var under=s.grounded&&room==s.room?Here(s.footX,s.footY):null;
+            impulse.Observe(observation,under!=null&&under.pad,previous);
+            liftProposals=liftDecision=0;
             if(s.frame==expectedAt&&s.room==room){
                 float dx=s.footX-expectedFoot.x,dy=s.footY-expectedFoot.y;
                 lastResidual=(float)Math.Sqrt(dx*dx+dy*dy);
@@ -115,6 +121,25 @@ namespace SkulGym {
             plannedAt=-1000;
             return -1;
         }
+        Hop MeasureLift(State s,Floor liftFloor,Floor dst,float gx,Hop fallback){
+            if(s.grounded||s.vy<=0||s.evasion||dst==null||liftFloor==null||!liftFloor.pad||
+               edges==null||liftFloor.id>=floors.Count||floors[liftFloor.id]!=liftFloor||
+               floors.Count>100||!Motor(s,-1).valid)return fallback;
+            long started=Stopwatch.GetTimestamp();
+            PrepareWorld();RefreshCosts();
+            var body=MotionWorld.From(Motor(s,-1));impulse.Apply(ref body);
+            var chosen=planner.Launch(body,liftFloor.id,dst.id,gx,motor.Estimate());
+            CountWork(started);
+            liftProposals=planner.shots;
+            graphSolves=planner.LastSearches;graphMisses=planner.LastDenied;
+            solverStage=chosen.first.valid?5:6;
+            if(!chosen.first.valid){liftDecision=-1;return fallback;}
+            plan=chosen;planHead=s.skull;
+            nextRepair=s.frame+6;lastCommand=-1;plannedAt=-1000;
+            liftDecision=1;
+            var m=chosen.first;
+            return new Hop{a=liftFloor,b=floors[m.edge.target],op=4,from=s.footX,to=m.aim,guided=true,control=m};
+        }
         int ContinueRoute(State s,Hop step,int age){
             if(age>=128||planner==null||s.skull!=planHead||s.blocked||s.dialogue||s.transformed){
                 step.guided=false;return -1;
@@ -123,6 +148,7 @@ namespace SkulGym {
             if(!c.valid){step.guided=false;return -1;}
             var d=motor.Estimate();
             var b=MotionWorld.From(c);
+            if(step.op==4)impulse.Apply(ref b);
             if(lastCommand>=0&&s.frame-lastCommand>1)nextRepair=s.frame;
             var m=step.control;
             solverDepth=plan.depth;solverChoice=step.b.id;

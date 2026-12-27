@@ -115,6 +115,12 @@ namespace SkulGym {
         // Replace a single same-tier draw among 3 choices, averaging over the observed build distribution.
         // Analytic expectation over the two other draws (weighted empirical CDF), no lookahead at the game RNG.
         static PoolVerdict AssessPool(string[] gear){
+            var outer=withinPrice;
+            withinPrice=new TextMemo();
+            try{return AssessOriginal(gear);}
+            finally{withinPrice=outer;}
+        }
+        static PoolVerdict AssessOriginal(string[] gear){
             var r=new PoolVerdict{rest="no comparable offers"};
             if(reference==null||gear.Length<5||gear[0]!="Item")return r;
             var choices=new List<KeyValuePair<string[],int>>();

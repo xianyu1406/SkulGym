@@ -36,7 +36,41 @@ namespace SkulGym {
             }
         }
         static int Grade(string rank){return rank=="Legendary"?3:rank=="Unique"?2:rank=="Rare"?1:0;}
+        // Only immutable text is cached. The owner exists on one thread for
+        // one historical appraisal. The calculation still traverses all builds.
+        sealed class TextMemo {
+            readonly Dictionary<string,Dictionary<string,bool>> values=new Dictionary<string,Dictionary<string,bool>>(StringComparer.Ordinal);
+            int size;
+            internal bool Check(string text,string terms){
+                Dictionary<string,bool> group;bool answer;
+                if(text==null||terms==null)return OriginalTermTest(text,terms);
+                if(values.TryGetValue(text,out group)&&group.TryGetValue(terms,out answer)){
+#if MEASURE_APPRAISAL
+                    if(auditMemo){
+                        verifiedHits++;
+                        if(answer!=OriginalTermTest(text,terms))throw new InvalidDataException("predicate disagreement");
+                    }
+#endif
+                    return answer;
+                }
+                answer=OriginalTermTest(text,terms);
+                if(size<4096){
+                    if(group==null)values.Add(text,group=new Dictionary<string,bool>(StringComparer.Ordinal));
+                    group.Add(terms,answer);size++;
+                }
+                return answer;
+            }
+        }
+        [ThreadStatic] static TextMemo withinPrice;
+#if MEASURE_APPRAISAL
+        static bool auditMemo;
+        static long verifiedHits;
+#endif
         static bool Any(string str,string terms){
+            var table=withinPrice;
+            return table!=null?table.Check(str,terms):OriginalTermTest(str,terms);
+        }
+        static bool OriginalTermTest(string str,string terms){
             foreach(var term in terms.Split(' '))if(Has(str,term))return true;return false;
         }
         static float Magic(string skull){

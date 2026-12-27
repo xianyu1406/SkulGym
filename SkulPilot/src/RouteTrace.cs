@@ -33,7 +33,7 @@ namespace SkulGym {
                 geometry=Open(folder,"geometry.tsv");
                 geometry.WriteLine("tick\troom\tversion\tshape\ta\tb\tc\td");
                 followUntil=-1;
-                motions.WriteLine("tick\troom\tversion\tx\ty\tvx\tvy\twidth\theight\tground\tleft\tright\tceiling\tdash\tevade\tswap\tvisible\tfocused\theld\tmask\trequested\tgoalX\tgoalY\texact\tfrom\tto\tsource\ttarget\tmovement\tlaunch\tland\tage\tattempts\tblocked\tfacing\twhy\thead\tsampled\tair\tjump\tdt\taction\tinputLock\tactorReady\troll\tnominal\tproposals\tselected\ttouchdowns\tdamageTaken\tkills\tstateRoom\tstateMap\tcoins\tshownHp");
+                motions.WriteLine("tick\troom\tversion\tx\ty\tvx\tvy\twidth\theight\tground\tleft\tright\tceiling\tdash\tevade\tswap\tvisible\tfocused\theld\tmask\trequested\tgoalX\tgoalY\texact\tfrom\tto\tsource\ttarget\tmovement\tlaunch\tland\tage\tattempts\tblocked\tfacing\twhy\thead\tsampled\tair\tjump\tdt\taction\tinputLock\tactorReady\troll\tnominal\tproposals\tselected\ttouchdowns\tdamageTaken\tkills\tstateRoom\tstateMap\tcoins\tshownHp\tplanStage\tdepth\tchoice\tshots\tmodelSteps\tsolveMicroseconds\terror\tproposedMask\tguided\tpredictedTicks\tsecond\tboost\tdelay");
                 rooms.WriteLine("tick\troom\tversion\tkind\tid\ttarget\tleft\tright\ty\tflags\tseconds\tpenalty");
                 active=true;
             }
@@ -81,7 +81,12 @@ namespace SkulGym {
                     x==null?-1:s.frame-w.begin,w.attempts,w.blocked,s.facing,Clean(reason),Clean(s.skull),s.sampled,s.airJumpCount,
                     s.nativeJump?1:0,F(s.unityDt),Clean(s.actionType),s.blocked||s.dialogue?1:0,s.hasCollider?1:0,
                     x!=null&&x.flight.selected?1:0,x!=null&&x.flight.selected?x.flight.land:-1,
-                    w.proposals,w.plans,w.touchdowns,F(s.taken),s.kills,w.room,Clean(s.map),s.gold,F(s.hp)));
+                    w.proposals,w.plans,w.touchdowns,F(s.taken),s.kills,w.room,Clean(s.map),s.gold,F(s.hp),
+                    w.solverTick==s.frame?w.solverStage:-1,w.solverDepth,w.solverChoice,w.solverCalls,w.solverWork,
+                    F(w.solverTime*1000000f/System.Diagnostics.Stopwatch.Frequency),F(w.lastResidual),
+                    w.lastCommand==s.frame?w.phaseMask:-1,x!=null&&x.guided?1:0,
+                    x!=null&&x.guided?x.control.frames:-1,x!=null&&x.guided?x.control.second:-1,
+                    x!=null&&x.guided?x.control.boost:-1,x!=null&&x.guided?x.control.delay:-1));
             }
         }
     }

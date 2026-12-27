@@ -18,6 +18,7 @@ namespace SkulGym {
             public Floor a,b;
             public float from,to,seconds,exposure;
             public float predictedTravel;public int predictedAt=-1;
+            public ContactPlanner.Move control;public bool guided;
             public Flight flight; public int op; // 0 walk, 1 jump, 2 descend, 3 walk off
             public long Key{get{return a.id*65536L+b.id+(op==3&&to<from?4294967296L:0);}}
         }
@@ -166,7 +167,7 @@ namespace SkulGym {
             }
             if(room!=s.room || map!=s.map || s.frame==0){
                 room=s.room;map=s.map;sourceAt=-1;observedAt=-10;groundHit=-200;lossAt=new float[0];spikes=null;
-                floors.Clear();avoid.Clear();badFlights.Clear();launchFrame=-1000;launchIndex=-1;repeatFailures=0;active=null;edges=null;launch=null;lift=-100;
+                InvalidateWorld();floors.Clear();avoid.Clear();badFlights.Clear();launchFrame=-1000;launchIndex=-1;repeatFailures=0;active=null;edges=null;launch=null;lift=-100;
                 launchers=null;riding=-1;stepTime=rideStart=cooldown=-100;
                 born=lastGround=begin=s.frame;attempts=0;blocked=0;steadyUntil=directionChanges=steady=0;
                 jumpAt=lastDrop=lastDash=lastNav=-200;crossingAt=-500;
@@ -201,7 +202,7 @@ namespace SkulGym {
             }
         }
         void Build(State s){
-            floors.Clear();active=null;edges=null;
+            InvalidateWorld();floors.Clear();active=null;edges=null;
             if(s.bounds==null||s.bounds.Length!=4)return;
             CacheObstacles(s);var a=geometry=s.segments;
             for(int i=0;i+3<a.Length;i+=4){
@@ -479,6 +480,7 @@ namespace SkulGym {
         static float Clamp(float x,float low,float hi){return Math.Max(low,Math.Min(hi,x));}
         void Miss(Hop h){
             if(h==null)return;
+            CancelPlan();
             float cost;avoid.TryGetValue(h.Key,out cost);avoid[h.Key]=Math.Min(64,cost+3.75f);
             Diagnose(h);
             attempts++;
@@ -530,7 +532,7 @@ namespace SkulGym {
             foreach(var f in floors)if(f.pad && f.Gap(s.footX)<.9f && Math.Abs(s.footY-f.y)<2.1f)return true;
             return s.vy>18;
         }
-        public void Forget(){active=null;begin=-1;blocked=0;}
+        public void Forget(){CancelPlan();active=null;begin=-1;blocked=0;}
         int Jump(int t){jumpAt=t;return J;}
         int Transport(State s,ref float gx,ref float gy){
             if(launchers==null||launchers.Length<3||s.frame<cooldown)return -1;
@@ -680,6 +682,10 @@ namespace SkulGym {
                     else if(cur!=active.a || t-begin>90 || (t-begin>14 && active.op==1))Miss(active);
                 }
                 if(active==null && cur!=null&&dest!=null&&cur!=dest){
+                    int proposal=PredictRoute(s,cur,dest,gx);
+                    if(proposal>=0)return proposal;
+                }
+                if(active==null && cur!=null&&dest!=null&&cur!=dest){
                     var h=Next(cur,dest,x,gx,true);
                     if(h!=null){
                         float from=h.from,to=h.to;
@@ -710,6 +716,10 @@ namespace SkulGym {
             if(active!=null && t-begin<132+Math.Max(0,active.a.y-active.b.y)*3){
                 Hop h=active;
                 int dt=t-begin;
+                if(h.guided){
+                    int projected=ContinueRoute(s,h,dt);
+                    if(projected>=0)return projected;
+                }
                 float remain=h.to-x;
                 int k=Dir(remain,.08f);
                 note="edge "+h.op+" "+h.a+">"+h.b;

@@ -1,0 +1,81 @@
+// Only measure existing non-scaled clock reads in private UI transitions.
+// No writes to the clock, coroutine state, animation target or game command.
+using System;
+using System.Collections.Generic;
+using System.Reflection;
+using System.IO;
+using UnityEngine;
+using HarmonyLib;
+
+namespace SkulGym {
+    internal static class TransitionReads {
+        static readonly string[] types={
+            "Services.FadeInOut+<CFadeIn>d__13","Services.FadeInOut+<CFadeOut>d__15",
+            "Services.FadeInOut+<CCustomFadeOut>d__16","Services.FadeInOut+<CCustomFadeIn>d__17",
+            "FX.GameFadeInOut+<CFadeIn>d__12","FX.GameFadeInOut+<CFadeOut>d__14",
+            "UI.LoadingScreen+<CShow>d__25","UI.LoadingScreen+<CHide>d__27"};
+        static readonly string[] names={"A","B","C","D","E","F","G","H"};
+        static readonly int[] coverage=new int[8];
+        static BinaryWriter sink;
+        static bool armed;
+        static int count;
+        static float Note(float delta,int kind){
+            if(sink!=null){
+                sink.Write(Time.frameCount);
+                sink.Write(kind);
+                sink.Write(delta);
+                count++;
+            }
+            return delta;
+        }
+        static float A(){return Note(Time.unscaledDeltaTime,0);}
+        static float B(){return Note(Time.unscaledDeltaTime,1);}
+        static float C(){return Note(Time.unscaledDeltaTime,2);}
+        static float D(){return Note(Time.unscaledDeltaTime,3);}
+        static float E(){return Note(Time.unscaledDeltaTime,4);}
+        static float F(){return Note(Time.unscaledDeltaTime,5);}
+        static float G(){return Note(Time.unscaledDeltaTime,6);}
+        static float H(){return Note(Time.unscaledDeltaTime,7);}
+        static IEnumerable<CodeInstruction> Observe(IEnumerable<CodeInstruction> instructions,MethodBase original){
+            int k=Array.IndexOf(types,original.DeclaringType.FullName);
+            if(k<0)throw new InvalidOperationException("Unexpected transition");
+            var getter=AccessTools.PropertyGetter(typeof(Time),"unscaledDeltaTime");
+            var target=AccessTools.Method(typeof(TransitionReads),names[k]);
+            foreach(var op in instructions){
+                if(op.Calls(getter)){
+                    op.operand=target;
+                    coverage[k]++;
+                }
+                yield return op;
+            }
+        }
+        internal static void Install(Harmony patches){
+            if(armed||NativeSlot.Enabled||!Application.isBatchMode||
+               SystemInfo.graphicsDeviceType!=UnityEngine.Rendering.GraphicsDeviceType.Null||
+               Environment.GetEnvironmentVariable("LAB_TRANSITION_READS")!="audit"||
+               Environment.GetEnvironmentVariable("LAB_ACTOR_RECEIPT")!="1"||
+               Environment.GetEnvironmentVariable("LAB_MODE")!="auto"||
+               Environment.GetEnvironmentVariable("LAB_QUERY")!="guarded")
+                throw new InvalidOperationException("Private audit only");
+            var game=Array.Find(AppDomain.CurrentDomain.GetAssemblies(),v=>v.GetName().Name=="Assembly-CSharp");
+            if(game==null)throw new InvalidOperationException("Missing game");
+            for(int i=0;i<types.Length;i++){
+                var kind=game.GetType(types[i],true);
+                patches.Patch(AccessTools.Method(kind,"MoveNext"),null,null,
+                   new HarmonyMethod(typeof(TransitionReads),"Observe"));
+            }
+            if(Array.Exists(coverage,v=>v!=1))throw new InvalidOperationException("Changed clock readers");
+            armed=true;
+        }
+        internal static void Open(){
+            if(!armed||sink!=null||count!=0)throw new InvalidOperationException("Single recording");
+            string file=Path.Combine(Environment.GetEnvironmentVariable("PILOT_LOG"),"transition-reads.bin");
+            sink=new BinaryWriter(new FileStream(file,FileMode.CreateNew,FileAccess.Write,FileShare.Read,65536));
+            foreach(int n in coverage)sink.Write(n);
+        }
+        internal static void Close(){
+            if(sink==null)return;
+            sink.Write(count);sink.Dispose();sink=null;
+        }
+    }
+}

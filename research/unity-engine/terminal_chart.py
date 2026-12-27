@@ -51,7 +51,7 @@ PAGE=r"""<!doctype html>
 <div class="row"><h2>输入与持久化结果</h2><span class="label" id="coverage"></span></div>
 <p>选择表中任一记录可切换上方时间轴。按键列使用旧接口的实际查询次数，同一帧可能查询多次。</p>
 <div class="tablewrap" tabindex="0" aria-label="核验比较表，可横向滚动"><table>
-<thead><tr><th>实机记录</th><th>界面控制</th><th>查询任意键</th><th>仅虚拟设备有输入</th><th>合并后新增响应</th><th>原生重开</th><th>主线胜场差</th><th>进程秒</th></tr></thead>
+<thead><tr><th>实机记录</th><th>界面控制</th><th>查询任意键</th><th>仅虚拟设备有输入</th><th>合并后新增响应</th><th>重开验收</th><th>主线胜场差</th><th>进程秒</th></tr></thead>
 <tbody id="comparison"></tbody></table></div>
 <p>“—”表示未采集或未产生相应文件。次数为零表示已观察、未出现。进程秒为各次启动的主机监测区间之和。</p></section>
 <div class="tiles"><section><h3>战斗与界面分开计量</h3><p id="battle"></p><p id="time"></p></section><section><h3>这条证据能说明什么</h3><p id="meaning"></p><p>同一个起点的重复用于核对输入路径。它们不能代表整局胜率、其他存档的成功率或全部难度的表现。</p></section></div>
@@ -104,20 +104,20 @@ function pick(i){
  document.querySelectorAll("button[data-index]").forEach((b)=>b.setAttribute("aria-pressed",String(Number(b.dataset.index)===i)));
  document.querySelectorAll("#comparison tr").forEach((tr,j)=>tr.classList.toggle("selected",j===i));
  const passed=c.king_handoff;
- write("badge",passed?"已独立重开并确认国王进度":g.committed?"需复查国王进度":"未提交存档");
+ write("badge",passed?"已独立重开并确认国王进度":g.reopened?"重开后验收未通过":"未提交存档");
  el("badge").className=passed?"ok":"";
  write("context","同一原生起点 · "+rows.length+" 次独立运行 · 本次为"+names(i)+"。");
  el("summary").replaceChildren(
    stat("击败国王",num(r.king_tick),"主控制序号"),
    stat("胜利画面生命",num(r.health),"原版游戏现场"),
    stat("按键核对一致",num(u.matched),num(c.unverified_ui)+" 次无相邻反馈"),
-   stat("重开后的国王进度",passed?"已保留":g.committed?"未保留":"待确认",g.committed?"已导出并在新进程读回":"未生成新的存档",passed?"good":"warn")
+   stat("重开后的国王进度",passed?"已保留":g.committed?"未保留":"待确认",g.committed?"已导出并在新进程读回":g.reopened?"重开后没有提交":"未生成新的存档",passed?"good":"warn")
  );
  let reason;
  if(v?.physical)reason="这里还读到了物理设备输入，不能把返回结果单独归因于虚拟设备。";
  else if(v?.device_only)reason="旧接口查询时有 "+num(v.device_only)+" 次只在虚拟设备读到了有效按键。"+(r.arm==="mapped"?"两套输入合并后新增 "+num(v.joined_response)+" 次有效响应。":"原接口保留物理设备的读数。");
  else if(v)reason="在实际记录的任意键查询中，没有看到仅虚拟设备为真的时刻。";
- else if(r.wait.advance)reason="等待触发条件的原版任务继续执行了 "+num(r.wait.advance)+" 次，结束了 "+num(r.wait.finish)+" 次。本次没有直接记录旧键盘接口的返回值。";
+ else if(r.wait.advance)reason="原版任务继续等待了 "+num(r.wait.advance)+" 次，结束了 "+num(r.wait.finish)+" 次。本次没有直接记录旧键盘接口的返回值。";
  else if(u.parts.at(-1).stage==="credits")reason="到达观察上限时字幕还在滚动，无法据此判断后面的输入等待。";
  else reason="没有同时采集两套输入的直接读数。可以核对界面与角色控制权，不能判定哪一个接口收到了按键。";
  write("explain",reason);
@@ -135,14 +135,14 @@ function pick(i){
  write("battle","本段主控制 "+num(r.controls)+" 次，首次改向记录在 "+num(r.turn)+"。进入返回流程前实测 "+fmt(r.meter.active_seconds)+" 秒。游戏内计时器净变化 "+num(r.meter.game_seconds)+" 秒。");
  write("time","含初始读取、游戏与已执行的独立复读，监测进程合计 "+fmt(r.cost.elapsed)+" 秒，采样 CPU "+fmt(r.cost.cpu)+" 秒，最高单进程私有内存 "+num(Math.ceil(r.cost.peak))+" MiB。");
  const extra=c.count_change===0?"主线记录仍为 "+num(g.wins_before)+" 场，本次未重复累加。":"主线记录变化 "+num(c.count_change)+"。";
- write("meaning",passed?extra+(c.goal_met?"当前存档目标已全部核实。":"仍有其他存档目标尚未完成。"):"本次只确认出现原版国王击败与结局事件。持久化进度缺少完整证据，不计通过。");
+ write("meaning",passed?extra+(c.goal_met?"当前存档目标已全部核实。":"仍有其他存档目标尚未完成。"):g.reopened?"本次已正常回城并独立读回。原检查把会重置的当局标志作为持久记录，拒绝提交。保留当时结论，永久剧情需另行复查。":"本次只确认出现原版国王击败与结局事件。持久化进度缺少完整证据，不计通过。");
  write("source","运行 "+r.label+"　阶段核验摘要 "+r.reference+"　现场记录摘要 "+r.basis);
 }
 for(const [i,r] of rows.entries()){
  el("buttons").append(button(i));const v=r.device,c=r.classification;
  const tr=node("tr");const title=node("td");title.append(button(i));tr.append(title);
  for(const q of [r.ui.count,v?.calls,v?.device_only,v?.joined_response])tr.append(node("td",num(q)));
- tr.append(node("td",c.king_handoff?"通过":r.game.committed?"未确认":"未提交",c.king_handoff?"good":"warn"),node("td",num(c.count_change)),node("td",fmt(r.cost.elapsed)));
+ tr.append(node("td",c.king_handoff?"通过":r.game.reopened?"重开未通过":"未导出",c.king_handoff?"good":"warn"),node("td",num(c.count_change)),node("td",fmt(r.cost.elapsed)));
  el("comparison").append(tr);
 }
 el("cursor").oninput=e=>seek(Number(e.currentTarget.value));

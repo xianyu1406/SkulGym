@@ -119,7 +119,8 @@ namespace SkulGym {
                     bid=planner.Preview(b,dst.id,gx,d,s.skull,impulse.profile,impulse.History);
                     previewTicks=Stopwatch.GetTimestamp()-previewStart;
                 }
-                bool adjust=LiftStudy.Active&&LiftStudy.Apply&&bid.adjust;
+                // No prior bid can change an input before the first different support.
+                bool adjust=LiftStudy.Active&&bid.changed&&LiftStudy.Apply;
                 if(adjust)planner.ChangeQuote(bid,true);
                 try{
                     long copyStart=Stopwatch.GetTimestamp();

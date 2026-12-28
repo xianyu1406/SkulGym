@@ -168,6 +168,7 @@ namespace SkulGym {
             BoundaryStudy.Record(s,key);ArbitrationTrace.End(s,key);
             Walk.Paths.Observe(nav,s,key,Why);
             Walk.ActionOutcome.Frame(nav,s,key,priorKey,waitLoot,heldUse,Why,Performance.CountedTotal);
+            InteractionReceipt.Issued(s,key);
             priorKey=key;
             return key;
         }

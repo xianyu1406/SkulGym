@@ -64,6 +64,7 @@ namespace SkulGym {
                 Hook(typeof(Runnables.Customs.DropFragments),"CLoad","TrackLoad",true);
                 Hook(typeof(Chapter),"CChangeMap","TrackLoad",true);
                 Hook(typeof(Chronometer.Global),"get_deltaTime","GameDelta");ContactLog.Install(patches);LiveObjects.Install(patches);ActiveAttacks.Install(patches);
+                InteractionReceipt.Install(patches);
                 
                 patches.Patch(AccessTools.Method(typeof(Chapter),"Enter",Type.EmptyTypes),
                     new HarmonyMethod(typeof(Setup),"BeforeEntry"));
@@ -266,8 +267,10 @@ namespace SkulGym {
             if(command==null || command.token!=secret){Reply("unauthorized");return;}
             if(command.op=="status"){Reply();return;}
             if(command.op=="quit"){
+                InteractionReceipt.Stage("quit");
                 QueryAudit.Close();Pilot.Close();Reply();quitting=true;Wake();closeIn=3;
                 if(loads>0 && Level.currentChapter!=null){LeaveMenus();Level.currentChapter.Clear();}
+                InteractionReceipt.Stage("cleaned");
                 return;
             }
             if(!boot || !isolated){Reply("Game not ready");return;}
@@ -275,6 +278,7 @@ namespace SkulGym {
                 if(!NativeSlot.Enabled){Reply("Not a private native session");return;}
                 if(command.op=="export"){
                     if(outcome!="" && (terminalUI || GameData.Save.instance.hasSave || !IsHome())){Reply("Result screen is not settled");return;}
+                    InteractionReceipt.Stage("export");
                     NativeSlot.Export();
                 }
                 Reply();return;
@@ -429,7 +433,7 @@ namespace SkulGym {
             // Some loading screens temporarily stop InControl.
             else if(Time.frameCount>lastFrame+3 && (!controlled || loading || terminalUI)) GateFrame();
         }
-        void OnApplicationQuit(){if(channel!=null)channel.Close();QueryAudit.Close();Pilot.Close();}
+        void OnApplicationQuit(){InteractionReceipt.Finish();if(channel!=null)channel.Close();QueryAudit.Close();Pilot.Close();}
     }
 }
 

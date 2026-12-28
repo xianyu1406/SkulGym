@@ -34,6 +34,7 @@ namespace SkulGym {
                 LiftStudy.Start(folder);
                 ActionStudy.Start(folder);
                 ActionOutcome.Start(folder);
+                InteractionReceipt.Begin(folder);
                 motions=Open(folder,"steering.tsv");rooms=Open(folder,"graph.tsv");
                 pairs=Open(folder,"route_pair.tsv");
                 checkpoint=new RouteCheckpoint(new FileStream(Path.Combine(folder,"solve-inputs.bin"),

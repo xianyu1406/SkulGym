@@ -146,6 +146,7 @@ namespace SkulGym {
             Why="change for clearance";return Swap;
         }
         internal static int Plan(State s){
+            UseCompletion.Begin(s.frame,s.room,s.held,s.sampled);
             ArbitrationTrace.Frame();
             nav.ObserveMotion(s,priorKey);
             WatchHealth(s);ObservePressure(s);recovery.Observe(s);steering.Observe(s);timeline.Observe(s);skills.Watch(s);recentHits.See(s);
@@ -175,8 +176,9 @@ namespace SkulGym {
         static float lastReal=-60;
         static int DoUse(){
             float now=Time.realtimeSinceStartup;
-            Walk.ActionOutcome.Requested(t,lastUse,priorKey,now,lastReal);
-            if(t-lastUse<15 || (priorKey&Use)!=0||now-lastReal<.209f)return 0;
+            float origin=UseCompletion.Origin(t,lastUse,priorKey,lastReal,now);
+            Walk.ActionOutcome.Requested(t,lastUse,priorKey,now,origin);
+            if(t-lastUse<15 || (priorKey&Use)!=0||now-origin<.209f)return 0;
             lastReal=now;lastUse=t;return Use;
         }
         static int CastlePlan(State s) {

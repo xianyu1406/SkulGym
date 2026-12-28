@@ -62,11 +62,13 @@ namespace SkulGym {
             data=new StreamWriter(new FileStream(Path.Combine(dir,"hand-events.tsv"),FileMode.CreateNew,FileAccess.Write,FileShare.Read),
                         new System.Text.UTF8Encoding(false),16384);
             data.WriteLine("seq\tat\ttick\tunity\troom\tkey\tfocus\tcode\ttarget\tseconds");
+            UseCompletion.Start(dir);
             Stage("begin");
         }
         internal static void Issued(State s,int key){
             if(data==null)return;
             current=s.frame;focus=s.interacting;room=s.room;mask=key;
+            UseCompletion.Issued(current,room,key,focus);
         }
         static void Write(string code,int target,string seconds){
             if(data==null)return;
@@ -80,7 +82,7 @@ namespace SkulGym {
         static float Interact1(){return Sample("interact1");}
         static float Interact2(){return Sample("interact2");}
         static float Press1(){return Sample("press1");}
-        static float Press2(){return Sample("press2");}
+        static float Press2(){float now=Sample("press2");UseCompletion.Sampled(current,now);return now;}
         static float Release1(){return Sample("release1");}
         static void UpdateReceiver(InteractiveObject a,Character p){Receiver(a,p,"update");}
         static void InteractReceiver(InteractiveObject a,Character p){Receiver(a,p,"interact");}
@@ -92,6 +94,7 @@ namespace SkulGym {
             Write(source+"-in",id,"");
             a.InteractWith(p);
             Write(source+"-out",id,"");
+            if(source=="press")UseCompletion.Returned(current,id);
         }
         internal static void Stage(string name){
             if(data==null)return;
@@ -101,6 +104,7 @@ namespace SkulGym {
         internal static void Finish(){
             if(data==null)return;
             Stage("shutdown");
+            UseCompletion.End();
             data.Dispose();data=null;
             using(var output=new StreamWriter(new FileStream(Path.Combine(area,"hand.count"),FileMode.CreateNew)))
                 output.WriteLine(String.Join("\t",Watch.Frequency,current,clocks,calls,entries));

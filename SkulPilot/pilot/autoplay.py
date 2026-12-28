@@ -342,6 +342,13 @@ def play(directory,source,initial,goal,decision,max_ticks,step=360):
     state=World.observe(initial)
     env,plan_cost=preferences(initial,goal,decision)
     outcome='paused'
+    boundary=None
+    phase=os.environ.get("GYM_OBSERVED_END")
+    if phase:
+        if max_ticks!=36000 or step!=360 or os.environ.get("GYM_LIFT_PREVIEW")!="observe":
+            raise ValueError("unregistered boundary trial")
+        from .transition_boundary import TransitionBoundary
+        boundary=TransitionBoundary(phase)
     with launch(directory,source,env)as game:
         same=game.call('inspect')['campaign']
         require(same==initial,'两次独立读取的存档状态不一致')
@@ -378,11 +385,15 @@ def play(directory,source,initial,goal,decision,max_ticks,step=360):
                     cleared=objective_proof(info,decision.next,'dark_cleared')['confirmed']
                     outcome='dark_cleared' if expected and cleared and s['hp']>0 else 'stalled'
                     break
+                if boundary and boundary.observe(s):
+                    break
                 if (directory.parent/'STOP').exists()or s['frame']>=max_ticks:break
                 if shutil.disk_usage(directory).free<500_000_000:raise OSError('剩余空间不足')
                 n=min(step,max_ticks-s['frame']);prev=s['frame']
                 s=game.call('auto',frames=n)['state']
                 require(s['frame']==prev+n or s['outcome'] or s['stop'],'游戏帧不连续')
+        if boundary:
+            write(directory/'boundary-responses.json',boundary.report())
         end=game.call('inspect')['campaign'];write(directory/'result-view.json',end)
         if outcome in ('victory','death'):
             if outcome=='victory':

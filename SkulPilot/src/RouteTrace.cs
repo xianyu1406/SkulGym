@@ -31,6 +31,7 @@ namespace SkulGym {
                 if(String.IsNullOrEmpty(folder)||!Path.IsPathRooted(folder)||
                     SystemInfo.graphicsDeviceType!=UnityEngine.Rendering.GraphicsDeviceType.Null)
                     throw new InvalidOperationException("Private observation only");
+                LiftStudy.Start(folder);
                 motions=Open(folder,"steering.tsv");rooms=Open(folder,"graph.tsv");
                 pairs=Open(folder,"route_pair.tsv");
                 checkpoint=new RouteCheckpoint(new FileStream(Path.Combine(folder,"solve-inputs.bin"),
@@ -58,6 +59,7 @@ namespace SkulGym {
                     F(duration*1000000f/System.Diagnostics.Stopwatch.Frequency)));
             }
             internal static void Close(){
+                LiftStudy.Close();
                 if(checkpoint!=null)checkpoint.Dispose();
                 checkpoint=null;
                 if(pairs!=null)pairs.Dispose();

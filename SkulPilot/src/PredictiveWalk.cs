@@ -112,30 +112,44 @@ namespace SkulGym {
                 long before=Stopwatch.GetTimestamp();
                 PrepareWorld();RefreshCosts();
                 if(s.skull!=planHead||s.frame-lastCommand>160)planner.Release();
-                long copyStart=Stopwatch.GetTimestamp();
-                bool paired=Paths.AllowPair&&planner.handoff.Changes>0;
-                long captureTicks=0;
-                if(paired){
-                    long captureStart=Stopwatch.GetTimestamp();
-                    Paths.checkpoint.Before(s.frame,s.room,version,planner,b,dst.id,gx,d);
-                    captureTicks=Stopwatch.GetTimestamp()-captureStart;
+                var bid=new ContactPlanner.LiftBid();
+                long previewTicks=0;
+                if(LiftStudy.Active){
+                    long previewStart=Stopwatch.GetTimestamp();
+                    bid=planner.Preview(b,dst.id,gx,d,s.skull,impulse.profile,impulse.History);
+                    previewTicks=Stopwatch.GetTimestamp()-previewStart;
                 }
-                var check=paired?planner.Fork(true):null;
-                var without=paired?planner.Fork(false):null;
-                long cloneTicks=Stopwatch.GetTimestamp()-copyStart;
-                plan=planner.Solve(b,dst.id,gx,d);
-                graphSolves=planner.LastSearches;graphMisses=planner.LastDenied;
-                CountWork(before);
-                if(paired){
-                    solverTime-=cloneTicks;
-                    long compareStart=Stopwatch.GetTimestamp();
-                    var repeated=check.Solve(b,dst.id,gx,d);
-                    var alternative=without.Solve(b,dst.id,gx,d);
-                    long elapsed=Stopwatch.GetTimestamp()-compareStart+cloneTicks-captureTicks;
-                    Paths.checkpoint.After(planner,plan,check,repeated,without,alternative);
-                    Paths.Pair(s,b.floor,dst.id,gx,plan,repeated,alternative,elapsed,
-                        planner.handoff.Changes,planner.Rerouted);
+                bool adjust=LiftStudy.Active&&LiftStudy.Apply&&bid.adjust;
+                if(adjust)planner.ChangeQuote(bid,true);
+                try{
+                    long copyStart=Stopwatch.GetTimestamp();
+                    bool paired=Paths.AllowPair&&planner.handoff.Changes>0;
+                    long captureTicks=0;
+                    if(paired){
+                        long captureStart=Stopwatch.GetTimestamp();
+                        Paths.checkpoint.Before(s.frame,s.room,version,planner,b,dst.id,gx,d);
+                        captureTicks=Stopwatch.GetTimestamp()-captureStart;
+                    }
+                    var check=paired?planner.Fork(true):null;
+                    var without=paired?planner.Fork(false):null;
+                    long cloneTicks=Stopwatch.GetTimestamp()-copyStart;
+                    plan=planner.Solve(b,dst.id,gx,d);
+                    graphSolves=planner.LastSearches;graphMisses=planner.LastDenied;
+                    CountWork(before);
+                    if(paired){
+                        solverTime-=cloneTicks;
+                        long compareStart=Stopwatch.GetTimestamp();
+                        var repeated=check.Solve(b,dst.id,gx,d);
+                        var alternative=without.Solve(b,dst.id,gx,d);
+                        long elapsed=Stopwatch.GetTimestamp()-compareStart+cloneTicks-captureTicks;
+                        Paths.checkpoint.After(planner,plan,check,repeated,without,alternative);
+                        Paths.Pair(s,b.floor,dst.id,gx,plan,repeated,alternative,elapsed,
+                            planner.handoff.Changes,planner.Rerouted);
+                    }
+                }finally{
+                    if(adjust)planner.ChangeQuote(bid,false);
                 }
+                LiftStudy.Record(s,version,b.floor,dst.id,gx,bid,plan,adjust,previewTicks);
                 plannedAt=s.frame;plannedFrom=cur.id;plannedTo=dst.id;destinationX=gx;
                 planHead=s.skull;planWidth=s.halfWidth;planHeight=s.bodyHeight;
                 solverStage=plan.first.valid?1:2;

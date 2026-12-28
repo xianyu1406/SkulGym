@@ -287,6 +287,7 @@ namespace SkulGym {
         // only affects this solve. A new pose can make it executable later.
         internal Plan Solve(B b,int goal,float gx,D d,int horizon=3,int budget=18000){
             Begin(budget);LastSearches=LastDenied=0;
+            boundary=default(LiftBoundary);
             var empty=new Plan{cost=float.PositiveInfinity};
             if(b.floor<0||goal<0||goal==b.floor||b.floor>=graph.Length||goal>=graph.Length||
                horizon<1||b.width<=0||b.height<=0||d.walk<=0)return empty;
@@ -327,6 +328,9 @@ namespace SkulGym {
                     }
                     if(successor[j]<0)return empty;
                     if(scene.decks[pose.floor].pad){
+                        Link claim=option[successor[j]];
+                        if(claim.op==4 && claim.source==pose.floor && !scene.decks[claim.target].pad)
+                            boundary=new LiftBoundary{active=true,promise=claim,contact=pose,future=value[successor[j]]};
                         // Report only the prefix the world actually rolled.
                         // The incoming action owns no controls after contact.
                         result.boundary=true;

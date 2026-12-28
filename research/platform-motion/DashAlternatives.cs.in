@@ -1,0 +1,79 @@
+// Offline-only. The caller supplies a verified planner record and the
+// separately recorded agent clock/geometry data for that same control.
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
+using SkulGym;
+using D=SkulGym.MotionFeedback.Dynamics;
+using B=SkulGym.MotionWorld.Body;
+using Plan=SkulGym.ContactPlanner.Plan;
+
+internal static class DashAlternatives {
+    struct Offer {
+        public int room,duration,hold,used;
+        public float reach;
+        public float[] points;
+    }
+    static readonly Dictionary<int,Offer> context=new Dictionary<int,Offer>();
+    static int measured,solves,all;
+    static string F(float v){return v.ToString("R",CultureInfo.InvariantCulture);}
+    static float Parse(string v){return Single.Parse(v,CultureInfo.InvariantCulture);}
+    static void Need(bool test,string label){if(!test)throw new InvalidDataException(label);}
+    static void Output(ReplayRoute.Result q,ContactPlanner solver,B b,D d,string variant){
+        ContactPlanner copy=solver.Fork(true);
+        Plan p=copy.Solve(b,q.goal,q.gx,d);
+        var a=p.first;
+        bool nativeView=variant=="recorded";
+        if(nativeView)Need(p.Equals(q.actual),"same input, same output");
+        int first=a.valid?ContactPlanner.Keys(b,a,0,d):-1;
+        Console.WriteLine(String.Join("\t",q.index,q.tick,variant,a.valid?1:0,a.valid?a.edge.target:-1,a.valid?a.edge.op:-1,
+          F(a.departure),F(a.aim),a.second,a.boost,a.delay,a.frames,F(a.arrival),F(a.cost),F(p.cost),p.depth,p.complete?1:0,
+          first,copy.shots,copy.steps,copy.rejected,copy.ceilings));
+        solves++;
+    }
+    internal static void Compare(ReplayRoute.Result q,ContactPlanner solver,B b,D d){
+        Offer old;Need(context.TryGetValue(q.tick,out old)&&old.room==q.room,"pair controls");
+        Need((d.measuredX!=null)==(old.used==1),"applied branch");
+        all++;
+        Output(q,solver,b,d,"recorded");
+        if(d.measuredX==null)return;
+        Need(old.duration>0&&old.reach>0&&old.hold==d.suspend&&old.points.Length==d.duration,"overlay");
+        for(int i=0;i<d.duration;i++)Need(old.points[i]==d.measuredX[i],"curve bytes");
+        measured++;
+        D prior=d;
+        prior.measuredX=null;prior.suspend=0;prior.duration=old.duration;prior.reach=old.reach;
+        Output(q,solver,b,prior,"previous");
+        D horizontal=d;
+        // Zero is reserved for the offline-only legacy vertical reset.
+        horizontal.suspend=0;Output(q,solver,b,horizontal,"horizontal");
+        D triangular=d;int n=d.duration;
+        triangular.measuredX=new float[n];
+        for(int i=0;i<n;i++)triangular.measuredX[i]=d.reach*(i+1)*(2*n-i)/(n*(n+1));
+        triangular.measuredX[n-1]=d.reach;
+        Output(q,solver,b,triangular,"triangle");
+        Need(solver.Fork(true).Solve(b,q.goal,q.gx,d).Equals(q.actual),"alternative affected baseline");
+    }
+    static int Main(string[] args){
+        try{
+            Need(args.Length==2&&args[1]=="2","native record only");
+            using(var input=new BinaryReader(File.OpenRead(args[0]))){
+                int bytes=input.ReadInt32();Need(bytes>=44&&bytes<=4194304,"source");
+                var record=input.ReadBytes(bytes);
+                string table=System.Text.Encoding.UTF8.GetString(input.ReadBytes((int)(input.BaseStream.Length-input.BaseStream.Position)));
+                foreach(string line in table.Split(new[]{'\n'},StringSplitOptions.RemoveEmptyEntries)){
+                    string[] c=line.TrimEnd('\r').Split('\t');Need(c.Length==13,"columns");
+                    if(c[0]=="tick")continue;
+                    context.Add(Int32.Parse(c[0]),new Offer{room=Int32.Parse(c[1]),used=Int32.Parse(c[4]),duration=Int32.Parse(c[7]),
+                         reach=Parse(c[8]),hold=Int32.Parse(c[10]),points=String.IsNullOrEmpty(c[12])?new float[0]:Array.ConvertAll(c[12].Split(','),Parse)});
+                }
+                using(var mem=new MemoryStream(record)){
+                    var data=ReplayRoute.Load(mem,2);
+                    Need(data.Complete&&data.rows.Count==all&&solves==all+3*measured,"full coverage");
+                }
+            }
+            Console.Error.WriteLine("original "+all+" equipped "+measured+" solutions "+solves);
+            return 0;
+        }catch(Exception e){Console.Error.WriteLine(e.ToString());return 1;}
+    }
+}

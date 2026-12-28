@@ -51,7 +51,10 @@ namespace SkulGym {
         // inside a single decision. Neither can control the actor. Terrain and
         // this tick's edge quotes are immutable until all three solves return.
         internal ContactPlanner Fork(bool keep){
-            var other=new ContactPlanner(scene,graph);
+            return WithGraph(keep,graph);
+        }
+        ContactPlanner WithGraph(bool keep,Link[][] input){
+            var other=new ContactPlanner(scene,input);
             history.CopyInto(other.history);
             if(keep)handoff.CopyAppliedInto(other.handoff);
             other.lastFloor=lastFloor;other.priorGoal=priorGoal;other.priorX=priorX;

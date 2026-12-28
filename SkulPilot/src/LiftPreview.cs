@@ -53,6 +53,7 @@ namespace SkulGym {
             internal int samples,within,steps,shots,left,middle,right;
             internal float speed,shift,leftCost,midCost,rightCost,addition;
             internal LiftBoundary edge;
+            internal Link revised;
             internal Plan original,alternative;
         }
         LiftBoundary boundary;
@@ -108,13 +109,18 @@ namespace SkulGym {
             bid.rightCost=prefix.ProbeLanding(bid.edge,goal,gx,d,d.walk,extra,ref bid,out next);bid.right=next;
             bid.addition=Middle(bid.leftCost,bid.midCost,bid.rightCost);
             if(!(bid.addition>0)||float.IsInfinity(bid.addition))return bid;
-            // Search the same graph and physical budget with one changed
-            // quote. Use an independent solver state. Restore even on error.
-            var comparison=Fork(true);
-            try{
-                ChangeQuote(bid,true);
-                bid.alternative=comparison.Solve(b,goal,gx,d);
-            }finally{ChangeQuote(bid,false);}
+            // Keep preview-only work off the live graph. Holding the full
+            // value-type quote is essential: a rounding in the stored Single
+            // need not match a newly evaluated intermediate expression.
+            var link=bid.edge.promise;
+            var input=(Link[][])graph.Clone();
+            input[link.source]=(Link[])input[link.source].Clone();
+            if(!input[link.source][link.index].Equals(link))
+                throw new InvalidOperationException("forecast edge changed");
+            bid.revised=Raise(link,bid.addition);
+            input[link.source][link.index]=bid.revised;
+            var comparison=WithGraph(true,input);
+            bid.alternative=comparison.Solve(b,goal,gx,d);
             bid.steps+=comparison.steps;bid.shots+=comparison.shots;
             // Never replace a known usable route by a failed estimate.
             bid.adjust=bid.alternative.first.valid && !float.IsInfinity(bid.alternative.cost)
@@ -122,15 +128,25 @@ namespace SkulGym {
             bid.changed=bid.adjust&&bid.original.first.edge.target!=bid.alternative.first.edge.target;
             return bid;
         }
+        internal static Link Raise(Link original,float amount) {
+            if(!(amount>0)||float.IsInfinity(amount))throw new ArgumentOutOfRangeException("amount");
+            original.price+=amount;
+            if(float.IsInfinity(original.price)||float.IsNaN(original.price))
+                throw new InvalidOperationException("invalid quote");
+            return original;
+        }
         internal void ChangeQuote(LiftBid bid,bool apply) {
             Link p=bid.edge.promise;
             if(!bid.exposed||p.op!=4||p.source<0||p.source>=graph.Length||p.index<0||p.index>=graph[p.source].Length)
                 throw new InvalidOperationException("out of scope price");
+            Link replacement=bid.revised;
+            var fingerprint=replacement;fingerprint.price=p.price;
+            if(!fingerprint.Equals(p)||!(replacement.price>=p.price)||float.IsInfinity(replacement.price))
+                throw new InvalidOperationException("invalid transition");
             var cur=graph[p.source][p.index];
-            if(cur.source!=p.source||cur.target!=p.target||cur.op!=p.op||cur.index!=p.index||
-                    cur.price!=(apply?p.price:p.price+bid.addition))
+            if(!cur.Equals(apply?p:replacement))
                 throw new InvalidOperationException("changed planning input");
-            graph[p.source][p.index].price=apply?p.price+bid.addition:p.price;
+            graph[p.source][p.index]=apply?replacement:p;
         }
     }
 }

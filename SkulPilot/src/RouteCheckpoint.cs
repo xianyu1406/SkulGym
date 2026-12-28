@@ -72,7 +72,8 @@ namespace SkulGym {
     internal sealed class RouteCheckpoint : IDisposable {
         internal const int MaxRecord=262144, MaxFile=4*1024*1024, MaxRows=256;
         internal const int Synthetic=0, Reconstructed=1, Live=2;
-        internal const long Header=0x323054554F524753L; // SGROUT02
+        internal const long Previous=0x323054554F524753L; // SGROUT02
+        internal const long Header=0x333054554F524753L; // SGROUT03
         const int TailBytes=32;
         readonly byte[] scratch=new byte[MaxRecord];
         readonly BinaryWriter output,row;
@@ -92,7 +93,7 @@ namespace SkulGym {
             output=new BinaryWriter(dest);
             output.Write(Header);output.Write(origin);
         }
-        internal static void WriteActor(BinaryWriter w,B body,D d) {
+        internal static void WriteActor(BinaryWriter w,B body,D d,bool extended=true) {
             w.Write(body.x);w.Write(body.y);w.Write(body.vy);w.Write(body.width);w.Write(body.height);
             w.Write(body.facing);w.Write(body.floor);w.Write(body.airLeft);w.Write(body.dashLeft);w.Write(body.dashSide);
             w.Write(body.canDash);w.Write(body.wall);w.Write(body.ceiling);
@@ -101,6 +102,13 @@ namespace SkulGym {
             if(body.extra!=null)foreach(float f in body.extra)w.Write(f);
             w.Write(d.walk);w.Write(d.air);w.Write(d.launch);w.Write(d.g);w.Write(d.drop);w.Write(d.reach);
             w.Write(d.duration);w.Write(d.observedDash);w.Write(d.strides);w.Write(d.leaps);
+            if(extended){
+                w.Write(d.measuredX==null?0:d.measuredX.Length);
+                if(d.measuredX!=null){
+                    w.Write(d.suspend);
+                    foreach(float value in d.measuredX)w.Write(value);
+                }
+            }else if(d.measuredX!=null)throw new InvalidDataException("v2 cannot contain dash curves");
         }
         internal void Before(int tick,int room,int version,ContactPlanner planner,B body,int goal,float gx,D d) {
             if(closed||pending)throw new InvalidOperationException("unpaired plan");

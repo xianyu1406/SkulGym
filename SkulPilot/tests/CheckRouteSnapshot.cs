@@ -58,17 +58,18 @@ class CheckRouteSnapshot {
         p.handoff.Begin(0,1,3,3,0);p.handoff.Advance(1,true,0,true);
         return p;
     }
-    static byte[] Examples() {
+    static byte[] Examples(bool trained=false) {
         var m=new MemoryStream();int k=0;
         using(var w=new RouteCheckpoint(m,RouteCheckpoint.Synthetic)){
             foreach(float x in new[]{0f,7.5f,-11f,100f})foreach(int side in new[]{1,-1}) {
                 var p=Trial(x,side);var b=Pose(x);var d=D.Default;
+                if(trained)d.Calibrate(new[]{0f,.3f,.62f,.83f,1.12f,1.29f,1.44f,1.6f},5);
                 Both(w,k++,p,b,3,x,d);
                 p.SeedTestEvidence(b,d);
                 p.handoff.Begin(3,2,1,3,0);p.handoff.Advance(4,true,0,true);
                 b.extra=new[]{.04f,.01f};b.extraAt=1;
                 Both(w,k++,p,b,3,x+.1f,d);
-                d.air*=1.06f;d.walk*=.89f;d.duration++;d.observedDash=3;b.height=1.08f;
+                d.air*=1.06f;d.walk*=.89f;if(!trained)d.duration++;d.observedDash=3;b.height=1.08f;
                 Both(w,k++,p,b,3,x-.3f,d);
                 p.ChangeActor();Both(w,k++,p,b,2,x+3*side,d);
             }
@@ -138,8 +139,10 @@ class CheckRouteSnapshot {
     }
     static int Main(string[] args){
         var bytes=Examples();Bounds();Invalid(bytes);
+        var learned=Examples(true);Invalid(learned);
         if(args.Length>0)using(var f=new FileStream(args[0],FileMode.CreateNew))f.Write(bytes,0,bytes.Length);
-        Console.WriteLine("checks "+count+" examples 32 bytes "+bytes.Length);
+        if(args.Length>1)using(var f=new FileStream(args[1],FileMode.CreateNew))f.Write(learned,0,learned.Length);
+        Console.WriteLine("checks "+count+" examples 64 bytes "+bytes.Length+" with curves "+learned.Length);
         return 0;
     }
 }

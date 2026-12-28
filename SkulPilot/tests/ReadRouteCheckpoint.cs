@@ -126,10 +126,21 @@ namespace SkulGym {
             Require.Check(b.width>0&&b.height>0,"body");
             return b;
         }
-        static D Dynamics(BinaryReader r) {
+        static D Dynamics(BinaryReader r,bool extended) {
             var d=new D{walk=Require.Finite(r),air=Require.Finite(r),launch=Require.Finite(r),g=Require.Finite(r),
                 drop=Require.Finite(r),reach=Require.Finite(r),duration=Require.Number(r,1,256),
                 observedDash=Require.Number(r,0,int.MaxValue),strides=Require.Number(r,0,int.MaxValue),leaps=Require.Number(r,0,int.MaxValue)};
+            if(extended){
+                int count=Require.Number(r,0,60);
+                if(count>0){
+                    Require.Check(count==d.duration,"duration");
+                    int hold=Require.Number(r,1,count);
+                    var points=new float[count];
+                    for(int i=0;i<count;i++)points[i]=Require.Finite(r);
+                    Require.Check(d.reach==points[count-1],"dash extent");
+                    d.Calibrate(points,hold);
+                }
+            }
             Require.Check(d.walk>0&&d.air>0&&d.g>0&&d.launch>0,"dynamics");
             return d;
         }
@@ -140,19 +151,19 @@ namespace SkulGym {
                 Require.Same(result,r.ReadBytes(result.Length),"reconstructed plan or work counters");
             }
         }
-        internal static Result ReadOne(byte[] data,int source,int row){
+        internal static Result ReadOne(byte[] data,int source,int row,bool extended=true){
             using(var m=new MemoryStream(data,false))using(var r=new BinaryReader(m)){
                 Require.Number(r,source,source);Require.Number(r,row,row);
                 var t=new Result{index=row,tick=Require.Number(r,0,int.MaxValue),room=Require.Number(r,-1,int.MaxValue),
                     version=Require.Number(r,0,int.MaxValue),goal=Require.Number(r,0,99),gx=Require.Finite(r)};
                 int offset=(int)m.Position;
-                B b=Body(r);D d=Dynamics(r);
+                B b=Body(r);D d=Dynamics(r,extended);
                 ContactPlanner p=ContactPlanner.ReadState(r);
                 Require.Check(t.goal<p.Size&&b.floor<p.Size&&b.ignore<p.Size,"support range");
                 // Confirm byte-for-byte state reconstruction independently of winning
                 // a particular comparison. A silent omission can leave the same plan.
                 using(var canonical=new MemoryStream())using(var w=new BinaryWriter(canonical)){
-                    RouteCheckpoint.WriteActor(w,b,d);p.WriteState(w);w.Flush();
+                    RouteCheckpoint.WriteActor(w,b,d,extended);p.WriteState(w);w.Flush();
                     byte[] wanted=new byte[(int)m.Position-offset];
                     Buffer.BlockCopy(data,offset,wanted,0,wanted.Length);
                     Require.Same(canonical.ToArray(),wanted,"round-trip inputs");
@@ -172,7 +183,8 @@ namespace SkulGym {
             Require.Check(source>=0&&source<=2&&stream.CanSeek&&stream.Position==0&&
                 stream.Length>=44&&stream.Length<=RouteCheckpoint.MaxFile,"bounded file");
             using(var r=new BinaryReader(stream))using(var sha=SHA256.Create()) {
-                Require.Check(r.ReadInt64()==RouteCheckpoint.Header,"header");
+                long header=r.ReadInt64();
+                Require.Check(header==RouteCheckpoint.Header||header==RouteCheckpoint.Previous,"header");
                 var doc=new Receipt{origin=Require.Number(r,source,source)};
                 int length;
                 while((length=r.ReadInt32())!=-1){
@@ -180,7 +192,7 @@ namespace SkulGym {
                             stream.Length-stream.Position>=length+32+32,"record limit or incomplete footer");
                     var payload=r.ReadBytes(length);var expected=r.ReadBytes(32);
                     Require.Same(sha.ComputeHash(payload),expected,"record integrity");
-                    doc.rows.Add(ReadOne(payload,source,doc.rows.Count));
+                    doc.rows.Add(ReadOne(payload,source,doc.rows.Count,header==RouteCheckpoint.Header));
                 }
                 doc.attempts=Require.Number(r,0,int.MaxValue);int count=Require.Number(r,0,RouteCheckpoint.MaxRows);
                 doc.skipped=Require.Number(r,0,int.MaxValue);

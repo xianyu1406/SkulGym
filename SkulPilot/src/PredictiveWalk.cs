@@ -37,6 +37,7 @@ namespace SkulGym {
             if(s.frame==0){motor.Reset();CancelPlan();}
             var observation=Motor(s,-1);
             motor.Observe(observation,previous);
+            LearnDash(s,observation,previous);
             var under=s.grounded&&room==s.room?Here(s.footX,s.footY):null;
             impulse.Observe(observation,under!=null&&under.pad,previous);
             liftProposals=liftDecision=omitted=changedRoute=0;forecastHeight=0;justBound=false;
@@ -100,7 +101,7 @@ namespace SkulGym {
             if(cur==null||dst==null||cur==dst||cur.harm||cur.pad||dst.pad||edges==null||
                 cur.id>=edges.Length||floors.Count>100||s.evasion)return -1;
             var c=Motor(s,cur.id);if(!c.valid)return -1;
-            var d=motor.Estimate();
+            var d=Dynamics(s);
             var b=MotionWorld.From(c);
             bool changed=plannedFrom!=cur.id||plannedTo!=dst.id||Math.Abs(destinationX-gx)>.75f||
                 s.skull!=planHead||Math.Abs(s.halfWidth-planWidth)>.05f||Math.Abs(s.bodyHeight-planHeight)>.08f;
@@ -182,7 +183,7 @@ namespace SkulGym {
             long started=Stopwatch.GetTimestamp();
             PrepareWorld();RefreshCosts();
             var body=MotionWorld.From(Motor(s,-1));impulse.Apply(ref body);
-            var chosen=planner.Launch(body,liftFloor.id,dst.id,gx,motor.Estimate());
+            var chosen=planner.Launch(body,liftFloor.id,dst.id,gx,Dynamics(s));
             CountWork(started);
             liftProposals=planner.shots;
             graphSolves=planner.LastSearches;graphMisses=planner.LastDenied;
@@ -201,13 +202,14 @@ namespace SkulGym {
             }
             var c=Motor(s,s.grounded?step.a.id:-1);
             if(!c.valid){step.guided=false;return -1;}
-            var d=motor.Estimate();
+            var d=Dynamics(s);
             var b=MotionWorld.From(c);
+            ResumeDash(ref b,d);
             if(step.op==4)impulse.Apply(ref b);
             if(lastCommand>=0&&s.frame-lastCommand>1)nextRepair=s.frame;
             var m=step.control;
             solverDepth=plan.depth;solverChoice=step.b.id;
-            if(!s.grounded&&!s.evasion&&s.frame>=nextRepair&&age>0){
+            if(!s.grounded&&!s.evasion&&b.dashLeft<=0&&s.frame>=nextRepair&&age>0){
                 long before=Stopwatch.GetTimestamp();
                 bool usable=planner.Repair(b,age,d,ref m);
                 CountWork(before);
@@ -236,7 +238,7 @@ namespace SkulGym {
             phaseMask=keys;lastCommand=s.frame;
             expectedFoot=b;
             world.Step(ref expectedFoot,d,keys);
-            if(!s.evasion&&!expectedFoot.wall&&(keys&(L|R))!=0&&(keys&B)==0)
+            if(!s.evasion&&b.dashLeft<=0&&!expectedFoot.wall&&(keys&(L|R))!=0&&(keys&B)==0)
                 expectedFoot.x=s.footX+motor.ForecastX(c,keys);
             expectedAt=s.frame+1;
             note="predict "+step.op+" "+step.a+">"+step.b;

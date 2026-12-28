@@ -80,6 +80,20 @@ namespace SkulGym {
         internal struct Dynamics {
             internal float walk,air,launch,g,drop,reach;
             internal int duration,observedDash,strides,leaps;
+            internal float[] measuredX;
+            internal int suspend;
+            internal void Calibrate(float[] points,int hold){
+                if(points==null||points.Length<5||points.Length>60||hold<=0||hold>points.Length)
+                    throw new ArgumentException("invalid dash response");
+                float last=0;
+                foreach(float x in points){
+                    if(Single.IsInfinity(x)||Single.IsNaN(x)||x-last<-.051f||x-last>1.101f)
+                        throw new ArgumentException("invalid displacement");
+                    last=x;
+                }
+                if(last<=1||last>=7)throw new ArgumentException("invalid total displacement");
+                measuredX=points;suspend=hold;duration=points.Length;reach=last;
+            }
             internal static Dynamics Default {get{
                 return new Dynamics{walk=5f/60,air=5f/60,launch=14.1421f/60,g=40f/3600,drop=6f/60,reach=2.75f,duration=14};
             }}

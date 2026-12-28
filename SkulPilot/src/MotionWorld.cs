@@ -63,15 +63,24 @@ namespace SkulGym {
             int dir=MotionFeedback.Sign(mask);
             bool ground=a.floor>=0;
             float next=a.x,dy;
+            bool suspended=false;
             a.wall=false;a.ceiling=false;a.launched=false;a.dropped=false;a.boosted=false;
             if((mask&MotionFeedback.Dash)!=0 && a.canDash && a.dashLeft==0 && a.facing!=0){
                 a.dashLeft=d.duration;a.canDash=false;a.dashSide=a.facing;a.boosted=true;
             }
             if(a.dashLeft>0){
-                // The first active frame follows the prior direction. Profile
-                // width is calibrated only after an uninterrupted dash ends.
-                float portion=2f*a.dashLeft/(d.duration*(d.duration+1));
-                next+=a.dashSide*portion*d.reach*xScale;a.dashLeft--;a.vy=0;
+                if(d.measuredX==null){
+                    float portion=2f*a.dashLeft/(d.duration*(d.duration+1));
+                    next+=a.dashSide*portion*d.reach*xScale;a.dashLeft--;a.vy=0;
+                }else{
+                    // Horizontal control can remain occupied after vertical
+                    // movement resumes. Never bind either clock to invulnerability.
+                    int offset=d.duration-a.dashLeft;
+                    float dx=d.measuredX[offset]-(offset==0?0:d.measuredX[offset-1]);
+                    next+=a.dashSide*dx*xScale;
+                    suspended=offset<d.suspend;
+                    a.dashLeft--;
+                }
             }else{
                 if(dir!=0)a.facing=dir;
                 next+=dir*(ground?d.walk:d.air)*xScale;
@@ -93,7 +102,7 @@ namespace SkulGym {
                     next=Math.Min(a.x,line.cut+a.width+.018f);a.wall=true;
                 }
             }
-            dy=a.vy=Math.Max(-25f/60f,a.vy-d.g);
+            dy=a.vy=suspended?0:Math.Max(-25f/60f,a.vy-d.g);
             if(a.launched||a.boosted||dy<=0)a.extra=null;
             if(a.extra!=null&&a.extraAt<a.extra.Length)dy+=a.extra[a.extraAt++];
             float nextY=a.y+dy;

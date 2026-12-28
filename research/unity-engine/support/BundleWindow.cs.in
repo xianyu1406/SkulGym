@@ -1,0 +1,69 @@
+// An observation in one isolated client. Never request, unload or decode assets.
+using System;
+using System.IO;
+using System.Reflection;
+using System.Collections;
+using System.Collections.Generic;
+using Clock=System.Diagnostics.Stopwatch;
+
+namespace SkulGym {
+    internal static partial class PeakPhase {
+        static BinaryWriter boxes;
+        static MethodInfo listLoaded;
+        static int seenLists,fault;
+        static List<int> ids;
+        static void BeginContainers() {
+            string mode=Environment.GetEnvironmentVariable("LAB_CONTAINER_WINDOW");
+            if(mode=="none")return;
+            if(mode!="observe")throw new InvalidOperationException("unregistered container window");
+            string file=Path.Combine(Environment.GetEnvironmentVariable("PILOT_LOG"),"bundle-window.bin");
+            boxes=new BinaryWriter(new FileStream(file,FileMode.CreateNew,FileAccess.Write,FileShare.Read,65536));
+            boxes.Write(System.Text.Encoding.ASCII.GetBytes("SGLOAD01"));
+            boxes.Write(Clock.Frequency);
+            ids=new List<int>(192);
+            seenLists=0;fault=0;listLoaded=null;
+            // Look up the public enumeration API only in an already loaded module.
+            foreach(Assembly a in AppDomain.CurrentDomain.GetAssemblies()){
+                if(a.GetName().Name!="UnityEngine.AssetBundleModule")continue;
+                Type type=a.GetType("UnityEngine.AssetBundle",false);
+                if(type!=null)listLoaded=type.GetMethod("GetAllLoadedAssetBundles",BindingFlags.Public|BindingFlags.Static,
+                    null,Type.EmptyTypes,null);
+                break;
+            }
+            if(listLoaded==null)fault=1;
+        }
+        static void NoteContainers(int index){
+            if(boxes==null)return;
+            long start=Clock.GetTimestamp();
+            ids.Clear();
+            if(fault==0){
+                try{
+                    IEnumerable sequence=listLoaded.Invoke(null,null) as IEnumerable;
+                    if(sequence==null)fault=2;
+                    else{
+                        foreach(object handle in sequence){
+                            var value=handle as UnityEngine.Object;
+                            if(value==null){fault=3;break;}
+                            ids.Add(value.GetInstanceID());
+                            if(ids.Count>4096){fault=4;break;}
+                        }
+                        ids.Sort();
+                        for(int j=1;j<ids.Count;j++)if(ids[j-1]==ids[j])fault=5;
+                    }
+                } catch(TargetInvocationException){fault=6;}
+                  catch(InvalidOperationException){fault=7;}
+                  catch(MissingMethodException){fault=8;}
+            }
+            if(fault!=0)ids.Clear();
+            boxes.Write(index);boxes.Write(fault);boxes.Write(start);boxes.Write(ids.Count);
+            for(int j=0;j<ids.Count;j++)boxes.Write(ids[j]);
+            boxes.Write(Clock.GetTimestamp());
+            seenLists++;
+        }
+        static void FinishContainers(int points){
+            if(boxes==null)return;
+            try {boxes.Write(seenLists);boxes.Write(points);}
+            finally {boxes.Dispose();boxes=null;ids=null;listLoaded=null;}
+        }
+    }
+}

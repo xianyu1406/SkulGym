@@ -27,6 +27,13 @@ namespace SkulGym {
         static int pendingLoads;
         static int lastFrame = -1, mask, remaining, episodeFrame, room, lastMapFrame, loads;
         static int closeIn;
+        static bool later;
+        static void ClearAtExit(){
+            ExitSequence.Same(Level.currentChapter);
+            EventReceipt.Mark("cleanup-start",episodeFrame,room,pendingLoads);
+            LeaveMenus();Level.currentChapter.Clear();
+            EventReceipt.Mark("cleanup-end",episodeFrame,room,pendingLoads);
+        }
         static Job active;
         static Command command;
         static string outcome="";
@@ -271,9 +278,8 @@ namespace SkulGym {
             if(command.op=="quit"){
                 QueryAudit.Close();Pilot.Close();Reply();quitting=true;Wake();closeIn=3;
                 if(loads>0 && Level.currentChapter!=null){
-                    EventReceipt.Mark("cleanup-start",episodeFrame,room,pendingLoads);
-                    LeaveMenus();Level.currentChapter.Clear();
-                    EventReceipt.Mark("cleanup-end",episodeFrame,room,pendingLoads);
+                    later=ExitSequence.Begin(pendingLoads,episodeFrame,room,Level.currentChapter);
+                    if(!later)ClearAtExit();
                 }
                 return;
             }
@@ -434,12 +440,20 @@ namespace SkulGym {
         }
         void Update(){
             if(instance!=this || channel==null)return;
-            if(quitting){if(--closeIn==0)Application.Quit();return;}
+            if(quitting){
+                ExitSequence.Mark("update",episodeFrame,room,pendingLoads);
+                if(--closeIn==0){
+                    if(later){later=false;ClearAtExit();}
+                    ExitSequence.Mark("application-quit",episodeFrame,room,pendingLoads);
+                    Application.Quit();
+                }
+                return;
+            }
             if(!boot)SafeTick();
             // Some loading screens temporarily stop InControl.
             else if(Time.frameCount>lastFrame+3 && (!controlled || loading || terminalUI)) GateFrame();
         }
-        void OnApplicationQuit(){EventReceipt.Finish();if(channel!=null)channel.Close();QueryAudit.Close();Pilot.Close();}
+        void OnApplicationQuit(){ExitSequence.Mark("shutdown",episodeFrame,room,pendingLoads);EventReceipt.Finish();ExitSequence.Finish();if(channel!=null)channel.Close();QueryAudit.Close();Pilot.Close();}
     }
 }
 

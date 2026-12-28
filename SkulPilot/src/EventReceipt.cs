@@ -22,6 +22,8 @@ namespace SkulGym {
         static volatile bool active;
         static int dropped,main;
         static long origin;
+        internal static bool Active {get{return active;}}
+        internal static long Offset {get{return Stopwatch.GetTimestamp()-origin;}}
         static string directory;
         static string Clean(string text){
             return (text??"").Replace('\t',' ').Replace('\r',' ').Replace('\n',' ');

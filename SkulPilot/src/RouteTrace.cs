@@ -33,6 +33,7 @@ namespace SkulGym {
                     throw new InvalidOperationException("Private observation only");
                 LiftStudy.Start(folder);
                 ActionStudy.Start(folder);
+                ActionOutcome.Start(folder);
                 motions=Open(folder,"steering.tsv");rooms=Open(folder,"graph.tsv");
                 pairs=Open(folder,"route_pair.tsv");
                 checkpoint=new RouteCheckpoint(new FileStream(Path.Combine(folder,"solve-inputs.bin"),
@@ -60,6 +61,7 @@ namespace SkulGym {
                     F(duration*1000000f/System.Diagnostics.Stopwatch.Frequency)));
             }
             internal static void Close(){
+                ActionOutcome.End();
                 ActionStudy.End();
                 LiftStudy.Close();
                 if(checkpoint!=null)checkpoint.Dispose();

@@ -94,8 +94,10 @@ namespace SkulGym {
                 if(origin!=null && !origin.thin && dy>2.2f && ey<s.footY && origin.Gap(ex)<.1f)cost+=Math.Min(15,Math.Max(0,Math.Min(ex-origin.l,origin.r-ex)));
                 if(s.enemyIds[i]==lastAim && t-hitAt<340 && (cost<24 || dx<9))cost-=Math.Min(10,2.5f+dx*.6f); if(type==4 && t-idle<280)cost+=1.4f;
                 if(type<3 && !Guarded(s,i))cost+=approach.Cost(s.footX,ex);
+                Walk.ActionOutcome.Candidate(s,i,lastAim,cost,dx,dy,origin,landing,ex,ey,hp);
                 if(cost<best){best=cost;selected=i;}
             }
+            Walk.ActionOutcome.Selected(s,selected);
             if(selected>=0){
                 int id=s.enemyIds[selected];
                 float hp=s.enemies[13*selected+4]+(s.enemyShields==null?0:s.enemyShields[selected]);

@@ -167,12 +167,14 @@ namespace SkulGym {
             skills.Record(s,key);
             BoundaryStudy.Record(s,key);ArbitrationTrace.End(s,key);
             Walk.Paths.Observe(nav,s,key,Why);
+            Walk.ActionOutcome.Frame(nav,s,key,priorKey,waitLoot,heldUse,Why,Performance.CountedTotal);
             priorKey=key;
             return key;
         }
         static float lastReal=-60;
         static int DoUse(){
             float now=Time.realtimeSinceStartup;
+            Walk.ActionOutcome.Requested(t,lastUse,priorKey,now,lastReal);
             if(t-lastUse<15 || (priorKey&Use)!=0||now-lastReal<.209f)return 0;
             lastReal=now;lastUse=t;return Use;
         }

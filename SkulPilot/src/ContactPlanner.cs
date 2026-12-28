@@ -306,6 +306,7 @@ namespace SkulGym {
                     break;
                 }
                 var result=new Plan();
+                int travel=0;bool usedDash=false;
                 var pose=b;
                 bool failed=false;
                 for(int j=pick;j>=0&&result.depth<horizon;j=successor[j]){
@@ -324,6 +325,7 @@ namespace SkulGym {
                     if(result.depth==0)result.first=m;
                     result.depth++;extensions++;
                     result.cost+=m.cost+h.price;
+                    travel+=Duration(pose,m,d);usedDash|=m.boost>=0;
                     pose=end;
                     if(pose.floor==goal){
                         result.complete=true;result.cost+=Abs(gx-pose.x)/d.walk;
@@ -333,7 +335,7 @@ namespace SkulGym {
                     if(scene.decks[pose.floor].pad){
                         Link claim=option[successor[j]];
                         if(claim.op==4 && claim.source==pose.floor && !scene.decks[claim.target].pad)
-                            boundary=new LiftBoundary{active=true,promise=claim,contact=pose,future=value[successor[j]]};
+                            boundary=new LiftBoundary{active=true,promise=claim,contact=pose,future=value[successor[j]],ticks=travel,boost=usedDash};
                         // Report only the prefix the world actually rolled.
                         // The incoming action owns no controls after contact.
                         result.boundary=true;

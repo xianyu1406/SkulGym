@@ -46,6 +46,8 @@ namespace SkulGym {
             internal bool active;
             internal Link promise;
             internal B contact;
+            internal int ticks;
+            internal bool boost;
             internal float future;
         }
         internal struct LiftBid {
@@ -54,6 +56,7 @@ namespace SkulGym {
             internal float speed,shift,leftCost,midCost,rightCost,addition;
             internal LiftBoundary edge;
             internal Link revised;
+            internal Continuation leftEnd,midEnd,rightEnd;
             internal Plan original,alternative;
         }
         LiftBoundary boundary;
@@ -71,7 +74,8 @@ namespace SkulGym {
         // All price differences are in control intervals. A failed inner
         // search is uninformative and contributes zero evidence, not infinity.
         float ProbeLanding(LiftBoundary step,int goal,float gx,D d,float shift,
-                           float[] extra,ref LiftBid bid,out int destination) {
+                           float[] extra,ref LiftBid bid,out int destination,out Continuation end) {
+            end=default(Continuation);
             destination=-1;
             B pose=step.contact;
             var support=scene.decks[pose.floor];
@@ -86,6 +90,8 @@ namespace SkulGym {
             bid.steps+=air.steps;bid.shots+=air.shots;
             if(!predicted.first.valid||float.IsInfinity(predicted.cost)||float.IsNaN(predicted.cost))return 0;
             destination=predicted.first.edge.target;
+            end=new Continuation{floor=destination,x=predicted.first.arrival,
+                ticks=step.ticks+1+predicted.first.frames,boost=step.boost||predicted.first.boost>=0};
             if(destination==step.promise.target)return 0;
             return Math.Max(0,predicted.cost-step.future);
         }
@@ -103,10 +109,10 @@ namespace SkulGym {
             bid.edge=prefix.Boundary;
             if(!bid.original.first.valid||!bid.edge.active)return bid;
             bid.exposed=true;
-            int next;
-            bid.leftCost=prefix.ProbeLanding(bid.edge,goal,gx,d,-d.walk,extra,ref bid,out next);bid.left=next;
-            bid.midCost=prefix.ProbeLanding(bid.edge,goal,gx,d,0,extra,ref bid,out next);bid.middle=next;
-            bid.rightCost=prefix.ProbeLanding(bid.edge,goal,gx,d,d.walk,extra,ref bid,out next);bid.right=next;
+            int next;Continuation contact;
+            bid.leftCost=prefix.ProbeLanding(bid.edge,goal,gx,d,-d.walk,extra,ref bid,out next,out contact);bid.left=next;bid.leftEnd=contact;
+            bid.midCost=prefix.ProbeLanding(bid.edge,goal,gx,d,0,extra,ref bid,out next,out contact);bid.middle=next;bid.midEnd=contact;
+            bid.rightCost=prefix.ProbeLanding(bid.edge,goal,gx,d,d.walk,extra,ref bid,out next,out contact);bid.right=next;bid.rightEnd=contact;
             bid.addition=Middle(bid.leftCost,bid.midCost,bid.rightCost);
             if(!(bid.addition>0)||float.IsInfinity(bid.addition))return bid;
             // Keep preview-only work off the live graph. Holding the full

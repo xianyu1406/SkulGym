@@ -114,9 +114,11 @@ namespace SkulGym {
                 if(s.skull!=planHead||s.frame-lastCommand>160)planner.Release();
                 var bid=new ContactPlanner.LiftBid();
                 long previewTicks=0;
+                var timeGate=new ContactPlanner.TimeGate();
                 if(LiftStudy.Active){
                     long previewStart=Stopwatch.GetTimestamp();
                     bid=planner.Preview(b,dst.id,gx,d,s.skull,impulse.profile,impulse.History);
+                    timeGate=planner.CompareTimes(b,d,ref bid);
                     previewTicks=Stopwatch.GetTimestamp()-previewStart;
                 }
                 // No prior bid can change an input before the first different support.
@@ -150,7 +152,7 @@ namespace SkulGym {
                 }finally{
                     if(adjust)planner.ChangeQuote(bid,false);
                 }
-                LiftStudy.Record(s,version,b.floor,dst.id,gx,bid,plan,adjust,previewTicks);
+                LiftStudy.Record(s,version,b.floor,dst.id,gx,bid,plan,adjust,previewTicks,timeGate);
                 plannedAt=s.frame;plannedFrom=cur.id;plannedTo=dst.id;destinationX=gx;
                 planHead=s.skull;planWidth=s.halfWidth;planHeight=s.bodyHeight;
                 solverStage=plan.first.valid?1:2;

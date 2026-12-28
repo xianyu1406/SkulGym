@@ -21,10 +21,10 @@ namespace SkulGym {
                 f.Write(mode);
             output=new StreamWriter(new FileStream(Path.Combine(path,"lift-bids.tsv"),
                  FileMode.CreateNew,FileAccess.Write,FileShare.Read),new System.Text.UTF8Encoding(false),65536);
-            output.WriteLine("tick\troom\tversion\tstart\tgoal\tgoalX\tactor\tsamples\tlocal\tinspected\texposed\tbase\tpad\ttarget\tx\tspeed\tshift\tleft\tcenter\tright\tleftCost\tcenterCost\trightCost\tpenalty\tbaseValue\tquotedValue\taccepted\tproposal\tchanged\tapplied\teffective\tmatch\tsteps\tshots\tmicros");
+            output.WriteLine("tick\troom\tversion\tstart\tgoal\tgoalX\tactor\tsamples\tlocal\tinspected\texposed\tbase\tpad\ttarget\tx\tspeed\tshift\tleft\tcenter\tright\tleftCost\tcenterCost\trightCost\tpenalty\tbaseValue\tquotedValue\taccepted\tproposal\tchanged\tapplied\teffective\tmatch\tsteps\tshots\tmicros\tcompared\trawTarget\tdirectTicks\tprefixTicks\tleftTicks\tcenterTicks\trightTicks\tleftX\tcenterX\trightX\tleftSlack\tcenterSlack\trightSlack\tvotes");
         }
         internal static void Record(State s,int version,int start,int goal,float gx,ContactPlanner.LiftBid q,
-                                    ContactPlanner.Plan live,bool applied,long elapsed){
+                                    ContactPlanner.Plan live,bool applied,long elapsed,ContactPlanner.TimeGate gate){
             if(output==null)return;
             int actual=live.first.valid?live.first.edge.target:-1;
             int original=q.inspected?(q.original.first.valid?q.original.first.edge.target:-1):actual;
@@ -36,7 +36,10 @@ namespace SkulGym {
                 q.exposed?q.edge.promise.target:-1,F(q.edge.contact.x),F(q.speed),F(q.shift),
                 q.left,q.middle,q.right,F(q.leftCost),F(q.midCost),F(q.rightCost),F(q.addition),
                 F(q.original.cost),F(q.alternative.cost),q.adjust?1:0,proposal,q.changed?1:0,applied?1:0,
-                actual,match?1:0,q.steps,q.shots,F(elapsed*1000000f/Watch.Frequency)));
+                actual,match?1:0,q.steps,q.shots,F(elapsed*1000000f/Watch.Frequency),
+                gate.contrasted?1:0,gate.rawTarget,gate.directTicks,q.edge.ticks,
+                q.leftEnd.ticks,q.midEnd.ticks,q.rightEnd.ticks,F(q.leftEnd.x),F(q.midEnd.x),F(q.rightEnd.x),
+                gate.left,gate.middle,gate.right,gate.votes));
         }
         internal static void Close(){
             var f=output;output=null;Apply=false;

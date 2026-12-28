@@ -32,6 +32,7 @@ namespace SkulGym {
                     SystemInfo.graphicsDeviceType!=UnityEngine.Rendering.GraphicsDeviceType.Null)
                     throw new InvalidOperationException("Private observation only");
                 LiftStudy.Start(folder);
+                ActionStudy.Start(folder);
                 motions=Open(folder,"steering.tsv");rooms=Open(folder,"graph.tsv");
                 pairs=Open(folder,"route_pair.tsv");
                 checkpoint=new RouteCheckpoint(new FileStream(Path.Combine(folder,"solve-inputs.bin"),
@@ -40,7 +41,7 @@ namespace SkulGym {
                 geometry=Open(folder,"geometry.tsv");
                 geometry.WriteLine("tick\troom\tversion\tshape\ta\tb\tc\td");
                 followUntil=-1;
-                motions.WriteLine("tick\troom\tversion\tx\ty\tvx\tvy\twidth\theight\tground\tleft\tright\tceiling\tdash\tevade\tswap\tvisible\tfocused\theld\tmask\trequested\tgoalX\tgoalY\texact\tfrom\tto\tsource\ttarget\tmovement\tlaunch\tland\tage\tattempts\tblocked\tfacing\twhy\thead\tsampled\tair\tjump\tdt\taction\tinputLock\tactorReady\troll\tnominal\tproposals\tselected\ttouchdowns\tdamageTaken\tkills\tstateRoom\tstateMap\tcoins\tshownHp\tplanStage\tdepth\tchoice\tshots\tmodelSteps\tsolveMicroseconds\terror\tproposedMask\tguided\tpredictedTicks\tsecond\tboost\tdelay\tgraphSolves\tmodelDenied\tboundary\tboundaryTarget\tlaunchModel\tlaunchShots\tlearnedImpulse\timpulseAge\tliftColumn\treachMarks\tweakLinks\tfeedbackSkips\theightEstimate\tconfirmedHandoff\tredirectedEdges\talternativeChecks");
+                motions.WriteLine("tick\troom\tversion\tx\ty\tvx\tvy\twidth\theight\tground\tleft\tright\tceiling\tdash\tevade\tswap\tvisible\tfocused\theld\tmask\trequested\tgoalX\tgoalY\texact\tfrom\tto\tsource\ttarget\tmovement\tlaunch\tland\tage\tattempts\tblocked\tfacing\twhy\thead\tsampled\tair\tjump\tdt\taction\tinputLock\tactorReady\troll\tnominal\tproposals\tselected\ttouchdowns\tdamageTaken\tkills\tstateRoom\tstateMap\tcoins\tshownHp\tplanStage\tdepth\tchoice\tshots\tmodelSteps\tsolveMicroseconds\terror\tproposedMask\tguided\tpredictedTicks\tsecond\tboost\tdelay\tgraphSolves\tmodelDenied\tboundary\tboundaryTarget\tlaunchModel\tlaunchShots\tlearnedImpulse\timpulseAge\tliftColumn\treachMarks\tweakLinks\tfeedbackSkips\theightEstimate\tconfirmedHandoff\tredirectedEdges\talternativeChecks\tfought\tbattleActor\tnextForm");
                 rooms.WriteLine("tick\troom\tversion\tkind\tid\ttarget\tleft\tright\ty\tflags\tseconds\tpenalty");
                 active=true;
             }
@@ -59,6 +60,7 @@ namespace SkulGym {
                     F(duration*1000000f/System.Diagnostics.Stopwatch.Frequency)));
             }
             internal static void Close(){
+                ActionStudy.End();
                 LiftStudy.Close();
                 if(checkpoint!=null)checkpoint.Dispose();
                 checkpoint=null;
@@ -96,7 +98,8 @@ namespace SkulGym {
             internal static void Observe(Walk w,State s,int buttons,string reason){
                 if(!active)return;
                 bool requested=w.requestTick==s.frame;
-                if(requested)followUntil=s.frame+120;
+                bool exposed=ActionStudy.Observe(w,s,buttons);
+                if(requested||exposed)followUntil=s.frame+120;
                 if(s.frame>followUntil&&s.frame%120!=0)return;
                 var x=w.active;var a=w.Here(s.footX,s.footY);var g=requested?w.Target(w.requestX,w.requestY):null;
                 motions.WriteLine(String.Join("\t",s.frame,s.room,w.version,F(s.footX),F(s.footY),F(s.vx),F(s.vy),F(s.halfWidth),
@@ -117,7 +120,8 @@ namespace SkulGym {
                     w.liftDecision,w.liftProposals,w.impulse.Count,w.impulse.Age,
                     x!=null&&x.guided&&x.op==4?F(x.control.lane):"",
                     w.planner==null?0:w.planner.Trained,w.planner==null?0:w.planner.Deferred,w.omitted,F(w.forecastHeight),
-                    w.justBound?1:0,w.planner==null?0:w.planner.handoff.Changes,w.changedRoute));
+                    w.justBound?1:0,w.planner==null?0:w.planner.handoff.Changes,w.changedRoute,
+                    ActionStudy.Fought(s.frame)?1:0,ActionStudy.Actor(s.frame),Clean(s.nextSkull)));
             }
         }
     }

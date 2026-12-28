@@ -109,6 +109,7 @@ namespace SkulGym {
             return selected;
         }
         static int Fight(State s,int i){
+            Walk.ActionStudy.Fight(s,s.enemyIds[i]);
             int k=i*13;
             string name=s.enemyNames[i];
             float px=s.footX,py=s.footY;
@@ -209,7 +210,9 @@ namespace SkulGym {
                 lastCall=t;Why="essence "+s.essence;return Ess|dir;
             }
             int swap=vertical<2.7f?ConsiderSwitch(s,near,gap,danger):0;
-            if(swap!=0){lastSwap=t;Why="switch "+s.nextSkull;return swap|dir;}
+            if(swap!=0){
+                Walk.ActionStudy.Consider(nav,s,swap|dir,danger,near,gap);
+                lastSwap=t;Why="switch "+s.nextSkull;return swap|dir;}
             if(s.actionType=="Dash" && t-lastDodge<14)return 0;
             if(!face && !attacking && (near || (vertical<.78f && dy<1.28f && gap<(Has(s.skull,"Alchemist")?8.4f:baseSkul?7f:3.25f))) && t-lastTurn>4){
                 Why="face "+name;lastTurn=t;return dir;

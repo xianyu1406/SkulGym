@@ -1,0 +1,97 @@
+// Public diagnostic callbacks only. No asset requests, handle retention, global
+// callback clearing, clock replacement, profiler settings or object operations.
+using System;
+using System.IO;
+using System.Threading;
+using Timer=System.Diagnostics.Stopwatch;
+using Address=UnityEngine.AddressableAssets.Addressables;
+using Manager=UnityEngine.ResourceManagement.ResourceManager;
+
+namespace SkulGym {
+    internal static partial class PeakPhase {
+        struct Stamp {
+            internal long tick;
+            internal int eventId,handle,valid,group,thread;
+        }
+        const int PacketLimit=32768;
+        static readonly object queueGuard=new object();
+        static Stamp[] queue;
+        static long taskCost,from,to;
+        static int writes,lost,incomplete,attached,detached,main;
+        static bool watching;
+        static Manager manager;
+        static readonly Action<Manager.DiagnosticEventContext> callback=NoteSignal;
+        static int Classify(Manager.DiagnosticEventType t){
+            switch(t){
+                case Manager.DiagnosticEventType.AsyncOperationCreate:return 1;
+                case Manager.DiagnosticEventType.AsyncOperationComplete:return 2;
+                case Manager.DiagnosticEventType.AsyncOperationDestroy:return 3;
+                case Manager.DiagnosticEventType.AsyncOperationFail:return 4;
+                case Manager.DiagnosticEventType.AsyncOperationReferenceCount:return 5;
+                case Manager.DiagnosticEventType.AsyncOperationPercentComplete:return 6;
+                default:return 0;
+            }
+        }
+        static int GroupOf(Type r){
+            if(r==null)return 0;
+            // Category only. No locations, content keys, paths or object references.
+            string k=r.Name;
+            if(k=="IAssetBundleResource"||k=="AssetBundle")return 1;
+            if(k=="GameObject")return 2;
+            if(k=="AudioClip")return 3;
+            if(k=="Texture2D"||k=="SpriteAtlas"||k=="Sprite")return 4;
+            if(k=="SceneInstance")return 5;
+            return 6;
+        }
+        static void NoteSignal(Manager.DiagnosticEventContext item){
+            lock(queueGuard){
+                if(!watching)return;
+                long now=Timer.GetTimestamp();
+                if(writes>=PacketLimit){lost++;return;}
+                try{
+                    var location=item.Location;
+                    var token=item.OperationHandle;
+                    Stamp v=new Stamp();v.tick=now;v.eventId=Classify(item.Type);
+                    v.valid=token.IsValid()?1:0;v.handle=token.GetHashCode();
+                    v.group=location==null?0:GroupOf(location.ResourceType);
+                    v.thread=Thread.CurrentThread.ManagedThreadId;
+                    if(v.eventId==0)incomplete++;
+                    queue[writes++]=v;
+                }catch(Exception){incomplete++;}
+                finally{taskCost+=Timer.GetTimestamp()-now;}
+            }
+        }
+        static void StartSignals(){
+            string arm=Environment.GetEnvironmentVariable("LAB_RESOURCE_SIGNALS");
+            if(arm!="observe"&&arm!="control")throw new InvalidOperationException("unregistered signal arm");
+            queue=new Stamp[PacketLimit];writes=lost=incomplete=attached=detached=0;
+            main=Thread.CurrentThread.ManagedThreadId;taskCost=0;from=Timer.GetTimestamp();
+            if(arm=="control")return;
+            manager=Address.ResourceManager;
+            if(manager==null)throw new InvalidOperationException("no resource manager");
+            lock(queueGuard)watching=true;
+            manager.RegisterDiagnosticCallback(callback);attached=1;
+        }
+        static void EndSignals(){
+            if(attached==1){
+                manager.UnregisterDiagnosticCallback(callback);
+                detached=1;manager=null;
+            }
+            lock(queueGuard){
+                watching=false;to=Timer.GetTimestamp();
+                string p=Path.Combine(Environment.GetEnvironmentVariable("PILOT_LOG"),"resource-events.bin");
+                using(var w=new BinaryWriter(new FileStream(p,FileMode.CreateNew,FileAccess.Write,FileShare.Read,65536))){
+                    w.Write(System.Text.Encoding.ASCII.GetBytes("SGASYN01"));
+                    w.Write(Timer.Frequency);w.Write(from);w.Write(to);w.Write(taskCost);
+                    w.Write(main);w.Write(attached);w.Write(detached);w.Write(writes);w.Write(lost);w.Write(incomplete);
+                    for(int j=0;j<writes;j++){
+                        Stamp r=queue[j];
+                        w.Write(r.tick);w.Write(r.eventId);w.Write(r.handle);w.Write(r.valid);
+                        w.Write(r.group);w.Write(r.thread);
+                    }
+                }
+            }
+            queue=null;
+        }
+    }
+}

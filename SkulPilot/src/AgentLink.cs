@@ -92,11 +92,11 @@ namespace SkulGym {
         // before destroying the scene that owns their destination objects.
         static void TrackLoad(ref IEnumerator __result) {__result=Tracked(__result);}
         static IEnumerator Tracked(IEnumerator task){
-            pendingLoads++;
+            pendingLoads++;EventReceipt.Mark("load-start",episodeFrame,room,pendingLoads);
             try {
                 while(task.MoveNext())yield return task.Current;
             } finally {
-                pendingLoads--;
+                pendingLoads--;EventReceipt.Mark("load-end",episodeFrame,room,pendingLoads);
                 var disposable=task as IDisposable;
                 if(disposable!=null)disposable.Dispose();
             }
@@ -164,7 +164,7 @@ namespace SkulGym {
             room++;
             if(NativeSlot.Enabled && !terminalUI)
                 requestedLevel=GameData.HardmodeProgress.hardmode?GameData.HardmodeProgress.hardmodeLevel:-1;
-            lastMapFrame=Time.frameCount;
+            lastMapFrame=Time.frameCount;EventReceipt.Mark("entered",episodeFrame,room,pendingLoads);
             loads++;
             loading=false;
         }
@@ -265,9 +265,16 @@ namespace SkulGym {
             command=JsonUtility.FromJson<Command>(active.raw);
             if(command==null || command.token!=secret){Reply("unauthorized");return;}
             if(command.op=="status"){Reply();return;}
+            EventReceipt.Command(command.op);
+            if(command.op=="quit"||command.op=="export"||command.op=="settle")
+                EventReceipt.Mark(command.op,episodeFrame,room,pendingLoads);
             if(command.op=="quit"){
                 QueryAudit.Close();Pilot.Close();Reply();quitting=true;Wake();closeIn=3;
-                if(loads>0 && Level.currentChapter!=null){LeaveMenus();Level.currentChapter.Clear();}
+                if(loads>0 && Level.currentChapter!=null){
+                    EventReceipt.Mark("cleanup-start",episodeFrame,room,pendingLoads);
+                    LeaveMenus();Level.currentChapter.Clear();
+                    EventReceipt.Mark("cleanup-end",episodeFrame,room,pendingLoads);
+                }
                 return;
             }
             if(!boot || !isolated){Reply("Game not ready");return;}
@@ -281,6 +288,7 @@ namespace SkulGym {
             }
             if(command.op=="resume"){
                 if(!NativeSlot.Enabled||controlled||loads!=0||loading){Reply("Cannot resume");return;}
+                EventReceipt.Start();EventReceipt.Mark("begin",0,0,pendingLoads);
                 var view=NativeSlot.Observe();
                 TerminalInput.Begin(view);
                 Profile.configuring=null;Profile.NativeGears(view);
@@ -325,11 +333,13 @@ namespace SkulGym {
             if(command.op=="auto") Decide();
         }
         static void Decide(){
+            EventReceipt.Command("decide");
             QueryAudit.Begin(episodeFrame,room);
             var s=Sensors.Read(Level,episodeFrame,room,outcome);
             mask=Pilot.Plan(s);
             if(mask<0 || mask>=1<<18 || (mask&3)==3 || (mask&12)==12)
                 throw new InvalidOperationException("Invalid button chord");
+            EventReceipt.Issued(s,mask);EventReceipt.Observe(s,pendingLoads);
             Pilot.Record(s,mask);
         }
         static void Tick(){
@@ -382,7 +392,7 @@ namespace SkulGym {
                 controlled=true;
                 Reply(null,true);
             } else if(active!=null && (command.op=="step" || command.op=="auto")){
-                episodeFrame++;
+                episodeFrame++;EventReceipt.Completed(episodeFrame);
                 if(victoryFrame>=0 && outcome=="" && (ReadCredit() || TerminalInput.ExistingCredit(Level,requestedLevel,episodeFrame,Pilot.KingFrame) || episodeFrame-victoryFrame>=7200))outcome="victory";
                 if(Level.player!=null && Level.player.health!=null && Level.player.health.dead && outcome=="")outcome="death";
                 if(--remaining>0 && outcome=="" && !Pilot.End){
@@ -429,7 +439,7 @@ namespace SkulGym {
             // Some loading screens temporarily stop InControl.
             else if(Time.frameCount>lastFrame+3 && (!controlled || loading || terminalUI)) GateFrame();
         }
-        void OnApplicationQuit(){if(channel!=null)channel.Close();QueryAudit.Close();Pilot.Close();}
+        void OnApplicationQuit(){EventReceipt.Finish();if(channel!=null)channel.Close();QueryAudit.Close();Pilot.Close();}
     }
 }
 

@@ -41,26 +41,39 @@ namespace SkulGym {
         }
     }
 
+    // Both limits are additional to the existing issue-to-issue check in DoUse.
+    // Return one of the two actual timestamps. Never synthesize a shifted clock.
+    internal static class ReceiptDelay {
+        internal static float Reference(bool full,bool shorter,float original,float observed,float now){
+            if(full&&shorter)throw new ArgumentException("exclusive delay modes");
+            if(observed<original||observed>now||Single.IsNaN(observed)||Single.IsNaN(now)||
+                Single.IsNaN(original)||Single.IsInfinity(now)||Single.IsInfinity(original))
+                throw new ArgumentOutOfRangeException("observed");
+            // When the shorter extra interval has elapsed, the normal 209 ms check still applies.
+            return full||(shorter&&now-observed<.200f)?observed:original;
+        }
+    }
+
     internal static class UseCompletion {
         static CompletionMemory memory;
         static StreamWriter log;
         static int request=-1;
-        static bool active;
+        static bool active,shorter;
         static string F(float v){return v.ToString("R",CultureInfo.InvariantCulture);}
         internal static void Start(string dir){
             string mode=Environment.GetEnvironmentVariable("GYM_USE_CLOCK");
             if(String.IsNullOrEmpty(mode))return;
-            if((mode!="observe"&&mode!="apply")||memory!=null)
+            if((mode!="observe"&&mode!="apply"&&mode!="receipt")||memory!=null)
                 throw new InvalidOperationException("Unsupported interaction timing");
-            memory=new CompletionMemory();active=mode=="apply";request=-1;
+            memory=new CompletionMemory();active=mode=="apply";shorter=mode=="receipt";request=-1;
             using(var f=new StreamWriter(new FileStream(Path.Combine(dir,"use-mode.txt"),FileMode.CreateNew)))f.Write(mode);
             log=new StreamWriter(new FileStream(Path.Combine(dir,"use-feedback.tsv"),FileMode.CreateNew,FileAccess.Write,FileShare.Read),
                 new System.Text.UTF8Encoding(false),32768);
-            log.WriteLine("tick\troom\tlast\tprevious\tnow\toriginal\tack\tobject\tlater\teffective\tbefore\tafter");
+            log.WriteLine("tick\troom\tlast\tprevious\tnow\toriginal\tack\tobject\tlater\teffective\tbefore\tafter\tshorter\tselected");
         }
         internal static void End(){
             if(log!=null)log.Dispose();
-            log=null;memory=null;request=-1;active=false;
+            log=null;memory=null;request=-1;active=false;shorter=false;
         }
         internal static void Begin(int t,int room,int held,int sampled){
             if(memory!=null)memory.Begin(t,room,held,sampled);
@@ -77,13 +90,17 @@ namespace SkulGym {
         internal static float Origin(int t,int lastUse,int previous,float original,float now){
             if(memory==null)return original;
             var q=memory.At(t,lastUse,original,now);
-            float chosen=active?q.later:original;
+            float chosen=ReceiptDelay.Reference(active,shorter,original,q.later,now);
             bool legal=t-lastUse>=15&&(previous&2048)==0;
             bool before=legal&&now-original>=.209f;
             bool after=legal&&now-q.later>=.209f;
-            if(active?after:before)request=t;
+            bool extra=before&&now-q.later>=.200f;
+            bool selected=legal&&now-chosen>=.209f;
+            if(selected!=(active?after:shorter?extra:before)||after&&!extra||extra&&!before)
+                throw new InvalidOperationException("Inconsistent request clocks");
+            if(selected)request=t;
             log.WriteLine(String.Join("\t",t,memory.Room,lastUse,previous,F(now),F(original),q.origin,q.objectId,
-                                      F(q.later),F(chosen),before?1:0,after?1:0));
+                                      F(q.later),F(chosen),before?1:0,after?1:0,extra?1:0,selected?1:0));
             return chosen;
         }
     }

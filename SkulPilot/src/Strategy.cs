@@ -173,6 +173,7 @@ namespace SkulGym {
             StageSignals.At(7,key);
             int exit=StageSignals.At(8,FinishPassage(s,key));
             key=StageSignals.At(9,AuthorizeSpending(s,exit));if(!End)key=StageSignals.At(10,ProbeContact(s,key));
+            if(Walk.ReleaseStudy.Active)Walk.ReleaseStudy.Frame(nav,s,key);
             Components.Watch(s,key,lastDodge==t&&s.enemyCount>0&&!s.cleared);
             skills.Record(s,key);
             BoundaryStudy.Record(s,key);ArbitrationTrace.End(s,key);

@@ -31,7 +31,8 @@ namespace SkulGym {
             var weapon=actor.playerComponents.inventory.weapon.current;
             if(!weapon)return;
             var a=Find(weapon.name);if(a==null)return;
-            double amount=Math.Min(value,Math.Max(target.health.maximumHealth,1));
+            var maximum=target.health.maximumHealth;
+            double amount=Math.Min(value,Math.Max(maximum,1));
             ChannelHistory.Hit(d,amount);
             if(d.attribute==Damage.Attribute.Physical){a.physical+=amount;phys+=amount;}
             else if(d.attribute==Damage.Attribute.Magic){a.magic+=amount;magic+=amount;}
@@ -39,6 +40,8 @@ namespace SkulGym {
             if(Walk.ActionOutcome.Enabled)Walk.ActionOutcome.Credit(target.GetInstanceID(),amount,CountedTotal);
             if(GroundSurvey.Active&&Walk.ActionOutcome.Enabled)
                 GroundSurvey.Credit(d,Walk.ActionOutcome.PreviousTick,-1,target.GetInstanceID(),false,result,value,amount);
+            if(Walk.ReleaseStudy.Active&&Walk.ActionOutcome.Enabled)
+                Walk.ReleaseStudy.Credit(Walk.ActionOutcome.PreviousTick,target.GetInstanceID(),value,amount,target.health.currentHealth,maximum);
             if(Walk.JointStudy.Active)Walk.JointStudy.Impact(target.GetInstanceID(),amount);
         }
         internal static double CountedTotal{get{return phys+magic+other;}}

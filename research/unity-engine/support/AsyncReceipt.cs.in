@@ -1,0 +1,115 @@
+// No asset path, name, contents, results, extra load, force-completion, or manager settings.
+// A .completed notification is timestamped as notification, not completion of IO.
+using System;
+using System.IO;
+using System.Threading;
+using System.Reflection;
+using System.Runtime.CompilerServices;
+using HarmonyLib;
+using UnityEngine;
+using Watch=System.Diagnostics.Stopwatch;
+namespace SkulGym {
+    internal static class AsyncReceipt {
+        const int Limit=8192;
+        static readonly object sync=new object();
+        static readonly MethodInfo[] hooks=new MethodInfo[4];
+        static Ticket[] ledger;
+        static ConditionalWeakTable<AsyncOperation,Ticket> ids;
+        static int installed,n,missed,failures,control,thread;
+        static long begin,end,cost;
+        static volatile bool open;
+        sealed class Ticket {
+            internal long started,returned,callback;
+            internal int type,who,doneBy,removed,aliases,methods;
+            internal WeakReference pending;
+            internal void Delivered(AsyncOperation result){
+                lock(sync){
+                    long now=Watch.GetTimestamp();
+                    if(callback!=0||!open)failures++;
+                    callback=now;doneBy=Thread.CurrentThread.ManagedThreadId;
+                    pending=null;
+                    cost+=Watch.GetTimestamp()-now;
+                }
+            }
+        }
+
+        internal static void Install(Harmony agent){
+            string mode=Environment.GetEnvironmentVariable("LAB_ASYNC_RECEIPTS");
+            if(String.IsNullOrEmpty(mode))return;
+            if((mode!="observe"&&mode!="control")||NativeSlot.Enabled||!Application.isBatchMode||
+                    SystemInfo.graphicsDeviceType!=UnityEngine.Rendering.GraphicsDeviceType.Null||
+                    Environment.GetEnvironmentVariable("LAB_ACTOR_RECEIPT")!="1"||installed!=0)
+                throw new InvalidOperationException("Unregistered asynchronous receipt mode");
+            control=mode=="control"?1:0;
+            var t=Type.GetType("UnityEngine.AssetBundle, UnityEngine.AssetBundleModule",true);
+            Type[] pair=new[]{typeof(string),typeof(Type)};
+            hooks[0]=t.GetMethod("LoadFromFileAsync",new[]{typeof(string),typeof(uint)});
+            hooks[1]=t.GetMethod("LoadAllAssetsAsync",Type.EmptyTypes);
+            hooks[2]=t.GetMethod("LoadAssetAsync",pair);
+            hooks[3]=t.GetMethod("LoadAssetWithSubAssetsAsync",pair);
+            foreach(var method in hooks){
+                if(method==null||method.GetMethodBody()==null||!typeof(AsyncOperation).IsAssignableFrom(method.ReturnType))
+                    throw new InvalidOperationException("Unknown resource request surface");
+                agent.Patch(method,new HarmonyMethod(typeof(AsyncReceipt),"Before"),
+                    new HarmonyMethod(typeof(AsyncReceipt),"After"));
+                installed++;
+            }
+        }
+        internal static void Start(){
+            if(installed!=4)throw new InvalidOperationException("Request coverage unavailable");
+            thread=Thread.CurrentThread.ManagedThreadId;
+            ledger=new Ticket[Limit];ids=new ConditionalWeakTable<AsyncOperation,Ticket>();
+            missed=n=failures=0;cost=0;begin=Watch.GetTimestamp();open=control==0;
+        }
+        static void Before(out long __state){
+            __state=open?Watch.GetTimestamp():0;
+        }
+        static void After(MethodBase __originalMethod,object __result,long __state){
+            if(__state<=0)return;
+            long now=Watch.GetTimestamp();
+            lock(sync){
+                if(!open||n>=Limit){missed++;return;}
+                var task=__result as AsyncOperation;
+                int which=Array.IndexOf(hooks,__originalMethod as MethodInfo);
+                if(task==null||which<0||Thread.CurrentThread.ManagedThreadId!=thread){failures++;return;}
+                Ticket inner;
+                if(ids.TryGetValue(task,out inner)){
+                    inner.aliases++;inner.methods|=1<<which;
+                    cost+=Watch.GetTimestamp()-now;
+                    return;
+                }
+                var ticket=new Ticket{started=__state,returned=now,type=which+1,methods=1<<which,
+                                       who=Thread.CurrentThread.ManagedThreadId,pending=new WeakReference(task)};
+                ledger[n++]=ticket;ids.Add(task,ticket);
+                task.completed+=ticket.Delivered;
+                cost+=Watch.GetTimestamp()-now;
+            }
+        }
+        internal static void Finish(){
+            lock(sync){
+                open=false;end=Watch.GetTimestamp();
+                for(int j=0;j<n;j++){
+                    var x=ledger[j];
+                    if(x.pending==null)continue;
+                    var value=x.pending.Target as AsyncOperation;
+                    if(value!=null){value.completed-=x.Delivered;x.removed=1;}
+                    else x.removed=2;
+                    x.pending=null;
+                }
+                string p=Path.Combine(Environment.GetEnvironmentVariable("PILOT_LOG"),"async-requests.bin");
+                using(var w=new BinaryWriter(new FileStream(p,FileMode.CreateNew,FileAccess.Write,FileShare.Read,65536))){
+                    w.Write(System.Text.Encoding.ASCII.GetBytes("SGLOAD02"));
+                    w.Write(Watch.Frequency);w.Write(begin);w.Write(end);w.Write(cost);
+                    w.Write(installed);w.Write(control);w.Write(thread);w.Write(n);w.Write(missed);w.Write(failures);
+                    for(int j=0;j<n;j++){
+                        var x=ledger[j];
+                        w.Write(x.type);w.Write(x.who);w.Write(x.doneBy);w.Write(x.removed);
+                        w.Write(x.aliases);w.Write(x.methods);
+                        w.Write(x.started);w.Write(x.returned);w.Write(x.callback);
+                    }
+                }
+                ledger=null;ids=null;
+            }
+        }
+    }
+}

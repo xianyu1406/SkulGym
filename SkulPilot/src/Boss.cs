@@ -39,6 +39,7 @@ namespace SkulGym {
             if(s.room!=room||s.frame<last){list.Clear();last=-100;room=s.room;}
             if(s.frame-last>=10){Scan(slam);Scan(sweep);last=s.frame;}
             var boxes=new List<float>();var labels=new List<string>();
+            var observed=ThreatTrace.Active?new List<int>():null;
             foreach(var m in list.Values){
                 if(!m.actor||!m.actor.isActiveAndEnabled||!m.hit)continue;
                 var b=m.hit.bounds;
@@ -54,9 +55,11 @@ namespace SkulGym {
                 bool running=on!=null&&m.detector!=null&&(bool)on.GetValue(m.detector);
                 boxes.AddRange(new[]{b.min.x,b.min.y,b.max.x,b.max.y,vx,vy,running?1f:0f});
                 labels.Add(m.sweep?"sweep":"slam");
+                if(observed!=null)observed.Add(m.actor.GetInstanceID());
                 m.frame=s.frame;m.x=x;m.y=y;
             }
             s.fists=boxes.ToArray();s.attackNames=labels.ToArray();
+            if(observed!=null)s.observedBoxes=observed.ToArray();
         }
     }
     internal static partial class Pilot {
@@ -95,6 +98,7 @@ namespace SkulGym {
         static int Tree(State s,int i,int dir,float dx,float dy,float gap,bool danger,float source){
             int side;
             bool impact=TreeRisk(s,i,out side)&&Components.Dodge;
+            ThreatTrace.Moving(s,impact,danger,lastDodge,t);
             if(danger&&!impact)side=source>0?R:L;
             if(s.evasion||s.actionType=="Dash"&&t-lastDodge<=13){Why="tree safe";return 0;}
             if((danger||impact)&&t-lastDodge>13&&!s.invulnerability){

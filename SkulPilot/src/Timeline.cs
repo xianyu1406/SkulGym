@@ -82,6 +82,7 @@ namespace SkulGym {
                 if((key&(SkillA|SkillB|Swap|Ess))!=0)limit+=.74f;
                 if(!s.grounded||nav.InFlight(s)||nav.Crossing(s))limit+=1.45f;
                 if(s.retaliationTime>0)limit+=Math.Min(2,s.retaliationDamage*.09f);
+                ThreatTrace.Price(s,key,now,limit);
                 if(!(now>limit))return key;
                 float reach=steering.Reach(s);
                 float left=ExpectedPositionCost(s,L,reach),right=ExpectedPositionCost(s,R,reach);
@@ -141,6 +142,7 @@ namespace SkulGym {
                 // past velocity from an instantaneous hypothetical displacement.
                 Deltas(44,s.frame,3,current);Deltas(54,s.frame,9,current);
                 Components.forecasts++;net.Forward(input,output);
+                ThreatTrace.Sequence(s,x==0&&y==0);
                 if(x==0&&y==0){
                     s.harm3=output[0];s.harm9=output[1];s.harm21=output[2];s.exposed9=output[3];s.legacyRisk=legacy;count++;
                 }

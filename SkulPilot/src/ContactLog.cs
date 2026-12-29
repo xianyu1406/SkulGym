@@ -66,6 +66,7 @@ namespace SkulGym {
             if(hurts.Count>=24)return;
             Character a=__0.attacker.character;
             var shot=__0.attacker.projectile as Projectile;
+            if(ThreatTrace.Active)ThreatTrace.Received(a==null?0:a.GetInstanceID(),shot==null?0:shot.GetInstanceID(),__1,__result);
             string name=a==null?"other":a.key.ToString();
             string act=a!=null&&a.runningMotion!=null?a.runningMotion.name:"";
             string id=a==null?"":a.GetInstanceID().ToString();

@@ -229,7 +229,7 @@ namespace SkulGym {
                 var bb=c.collider==null?new Bounds(c.transform.position,Vector3.zero):c.collider.bounds;
                 s.enemyBoxes[i*4]=bb.min.x;s.enemyBoxes[i*4+1]=bb.min.y;s.enemyBoxes[i*4+2]=bb.max.x;s.enemyBoxes[i*4+3]=bb.max.y;
                 var m=c.runningMotion;
-                s.enemyNames[i]=c.key.ToString();if(s.enemyNames[i]=="Yggdrasil")Hands.Read(s);s.enemyMotions[i]=m==null?"":m.key;
+                s.enemyNames[i]=c.key.ToString();if(s.enemyNames[i]=="Yggdrasil"){Hands.Read(s);if(ThreatTrace.Active)s.observedSource=s.enemyIds[i];}s.enemyMotions[i]=m==null?"":m.key;
                 if(m!=null && m.animationInfo!=null && m.animationInfo.defaultClip!=null)
                     s.enemyMotionClips[i]=m.animationInfo.defaultClip.name;
                 Vector2 d=(Vector2)c.transform.position-origin;

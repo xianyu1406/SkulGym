@@ -57,7 +57,7 @@ namespace SkulGym {
             float update=Residual.current==null?prior:Residual.current.Evaluate(s,prior,local,x,y);
             float mix=s.difficulty>=0?.85f:.30f;
             float value=timeline.Predict(s,local,x,y,prior*(1-mix)+update*mix);
-            if(x==0&&y==0){s.risk=prior;s.adaptedRisk=update;s.policyRisk=value;}
+            if(x==0&&y==0){s.risk=prior;s.adaptedRisk=update;s.policyRisk=value;ThreatTrace.Base(s);}
             return value;
         }
     }

@@ -80,6 +80,7 @@ namespace SkulGym {
                     cover+=(a.cover-cover)*count/(count+8);
                 }
                 float cost=Math.Min(1,Lag(skill,40)/42f);
+                ThreatTrace.Skill(s);
                 float risk=Math.Min(1,s.harm21+s.exposed9*.45f)*(1-.6f*Math.Min(1,s.shield/15));
                 return prior-risk*(cost-1.35f*cover);
             }

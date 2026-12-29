@@ -63,6 +63,7 @@ namespace SkulGym {
         }
         static float Tradeoff(State s,Exchange.Effect e,float mix,bool battle){
             float cap=Math.Max(1,s.maxHp);
+            if(battle)ThreatTrace.Trade(s);
             float rate=battle?Math.Max(pressure,Math.Max(s.exposed9,s.expectedStrike)):.65f;
             return Exchange.Value(e,mix,Math.Min(1,s.hp/cap),battle?Math.Min(.36f,s.shield/cap):0,rate);
         }

@@ -18,11 +18,15 @@ namespace SkulGym {
             byte[] plan=Convert.FromBase64String(data);
             if(plan.Length!=32||data!=Convert.ToBase64String(plan))throw new InvalidOperationException("allocation");
             assignment.Initialize(plan,24000);
+            StartObservation(folder);
+            draw=Writer(folder,"assignment.tsv");
+            draw.WriteLine("tick\tdifferent\teligible\tindex\tarm\tnext");
+        }
+        internal static void StartObservation(string folder){
+            if(trace!=null)throw new InvalidOperationException("duplicate stage recorder");
             tick=-1;
             trace=Writer(folder,"key-stages.tsv");
             trace.WriteLine("tick\troom\tnavCount\tnav\tfights\tfight\tcore\tclearance\trecovery\tprotect\tretime\tresolve\tinstant\tpassage\tfinish\tspend\tcontact\tissued");
-            draw=Writer(folder,"assignment.tsv");
-            draw.WriteLine("tick\tdifferent\teligible\tindex\tarm\tnext");
         }
         internal static void Begin(int time){
             if(trace==null)return;
@@ -54,7 +58,7 @@ namespace SkulGym {
         }
         internal static void Close(){
             if(trace==null)return;
-            trace.Dispose();draw.Dispose();trace=draw=null;
+            trace.Dispose();if(draw!=null)draw.Dispose();trace=draw=null;
         }
     }
 }

@@ -25,6 +25,7 @@ namespace SkulGym {
                     throw new InvalidOperationException("isolated target study required");
                 decision=baseSlot=target=-1;bounded=mode=="bounded";
                 if(mode=="local")StageSignals.Start(folder);
+                ThreatTrace.Start(folder,mode);
                 using(var g=new StreamWriter(new FileStream(Path.Combine(folder,"nomination-mode.txt"),FileMode.CreateNew,FileAccess.Write)))
                     g.WriteLine(mode);
                 rows=new StreamWriter(new FileStream(Path.Combine(folder,"nomination.tsv"),FileMode.CreateNew,FileAccess.Write,FileShare.Read,32768));
@@ -32,7 +33,7 @@ namespace SkulGym {
             }
             internal static void End(){
                 if(!Active)return;
-                StageSignals.Close();rows.Dispose();rows=null;decision=baseSlot=target=-1;
+                ThreatTrace.Close();StageSignals.Close();rows.Dispose();rows=null;decision=baseSlot=target=-1;
             }
             internal static bool Offered(int tick){return Active&&decision==tick&&target!=baseSlot;}
             internal static void Consider(int tick,int room,int version,JointHorizon a,MotionWorld world,

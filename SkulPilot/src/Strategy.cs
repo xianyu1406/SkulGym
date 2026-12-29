@@ -146,6 +146,7 @@ namespace SkulGym {
             Why="change for clearance";return Swap;
         }
         internal static int Plan(State s){
+            ThreatTrace.Begin(s.frame);
             StageSignals.Begin(s.frame);
             Walk.JointStudy.StartTick(s);
             ArbitrationTrace.Frame();
@@ -179,6 +180,7 @@ namespace SkulGym {
             Walk.ActionOutcome.Frame(nav,s,key,priorKey,waitLoot,heldUse,Why,Performance.CountedTotal);
             Walk.JointStudy.Final(nav,s,priorKey,key);
             StageSignals.Finish(s.frame,s.room,key);
+            ThreatTrace.Frame(s,key);
             priorKey=key;
             return key;
         }

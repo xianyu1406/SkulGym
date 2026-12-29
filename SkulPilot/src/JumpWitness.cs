@@ -13,7 +13,7 @@ namespace SkulGym {
     // Always sample counts *before* a decision, so later events belong to a
     // later observation even if a callback fires during the current decision.
     internal static class JumpWitness {
-        internal const int Read=1,Ground=2,Changed=4,Blocked=8,Bound=16,Platform=32,Terrain=64,
+        internal const int Read=1,Ground=2,Changed=4,Blocked=8,Bound=16,
                            Ignore=128,AirObserved=256,Valid=512,Restricted=1024;
         internal struct Sample {
             internal int flags,epoch,total,used,buttons,active,groundJumps,airJumps,drops,other,landings,falls;
@@ -35,6 +35,8 @@ namespace SkulGym {
             writer=new BinaryWriter(new FileStream(Path.Combine(dir,"jump-events.bin"),FileMode.CreateNew,FileAccess.Write,FileShare.Read,65536));
             writer.Write(Encoding.ASCII.GetBytes("SGJUMP03"));
             writer.Write(Timer.Frequency);
+            using(var info=new StreamWriter(new FileStream(Path.Combine(dir,"jump-fields.txt"),FileMode.CreateNew,FileAccess.Write)))
+                info.WriteLine("SGJUMP03 unavailable=5,6 support=geometric");
         }
         static void OnJump(Movement.JumpType t,float power){
             kind=(int)t;impulse=power;
@@ -75,7 +77,9 @@ namespace SkulGym {
             v.used=m.currentAirJumpCount;
             v.flags=Read|(s.grounded?Ground:0)|(s.transformed?Changed:0)|
                 (m.blocked!=null&&m.blocked.value?Blocked:0)|(m.binded?Bound:0)|
-                (m.controller.onPlatform?Platform:0)|(m.controller.onTerrain?Terrain:0)|
+                // Leave bits 5 and 6 unobserved. Engine platform getters can
+                // dereference a retired collider even while grounded. Use only
+                // support from the current map's geometry in JointStudy.Final.
                 (m.controller.ignorePlatform?Ignore:0)|(s.nativeJump?Restricted:0);
             if(m.airJumpCount!=null){v.flags|=AirObserved;v.total=m.airJumpCount.total;}
             if(s.hasCollider&&!s.blocked&&!s.dialogue&&s.hp>0&&s.sampled==262143)v.flags|=Valid;

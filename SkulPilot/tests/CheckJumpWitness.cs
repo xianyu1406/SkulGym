@@ -7,7 +7,11 @@ namespace Characters.Controllers {public enum Button { None,Jump }}
 namespace Characters.Movements {
     public class Count {public int total;}
     public class Gate {public bool value;}
-    public class Surface {public bool onPlatform,onTerrain,ignorePlatform;}
+    public class Surface {
+        public bool ignorePlatform;
+        public bool onPlatform {get{throw new NullReferenceException("stale platform");}}
+        public bool onTerrain {get{throw new NullReferenceException("stale terrain");}}
+    }
     public class Movement {
         public enum JumpType {GroundJump,AirJump,DownJump}
         public delegate void OnJump(JumpType t,float power);
@@ -53,7 +57,7 @@ public class CheckJumpWitness {
     public static void Main(string[] args){
         string folder=args[0];
         var p=new Characters.Character();var m=p.movement;
-        m.airJumpCount.total=2;m.controller.onPlatform=true;
+        m.airJumpCount.total=2;
         var q=Read(p,0,0,true);Want(q,false,1);Check(m.Empty(),"inactive");
         bool refusal=false;
         try{JumpWitness.Open(folder);}catch(InvalidOperationException){refusal=true;}
@@ -64,7 +68,6 @@ public class CheckJumpWitness {
         Check(q.jumpEvidence.active==0&&!q.nativeJump,"normal jump is not a transform action");
         JumpWitness.Record(q,16);
         m.Send(Characters.Movements.Movement.JumpType.GroundJump,9);
-        m.controller.onPlatform=false;
         q=Read(p,1,16,false);Want(q,false,2);
         Check(q.jumpEvidence.groundJumps==1&&q.jumpEvidence.impulse==9,"launch");
         JumpWitness.Record(q,0);
@@ -78,7 +81,7 @@ public class CheckJumpWitness {
         m.currentAirJumpCount=2;m.Fall();
         q=Read(p,5,16,false);Want(q,false,0);JumpWitness.Record(q,0);
         q=Read(p,6,0,false);Want(q,false,0);JumpWitness.Record(q,0);
-        m.Land();m.controller.onPlatform=true;m.currentAirJumpCount=0;
+        m.Land();m.currentAirJumpCount=0;
         q=Read(p,7,0,true);Want(q,true,2);JumpWitness.Record(q,24);
         m.Send(Characters.Movements.Movement.JumpType.DownJump,-1);
         q=Read(p,8,24,false);Want(q,false,2);JumpWitness.Record(q,0);
@@ -92,6 +95,7 @@ public class CheckJumpWitness {
         p.movement.Land();
         JumpWitness.Close();
         Check(!JumpWitness.Active&&p.movement.Empty(),"unregister on exit");
+        Check(File.ReadAllText(Path.Combine(folder,"jump-fields.txt")).Trim()=="SGJUMP03 unavailable=5,6 support=geometric","channel mask");
         Console.WriteLine("PASS inactive, unknown, jump, hold, double air use, exhausted, drop, rebinding and listener cleanup");
     }
 }

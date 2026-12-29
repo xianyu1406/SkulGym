@@ -9,6 +9,9 @@ namespace UnityEngine {
 namespace UnityEngine.Rendering {internal enum GraphicsDeviceType {Null,Test}}
 namespace SkulGym {
     public sealed partial class State {
+        public float dashCd,swapCd,motionTime,skill1Cd,skill2Cd,essenceCd;
+        public bool hasDash,hasMotion,skill1Ready,skill2Ready,hasEssence,basicReady,repeatedBasic;
+        public string actionType;
         public int frame,room,unityFrame,sampled,held,facing,airJumpCount,playerId,enemyCount,projectileCount;
         public float x,y,footX,footY,vx,vy,halfWidth,bodyHeight,hp,maxHp,shield,taken,dt,unityDt,actorDt;
         public float harm3,harm9,harm21,exposed9,legacyRisk,risk,adaptedRisk,policyRisk;
@@ -50,7 +53,7 @@ namespace SkulGym {
         static State Sample(int tick){
             return new State{frame=tick,room=1,unityFrame=tick+30,sampled=262143,held=tick==0?0:2,playerId=-22,
                 x=.2f,y=.5f,footX=.2f,footY=0,vx=1.5f,vy=0,halfWidth=.25f,bodyHeight=1.1f,hp=100,maxHp=104,dt=1f/60,unityDt=1f/60,
-                hasCollider=true,dashReady=true,hasInvulnerability=true,enemyCount=1,enemies=new float[13],enemyIds=new[]{-88},
+                hasCollider=true,hasDash=true,dashReady=true,hasInvulnerability=true,enemyCount=1,enemies=new float[13],enemyIds=new[]{-88},
                 enemyBoxes=new[]{1f,2f,3f,4f},projectiles=new float[0],projectileIds=new int[0],orbSizes=new float[0]};
         }
         static int Main(string[] args){
@@ -68,7 +71,7 @@ namespace SkulGym {
             NativeSlot.Enabled=false;Reject(()=>ThreatTrace.Start(folder,"control"));
             NativeSlot.Enabled=true;ThreatTrace.Start(folder,"control");Need(ThreatTrace.Active);
             Reject(()=>ThreatTrace.Start(folder,"control"));
-            var a=Sample(0);ThreatTrace.Begin(0);ThreatTrace.Skill(a);ThreatTrace.Frame(a,2);
+            var a=Sample(0);ThreatTrace.Begin(0);ThreatTrace.Skill(a);ThreatTrace.Frame(a,2,-80,-80);
             ThreatTrace.Received(-88,-902,0,true);
             var b=Sample(1);ThreatTrace.Begin(1);
             b.projectileCount=1;b.projectiles=new[]{1.3f,0,.2f,.1f,.4f,8f};b.orbSizes=new[]{.4f,.6f};b.projectileIds=new[]{-902};
@@ -76,12 +79,13 @@ namespace SkulGym {
             b.harm3=.1f;b.harm9=.2f;b.harm21=.3f;b.exposed9=.4f;b.legacyRisk=.5f;b.policyRisk=.26f;
             ThreatTrace.Sequence(b,true);ThreatTrace.Base(b);ThreatTrace.Trade(b);
             ThreatTrace.Price(b,2,.7f,.8f);ThreatTrace.Moving(b,true,false,0,1);
-            ThreatTrace.Frame(b,2);ThreatTrace.Received(-88,-902,8,false);
+            ThreatTrace.Frame(b,2,-80,1);ThreatTrace.Received(-88,-902,8,false);
             Reject(()=>ThreatTrace.Begin(3));
-            var c=Sample(2);c.hp=92;c.taken=8;c.evasion=true;
-            ThreatTrace.Begin(2);ThreatTrace.Frame(c,0);
+            var c=Sample(2);c.hp=92;c.taken=8;c.evasion=true;c.hasMotion=true;c.actionType="Dash";c.dashReady=false;c.dashCd=.8f;
+            ThreatTrace.Begin(2);ThreatTrace.Frame(c,0,1,1);
             ThreatTrace.Close();Need(!ThreatTrace.Active);
             Need(File.Exists(Path.Combine(folder,"threat-inputs.bin")));
+            Need(File.Exists(Path.Combine(folder,"availability.bin")));
             Need(File.ReadAllLines(Path.Combine(folder,"hurt-receipts.tsv")).Length==3);
             Console.WriteLine("PASS standalone observation fixture "+tests);
             return 0;

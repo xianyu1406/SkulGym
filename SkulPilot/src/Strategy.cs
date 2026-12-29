@@ -180,7 +180,7 @@ namespace SkulGym {
             Walk.ActionOutcome.Frame(nav,s,key,priorKey,waitLoot,heldUse,Why,Performance.CountedTotal);
             Walk.JointStudy.Final(nav,s,priorKey,key);
             StageSignals.Finish(s.frame,s.room,key);
-            ThreatTrace.Frame(s,key);
+            ThreatTrace.Frame(s,key,previousDodge,lastDodge);
             priorKey=key;
             return key;
         }

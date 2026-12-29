@@ -14,7 +14,7 @@ namespace SkulGym {
     internal static class ThreatTrace {
         static readonly EscapePlan geometry=new EscapePlan();
         static readonly JointHorizon copy=new JointHorizon();
-        static BinaryWriter writer;
+        static BinaryWriter writer,availability;
         static StreamWriter impacts;
         static int current,last,frames,events,headCalls,sideCalls,baseCalls,skillCalls,tradeCalls;
         static int earlySkills,earlyTrades,passes,operation,readCycle;
@@ -38,6 +38,8 @@ namespace SkulGym {
             writer.Write(System.Text.Encoding.ASCII.GetBytes("SGTHRT01"));writer.Write(Timer.Frequency);
             impacts=new StreamWriter(new FileStream(Path.Combine(folder,"hurt-receipts.tsv"),FileMode.CreateNew,FileAccess.Write,FileShare.Read,16384));
             impacts.WriteLine("number\twhen\tlast\treading\towner\tprojectile\tamount\tresult");
+            availability=new BinaryWriter(new FileStream(Path.Combine(folder,"availability.bin"),FileMode.CreateNew,FileAccess.Write,FileShare.Read,65536));
+            availability.Write(System.Text.Encoding.ASCII.GetBytes("SGREADY1"));
             StageSignals.StartObservation(folder);
         }
         internal static void Begin(int tick){
@@ -80,7 +82,7 @@ namespace SkulGym {
             impacts.WriteLine(String.Join("\t",++events,t-origin,last,readCycle,owner,projectile,F(amount),result?1:0));
             total+=Timer.GetTimestamp()-t;
         }
-        internal static void Frame(State s,int command){
+        internal static void Frame(State s,int command,int earlier,int updated){
             if(!Active)return;
             if(current!=s.frame||current!=frames||readCycle!=1)throw new InvalidOperationException("trace order");
             long before=Timer.GetTimestamp();
@@ -130,6 +132,13 @@ namespace SkulGym {
                 w.Write(a.amount);w.Write(a.ux);w.Write(a.uy);w.Write(a.rx);w.Write(a.ry);
                 w.Write(a.start);w.Write(a.end);
             }
+            var z=availability;
+            z.Write(current);
+            z.Write(Bit(s.hasDash,0)|Bit(s.dashReady,1)|Bit(s.swapReady,2)|Bit(s.evasion,3)|Bit(s.invulnerability,4)|
+                Bit(s.hasMotion,5)|Bit(s.skill1Ready,6)|Bit(s.skill2Ready,7)|Bit(s.hasEssence,8)|Bit(s.basicReady,9)|Bit(s.repeatedBasic,10));
+            z.Write(earlier);z.Write(updated);
+            z.Write(s.dashCd);z.Write(s.swapCd);z.Write(s.motionTime);z.Write(s.skill1Cd);z.Write(s.skill2Cd);z.Write(s.essenceCd);
+            z.Write(s.actionType??"");
             readCycle=0;last=current;frames++;
             long elapsed=Timer.GetTimestamp()-before;
             total+=elapsed;w.Write(elapsed);
@@ -138,6 +147,7 @@ namespace SkulGym {
         internal static void Close(){
             if(!Active)return;
             writer.Write(-1);writer.Write(frames);writer.Write(events);writer.Write(detached);writer.Write(total);
+            availability.Write(-1);availability.Write(frames);availability.Dispose();availability=null;
             writer.Dispose();writer=null;impacts.Dispose();impacts=null;
         }
     }

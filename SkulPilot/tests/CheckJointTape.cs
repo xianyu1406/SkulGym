@@ -20,7 +20,7 @@ internal sealed class CheckJointTape {
         for(int i=0;i<n;i++){v[i]=r.ReadSingle();Need(!Single.IsNaN(v[i])&&!Single.IsInfinity(v[i]),"geometry");}
         return v;
     }
-    static MotionWorld ReadWorld(BinaryReader r){
+    internal static MotionWorld ReadWorld(BinaryReader r){
         int n=r.ReadInt32();Need(n>=0&&n<40000,"surface count");var deck=new Deck[n];
         for(int i=0;i<n;i++){
             deck[i]=new Deck(r.ReadSingle(),r.ReadSingle(),r.ReadSingle(),r.ReadBoolean(),r.ReadBoolean(),r.ReadBoolean());
@@ -28,7 +28,7 @@ internal sealed class CheckJointTape {
         }
         return new MotionWorld(deck,Vector(r),Vector(r));
     }
-    static Agent.Context Context(BinaryReader r,Agent model){
+    internal static Agent.Context Context(BinaryReader r,Agent model){
         var b=new Body{x=r.ReadSingle(),y=r.ReadSingle(),vy=r.ReadSingle(),width=r.ReadSingle(),height=r.ReadSingle(),
             facing=r.ReadInt32(),floor=r.ReadInt32(),airLeft=r.ReadInt32(),dashLeft=r.ReadInt32(),dashSide=r.ReadInt32(),
             canDash=r.ReadBoolean(),wall=r.ReadBoolean(),ceiling=r.ReadBoolean(),launched=r.ReadBoolean(),
@@ -54,7 +54,7 @@ internal sealed class CheckJointTape {
         }
         return scene;
     }
-    static void Verify(BinaryReader r,Agent.Result res){
+    internal static void Verify(BinaryReader r,Agent.Result res){
         using(var m=new MemoryStream()){
             using(var w=new BinaryWriter(m)){
                 JointTape.Result(w,res);w.Flush();

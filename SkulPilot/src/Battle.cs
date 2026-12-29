@@ -101,6 +101,7 @@ namespace SkulGym {
             }
             Walk.ActionOutcome.Selected(s,selected);
             if(Walk.JointStudy.Active)Walk.JointStudy.Propose(nav,s,selected,priorKey,1.16f*estimatedContact.Scale());
+            selected=Walk.Nomination.Resolve(s.frame,selected);
             if(selected>=0){
                 int id=s.enemyIds[selected];
                 float hp=s.enemies[13*selected+4]+(s.enemyShields==null?0:s.enemyShields[selected]);

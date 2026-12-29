@@ -17,7 +17,7 @@ namespace SkulGym {
             static StreamWriter motions,rooms,geometry,pairs;
             internal static RouteCheckpoint checkpoint;
             internal static bool AllowPair {get{return active&&pairs!=null;}}
-            static int followUntil;
+            static TakeoffCoverage coverage;
             static bool active;
             static string F(float x){return x.ToString("R",CultureInfo.InvariantCulture);}
             static string Clean(string s){return (s??"").Replace('\t',' ').Replace('\r',' ').Replace('\n',' ');}
@@ -35,6 +35,7 @@ namespace SkulGym {
                 ActionStudy.Start(folder);
                 ActionOutcome.Start(folder);
                 JointStudy.Start(folder);
+                Nomination.Start(folder);
                 motions=Open(folder,"steering.tsv");rooms=Open(folder,"graph.tsv");
                 pairs=Open(folder,"route_pair.tsv");
                 checkpoint=new RouteCheckpoint(new FileStream(Path.Combine(folder,"solve-inputs.bin"),
@@ -42,7 +43,7 @@ namespace SkulGym {
                 pairs.WriteLine("tick\troom\tfrom\tgoal\tgoalX\tx\ty\tmarks\tfiltered\tcopyMatch\tchanged\tfirstChanged\tto\top\tdepth\tlaunch\taim\tdelay\tjump\tdash\taltTo\taltOp\taltDepth\taltLaunch\taltAim\taltDelay\taltJump\taltDash\tmicros");
                 geometry=Open(folder,"geometry.tsv");
                 geometry.WriteLine("tick\troom\tversion\tshape\ta\tb\tc\td");
-                followUntil=-1;
+                coverage=new TakeoffCoverage();
                 motions.WriteLine("tick\troom\tversion\tx\ty\tvx\tvy\twidth\theight\tground\tleft\tright\tceiling\tdash\tevade\tswap\tvisible\tfocused\theld\tmask\trequested\tgoalX\tgoalY\texact\tfrom\tto\tsource\ttarget\tmovement\tlaunch\tland\tage\tattempts\tblocked\tfacing\twhy\thead\tsampled\tair\tjump\tdt\taction\tinputLock\tactorReady\troll\tnominal\tproposals\tselected\ttouchdowns\tdamageTaken\tkills\tstateRoom\tstateMap\tcoins\tshownHp\tplanStage\tdepth\tchoice\tshots\tmodelSteps\tsolveMicroseconds\terror\tproposedMask\tguided\tpredictedTicks\tsecond\tboost\tdelay\tgraphSolves\tmodelDenied\tboundary\tboundaryTarget\tlaunchModel\tlaunchShots\tlearnedImpulse\timpulseAge\tliftColumn\treachMarks\tweakLinks\tfeedbackSkips\theightEstimate\tconfirmedHandoff\tredirectedEdges\talternativeChecks\tfought\tbattleActor\tnextForm");
                 rooms.WriteLine("tick\troom\tversion\tkind\tid\ttarget\tleft\tright\ty\tflags\tseconds\tpenalty");
                 active=true;
@@ -62,6 +63,7 @@ namespace SkulGym {
                     F(duration*1000000f/System.Diagnostics.Stopwatch.Frequency)));
             }
             internal static void Close(){
+                Nomination.End();
                 JointStudy.End();
                 ActionOutcome.End();
                 ActionStudy.End();
@@ -103,8 +105,8 @@ namespace SkulGym {
                 if(!active)return;
                 bool requested=w.requestTick==s.frame;
                 bool exposed=ActionStudy.Observe(w,s,buttons);
-                if(requested||exposed)followUntil=s.frame+120;
-                if(s.frame>followUntil&&s.frame%120!=0)return;
+                bool targeted=Nomination.Offered(s.frame);
+                if(!coverage.Include(s.frame,requested||exposed||targeted,buttons))return;
                 var x=w.active;var a=w.Here(s.footX,s.footY);var g=requested?w.Target(w.requestX,w.requestY):null;
                 motions.WriteLine(String.Join("\t",s.frame,s.room,w.version,F(s.footX),F(s.footY),F(s.vx),F(s.vy),F(s.halfWidth),
                     F(s.bodyHeight),s.grounded?1:0,s.wallLeft?1:0,s.wallRight?1:0,s.ceiling?1:0,s.dashReady?1:0,

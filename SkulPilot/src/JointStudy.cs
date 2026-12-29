@@ -122,6 +122,7 @@ namespace SkulGym {
                     var r=model.Propose(q,scene,original);
                     long dt=Clock.GetTimestamp()-t;
                     tape.Decision(s.frame,s.room,w.version,Tag(m.form),prior,original,q,model,r,dt);
+                    Nomination.Consider(s.frame,s.room,w.version,model,scene,q,original,r);
                     recorded=s.frame;reason=r.valid?"observed":"invalid";
                 }finally{began+=Clock.GetTimestamp()-ts;}
             }

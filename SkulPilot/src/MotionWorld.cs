@@ -64,7 +64,11 @@ namespace SkulGym {
         }
         // Clamp horizontal motion before integrating vertical motion. A wall
         // next to a step can block the body even when its centre would fit.
-        internal void Step(ref Body a,MotionFeedback.Dynamics d,int mask,float xScale=1){
+        internal void Step(ref Body a,MotionFeedback.Dynamics d,int mask,float xScale=1,float interval=1){
+            // Model interval in units of the nominal logic step. This never
+            // changes the simulated game's own time or operation ordering.
+            if(!(interval>=0&&interval<100))throw new ArgumentOutOfRangeException("interval");
+            if(Math.Abs(1f-interval)<1e-6f)interval=1f;
             int dir=MotionFeedback.Sign(mask);
             bool ground=a.floor>=0;
             float next=a.x,dy;
@@ -79,7 +83,7 @@ namespace SkulGym {
                 next+=a.dashSide*portion*d.reach*xScale;a.dashLeft--;a.vy=0;
             }else{
                 if(dir!=0)a.facing=dir;
-                next+=dir*(ground?d.walk:d.air)*xScale;
+                next+=dir*(ground?d.walk:d.air)*xScale*interval;
                 if((mask&MotionFeedback.Jump)!=0){
                     if((mask&MotionFeedback.Down)!=0 && ground && decks[a.floor].thin){
                         a.ignore=a.floor;a.dropped=true;
@@ -100,7 +104,8 @@ namespace SkulGym {
                     next=Math.Min(a.x,line.cut+a.width+.018f);a.wall=true;
                 }
             }
-            dy=a.vy=Math.Max(-25f/60f,a.vy-d.g);
+            a.vy=Math.Max(-25f/60f,a.vy-d.g*interval);
+            dy=a.vy*interval;
             if(a.dropped&&descent!=Descent.InitialSpeed)dy-=d.drop;
             if(a.launched||a.boosted||dy<=0)a.extra=null;
             if(a.extra!=null&&a.extraAt<a.extra.Length)dy+=a.extra[a.extraAt++];

@@ -1,5 +1,5 @@
 import unittest
-from joint_followup import trajectory,follow,choose,labels
+from joint_followup import trajectory,follow,choose,labels,summarize
 from air_handover import FULL
 
 
@@ -39,6 +39,21 @@ class Follow(unittest.TestCase):
     def test_selection(self):
         x=[dict(t=t,ok=t%3==0)for t in range(116)]
         self.assertEqual([s["t"]for s in choose(x,22,lambda z:z["ok"])],[0,24,48,72,96])
+    def test_complete_labels_match_summary(self):
+        args=fixture()
+        args[1][5]=[(-7,20),(-23,7)]
+        snap=dict(chosen="-23",selected="-23",attackId="-12",noPriorId="-23",noHistoryId="-12")
+        candidates=[dict(id=j,gapX="1",gapY="0",hidden="0")for j in ("-23","-12")]
+        args[-1]=actors=labels(candidates,snap)
+        row=dict(role="same",first_key="both",actors=actors)
+        row["22"]=follow(*args)
+        summary=summarize([row],"22")
+        self.assertEqual(summary["unique_first"],1)
+        self.assertEqual(summary["no_history"]["correct"],0)
+        self.assertEqual(summary["incumbent"]["correct"],1)
+        self.assertEqual(summary["no_history"]["observed"],0)
+        empty=summarize([],"120")
+        self.assertEqual(empty["unique_first"],0)
     def test_distance(self):
         sample=dict(chosen="2",selected="2",attackId="2",noPriorId="1",noHistoryId="2")
         opts=[dict(id=j,gapX="1",gapY="0",hidden="0")for j in ("1","2")]

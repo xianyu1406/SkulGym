@@ -125,7 +125,7 @@ def labels(candidates,s):
         return float(u["gapX"])+2.35*float(u["gapY"])+7*int(u["hidden"])
     near=int(min(candidates,key=lambda u:(value(u),int(int(u["id"])!=base)))["id"])
     names=dict(incumbent=base,proposal=int(s["selected"]),offense=int(s["attackId"]),
-               distance=near,neutral=int(s["noPriorId"]),present=int(s["noHistoryId"]))
+               distance=near,neutral=int(s["noPriorId"]),no_history=int(s["noHistoryId"]))
     check(set(names.values())<=by,"unknown alternatives")
     return names
 

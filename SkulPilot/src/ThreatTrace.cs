@@ -42,6 +42,7 @@ namespace SkulGym {
             availability.Write(System.Text.Encoding.ASCII.GetBytes("SGREADY1"));
             StageSignals.StartObservation(folder);
             JumpWitness.Open(folder);
+            CharacterRates.Open(folder);
         }
         internal static void Begin(int tick){
             if(!Active)return;
@@ -144,10 +145,12 @@ namespace SkulGym {
             long elapsed=Timer.GetTimestamp()-before;
             total+=elapsed;w.Write(elapsed);
             JumpWitness.Record(s,command);
+            CharacterRates.Emit(s);
             if(w.BaseStream.Position>256L*1024*1024)throw new InvalidOperationException("measurement budget");
         }
         internal static void Close(){
             if(!Active)return;
+            CharacterRates.Close();
             JumpWitness.Close();
             writer.Write(-1);writer.Write(frames);writer.Write(events);writer.Write(detached);writer.Write(total);
             availability.Write(-1);availability.Write(frames);availability.Dispose();availability=null;

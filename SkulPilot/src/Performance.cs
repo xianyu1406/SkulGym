@@ -37,6 +37,7 @@ namespace SkulGym {
             else if(d.attribute==Damage.Attribute.Magic){a.magic+=amount;magic+=amount;}
             else {a.rest+=amount;other+=amount;}
             if(Walk.ActionOutcome.Enabled)Walk.ActionOutcome.Credit(target.GetInstanceID(),amount,CountedTotal);
+            if(Walk.JointStudy.Active)Walk.JointStudy.Impact(target.GetInstanceID(),amount);
         }
         internal static double CountedTotal{get{return phys+magic+other;}}
         internal static void Read(State s,Character p){

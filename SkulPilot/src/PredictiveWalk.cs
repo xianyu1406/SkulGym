@@ -61,6 +61,7 @@ namespace SkulGym {
         }
         void CancelPlan(){plannedAt=-1000;plannedFrom=plannedTo=-1;expectedAt=-1;plan=new ContactPlanner.Plan();}
         void InvalidateWorld(){
+            JointStudy.Invalidate(this);
             world=null;planner=null;worldEdges=null;CancelPlan();
         }
         void PrepareWorld(){

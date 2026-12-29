@@ -23,6 +23,25 @@ namespace SkulGym {
             if(!Components.Clock){dx=dy=0;start=1;end=1;}
             danger[count++]=new Hazard{x=x,y=y,dx=dx,dy=dy,w=w,h=h,harm=harm,start=Math.Max(1,start),end=Math.Min(N,end),shape=geometry,id=index};
         }
+        // Called only on the observer's private instance. Do not advance or
+        // reset the defense controller's own state.
+        internal bool Exposures(State s,JointHorizon collector){
+            if(s.projectiles==null||s.projectiles.Length%6!=0||
+               (s.projectiles.Length>0&&(s.orbSizes==null||s.orbSizes.Length*3<s.projectiles.Length)))return false;
+            Build(s);
+            if(count>=danger.Length)return false;
+            for(int i=0;i<count;i++){
+                Hazard a=danger[i];if(a.end<a.start)continue;
+                var x=new JointHorizon.Exposure{x=a.x+s.footX,y=a.y+s.footY+.5f*s.bodyHeight,
+                    vx=a.dx,vy=a.dy,w=a.w,h=a.h,amount=a.harm,start=a.start,end=a.end};
+                int k=4*a.id;
+                if(a.shape!=null&&k>=0&&k+3<a.shape.Length&&a.shape[k+2]>=.001f){
+                    x.ux=a.shape[k];x.uy=a.shape[k+1];x.rx=a.shape[k+2];x.ry=a.shape[k+3];
+                }
+                collector.Add(x);
+            }
+            return !collector.overflow;
+        }
         void Build(State s){
             count=0;float x=s.footX,y=s.footY+.5f*s.bodyHeight;
             var a=s.projectiles;

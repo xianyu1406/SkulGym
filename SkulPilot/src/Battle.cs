@@ -57,6 +57,7 @@ namespace SkulGym {
         }
         static readonly BlockedRoute approach=new BlockedRoute();
         static int Enemy(State s){
+            Walk.JointStudy.Reset(s);
             approach.Update(s.frame,s.room,s.kills,s.damage,s.footX,s.footY,s.halfWidth,s.wallLeft,s.wallRight,priorKey);
             opponents.Observe(s);if(Components.Clock){timing.See(s);Components.timing++;}int selected=-1;
             float best=float.MaxValue;
@@ -95,9 +96,11 @@ namespace SkulGym {
                 if(s.enemyIds[i]==lastAim && t-hitAt<340 && (cost<24 || dx<9))cost-=Math.Min(10,2.5f+dx*.6f); if(type==4 && t-idle<280)cost+=1.4f;
                 if(type<3 && !Guarded(s,i))cost+=approach.Cost(s.footX,ex);
                 Walk.ActionOutcome.Candidate(s,i,lastAim,cost,dx,dy,origin,landing,ex,ey,hp);
+                Walk.JointStudy.Candidate(s,i,cost,dx,dy,landing,ex,ey,width,height);
                 if(cost<best){best=cost;selected=i;}
             }
             Walk.ActionOutcome.Selected(s,selected);
+            if(Walk.JointStudy.Active)Walk.JointStudy.Propose(nav,s,selected,priorKey,1.16f*estimatedContact.Scale());
             if(selected>=0){
                 int id=s.enemyIds[selected];
                 float hp=s.enemies[13*selected+4]+(s.enemyShields==null?0:s.enemyShields[selected]);

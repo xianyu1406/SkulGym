@@ -49,6 +49,12 @@ namespace SkulGym {
             }
             return key;
         }
+        // Does the candidate preserve the result of each activated stage?
+        internal static bool Unchanged(int key){
+            if(trace==null||stages[0]==Missing||stages[9]==Missing)return false;
+            for(int i=0;i<10;i++)if(stages[i]!=Missing&&stages[i]!=key)return false;
+            return true;
+        }
         internal static void Finish(int time,int room,int issued){
             if(trace==null)return;
             if(time!=tick||stages[0]==Missing||stages[7]==Missing||stages[9]==Missing)

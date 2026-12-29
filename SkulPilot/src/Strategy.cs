@@ -172,7 +172,11 @@ namespace SkulGym {
             }
             StageSignals.At(7,key);
             int exit=StageSignals.At(8,FinishPassage(s,key));
-            key=StageSignals.At(9,AuthorizeSpending(s,exit));if(!End)key=StageSignals.At(10,ProbeContact(s,key));
+            key=StageSignals.At(9,AuthorizeSpending(s,exit));
+            if(!End){
+                int current=ProbeContact(s,key);
+                key=StageSignals.At(10,Walk.LocalPursuit.Decide(nav,s,current,End));
+            }else if(Walk.LocalPursuit.Active)key=Walk.LocalPursuit.Decide(nav,s,key,true);
             Components.Watch(s,key,lastDodge==t&&s.enemyCount>0&&!s.cleared);
             skills.Record(s,key);
             BoundaryStudy.Record(s,key);ArbitrationTrace.End(s,key);

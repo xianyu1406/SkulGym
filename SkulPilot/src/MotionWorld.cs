@@ -33,7 +33,12 @@ namespace SkulGym {
         readonly Line[] walls,ceilings;
         readonly float[] hazards;
 
-        internal MotionWorld(Deck[] surfaces,float[] segments,float[] risks){
+        // In the two counterfactuals the initial displacement is not a
+        // persistent change to vertical velocity. Default remains unchanged.
+        internal enum Descent {InitialSpeed, OffsetFromRest, OffsetWithCarry}
+        readonly Descent descent;
+        internal MotionWorld(Deck[] surfaces,float[] segments,float[] risks,Descent law=Descent.InitialSpeed){
+            descent=law;
             if(surfaces==null || (segments!=null&&segments.Length%4!=0) || (risks!=null&&risks.Length%4!=0))
                 throw new ArgumentException("geometry");
             decks=surfaces;hazards=risks??new float[0];
@@ -77,7 +82,9 @@ namespace SkulGym {
                 next+=dir*(ground?d.walk:d.air)*xScale;
                 if((mask&MotionFeedback.Jump)!=0){
                     if((mask&MotionFeedback.Down)!=0 && ground && decks[a.floor].thin){
-                        a.ignore=a.floor;a.vy=-d.drop;a.dropped=true;
+                        a.ignore=a.floor;a.dropped=true;
+                        if(descent==Descent.InitialSpeed)a.vy=-d.drop;
+                        else if(descent==Descent.OffsetFromRest)a.vy=0;
                     }else if(ground||a.airLeft>0){
                         if(!ground)a.airLeft--;
                         a.vy=d.launch;a.launched=true;
@@ -94,6 +101,7 @@ namespace SkulGym {
                 }
             }
             dy=a.vy=Math.Max(-25f/60f,a.vy-d.g);
+            if(a.dropped&&descent!=Descent.InitialSpeed)dy-=d.drop;
             if(a.launched||a.boosted||dy<=0)a.extra=null;
             if(a.extra!=null&&a.extraAt<a.extra.Length)dy+=a.extra[a.extraAt++];
             float nextY=a.y+dy;

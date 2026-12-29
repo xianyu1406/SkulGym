@@ -18,12 +18,13 @@ namespace SkulGym {
             internal static void Start(string folder){
                 mode=Environment.GetEnvironmentVariable("GYM_NOMINATION");
                 if(String.IsNullOrEmpty(mode))return;
-                if((mode!="control"&&mode!="bounded")||Active||!JointStudy.Active||!ActionOutcome.Enabled||
+                if((mode!="control"&&mode!="bounded"&&mode!="local")||Active||!JointStudy.Active||!ActionOutcome.Enabled||
                     !NativeSlot.Enabled||!UnityEngine.Application.isBatchMode||
                     UnityEngine.SystemInfo.graphicsDeviceType!=UnityEngine.Rendering.GraphicsDeviceType.Null||
                     Environment.GetEnvironmentVariable("PILOT_EVIDENCE_ONLY")!="yes")
                     throw new InvalidOperationException("isolated target study required");
                 decision=baseSlot=target=-1;bounded=mode=="bounded";
+                if(mode=="local")StageSignals.Start(folder);
                 using(var g=new StreamWriter(new FileStream(Path.Combine(folder,"nomination-mode.txt"),FileMode.CreateNew,FileAccess.Write)))
                     g.WriteLine(mode);
                 rows=new StreamWriter(new FileStream(Path.Combine(folder,"nomination.tsv"),FileMode.CreateNew,FileAccess.Write,FileShare.Read,32768));
@@ -31,7 +32,7 @@ namespace SkulGym {
             }
             internal static void End(){
                 if(!Active)return;
-                rows.Dispose();rows=null;decision=baseSlot=target=-1;
+                StageSignals.Close();rows.Dispose();rows=null;decision=baseSlot=target=-1;
             }
             internal static bool Offered(int tick){return Active&&decision==tick&&target!=baseSlot;}
             internal static void Consider(int tick,int room,int version,JointHorizon a,MotionWorld world,
@@ -48,6 +49,7 @@ namespace SkulGym {
                    option.hidden||option.id==0||option.id==old.id))throw new InvalidOperationException("risk assertion");
                 var winner=selected==original?r.stay:r.best;
                 decision=tick;baseSlot=old.slot;target=option.slot;
+                if(mode=="local")bounded=StageSignals.Draw(tick,selected!=original);
                 var issued=bounded?option:old;
                 rows.WriteLine(String.Join("\t",tick,room,version,mode,old.slot,old.id,option.slot,option.id,issued.slot,issued.id,
                     r.valid?1:0,r.unanimous?1:0,a.targets[r.nominal].id,F(r.valid?evaluator.range:0),F(r.valid?evaluator.weight:0),

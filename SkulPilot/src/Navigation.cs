@@ -568,6 +568,9 @@ namespace SkulGym {
             return -1;
         }
         public int Go(State s,float gx,float gy,bool precise=false){
+            return StageSignals.Nav(ComputeNavigation(s,gx,gy,precise));
+        }
+        int ComputeNavigation(State s,float gx,float gy,bool precise){
             Request(s,gx,gy,precise);
             int ride=Transport(s,ref gx,ref gy);if(ride>=0)return ride;
             if(s.frame<steadyUntil && s.frame-lastNav<3 && Math.Abs(s.footY-previousDY)<.26f &&

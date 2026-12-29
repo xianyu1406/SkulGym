@@ -146,15 +146,21 @@ namespace SkulGym {
             Why="change for clearance";return Swap;
         }
         internal static int Plan(State s){
+            StageSignals.Begin(s.frame);
             Walk.JointStudy.StartTick(s);
             ArbitrationTrace.Frame();
             nav.ObserveMotion(s,priorKey);
             WatchHealth(s);ObservePressure(s);recovery.Observe(s);steering.Observe(s);timeline.Observe(s);skills.Watch(s);recentHits.See(s);
-            int previousDodge=lastDodge;int key=PlanCore(s);
-            if(!End)key=Clearance(s,key);
+            int previousDodge=lastDodge;int key=StageSignals.At(0,PlanCore(s));
+            if(!End)key=StageSignals.At(1,Clearance(s,key));
             if(!End&&Components.Dodge){
-                if(Components.Clock)key=steering.Resolve(s,timeline.Retime(s,timeline.Protect(s,recovery.Pick(s,key)),previousDodge));
-                else key=steering.Instant(s,key);
+                if(Components.Clock){
+                    int response=StageSignals.At(2,recovery.Pick(s,key));
+                    int protection=StageSignals.At(3,timeline.Protect(s,response));
+                    int retimed=StageSignals.At(4,timeline.Retime(s,protection,previousDodge));
+                    key=StageSignals.At(5,steering.Resolve(s,retimed));
+                }
+                else key=StageSignals.At(6,steering.Instant(s,key));
             }
             if(!s.blocked&&!s.dialogue&&s.grounded&&(s.wallLeft||s.wallRight)&&(key&(L|R))!=0&&(key&~(L|R|Jump))==0&&s.enemyCount>0){
                 int way=(key&R)!=0?1:-1;
@@ -163,13 +169,16 @@ namespace SkulGym {
                     if(alternative>=0)key=alternative;
                 }
             }
-            key=AuthorizeSpending(s,FinishPassage(s,key));if(!End)key=ProbeContact(s,key);
+            StageSignals.At(7,key);
+            int exit=StageSignals.At(8,FinishPassage(s,key));
+            key=StageSignals.At(9,AuthorizeSpending(s,exit));if(!End)key=StageSignals.At(10,ProbeContact(s,key));
             Components.Watch(s,key,lastDodge==t&&s.enemyCount>0&&!s.cleared);
             skills.Record(s,key);
             BoundaryStudy.Record(s,key);ArbitrationTrace.End(s,key);
             Walk.Paths.Observe(nav,s,key,Why);
             Walk.ActionOutcome.Frame(nav,s,key,priorKey,waitLoot,heldUse,Why,Performance.CountedTotal);
             Walk.JointStudy.Final(nav,s,priorKey,key);
+            StageSignals.Finish(s.frame,s.room,key);
             priorKey=key;
             return key;
         }

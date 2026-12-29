@@ -115,6 +115,9 @@ namespace SkulGym {
             return selected;
         }
         static int Fight(State s,int i){
+            return StageSignals.Fight(ComputeFight(s,i));
+        }
+        static int ComputeFight(State s,int i){
             Walk.ActionStudy.Fight(s,s.enemyIds[i]);
             int k=i*13;
             string name=s.enemyNames[i];

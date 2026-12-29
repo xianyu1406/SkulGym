@@ -22,6 +22,8 @@ namespace SkulGym {
         static long origin,total;
         static float exposure,threshold;
         static int detached;
+        internal static int PreviousTick {get{return last;}}
+        internal static int Reading {get{return readCycle;}}
         internal static bool Active{get{return writer!=null;}}
         static string F(double v){return v.ToString("R",CultureInfo.InvariantCulture);}
         static int Bit(bool value,int bit){return value?1<<bit:0;}

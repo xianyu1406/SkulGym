@@ -62,11 +62,13 @@ namespace SkulGym {
         }
         static void Result(Health __instance,ref Damage __0,ref double __1,bool __result){
             if(__instance.owner==null)return;
-            if(__instance.owner.type!=Character.Type.Player){Performance.Hit(__instance.owner,__0,__1);return;}
+            if(__instance.owner.type!=Character.Type.Player){Performance.Hit(__instance.owner,__0,__1,__result);return;}
             if(hurts.Count>=24)return;
             Character a=__0.attacker.character;
             var shot=__0.attacker.projectile as Projectile;
             if(ThreatTrace.Active)ThreatTrace.Received(a==null?0:a.GetInstanceID(),shot==null?0:shot.GetInstanceID(),__1,__result);
+            if(GroundSurvey.Active&&ThreatTrace.Active)
+                GroundSurvey.Credit(__0,ThreatTrace.PreviousTick,ThreatTrace.Reading,__instance.owner.GetInstanceID(),true,__result,__1,0);
             string name=a==null?"other":a.key.ToString();
             string act=a!=null&&a.runningMotion!=null?a.runningMotion.name:"";
             string id=a==null?"":a.GetInstanceID().ToString();

@@ -36,6 +36,7 @@ namespace SkulGym {
                 ActionOutcome.Start(folder);
                 JointStudy.Start(folder);
                 Nomination.Start(folder);
+                GroundSurvey.Start(folder);
                 motions=Open(folder,"steering.tsv");rooms=Open(folder,"graph.tsv");
                 pairs=Open(folder,"route_pair.tsv");
                 checkpoint=new RouteCheckpoint(new FileStream(Path.Combine(folder,"solve-inputs.bin"),
@@ -63,6 +64,7 @@ namespace SkulGym {
                     F(duration*1000000f/System.Diagnostics.Stopwatch.Frequency)));
             }
             internal static void Close(){
+                GroundSurvey.Close();
                 Nomination.End();
                 JointStudy.End();
                 ActionOutcome.End();

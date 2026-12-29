@@ -128,27 +128,34 @@ namespace SkulGym {
                 try{
                     long copyStart=Stopwatch.GetTimestamp();
                     bool paired=Paths.AllowPair&&planner.handoff.Changes>0;
+                    bool survey=GroundSurvey.Active;
+                    bool compare=paired||survey;
                     long captureTicks=0;
-                    if(paired){
+                    if(compare){
                         long captureStart=Stopwatch.GetTimestamp();
-                        Paths.checkpoint.Before(s.frame,s.room,version,planner,b,dst.id,gx,d);
+                        if(paired)Paths.checkpoint.Before(s.frame,s.room,version,planner,b,dst.id,gx,d);
+                        if(survey)GroundSurvey.Before(s,version,planner,b,dst.id,gx,d);
                         captureTicks=Stopwatch.GetTimestamp()-captureStart;
                     }
-                    var check=paired?planner.Fork(true):null;
-                    var without=paired?planner.Fork(false):null;
+                    var check=compare?planner.Fork(true):null;
+                    var without=compare?planner.Fork(false):null;
                     long cloneTicks=Stopwatch.GetTimestamp()-copyStart;
                     plan=planner.Solve(b,dst.id,gx,d);
                     graphSolves=planner.LastSearches;graphMisses=planner.LastDenied;
                     CountWork(before);
-                    if(paired){
+                    if(compare){
                         solverTime-=cloneTicks;
                         long compareStart=Stopwatch.GetTimestamp();
                         var repeated=check.Solve(b,dst.id,gx,d);
                         var alternative=without.Solve(b,dst.id,gx,d);
                         long elapsed=Stopwatch.GetTimestamp()-compareStart+cloneTicks-captureTicks;
-                        Paths.checkpoint.After(planner,plan,check,repeated,without,alternative);
-                        Paths.Pair(s,b.floor,dst.id,gx,plan,repeated,alternative,elapsed,
-                            planner.handoff.Changes,planner.Rerouted);
+                        if(paired){
+                            Paths.checkpoint.After(planner,plan,check,repeated,without,alternative);
+                            Paths.Pair(s,b.floor,dst.id,gx,plan,repeated,alternative,elapsed,
+                                planner.handoff.Changes,planner.Rerouted);
+                        }
+                        if(survey)GroundSurvey.After(s,version,lastDash,paired,cloneTicks-captureTicks,
+                            elapsed-cloneTicks+captureTicks,planner,plan,check,repeated,without,alternative);
                     }
                 }finally{
                     if(adjust)planner.ChangeQuote(bid,false);
@@ -227,6 +234,7 @@ namespace SkulGym {
             }
             if(s.grounded&&step.op==0&&age>12){step.guided=false;CancelPlan();return -1;}
             int keys=ContactPlanner.Keys(b,m,age,d);
+            int rawKeys=keys,previousDash=lastDash;
             if((keys&B)!=0&&(!s.dashReady||s.evasion||s.frame-lastDash<=15||
                 MotionFeedback.Sign(s.held)!=MotionFeedback.Sign(keys)))keys&=~B;
             if((keys&B)!=0)lastDash=s.frame;
@@ -234,6 +242,7 @@ namespace SkulGym {
                 if((s.held&J)!=0||s.ceiling||!s.grounded&&s.airJumpCount>0)keys&=~J;
                 else {jumpAt=s.frame;if((keys&D)!=0)lastDrop=s.frame;}
             }
+            if(GroundSurvey.Active)GroundSurvey.Follow(s,version,step.a.id,step.b.id,step.op,age,rawKeys,keys,previousDash);
             phaseMask=keys;lastCommand=s.frame;
             expectedFoot=b;
             world.Step(ref expectedFoot,d,keys);

@@ -24,7 +24,7 @@ namespace SkulGym {
             return s;
         }
         internal static void Clear(){ChannelHistory.Reset();observations.Clear();frame=-1;phys=magic=other=0;}
-        internal static void Hit(Character target,Damage d,double value){
+        internal static void Hit(Character target,Damage d,double value,bool result){
             if(!(value>0)||value>200000||target==null||target.type==Character.Type.Player||target.type==Character.Type.PlayerMinion||target.type==Character.Type.Dummy)return;
             var actor=d.attacker.character;
             if(actor==null||actor.type!=Character.Type.Player||actor.playerComponents==null)return;
@@ -37,6 +37,8 @@ namespace SkulGym {
             else if(d.attribute==Damage.Attribute.Magic){a.magic+=amount;magic+=amount;}
             else {a.rest+=amount;other+=amount;}
             if(Walk.ActionOutcome.Enabled)Walk.ActionOutcome.Credit(target.GetInstanceID(),amount,CountedTotal);
+            if(GroundSurvey.Active&&Walk.ActionOutcome.Enabled)
+                GroundSurvey.Credit(d,Walk.ActionOutcome.PreviousTick,-1,target.GetInstanceID(),false,result,value,amount);
             if(Walk.JointStudy.Active)Walk.JointStudy.Impact(target.GetInstanceID(),amount);
         }
         internal static double CountedTotal{get{return phys+magic+other;}}

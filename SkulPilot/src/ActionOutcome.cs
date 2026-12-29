@@ -45,6 +45,7 @@ namespace SkulGym {
                 credited+=magnitude;
                 impacts.WriteLine(String.Join("\t",++count,Timer.GetTimestamp()-zero,last,room,actor,applied,victim,D(magnitude),D(credited),D(total)));
             }
+            internal static int PreviousTick {get{return last;}}
             internal static bool Enabled {get{return trace!=null;}}
             internal static void Requested(int t,int priorUse,int previous,float now,float former){
                 if(trace==null)return;

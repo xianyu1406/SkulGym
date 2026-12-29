@@ -33,6 +33,21 @@ namespace SkulGym {
             }
         }
 
+        internal static MethodInfo Select(Type owner,string name,bool shared,params Type[] arguments){
+            MethodInfo match=null;
+            foreach(var m in owner.GetMethods(BindingFlags.Public|BindingFlags.Static|BindingFlags.Instance|BindingFlags.DeclaredOnly)){
+                if(m.Name!=name||m.IsStatic!=shared||m.IsGenericMethod||m.ContainsGenericParameters)continue;
+                var args=m.GetParameters();
+                if(args.Length!=arguments.Length)continue;
+                bool exact=true;
+                for(int i=0;i<args.Length;i++)if(args[i].ParameterType!=arguments[i])exact=false;
+                if(!exact)continue;
+                if(match!=null)throw new AmbiguousMatchException(name);
+                match=m;
+            }
+            if(match==null)throw new MissingMethodException(owner.Name,name);
+            return match;
+        }
         internal static void Install(Harmony agent){
             string mode=Environment.GetEnvironmentVariable("LAB_ASYNC_RECEIPTS");
             if(String.IsNullOrEmpty(mode))return;
@@ -42,11 +57,10 @@ namespace SkulGym {
                 throw new InvalidOperationException("Unregistered asynchronous receipt mode");
             control=mode=="control"?1:0;
             var t=Type.GetType("UnityEngine.AssetBundle, UnityEngine.AssetBundleModule",true);
-            Type[] pair=new[]{typeof(string),typeof(Type)};
-            hooks[0]=t.GetMethod("LoadFromFileAsync",new[]{typeof(string),typeof(uint)});
-            hooks[1]=t.GetMethod("LoadAllAssetsAsync",Type.EmptyTypes);
-            hooks[2]=t.GetMethod("LoadAssetAsync",pair);
-            hooks[3]=t.GetMethod("LoadAssetWithSubAssetsAsync",pair);
+            hooks[0]=Select(t,"LoadFromFileAsync",true,typeof(string),typeof(uint));
+            hooks[1]=Select(t,"LoadAllAssetsAsync",false);
+            hooks[2]=Select(t,"LoadAssetAsync",false,typeof(string),typeof(Type));
+            hooks[3]=Select(t,"LoadAssetWithSubAssetsAsync",false,typeof(string),typeof(Type));
             foreach(var method in hooks){
                 if(method==null||method.GetMethodBody()==null||!typeof(AsyncOperation).IsAssignableFrom(method.ReturnType))
                     throw new InvalidOperationException("Unknown resource request surface");

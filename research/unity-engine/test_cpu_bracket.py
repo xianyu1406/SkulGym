@@ -1,5 +1,5 @@
 import unittest
-from cpu_bracket import sample_interval,activity,MARKS,aggregate,contrast
+from cpu_bracket import active_at,sample_interval,activity,MARKS,aggregate,contrast
 
 
 class CPUTime(unittest.TestCase):
@@ -16,11 +16,21 @@ class CPUTime(unittest.TestCase):
         def sample(t,value):
             return dict(at=t,cpu=10,processes={"1":dict(cpu=value,pid=9,phase="active")})
         rows=[sample(t,t)for t in range(4)]
-        self.assertEqual(len(activity(rows,1,9)),4)
+        spans={"1":(9,0,3)}
+        self.assertEqual(len(activity(rows,1,9,spans)),4)
         with self.assertRaises(ValueError):
-            activity(rows,1,11)
+            activity(rows,1,11,spans)
         with self.assertRaises(ValueError):
-            activity(rows+[sample(4,1)],1,9)
+            activity(rows+[sample(4,1)],1,9,spans)
+
+    def test_phase_switch_keeps_active_clients(self):
+        group={"1":dict(phase="scene/3/720",pid=7),"2":dict(phase="active",pid=8)}
+        spans={"1":(7,10,13),"2":(8,11,15)}
+        self.assertEqual(active_at(group,12,spans),2)
+        self.assertEqual(active_at(group,14,spans),1)
+        self.assertEqual(active_at(group,9,spans),0)
+        with self.assertRaises(ValueError):
+            active_at(group,12,{"1":(2,10,14),"2":(8,11,15)})
 
     def test_time_gap(self):
         case=[dict(at=t,phase="active",cpu=t)for t in (0,3)]

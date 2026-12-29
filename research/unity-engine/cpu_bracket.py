@@ -11,7 +11,19 @@ def require(value, context):
         raise ValueError(context)
 
 
-def activity(samples, slot, pid):
+def active_at(group, stamp, spans):
+    # Stage labels are descriptive and can include chapter, room and tick.
+    # Match the known start and elapsed time, independently for every slot.
+    active=0
+    for key,p in group.items():
+        require(key in spans and spans[key][0]==p["pid"], "unrelated member")
+        _,start,end=spans[key]
+        require(start<end, "positive activity")
+        active+=start<=stamp<=end
+    return active
+
+
+def activity(samples, slot, pid, spans):
     rows=[]
     for x in samples:
         group=x["processes"]
@@ -21,7 +33,7 @@ def activity(samples, slot, pid):
         require(p["pid"]==pid and math.isfinite(x["at"]) and p["cpu"]>=0, "process record")
         require(not rows or (rows[-1]["at"]<x["at"] and rows[-1]["cpu"]<=p["cpu"]), "nonmonotone sample")
         rows.append(dict(at=x["at"],cpu=p["cpu"],system=x["cpu"],
-                         active=sum(q["phase"]=="active" for q in group.values()),phase=p["phase"]))
+                         active=active_at(group,x["at"],spans),phase=p["phase"]))
     require(len(rows)>3, "activity samples")
     return rows
 
@@ -62,8 +74,8 @@ def report(rows, batches, timing, actor, width):
         if total in MARKS:
             payments[total]=wall
     require(old==n==240000 and set(payments)==set(MARKS), "endpoints")
-    phases=[r for r in rows if r["phase"]=="active" and begin<=r["at"]<=begin+timing["wall"]]
-    require(phases and all(0<=r["system"]<=100 and 1<=r["active"]<=width for r in phases), "system samples")
+    phases=[r for r in rows if begin<=r["at"]<=begin+timing["wall"]]
+    require(len(phases)>=int(timing["wall"]/2) and all(0<=r["system"]<=100 and 1<=r["active"]<=width for r in phases), "system samples")
     result={}
     for m in MARKS:
         wall=payments[m]

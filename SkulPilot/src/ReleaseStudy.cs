@@ -5,9 +5,9 @@ using Timer=System.Diagnostics.Stopwatch;
 
 namespace SkulGym {
     internal sealed partial class Walk {
-        // The passive trial never returns an input. Copy the planner before
+        // Observe or submit one verified movement. Copy the planner before
         // every optional solve. Nothing here mutates the original graph.
-        internal static class ReleaseStudy {
+        internal static partial class ReleaseStudy {
             static readonly MovementReceipt receipts=new MovementReceipt();
             static readonly JointHorizon geometry=new JointHorizon();
             static readonly EscapePlan sensor=new EscapePlan();
@@ -25,13 +25,14 @@ namespace SkulGym {
             internal static void Start(string dir){
                 string mode=Environment.GetEnvironmentVariable("GYM_RELEASE_CAPTURE");
                 if(String.IsNullOrEmpty(mode))return;
-                if(mode!="observe"||Active||!GroundSurvey.Active||!JointStudy.Active||!ThreatTrace.Active||
+                if((mode!="observe"&&mode!="single")||Active||!GroundSurvey.Active||!JointStudy.Active||!ThreatTrace.Active||
                    !JumpWitness.Active||!ActionOutcome.Enabled||!NativeSlot.Enabled||!UnityEngine.Application.isBatchMode||
                    UnityEngine.SystemInfo.graphicsDeviceType!=UnityEngine.Rendering.GraphicsDeviceType.Null||
                    Environment.GetEnvironmentVariable("PILOT_EVIDENCE_ONLY")!="yes"||
                    Environment.GetEnvironmentVariable("GYM_NOMINATION")!="control"||
                    Environment.GetEnvironmentVariable("GYM_LIFT_PREVIEW")!="observe")
                     throw new InvalidOperationException("private release observation only");
+                BeginChecks(dir,mode);
                 receipts.Clear();sensor.Reset();geometry.Clear();tick=begun=closed=offers=count=measured=0;overhead=0;
                 flow=Tab(dir,"attempts.tsv","kind\ttick\torigin\tstatus\tbutton\theld\ttotal\twork");
                 hits=Tab(dir,"contact-health.tsv","seq\ttick\tvictim\traw\tcredit\tcurrent\tmaximum");
@@ -73,7 +74,7 @@ namespace SkulGym {
                     quiet=(key&~11)==0,press=(key&16)!=0&&(s.held&16)==0,priorReleased=(s.held&16)==0,
                     wasSubmitted=prior==key&&(key&~27)==0};
             }
-            static void Offer(Walk w,State s,MovementReceipt.Observation q,int origin,long started){
+            static int Offer(Walk w,State s,MovementReceipt.Observation q,int origin,long started,bool terminal){
                 offers++;
                 var old=w.active;
                 if(w.world==null||w.planner==null||old==null||!old.guided||!old.control.valid||
@@ -99,11 +100,12 @@ namespace SkulGym {
                     q.issued,q.held,Number(aim),known?1:0,known?geometry.hazardCount:-1,m.valid?1:0,first.complete?1:0,first.depth,
                     m.valid?m.edge.target:-1,m.valid?m.edge.op:-1,p.key,Number(m.departure),p.reason,plan.steps,us,
                     Format(p.kept),Format(p.updated)));
+                return Submit(w,s,q,first,p,body,d,terminal);
             }
-            internal static void Frame(Walk w,State s,int key){
-                if(!Active)return;
+            static int Choose(Walk w,State s,int key,bool terminal){
+                if(!Active)return key;
                 if(s.frame!=tick++)throw new InvalidDataException("receipt ordering");
-                if(!receipts.Pending&&((key&16)==0||(s.held&16)!=0||w.lastCommand!=s.frame))return;
+                if(!receipts.Pending&&((key&16)==0||(s.held&16)!=0||w.lastCommand!=s.frame))return key;
                 long start=Timer.GetTimestamp();measured++;
                 var r=Read(w,s,key);
                 var verdict=receipts.Observe(r);
@@ -115,8 +117,9 @@ namespace SkulGym {
                     begun++;
                     flow.WriteLine(String.Join("\t","new",s.frame,s.frame,0,key,s.held,r.executed,0));
                 }
-                if(verdict.reason==MovementReceipt.End.Reconsider)Offer(w,s,r,verdict.prior,start);
+                int result=verdict.reason==MovementReceipt.End.Reconsider?Offer(w,s,r,verdict.prior,start,terminal):key;
                 overhead+=Timer.GetTimestamp()-start;
+                return result;
             }
             internal static void Close(){
                 if(!Active)return;
@@ -126,6 +129,7 @@ namespace SkulGym {
                 }
                 if(closed!=begun)throw new InvalidDataException("unfinished attempts");
                 flow.WriteLine(String.Join("\t","total",tick,begun,offers,count,measured,Timer.Frequency,overhead));
+                FinishChecks();
                 flow.Dispose();hits.Dispose();proposals.Dispose();queries.Dispose();
                 flow=hits=proposals=null;queries=null;receipts.Clear();
             }

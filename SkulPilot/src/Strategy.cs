@@ -150,6 +150,7 @@ namespace SkulGym {
             StageSignals.Begin(s.frame);
             Walk.JointStudy.StartTick(s);
             ArbitrationTrace.Frame();
+            if(Walk.ReleaseStudy.Active)Walk.ReleaseStudy.Acknowledge(nav,s,priorKey);
             nav.ObserveMotion(s,priorKey);
             WatchHealth(s);ObservePressure(s);recovery.Observe(s);steering.Observe(s);timeline.Observe(s);skills.Watch(s);recentHits.See(s);
             int previousDodge=lastDodge;int key=StageSignals.At(0,PlanCore(s));
@@ -172,8 +173,11 @@ namespace SkulGym {
             }
             StageSignals.At(7,key);
             int exit=StageSignals.At(8,FinishPassage(s,key));
-            key=StageSignals.At(9,AuthorizeSpending(s,exit));if(!End)key=StageSignals.At(10,ProbeContact(s,key));
-            if(Walk.ReleaseStudy.Active)Walk.ReleaseStudy.Frame(nav,s,key);
+            key=StageSignals.At(9,AuthorizeSpending(s,exit));
+            if(!End){
+                int before=ProbeContact(s,key);
+                key=StageSignals.At(10,Walk.ReleaseStudy.Active?Walk.ReleaseStudy.Select(nav,s,before,false):before);
+            }else if(Walk.ReleaseStudy.Active)key=Walk.ReleaseStudy.Select(nav,s,key,true);
             Components.Watch(s,key,lastDodge==t&&s.enemyCount>0&&!s.cleared);
             skills.Record(s,key);
             BoundaryStudy.Record(s,key);ArbitrationTrace.End(s,key);

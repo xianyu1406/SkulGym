@@ -177,6 +177,7 @@ namespace SkulGym {
             if(s.transformed)foreach(var act in p.actions){
                 if(act!=null && act.isActiveAndEnabled && act.button==Characters.Controllers.Button.Jump){s.nativeJump=true;break;}
             }
+            JumpWitness.Observe(s,p);
             var w=inv.weapon.polymorphOrCurrent;
             if(w!=null && w.currentSkills!=null){
                 for(int i=0;i<Math.Min(w.currentSkills.Count,2);i++){

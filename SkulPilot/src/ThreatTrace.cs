@@ -41,6 +41,7 @@ namespace SkulGym {
             availability=new BinaryWriter(new FileStream(Path.Combine(folder,"availability.bin"),FileMode.CreateNew,FileAccess.Write,FileShare.Read,65536));
             availability.Write(System.Text.Encoding.ASCII.GetBytes("SGREADY1"));
             StageSignals.StartObservation(folder);
+            JumpWitness.Open(folder);
         }
         internal static void Begin(int tick){
             if(!Active)return;
@@ -142,10 +143,12 @@ namespace SkulGym {
             readCycle=0;last=current;frames++;
             long elapsed=Timer.GetTimestamp()-before;
             total+=elapsed;w.Write(elapsed);
+            JumpWitness.Record(s,command);
             if(w.BaseStream.Position>256L*1024*1024)throw new InvalidOperationException("measurement budget");
         }
         internal static void Close(){
             if(!Active)return;
+            JumpWitness.Close();
             writer.Write(-1);writer.Write(frames);writer.Write(events);writer.Write(detached);writer.Write(total);
             availability.Write(-1);availability.Write(frames);availability.Dispose();availability=null;
             writer.Dispose();writer=null;impacts.Dispose();impacts=null;

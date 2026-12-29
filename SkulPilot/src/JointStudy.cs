@@ -115,8 +115,9 @@ namespace SkulGym {
                     var b=MotionWorld.From(m);
                     // A held jump or dash cannot be replayed as a second edge.
                     if((prior&32)!=0)b.canDash=false;
+                    bool allowJump=JumpWitness.Propose(s,prior,ref b.airLeft);
                     var q=new JointHorizon.Context{body=b,dynamics=w.motor.Estimate(),health=s.hp,shield=Math.Max(0,s.shield),
-                        reach=range,trials=n,landed=h,canJump=s.nativeJump&&(prior&16)==0,
+                        reach=range,trials=n,landed=h,canJump=allowJump,
                         protectedSteps=0,dashSafety=Math.Max(0,Pilot.DodgeSpan(s)-1),attackDelay=(prior&64)!=0?1:0};
                     long t=Clock.GetTimestamp();
                     var r=model.Propose(q,scene,original);
@@ -130,6 +131,16 @@ namespace SkulGym {
                 if(!Active)return;
                 if(s.frame!=current||s.frame<=last)throw new InvalidOperationException("ordering");
                 last=s.frame;
+                if(JumpWitness.Active&&s.grounded&&s.jumpEvidence.flags!=0&&w.room==s.room&&w.map==s.map){
+                    long before=Clock.GetTimestamp();
+                    var floor=w.Here(s.footX,s.footY);
+                    s.jumpEvidence.surface=floor==null?-1:floor.id;
+                    if(floor!=null){
+                        s.jumpEvidence.features=(floor.thin?1:0)|(floor.harm?2:0)|(floor.pad?4:0);
+                        s.jumpEvidence.left=floor.l;s.jumpEvidence.right=floor.r;s.jumpEvidence.top=floor.y;
+                    }
+                    s.jumpEvidence.cost+=Clock.GetTimestamp()-before;
+                }
                 int actor=ActionStudy.Actor(s.frame),n,h;
                 bool valid=Ready(s);
                 ledger.Recall(s.skull,out n,out h);

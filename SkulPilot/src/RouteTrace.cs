@@ -38,6 +38,7 @@ namespace SkulGym {
                 Nomination.Start(folder);
                 GroundSurvey.Start(folder);
                 ReleaseStudy.Start(folder);
+                FlightReport.Start(folder);
                 motions=Open(folder,"steering.tsv");rooms=Open(folder,"graph.tsv");
                 pairs=Open(folder,"route_pair.tsv");
                 checkpoint=new RouteCheckpoint(new FileStream(Path.Combine(folder,"solve-inputs.bin"),
@@ -65,6 +66,7 @@ namespace SkulGym {
                     F(duration*1000000f/System.Diagnostics.Stopwatch.Frequency)));
             }
             internal static void Close(){
+                FlightReport.Close();
                 ReleaseStudy.Close();
                 GroundSurvey.Close();
                 Nomination.End();
@@ -90,6 +92,7 @@ namespace SkulGym {
             internal static void Graph(Walk w,State s){
                 if(!active)return;
                 w.version++;
+                FlightReport.Map(w,s);
                 Vectors(s,w.version,"segment",s.segments,4);
                 Vectors(s,w.version,"bounds",s.bounds,4);
                 Vectors(s,w.version,"spring",s.springs,3);
@@ -132,6 +135,7 @@ namespace SkulGym {
                     w.planner==null?0:w.planner.Trained,w.planner==null?0:w.planner.Deferred,w.omitted,F(w.forecastHeight),
                     w.justBound?1:0,w.planner==null?0:w.planner.handoff.Changes,w.changedRoute,
                     ActionStudy.Fought(s.frame)?1:0,ActionStudy.Actor(s.frame),Clean(s.nextSkull)));
+                FlightReport.Capture(w,s,buttons,Id(g));
             }
         }
     }

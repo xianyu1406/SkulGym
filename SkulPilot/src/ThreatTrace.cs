@@ -147,6 +147,7 @@ namespace SkulGym {
             long elapsed=Timer.GetTimestamp()-before;
             total+=elapsed;w.Write(elapsed);
             JumpWitness.Record(s,command);
+            Walk.FlightReport.Observe(s.frame,s.room,command,copy,collected);
             CharacterRates.Emit(s);
             if(w.BaseStream.Position>256L*1024*1024)throw new InvalidOperationException("measurement budget");
         }

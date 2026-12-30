@@ -111,7 +111,7 @@ namespace SkulGym {
             }
             return actions;
         }
-        static Flight Simulate(Observation q,Proposal plan,int id,Report report){
+        internal static Flight Simulate(Observation q,Proposal plan,int id,Report report,Flight tape=null){
             var trial=new Flight{plan=plan,id=id,first=-1,support=-1,
                 motion=new int[Limit],px=new float[Limit],py=new float[Limit],score=float.PositiveInfinity};
             var b=q.body;
@@ -120,7 +120,9 @@ namespace SkulGym {
                 // In a protected prefix the controller can only maintain its known movement.
                 // Deferred actions keep their original clock. Do not slide an early jump.
                 if(k<q.preserve&&(k==plan.jump||k==plan.dash))break;
-                int key=k<q.preserve?q.incoming:Direction(plan.aim,b.x,q.model.air*.54f);
+                if(tape!=null&&k+1>=tape.time)break;
+                int key=tape!=null?tape.motion[k+1]&3:
+                    k<q.preserve?q.incoming:Direction(plan.aim,b.x,q.model.air*.54f);
                 if(k==plan.jump){
                     if(!q.jump||b.ceiling||(held&16)!=0||b.airLeft<=0||b.dashLeft>0)break;
                     key|=16;
@@ -170,6 +172,30 @@ namespace SkulGym {
         static bool Earlier(Flight a,Flight b){
             return b==null||a.bound<b.bound||a.bound==b.bound&&a.id<b.id;
         }
+        internal static bool Score(Observation q,Flight v,Report report){
+            report.checks++;
+            v.checkedRoute=true;
+            if(v.support==q.goal){
+                v.score=v.baseCost+Math.Abs(q.goalX-v.landed.x)/q.model.walk;
+                v.complete=true;
+            }else{
+                // A separate solver for each landing: do not inherit evidence from
+                // another counterfactual. Only the measured static graph is supplied.
+                var planner=new C(q.world,q.links);
+                var p=planner.Solve(v.landed,q.goal,q.goalX,q.model,3,Continuation);
+                v.limited=planner.Limited;
+                v.depth=p.depth;
+                v.visits=planner.steps;
+                report.groundWork+=planner.steps;
+                if(v.limited){report.limited++;return false;}
+                if(!p.first.valid||!p.complete)return false;
+                v.score=v.baseCost+p.cost;
+                v.complete=true;
+            }
+            if(Single.IsInfinity(v.score)||Single.IsNaN(v.score))
+                throw new InvalidOperationException("invalid forecast price");
+            return true;
+        }
         internal static Report Evaluate(Observation q,int level){
             if(q.preserve<0||q.preserve>Period||q.incoming<0||q.incoming>2)
                 throw new ArgumentOutOfRangeException("unknown protected motion");
@@ -194,27 +220,7 @@ namespace SkulGym {
             });
             foreach(var v in report.ordered){
                 if(report.checks>=4)break;
-                report.checks++;
-                v.checkedRoute=true;
-                if(v.support==q.goal){
-                    v.score=v.baseCost+Math.Abs(q.goalX-v.landed.x)/q.model.walk;
-                    v.complete=true;
-                }else{
-                    // A separate solver for each landing: do not inherit evidence from
-                    // another counterfactual. Only the measured static graph is supplied.
-                    var planner=new C(q.world,q.links);
-                    var p=planner.Solve(v.landed,q.goal,q.goalX,q.model,3,Continuation);
-                    v.limited=planner.Limited;
-                    v.depth=p.depth;
-                    v.visits=planner.steps;
-                    report.groundWork+=planner.steps;
-                    if(v.limited){report.limited++;continue;}
-                    if(!p.first.valid||!p.complete)continue;
-                    v.score=v.baseCost+p.cost;
-                    v.complete=true;
-                }
-                if(Single.IsInfinity(v.score)||Single.IsNaN(v.score))
-                    throw new InvalidOperationException("invalid forecast price");
+                if(!Score(q,v,report))continue;
                 if(report.selected==null||v.score<report.selected.score||
                    v.score==report.selected.score&&v.id<report.selected.id)report.selected=v;
             }

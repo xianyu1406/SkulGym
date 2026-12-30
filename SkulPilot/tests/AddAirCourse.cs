@@ -30,6 +30,8 @@ internal static partial class AirProbe {
            model=q.now.movement,warnings=q.danger,original=q.target,goal=q.goal,held=q.now.pose.held,
            originalX=q.aim,goalX=q.gx,jump=q.jump,dash=q.dash,known=q.known};
         Need(q.now.pose.held>=0&&q.now.sent<=2,"current action");
+        // The prior window is only used for identity checks on the next recorded observation.
+        P.Report[] reports=new P.Report[2];
         int[] lengths={0,1,3,P.Period};
         w.Write(lengths.Length);
         for(int i=0;i<lengths.Length;i++){
@@ -43,8 +45,11 @@ internal static partial class AirProbe {
                 for(int j=0;j<safe;j++)
                     Need(v.selected.motion[j]==observed.incoming,"altered protected prefix");
             }
+            if(n==0||n==1)reports[n]=v;
             w.Write(n);
             Summary(w,observed,v,P.Full,elapsed);
         }
+        observed.preserve=0;
+        ObserveSuffix(q,w,observed,reports[0],reports[1]);
     }
 }

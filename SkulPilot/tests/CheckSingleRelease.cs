@@ -41,6 +41,7 @@ namespace SkulGym {
                 buttons=new BinaryWriter(new MemoryStream());
                 outcome=new StreamWriter(new MemoryStream());
                 submitted=finished=totalOffers=0;armed=false;
+                enabled=variant!=20&&variant!=27;considered=false;
                 Walk w=new Walk{world=new MotionWorld(new[]{
                     new MotionWorld.Deck(-5,5,3,true),new MotionWorld.Deck(-5,5,0)},new float[0],new float[0]),
                     room=1,version=3,map="map",active=new Hop{guided=true,a=new Floor{id=0},b=new Floor{id=1}}};
@@ -57,9 +58,19 @@ namespace SkulGym {
                 if(variant==1)s.frame=23880;
                 if(variant==2)q.operation=1;
                 if(variant==3)decision.reason="blocked";
-                if(variant==4)q.issued=8;
+                if(variant==4||variant==26||variant==27)q.issued=8;
+                if(variant==21)q.issued=1;
+                if(variant==22)q.issued=2;
+                if(variant==23)decision.kept.leave=2;
+                if(variant==24)decision.updated.first=0;
+                if(variant==25)decision.key=16;
                 int v=Submit(w,s,q,plan,decision,b,d,variant==4);
-                bool expected=variant==0||variant>=5;
+                bool expected=variant==0||(variant>=5&&variant<20)||variant==26;
+                Need(considered==(expected||variant==20||variant==27),"take first only");
+                if(!enabled){
+                    Need(!armed&&v==q.issued&&!w.plan.complete,"hold has no side effect");
+                    Need(Submit(w,s,q,plan,decision,b,d,false)==q.issued&&!armed&&submitted==0,"hold remains single");
+                }
                 Need((v==24)==expected&&submitted==(expected?1:0),"offer condition");
                 Need(w.begin==0&&!w.plan.complete,"no early commit");
                 if(expected){
@@ -82,8 +93,8 @@ namespace SkulGym {
                     if(variant==18)s.frame++;
                     Acknowledge(w,s,variant==19?0:v);
                     Need(finished==1&&!armed,"single response");
-                    Need(w.plan.complete==(variant==0),"unsafe suffix");
-                    if(variant==0){
+                    Need(w.plan.complete==(variant==0||variant==26),"unsafe suffix");
+                    if(variant==0||variant==26){
                         Need(w.begin==50&&w.lastDrop==50&&w.jumpAt==50&&w.expectedAt==51&&
                             w.nextRepair==56&&w.phaseMask==24&&w.active.b.id==1,"alignment");
                     }
@@ -94,8 +105,15 @@ namespace SkulGym {
             }
             public static int Main(string[] args){
                 try{
-                    for(int k=0;k<20;k++)Try(k);
-                    Console.WriteLine("PASS "+n+" checks across 20 isolated cases");
+                    for(int k=0;k<28;k++)Try(k);
+                    for(int mask=0;mask<16384;mask++){
+                        var result=new ReleaseAssessment.Result{reason="review",key=24,
+                           updated=new ReleaseAssessment.Path{first=24},kept=new ReleaseAssessment.Path{leave=-1}};
+                        Need(Eligible(10,2,mask,false,false,result)==(mask==0||mask==8),"motion alphabet");
+                        Need(!Eligible(10,2,mask,true,false,result)&&!Eligible(10,2,mask,false,true,result),"cannot repeat");
+                        Need(!Eligible(23880,2,mask,false,false,result)&&!Eligible(10,1,mask,false,false,result),"edge type");
+                    }
+                    Console.WriteLine("PASS "+n+" checks across 28 isolated cases and 16384 masks");
                     return 0;
                 }catch(Exception ex){Console.Error.WriteLine(ex.Message);return 1;}
             }

@@ -10,18 +10,26 @@ namespace SkulGym {
             static BinaryWriter buttons;
             static StreamWriter outcome;
             static int submitted,finished,totalOffers;
-            static bool armed;
+            static bool armed,enabled,considered;
             static MovementReceipt.Observation trigger;
             static ContactPlanner.Plan selection;
             static Hop firstEdge;
             static MotionWorld.Body predicted;
             static int expectedDrops,expectedKey;
             static void BeginChecks(string dir,string mode){
-                submitted=finished=totalOffers=0;armed=false;firstEdge=null;
+                submitted=finished=totalOffers=0;armed=enabled=considered=false;firstEdge=null;
                 trigger=new MovementReceipt.Observation();selection=new ContactPlanner.Plan();
                 if(mode=="observe")return;
                 if(mode!="single"||Environment.GetEnvironmentVariable("GYM_RELEASE_SEAT")!="one-confirmed-request")
                     throw new InvalidOperationException("unregistered assignment");
+                string treatment=Environment.GetEnvironmentVariable("GYM_RELEASE_TREATMENT");
+                if(treatment!="hold"&&treatment!="commit")
+                    throw new InvalidDataException("unassigned decision");
+                enabled=treatment=="commit";
+                using(var status=new BinaryWriter(new FileStream(Path.Combine(dir,"release-arm.bin"),
+                      FileMode.CreateNew,FileAccess.Write,FileShare.Read))){
+                    status.Write(Encoding.ASCII.GetBytes("SGARM001"));status.Write(enabled);
+                }
                 buttons=new BinaryWriter(new FileStream(Path.Combine(dir,"release-keys.bin"),
                     FileMode.CreateNew,FileAccess.Write,FileShare.Read,65536));
                 buttons.Write(Encoding.ASCII.GetBytes("SGONE001"));
@@ -35,16 +43,33 @@ namespace SkulGym {
                 }
                 return actual;
             }
+            static string Disposition(int tick,int op,int key,bool terminal,bool used,ReleaseAssessment.Result v){
+                if(terminal)return "terminal";
+                if(used)return "used";
+                if(tick+120>=24000)return "short";
+                if(op!=2)return "separate_motion";
+                if(v.reason!="review")return v.reason;
+                if((key&~D)!=0)return "other_direction";
+                if(v.kept.leave>=0)return "old_motion";
+                if(v.key!=(D|J)||v.updated.first!=v.key)return "different_key";
+                return "ready";
+            }
+            internal static bool Eligible(int tick,int op,int key,bool terminal,bool used,ReleaseAssessment.Result v){
+                return !terminal&&!used&&tick+120<24000&&op==2&&(key==0||key==D)&&
+                    v.reason=="review"&&v.kept.leave<0&&v.key==(D|J)&&v.updated.first==v.key;
+            }
             static int Submit(Walk w,State s,MovementReceipt.Observation current,ContactPlanner.Plan plan,
                               ReleaseAssessment.Result decision,MotionWorld.Body b,MotionFeedback.Dynamics d,bool terminal){
                 int before=current.issued;
                 if(buttons==null)return before;
                 totalOffers++;
-                bool ok=!terminal&&submitted==0&&s.frame+120<24000&&current.operation==2&&
-                        decision.reason=="review"&&decision.key==(D|J);
-                string why=terminal?"terminal":submitted>0?"used":s.frame+120>=24000?"short":
-                            current.operation!=2?"separate_motion":decision.reason;
-                if(ok){
+                bool available=Eligible(s.frame,current.operation,before,terminal,considered,decision);
+                string reason=Disposition(s.frame,current.operation,before,terminal,considered,decision);
+                if(available!=(reason=="ready"))throw new InvalidDataException("eligibility mismatch");
+                if(available)considered=true;
+                bool ok=available&&enabled;
+                string why=available?(enabled?"commit":"hold"):reason;
+                if(available){
                     if(armed||!current.readable||!current.grounded||!current.canStart||!current.quiet||
                        !current.priorReleased||!current.OwnsRoute||current.floor!=current.source||
                        (before&~(L|R|D))!=0||(current.held&J)!=0||s.hp<=0||!plan.complete||
@@ -52,11 +77,15 @@ namespace SkulGym {
                        decision.updated.warnings!=0||decision.updated.roof+decision.updated.exposed+decision.updated.wall!=0||
                        !w.world.decks[current.floor].thin||w.active==null||!w.active.guided)
                         throw new InvalidDataException("invalid movement transition");
-                    trigger=current;selection=plan;firstEdge=w.active;expectedDrops=s.jumpEvidence.drops;
-                    expectedKey=decision.key;predicted=b;
-                    w.world.Step(ref predicted,d,expectedKey);
-                    if(!predicted.dropped)throw new InvalidDataException("non-drop proposed");
-                    submitted++;armed=true;
+                    // Check the same candidate on a local body in both treatments.
+                    int desired=decision.key;
+                    var moved=b;
+                    w.world.Step(ref moved,d,desired);
+                    if(!moved.dropped)throw new InvalidDataException("non-drop proposed");
+                    if(ok){
+                        trigger=current;selection=plan;firstEdge=w.active;expectedDrops=s.jumpEvidence.drops;
+                        expectedKey=desired;predicted=moved;submitted++;armed=true;
+                    }
                 }
                 outcome.WriteLine(String.Join("\t","choice",s.frame,s.frame,before,ok?expectedKey:before,s.held,ok?1:0,
                     s.jumpEvidence.drops,current.executed,s.grounded?0:1,0,why));

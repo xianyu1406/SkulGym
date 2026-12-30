@@ -2,6 +2,7 @@
 name="skul_tactics"
 version="0.5.4"
 edition="2024"
+license-file="../LICENSE"
 
 [dependencies]
 rayon="1.12.0"

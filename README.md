@@ -1,5 +1,7 @@
 # SkulGym 0.4.0
 
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
+
 **第二代 SkulAgent 已完成 252 局冻结真机测试。** 在第一章双树精房，新 PPO 与主动防御规则均取得自由无伤击杀 18/18、已有前摇下回避反击无伤 12/12。要求指定目标首击后亲自反击的完整链条，新 PPO 通过 6/12。
 
 [V4 实验报告与运行命令](docs/V4.md) · [逐帧回放](reports-v4/results/replay.html) · [六策略结果](reports-v4/results/RESULTS.md) · [第二代权重](reports-v4/model/actor.npz) · [检查点索引](reports-v4/results/checkpoints.csv)
@@ -161,3 +163,8 @@ uv run --locked ty check src
 | [bench.py](src/skulgym/bench.py) / [tools](tools) | 性能计时、CUPTI、稳定性与复测 |
 | [tests](tests) / [reports](reports) | 自动化验证和本机结果 |
 
+## 许可证
+
+本仓库各分支中由 xianyu1406 持有版权的原创内容，包括 SkulGym、SkulPilot 和研究代码，采用 [MIT + NO CLAUDE（MITNC-1.0）](LICENSE)。第三方材料仍适用各自的许可。
+
+第 2 条不向 Anthropic、其关联方以及为其利益运行的 Claude、Claude Code 等系统授予使用权。独立用户为自身目的选择工具的例外见第 2(c) 条。

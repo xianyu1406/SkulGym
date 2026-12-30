@@ -2,5 +2,6 @@
 name="skul_course"
 version="0.5.4"
 edition="2024"
+license-file="../LICENSE"
 [lib]
 crate-type=["cdylib"]

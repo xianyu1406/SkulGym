@@ -2,6 +2,7 @@
 name="skul_duel"
 version="0.4.0"
 edition="2024"
+license-file="../LICENSE"
 
 [dependencies]
 rayon="1.12.0"

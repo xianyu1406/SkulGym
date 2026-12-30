@@ -26,16 +26,25 @@ internal static partial class AirProbe {
         }
     }
     static partial void Additional(Query q,BinaryWriter w){
-        var observed=new P.Observation{world=q.now.scene.world,links=q.now.scene.links,body=MotionWorld.From(q.now.pose),
+        var observed=new P.Observation{world=q.now.scene.world,links=q.now.scene.links,body=MotionWorld.From(q.now.pose),incoming=q.direction,
            model=q.now.movement,warnings=q.danger,original=q.target,goal=q.goal,held=q.now.pose.held,
            originalX=q.aim,goalX=q.gx,jump=q.jump,dash=q.dash,known=q.known};
         Need(q.now.pose.held>=0&&q.now.sent<=2,"current action");
-        w.Write(3);
-        for(int level=0;level<3;level++){
+        int[] lengths={0,1,3,P.Period};
+        w.Write(lengths.Length);
+        for(int i=0;i<lengths.Length;i++){
+            int n=lengths[(q.tick+i)%lengths.Length];
+            observed.preserve=n;
             long t=Watch.GetTimestamp();
-            P.Report v=P.Evaluate(observed,level);
+            P.Report v=P.Evaluate(observed,P.Full);
             long elapsed=Watch.GetTimestamp()-t;
-            Summary(w,observed,v,level,elapsed);
+            if(v.selected!=null){
+                int safe=Math.Min(n,v.selected.time);
+                for(int j=0;j<safe;j++)
+                    Need(v.selected.motion[j]==observed.incoming,"altered protected prefix");
+            }
+            w.Write(n);
+            Summary(w,observed,v,P.Full,elapsed);
         }
     }
 }

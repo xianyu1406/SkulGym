@@ -19,6 +19,7 @@ namespace SkulGym {
             internal D model;
             internal H warnings;
             internal int original,goal,held;
+            internal int preserve,incoming;
             internal float originalX,goalX;
             internal bool jump,dash,known;
         }
@@ -116,7 +117,10 @@ namespace SkulGym {
             var b=q.body;
             int held=q.held;
             for(int k=0;k<Limit;k++){
-                int key=Direction(plan.aim,b.x,q.model.air*.54f);
+                // In a protected prefix the controller can only maintain its known movement.
+                // Deferred actions keep their original clock. Do not slide an early jump.
+                if(k<q.preserve&&(k==plan.jump||k==plan.dash))break;
+                int key=k<q.preserve?q.incoming:Direction(plan.aim,b.x,q.model.air*.54f);
                 if(k==plan.jump){
                     if(!q.jump||b.ceiling||(held&16)!=0||b.airLeft<=0||b.dashLeft>0)break;
                     key|=16;
@@ -167,6 +171,8 @@ namespace SkulGym {
             return b==null||a.bound<b.bound||a.bound==b.bound&&a.id<b.id;
         }
         internal static Report Evaluate(Observation q,int level){
+            if(q.preserve<0||q.preserve>Period||q.incoming<0||q.incoming>2)
+                throw new ArgumentOutOfRangeException("unknown protected motion");
             if(q.body.floor>=0||q.body.dashLeft>0||q.model.walk<=0||q.model.air<=0||
                q.links.Length!=q.world.decks.Length||q.known&&q.warnings==null)
                 throw new ArgumentException("incomplete airborne observation");

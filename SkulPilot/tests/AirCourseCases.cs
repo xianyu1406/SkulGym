@@ -94,6 +94,17 @@ public static class AirCourseCases {
             q.goalX=6-12*(float)rand.NextDouble();
             var x=A.Evaluate(q,0);var y=A.Evaluate(q,1);var z=A.Evaluate(q,2);
             Route(x,0);Route(y,1);Route(z,2);EqualsSet(x,y);EqualsSet(y,z);
+            foreach(int p in new int[]{1,3,6}){
+                q.preserve=p;q.incoming=i%3;
+                var extra=A.Evaluate(q,2);
+                Route(extra,2);
+                foreach(var path in extra.options){
+                    for(int j=0;j<Math.Min(p,path.time);j++)
+                        Need(path.motion[j]==q.incoming,"protected prefix");
+                    if(path.plan.jump>=0&&path.plan.jump<p||path.plan.dash>=0&&path.plan.dash<p)
+                        Need(!A.Viable(path,true),"no retiming of forbidden input");
+                }
+            }
         }
         Console.WriteLine("PASS "+checks+" checks");
     }

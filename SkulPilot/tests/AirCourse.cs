@@ -18,7 +18,7 @@ namespace SkulGym {
             internal B body;
             internal D model;
             internal H warnings;
-            internal int original,goal,held;
+            internal int original,goal,held,elapsed;
             internal float originalX,goalX;
             internal bool jump,dash,known;
         }
@@ -136,9 +136,9 @@ namespace SkulGym {
                 if(b.wall)trial.wall++;
                 if(b.ceiling)trial.roof++;
                 if(q.world.Exposed(b))trial.exposure++;
-                if(q.known&&k<H.Horizon){
+                if(q.known&&q.elapsed+k<H.Horizon){
                     for(int h=0;h<q.warnings.hazardCount;h++){
-                        if(q.warnings.hazards[h].Contains(b,k+1)){trial.warning++;break;}
+                        if(q.warnings.hazards[h].Contains(b,q.elapsed+k+1)){trial.warning++;break;}
                     }
                 }
                 trial.time=k+1;

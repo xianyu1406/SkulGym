@@ -27,14 +27,14 @@ namespace SkulGym {
         static int Remaining(int t){
             return t<=0?-1:t-1;
         }
-        internal static Review Test(P.Observation q,P.Observation prior,P.Flight old,bool tape,bool same){
+        internal static Review Test(P.Observation q,P.Observation prior,P.Flight old,bool tape,bool same,bool tracked=false){
             var r=new Review();
             if(old==null||old.time<1||old.motion[0]!=old.first||q.preserve!=0)
                 throw new ArgumentException("missing command tape");
             if(!same||prior.world!=q.world)r.reasons|=Reason.Context;
             if((q.held&63)!=old.first)r.reasons|=Reason.Readback;
             if(q.original!=prior.original||q.originalX!=prior.originalX||
-               q.goal!=prior.goal||q.goalX!=prior.goalX)r.reasons|=Reason.Target;
+               q.goal!=prior.goal||(!tracked&&q.goalX!=prior.goalX))r.reasons|=Reason.Target;
             if(!q.known||q.warnings==null)r.reasons|=Reason.Unknown;
             if(old.time<=1)r.reasons|=Reason.PastContact;
             var request=old.plan;
@@ -71,12 +71,14 @@ namespace SkulGym {
             return r;
         }
         internal static Selected Select(Mode mode,P.Observation q,P.Observation before,
-                    P.Flight old,bool same,P.Report free,P.Report protect){
+                    P.Flight old,bool same,P.Report free,P.Report protect,bool tracked=false){
             var choice=new Selected();
             P.Flight usable=null;
             if(old!=null&&mode>=Mode.Tape){
                 var start=Timer.GetTimestamp();
-                choice.review=Test(q,before,old,mode==Mode.Tape,same);
+                // Only the caller can establish object identity at this control.
+                // Terrain, readback, movement and the fresh continuation price are still required.
+                choice.review=Test(q,before,old,mode==Mode.Tape,same,tracked);
                 choice.attempted=true;
                 choice.ticks=Timer.GetTimestamp()-start;
                 usable=choice.review.eligible;

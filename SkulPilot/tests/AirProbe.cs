@@ -12,7 +12,7 @@ internal static partial class AirProbe {
     sealed class Query {
         internal State now;
         internal int tick,source,target,goal,direction;
-        internal bool jump,dash,known;
+        internal bool jump,dash,known,tracked;
         internal float aim,gx;
         internal H danger;
     }
@@ -43,6 +43,7 @@ internal static partial class AirProbe {
             q.danger.Add(v);
         }
         Need(q.danger.hazardCount==n,"hazards");
+        q.tracked=data.ReadBoolean();
         return q;
     }
     static int Contact(Query q,B b,int age){
@@ -92,7 +93,7 @@ internal static partial class AirProbe {
         }
     }
     static int Run(BinaryReader r,BinaryWriter w){
-        Need(Encoding.ASCII.GetString(r.ReadBytes(8))=="SGAPRE01","header");
+        Need(Encoding.ASCII.GetString(r.ReadBytes(8))=="SGAPRTR1","header");
         int n=Count(r,1000000),rooms=Count(r,5000);
         var graphs=new Scene[rooms];
         for(int i=0;i<rooms;i++)graphs[i]=Terrain(r);

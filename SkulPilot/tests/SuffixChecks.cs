@@ -46,6 +46,16 @@ internal static class SuffixChecks {
         var off=q;off.goalX+=.1f;
         Need(R.Test(off,origin,f,false,true).reasons==R.Reason.Target,"changed objective");
         Need(R.Test(q,origin,f,false,false).reasons==R.Reason.Context,"changed context");
+        var row=R.Test(off,origin,f,true,true,true);
+        Need(row.eligible!=null,"stationary aim, moving goal");
+        Need(row.eligible.score==row.eligible.baseCost+
+             Math.Abs(off.goalX-row.eligible.landed.x)/off.model.walk,"new continuation price");
+        Need(row.eligible.score!=R.Test(q,origin,f,true,true,false).eligible.score,"old price rejected");
+        var other=off;other.originalX+=.04f;
+        Need(R.Test(other,origin,f,true,true,true).reasons==R.Reason.Target,"revised landing invalidates");
+        Need(R.Test(off,origin,f,true,false,true).reasons==R.Reason.Context,"a track cannot repair missing context");
+        other=off;other.held=q.held==2?1:2;
+        Need(R.Test(other,origin,f,false,true,true).reasons==R.Reason.Readback,"a track cannot repair missing input");
         var up=q;up.body.y+=2f;
         Need((R.Test(up,origin,f,true,true).reasons&R.Reason.Late)!=0,"strict deadline");
         Need(R.Test(up,origin,f,false,true).eligible!=null,"feedback on corrected pose");
@@ -54,6 +64,9 @@ internal static class SuffixChecks {
         var threat=q;
         threat.warnings=new JointHorizon();
         threat.warnings.Add(new JointHorizon.Exposure{x=0,y=1,w=50,h=50,start=1,end=1});
+        threat.goalX+=.4f;
+        Need((R.Test(threat,origin,f,true,true,true).reasons&R.Reason.Threat)!=0,"moving target hides no threat");
+        threat.goalX=q.goalX;
         foreach(bool tape in new[]{true,false})
             Need((R.Test(threat,origin,f,tape,true).reasons&R.Reason.Threat)!=0,"new threat");
         var power=q;power.jump=false;power.dash=false;var saved=f.plan;

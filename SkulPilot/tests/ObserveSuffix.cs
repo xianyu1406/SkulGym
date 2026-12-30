@@ -22,7 +22,7 @@ internal static partial class AirProbe {
         int t=input.tick;
         bool continued=t==preceding+1;
         Need(t>preceding,"stream order");
-        w.Write(q.held);w.Write(q.originalX);w.Write(q.goalX);
+        w.Write(input.tracked);w.Write(q.held);w.Write(q.originalX);w.Write(q.goalX);
         w.Write(continued);w.Write(System.Diagnostics.Stopwatch.Frequency);
         w.Write(active.Length);
         for(int m=0;m<active.Length;m++){
@@ -30,7 +30,7 @@ internal static partial class AirProbe {
             w.Write(m);w.Write(on);
             if(!on)continue;
             var x=R.Select((R.Mode)m,q,before,continued?active[m]:null,
-                           source==input.source,free,protect);
+                           source==input.source,free,protect,input.tracked);
             w.Write(x.looked);w.Write(x.protectedSolve);w.Write(x.tookSuffix);
             w.Write(x.proposal);w.Write(x.attempted);w.Write(x.ticks);
             if(x.attempted){
